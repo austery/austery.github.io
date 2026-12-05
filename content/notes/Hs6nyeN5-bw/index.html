@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>代码审查的范式转移：从人工 Diff 审查到意图与规则驱动</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    <div class="toc-tools"><a href="#reader-tools">读者工具</a></div>
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">代码审查的范式转移：从人工 Diff 审查到意图与规则驱动</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-04</span>
+    
+
+    <header class="article-header">
+      
+      <h1>代码审查的范式转移：从人工 Diff 审查到意图与规则驱动</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/code-review/">code-review</a>
+      
+        <a class="tag-link" href="/tags/ai-assisted-development/">ai-assisted-development</a>
+      
+        <a class="tag-link" href="/tags/software-quality/">software-quality</a>
+      
+        <span class="tag-pill tag-pill--no-page">engineering-process</span>
+      
+        <a class="tag-link" href="/tags/mental-models/">mental-models</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">演讲者分享了团队在一年内将代码审查从人工 Diff 审查转向 AI 辅助的变革过程。通过提取意图、验收标准和不变量规则，团队实现了产出翻4倍、合并时间大幅缩短及质量提升，主张人类应拥有验证规则而非逐行审查代码。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=Hs6nyeN5-bw" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-04T00:00:00.000Z">2026-12-04</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>11 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E5%BC%80%E5%9C%BA%E4%B8%8E%E8%83%8C%E6%99%AF%E8%BF%87%E5%8E%BB%E4%B8%80%E5%B9%B4%E7%9A%84%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5%E5%8F%98%E5%8C%96">开场与背景：过去一年的代码审查变化</a></li><li class="outline-h2"><a href="#%E6%97%A9%E6%9C%9F%E5%B0%9D%E8%AF%95ai-%E5%AE%A1%E6%9F%A5%E5%99%A8spec-%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91%E4%B8%8E%E8%87%AA%E6%A3%80%E6%8A%80%E8%83%BD">早期尝试：AI 审查器、Spec 驱动开发与自检技能</a></li><li class="outline-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5">为什么要做代码审查</a></li><li class="outline-h2"><a href="#%E5%85%AD%E6%AD%A5%E6%A1%86%E6%9E%B6%E6%A6%82%E8%A7%88">六步框架概览</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E4%B8%80%E6%AD%A5argue%E4%BA%89%E8%AE%BA">第一步：Argue（争论）</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5capture%E6%8D%95%E8%8E%B7">第二步：Capture（捕获）</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E4%B8%89%E6%AD%A5codify%E8%A7%84%E5%88%99%E5%8C%96">第三步：Codify（规则化）</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5prove%E9%AA%8C%E8%AF%81">第四步：Prove（验证）</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E4%BA%94%E6%AD%A5debate%E8%BE%A9%E8%AE%BA">第五步：Debate（辩论）</a></li><li class="outline-h2"><a href="#%E7%AC%AC%E5%85%AD%E6%AD%A5ownership%E6%89%80%E6%9C%89%E6%9D%83">第六步：Ownership（所有权）</a></li><li class="outline-h2"><a href="#%E4%B8%80%E5%B9%B4%E5%90%8E%E7%9A%84%E6%95%88%E6%9E%9C%E4%B8%8E-90-%E5%A4%A9%E8%90%BD%E5%9C%B0%E5%BB%BA%E8%AE%AE">一年后的效果与 90 天落地建议</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h2 id="开场与背景过去一年的代码审查变化" data-reading-heading="">开场与背景：过去一年的代码审查变化</h2>
+<p>好的。接下来我将分享过去一年里我们在代码审查方面经历的一些“战斗”。不过我们最终也做出了一款对外销售的工具，所以请对我保持怀疑态度。我先从这里说起：你们中的很多人可能已经熟悉 Latent Space 了。我在今年三月为它写过一篇文章，大概是 10 个月前——按 AI 的纪年来说，这差不多相当于 10 年了。当时我聊了如何“消灭代码审查”，也谈到了构建多层机制。我今天不会讲太多细节，如果有兴趣，你们可以扫描二维码。我之所以提到这篇文章，是因为今天分享的很大一部分内容，都是我们在那之后这 10 个月里学到的新东西。这一年里，我们的产出翻了 4 倍。我们是一个很小的团队，只有 9 名工程师。一年前我们每周大约合并 100 个 PR，而现在每周大约做 400 个。其中一个大家都很熟悉的核心变化是：我们从“人类编写代码、AI 辅助”，变成了如今主要“由 AI 编写代码、人类辅助”。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>All right. So I will be sharing some of our battles with the code reviews in the last one year. But we also sell a tool that we ended up with. So please be suspicious of me. I'll start with this. Many of you already are familiar with latent space. I wrote an article for this in March, which is like 10 months ago. So like, you know, in AI years it's like 10 years. I talked about like how to kill code reviews. We talked about building multiple layers. I will not go too far into details. If you're interested, you can scan the QR code. But the reason I'm sharing this is a big part of what I'm sharing today is going to be some of the learnings in the last 10 months once beyond what we shared here. So the year we went 4x. So we are a very small team. We are nine engineers. A year ago we were merging about 100 PRs per week and now we are doing about 400. So one of the main things which has changed, which everyone already is familiar with, we moved from human written code with AI assistance to now predominantly AI written code with human assistance.</p>
+</details>
+<h2 id="早期尝试ai-审查器spec-驱动开发与自检技能" data-reading-heading="">早期尝试：AI 审查器、Spec 驱动开发与自检技能</h2>
+<p>那么，就从我们的“战斗”开始吧。我们最开始尝试了什么？我猜你们大多数人现在已经在用 AI 审查器了。我们一开始也是在测试 AI 审查器到底怎么运作。你会看到绝大多数评论来自机器人，少部分来自人类。现实情况是，机器人给出的很多评论都属于“有则更好”的建议。但它确实能发现 bug，而且每当它发现 bug 时，你会觉得很兴奋，心想“好吧，这东西确实管用”。我们还有一个有趣的观察：一旦我们开始使用 AI 审查器，人类给出的评论中，大多数其实已经不再是关于 bug 或正确性的了，而是关于决策的。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So let's start with the battle. So what did we try first? This is sort of like I'm guessing most of you are already using an AI reviewer. We started kind of like, you know, testing how the AI reviewers work. You know, you're seeing vast majority of the comments come from bots, some from humans. The reality is a lot of comments from bots we got were sort of like nice to have. But it did find bug, but whenever you find bug, you feel excited. It's like, okay, this is actually working. An interesting observation we had was once we started using AI reviewer, most of the comments that humans are providing are actually not about bugs or correctness. It's about decisions.</p>
+</details>
+<p>接着是我们的第二次尝试：好吧，那我们就写 spec（规格说明）吧，也就是 Spec 驱动开发。这大概是在今年一月。我们编写 spec，然后大部分代码由 AI 生成，我们只审查 spec 而不是 diff。这样一来，它相当于创造了一个更好的代理指标。但现实是，当你写 spec 时，你会做很多假设。最终当事情真正落地实现时，其中很多假设都会过时。但更大的问题是，如果你不再阅读代码，就会出现无人察觉的偏差（drift）。正因为如此，我们最终还是退回到了代码审查。意图虽然写下来了，但没有任何东西真正检查我们是否仍然与 spec 保持一致。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Then our second one was, okay, let's just write specs, the spec driven development. This was back in January. You know, we write the specs and then most of the code gets generated by AI. We just review the specs instead of the diffs. So it kind of like reduces creates one better proxy. The reality was when you're writing specs, there's a lot of assumptions you make. Eventually, when things get implemented, a lot of this gets stale. But the bigger issue is now if you stop reading the code, there are drifts that nobody flags. And because of this, we ended up going back to the reviews. The intent was written down, but nothing really checked whether we were actually still consistent with the spec.</p>
+</details>
+<p>然后是我们的第三次尝试，这可能是最有趣、也最有用的一次。我们实际上创建了自己的审查 skill（技能）。我们不再等到创建 pull request 之后再去审查，而是本质上做了一个 skill，让每个人在提交 pull request 之前先自己审查自己的代码。我们还加了 hooks 之类的机制，让这件事在提交之前就发生。于是我们发现了比机器人更好的问题。现在因为它非常贴合上下文，我们往这个 skill 里加入了很多针对我们代码库的特定上下文。但现实是，我们依然在读 diff。只不过它发生在事后，这意味着显然 bug 更少了，顾虑也更少了。你可以推进得稍微快一点，但我们仍然不得不去读 diff。另一件事是，智能体在这个审查 skill 中发现的任何问题，基本上都会随着会话结束而丢失，我们几乎从来不会再回头看它。所以它确实是一个更好的审查者，但我们依然在读 diff。不过，这至少让我们对未来可以往哪个方向走有了一点感觉。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>And then our third attempt. This was probably the most interesting and useful one. We actually created our own review skill. So instead of us doing a review after creating a pull request, we essentially had a skill which is like everyone go review your own code before you even submitted as a pull request. And we added hooks and stuff so it kind of like happened beforehand. So we found better findings than the bot. Now because it's actually very contextual, we have added more context specific to our codebase into the skill. But the reality was we were still reading the diffs. But it was after the fact, which means obviously there were lesser bugs, there were lesser concerns. You can move a little bit faster, but we still are, you know, having to read the diff. And the other thing was any findings that the agent found in this review skill sort of like got lost with the sessions. We kind of like really never even back to it. So it was a better reviewer, but we were still reading the diffs. So but this kind of like provided us with a little bit of like, you know, sense of where we can go with this.</p>
+</details>
+<h2 id="为什么要做代码审查" data-reading-heading="">为什么要做代码审查</h2>
+<p>但在深入之前，我们先快速聊聊：今天我们为什么还要做代码审查？这是微软在 2013 年做的一项研究。44% 的受访者在被问及为什么做代码审查时，回答是为了找 bug。但经过分析的评论中，只有 14% 真正与 bug 有关。这 30% 的落差，正是我们今天要讨论的真正差距。代码审查不是为了代码本身，不是为了找 bug，而是为了让我们建立心智模型（mental models）。除非你是一个人独自做单个项目（white coding），那你大可不必在乎，那种情况下你甚至不需要代码审查。但如果你是在团队里工作，你就需要建立自己的心智模型，你需要理解事情是如何运转的。代码审查关乎知识共享。它关乎知识共享，而不是找 bug。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>But before we get into it, let's quickly talk about why do we even do code reviews today? This is a study done like back in 2013 by Microsoft. 44% of people asked why did they do code reviews? They said to find bugs. But only 14 % of analyzed comments actually were bugs. So this 30 % gap is the real gap that we're going to talk about today. Code review is not about the code. Code review is not about the code. It's not about finding bugs. It's for us to build mental models. Unless you're white coding a single project by yourself, please don't care. In that case, you don't even need a code review. But if you're working on teams, you want to build your mental models. You need to understand how things work. Code review is about knowledge sharing. It is about knowledge sharing. It's not about finding bugs.</p>
+</details>
+<p>当然，人工代码审查也能发现真正的问题，所以它们依然有价值。然而，我们在这件事上实在太不擅长了。如果你觉得自己是个很厉害的审查者，请回头查查有多少次事故是因为你漏掉了什么而发生的。这是因为一旦超过 400 行，你的审查质量就会大幅下降。这不是我说的，这是 2006 年——早在 AI 出现之前很久——就已经做过的研究。而有了 AI 之后，现在我们生成的每一个 PR，中位数都超过了 600 行。这对我们的 AI 质量意味着什么？你知道，尽管我们今天仍在审查代码，但我们真的在“审查”代码吗？原因在于 diff 从来就不是做审查的好地方。你让一个审查者凭记忆一次性去读它。Diff 只会告诉你改了什么，却从不告诉你为什么。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So human code reviews also find real issues. So they are still valuable. However, we are really really bad at it. If you think you are a really good reviewer, please go back and check how many times an incident happened because you missed something. And that's because beyond 400 lines, your quality of reviews drops significantly. And this is not me saying this is a study done back in 2006 long before AI became a thing. And with AI, now we are generating every PR, a median PR is over 600 lines. So what does that mean for our AI quality? You know, even though we are reviewing code today, but are we really reviewing the code today? And the reason is diff was always a bad place to the review. You have one reviewer reading from memory one time. Diff only tells you what was changed, but never why.</p>
+</details>
+<p>那么，一次代码审查里到底包含什么？这是另一个例子，展示了我们自己审查 PR 的情况，其中大概一半的评论来自机器人。正如你所见，我们开始尝试对审查评论进行分类：并非所有审查评论都是一样的。里面有 bug，有些是噪音，有些是“有则更好”的建议。但也有规则（rules），比如“这是我们的代码标准，我们该如何强制执行这些标准？”还有决策（decisions），比如“我们到底该如何理解这些概念？我们真的在进行架构层面的讨论吗？”在 14 个讨论串中，有 8 个是关于 bug 的讨论串，但只有 1 个是真正的 bug；有 3 个是我们在过去也反复提过的规则；还有 2 个是真正的决策。所以再说一次，代码审查主要有两类：一类是关于质量，即代码质量，比如它是否正确、是否符合我们的标准；第二类是决策，也就是开发者的观点。如果你把整个审查过程完全自动化，你就会彻底错失决策这一部分。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So what a review actually contains? This is sort of like another example where we provided I provided some reviews. This is I me reviewing PR our own and they were like half of them from the bot. As you can see, what we started doing was like let's try to categorize what kind of review comments do we make? Not all reviews are not all review comments are the same. There are bugs, some of them are noise, some of them are nice to have. But there are also rules kind of like, okay, this is what our code started standards are. How do we like you know enforce those standards? And there's also decisions which is like how do we really understand the concepts? Are we actually doing architectural conversations? So in 14 threads eight were bug threads only one was real bug. Three were rules that we have also repeated in the past and two were actual decisions. So again there are two kind of reviews primarily. One is about the quality, the code quality which is like is it correct? Is it following our standards? And the second is decision which is an opinion of a developer. If you automate the entire review you miss the decision part entirely.</p>
+</details>
+<h2 id="六步框架概览" data-reading-heading="">六步框架概览</h2>
+<p>这就引出了我们的框架。好，我来分享一下我们是如何思考审查这件事的，你们可以自由取舍。我今天分享的所有内容，你们其实都可以自己实现，不需要使用 Aviator 或任何其他产品。内容有点多，我们有六个步骤。听起来像是“好吧，我们干掉了一个东西，结果又造了六个”。但请听我说完。我们在这里想做的，是把一次有价值的审查所提供的不同部分拆解开来，然后再重新构建起来。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Which brings us to our framework. Okay, so I'll share a little bit about you know how we think about reviews. Take it or leave it. Everything I share here you can actually do it yourself. You don't need to use Aviator or any other product for that. So it's a lot. We have six steps. It's like okay we're killing one thing and we're creating six. But hear me out. What we're trying to do here is like break it down into different parts of what a value review provides and build it back back up again.</p>
+</details>
+<p>首先从 <strong>Argue（争论）</strong> 开始。Argue 就是现在你有多个编码智能体在彼此争论。然后是 <strong>Capture（捕获）</strong>——顺便说一句，这些步骤一会儿都会详细展开，所以不用记太多笔记——Capture 指的是真正能够捕获一个会话中正在发生的事情。<strong>Codify（规则化）</strong> 是把反复出现、且能被自动检查的内容固化下来，就像 linter，但更聪明。<strong>Prove（验证）</strong> 是真正证明这次变更应该做的所有事情都在正常工作。<strong>Debate（辩论）</strong> 是人类参与最多的地方，真正去审视：我们做出的决策对吗？我们在构建正确的东西吗？最后是 <strong>Own（所有权）</strong>，因为模型无法真正拥有任何东西，所以不幸的是，当事情出问题时，人类依然要承担责任。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So we first start with argue. Argue is now you have multiple coding agents arguing with each other. We have capture. By the way all of these things will go in detail so don't need to you know take too many notes. We have capture which is about like actually being able to capture what's going on in a session. Codify is about repeating capturing everything that can be automatically tech checked like linters but like smarter. Prove is like actually proving everything that the change is supposed to do is working. And debate is where humans participate the most which is like really seeing are we making the right decisions? Are we building the right thing? And own is the ownership you know models cannot really own anything so unfortunately humans will not still responsible on the line to when things go</p>
+</details>
+<h2 id="第一步argue争论" data-reading-heading="">第一步：Argue（争论）</h2>
+<p>那么，我们先从 Argue 开始：在 PR 存在之前，就让智能体先争论起来。这有点像我前面提到的第三次尝试——我们创建了一个自检 skill。现在，我们让它和编写代码的智能体争论。本质上，我们创建了一个可以独立运行的 skill。你也可以用第三方模型，不一定非要用同一个模型。但你真正在做的，是制造这样一场争论：让一个编码智能体和一个审查智能体带着不同的目标彼此争论。“目标”这一点非常重要。这就是为什么拥有两个不同的智能体很有用，因为现在编码智能体的目标是守住自己的立场，而审查智能体的目标是找出缺陷。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So, let's start with the argue. Let the agents argue before a PR exist. This is sort of like similar to some of the things I mentioned from my attempt three where we created a self-review skill. Now, we argue with our authors agent. So, essentially we created a skill which works independently. You can also use a third-party model. You don't have to use the same model. But essentially what you're doing is creating this argument where a coding agent and a review agent are arguing with each other with different goals. And this goals part is important. This is why kind of like having two different agents is useful because now the goals is for coding agent to hold its ground versus the review agent to find defects.</p>
+</details>
+<p>而最关键的一点是：它们产生分歧的所有内容，我们都应该写下来。今天，在这个例子里，这就是我们产生分歧的地方，于是我们开始把它记录下来。在这个例子里你可以看到，我们不仅写下了决策，还写下了最终决定了什么。比如说，如果有一些地方我们认为“这是一个可接受的风险，我们不修了”，这没关系，因为智能体总是会试图把所有东西都修掉，但有时候你并不需要修它，因为你不需要那种复杂度。但也有些地方我们会说，“哦，我们其实会在另一个单独的修复里跟进”。所有这些信息在今天都会丢失在你的会话里。而我提议的是，我们要能够读取这些东西，</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>And this is the most important thing. Everything that they disagree about we should write it down. Today, so in this case here's what we disagreed about and sort of like we started writing it down. In this case you can see we're not just writing down the decisions, but we're also writing down what was decided. So, for instance, if there are things where we are saying this is an accepted risk, we won't fix it. And it's okay because agents will always go and try to fix everything. Sometimes you don't need to fix it because you don't need that complexity. But there are also certain things where we say, oh, we'll actually follow up in a separate fix. All of this information today gets lost in your sessions. And what I'm proposing is to be able to read these things,</p>
+</details>
+<h2 id="第二步capture捕获" data-reading-heading="">第二步：Capture（捕获）</h2>
+<p>这就引出了 <strong>Capture（捕获）</strong>。我们应该捕获“为什么（why）”以及“怎么做（how）”。一个很常见的答案是写 spec。我们也试过，这就是我们的第二次尝试。Spec 的问题在于它需要时间。我不是说 spec 是错的，但它需要一定的纪律性。正如我提到的，我们在 spec 上失败的原因之一是，一旦它坏了（过时了），我们从来不会去修正它。所以我们的建议是：如果你的 spec 坏了，你必须修好它；如果你不修，那你就是在用瀑布模型——那是我们二十多年前就已经抛弃的东西。所以保持 spec 的纪律性很重要。但在我们的案例中，我们没能维持住。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>which brings us to capture. We should capture the why and the how. A very common answer is spec. We also tried that. This was our attempt number two. The problem with specs is it requires time. I'm not saying specs are wrong, but it requires a certain discipline. As I mentioned, one of the our failure with specs was that we never went and corrected it once it was broken. So, what we are suggesting is if your specs are broken, you have to fix it. If you don't, then you're using a waterfall model. This is something we, you know, moved away from over 20 years ago. So that's why it's important to have a discipline of specs. In our case, we were not able to maintain it.</p>
+</details>
+<p>那么什么可以替代 spec 呢？我们谈到了 <strong>意图（intent）</strong> 和 <strong>验收标准（acceptance criteria）</strong>。意图是“我们为什么要做这个特定的变更”，验收标准是“它应该如何表现”。你们中有些人可能熟悉行为驱动开发（BDD），这些概念正是从那里借用来的，并不是什么新东西，同样是 20 年前的老概念了。它的美妙之处在于，它既适用于单行代码的修改，也适用于 1000 行代码的新功能。每一件事都有它的意图，每一件事都有它的验收行为。而且这些东西已经存在于你的会话里了，你不需要自己再去写一遍。意图就是你最开始输入的东西，也许是一个 Jira 工单，也许是你让智能体开始干活时说的话，也许是你提供的一份 spec 文件。而验收标准则是每当你的智能体停下来做决定、每当你在描述系统应该如何表现时，那些就是你应该捕获的验收标准。今天我们把这些都丢掉了，从而丢失了这些信息。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So what can replace spec? We talk about intent. Intent is why are we making a particular change? And an acceptance criteria, which is how it should behave. Some of you might be familiar with behavioral driven development and sort of like these are the concepts taken from there. It's nothing new. This was again 20 years old concepts. The beauty is it works for a single line change and it works for a 1,000 line feature. You have the intent for everything. You have the acceptance behavior for everything. And these already live in your sessions. You don't need to go and write it yourself. Intent is what you start with. Maybe it's a Jira ticket. Maybe it's something you tell your agent to get started working on. Maybe it's a spec file you provide. And acceptance criteria is every time you your agent stops to make a decision, every time you're kind of describing the behavior, that's the acceptance criteria you should capture. Today we throw these away and we lose this information.</p>
+</details>
+<h2 id="第三步codify规则化" data-reading-heading="">第三步：Codify（规则化）</h2>
+<p>好，接下来是 <strong>Codify（规则化）</strong>。我会讲快一点，我觉得我时间有点紧张。把重复出现的评论变成规则。正如我们前面提到的，评论有两种：一种关于正确性，一种关于行为。于是我们做的事情是：挖掘了过去一年的历史评论，然后开始做归约（reduce）——本质上是识别出更有用的评论，提取并分类，看看其中有多少可以转化为规则，最后进行提炼（distilling），把相似的规则合并，形成这些准则。现在，它们就成了你的 <strong>不变量（invariants）</strong>。本质上，从 200 个候选条目中，我们自动生成了 64 条规则。而这还只是一次扫描的结果。试想一下，如果你开始定期做这件事会怎样。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Okay, codify. I'm going to go a little bit faster. I think I'm running a little on time. Uh turn repeated comments into rules. So as we mentioned, there are like two different kinds of comments. One is about correctness, one is about behavior. So what we did was we ended up mining one year of our previous comments and then started doing reduce, which is essentially identifying the comments which are more useful, extracting, classifying them, how many of them can be turned into rules, and eventually distilling it, which is merging similar rules to create these guidelines. Now these become your invariance. Essentially, what came out of those is out of 200 candidates, we got 64 rules automatically created. This was only one scan. Imagine if you start doing this on a regular basis.</p>
+</details>
+<p>这里有一些规则的示例。你可以看到，其中很多规则你都能想象成 linter，但有些会更复杂。这一切的美妙之处在于，它创造了一种用英语定义规则的方式，而且即使你的代码发生了变化，你依然可以长期维护它们。那么，一个不变量里包含什么呢？它有一条描述要检查什么的 <strong>规则（rule）</strong>；一个说明何时适用的 <strong>范围（scope）</strong>；一个说明如何证明它正在生效的 <strong>验证方式（verified by）</strong>；一个追踪它从何而来的 <strong>溯源（provenance）</strong>，这样如果以后需要修正，你就能回到源头；以及 <strong>所有者（owner）</strong>——这是最重要的一项。如果一条规则没有所有者，它就会过时。所以请务必为这些东西明确所有权。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So these are some of the examples of the rules. You can see many of them are rules you can imagine can be linters, but some things can get more complex. The beauty of all of this is it creates one way to define the rules in English and you can maintain them over time even if your code changes. So what goes in an invariant? It's a rule which describes what it's supposed to check, a scope where it's like when does this rule apply, verified by it's like how do you actually prove that this is working? Provenance, which is just tracking where this came from. So if you have to correct you kind of like go back to the source. And owner and this is the most important one. If you don't have an owner for a rule, this rule will become stale. So it's make sure you always define ownership for these things.</p>
+</details>
+<p>而它的美妙之处在于，不变量会随着时间推移变得越来越便宜。你只需要定义一次不变量。现在智能体可以拿走这条规则，尝试把它转换成一个脚本，从而可以被确定性地检测和检查。你先在影子模式（shadow mode）下运行它，同时用模型和确定性脚本去做校验，最后再把它正式上线（promote）。你在这里做的，本质上就是用 AI 来构建更具确定性的系统，去检查这些规则。这里是一个我们转换出来的规则示例。正如你所见，如果大家熟悉 AST grep 的话，这就是一条 AST grep 规则，它能自动检测我们发起的每一次请求调用都带有超时设置。在我们拥有的 64 条规则中，我们成功把其中 19 条转换成了确定性检查，现在它运行得非常可预测，也很容易验证。所以，你的团队重复提出的每一条评论，都是你还没写下来的护栏。你的团队重复提出的每一条评论，都是你还没写下来的护栏。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>And the beauty of this is invariants get cheaper over time. You define an invariant one time. Um what an agent can do now is take this rule and try to convert it into a in a script which is can be detected and checked in deterministically. You run this in shadow mode where you're kind of like validating it with a model and validating with a deterministic script and finally you promote it. So what you've done here is essentially use AI to build more deterministic systems to check these rules. So here's an example of one of the rules that we converted. As you can see, this is an AST grep if you folks are familiar with which kind of like automatically detects that every request call we make has a timeout. So out of the 64 rules we had, we were able to convert 19 of them to deterministic and now it runs predictably. It's easy to verify. So every comment your team repeats is a guard rail you haven't written. Every comment your team repeats is a guard rail you haven't written.</p>
+</details>
+<h2 id="第四步prove验证" data-reading-heading="">第四步：Prove（验证）</h2>
+<p>好，我们怎么证明这东西真的管用呢？这里就涉及到我们自己系统的一部分了。我们会提取验收标准，制定一个计划，拉起一个服务器，然后驱动智能体去捕获证据。结果就是，基于不同的规则类型和行为类型，你可以捕获不同的证据。你在这里做的事情，有点像我们过去做 QA 的方式，但现在你是把计划交给智能体，让它自己去跑，而我们的目标是确保这些证据看起来是正确的。在这个具体例子里，你可以看到针对某条特定规则，有截图捕获、请求捕获、响应捕获。这就是智能体如何把一条规则转换成自动化步骤；而且根据验收标准的类型，你还可以定义不同种类的验证行为：你可以截图、可以检查请求响应、网络活动、前面提到的 AST grep，以及测试运行和链路追踪（traces）。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Okay, how do we prove that this actually works? So this is kind of like where some of our system comes in. We kind of like take the acceptance criteria, create a plan, spin up a server and then drive the agent to capture the evidence. What ends up happening is we based on the type of rule, based on the type of behavior, you can capture different evidence. All you're doing here is sort of like somewhat similar to how we used to do QA, but now you're giving a plan to the agent to run it themselves and our goal now is to make sure that the evidence looks correct. So in this particular example, you can see kind of for a specific rule there is like screenshot captures, request captures, responses. This is sort of like how an agent can convert a rule into automatic steps and depending on what kind of criteria there is, you can also define different types of behavior of verification. You can take screenshots, you can request response, you can check request response, network activity, AST grips as I mentioned, as well as test runs and traces.</p>
+</details>
+<h2 id="第五步debate辩论" data-reading-heading="">第五步：Debate（辩论）</h2>
+<p>好，<strong>Debate（辩论）</strong>。这是我们登场的地方——“我们”，指的是人类。如果你们从今天这场分享里只带走一件事，我希望是：人类在这个闭环中永远是重要的。如果你是在团队里工作，千万不要把人类完全移除，否则你会丢失你们的知识。这就是我们要讨论的：人类如何参与到这个循环中。那么，决策从哪里来？当你构建东西、智能体在和你对话时——当然，如果你跑的是“暗黑工厂（dot factories）”模式可能不是这样，但对你们大多数人来说，如果你在进行交互式会话，你在和智能体协作、提供反馈、做出修正——这些正是你做出微决策（micro decisions）的地方。当智能体彼此争论时，我前面也提到了，如果你同时运行一个编码智能体和一个审查智能体，那里就是争论发生的地方。然后，当某项验证失败时——也就是你写下的所有这些规则、所有这些标准——如果它失败了，你的智能体就会做出某些行为上的调整，无论是更新需求还是更新代码变更，在这两种情况下，都有决策正在产生，而这些正是值得浮现出来的内容。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Okay, debate. This is where we come in. We as in humans. You know, this is something which I want one thing if you take away from here is that humans are always important in this loop. Do not completely remove that if you work in teams. You will lose your knowledge and this is where we talk about how humans can participate in this cycle. So where do decisions come from? When you build your agent is talking to you, most cases, if you're running dot factories, this might not be true, but most of you, if you're working on interact successions, you're working with your agent, you're providing feedback, you're making corrections. These are places where you're making these micro decisions. When agents argue, which I already mentioned, if you're running a coding agent and a review agent, this is sort of like where the arguments are happening and then when a verification fails, which is like all these rules that you were written down, all these criteria that you wrote down, if it fails, your agent is making certain behavioral changes, whether it's updating the requirements or updating the code change, in both cases, there are decisions being made and these are the things which are worth surfacing.</p>
+</details>
+<p>这里是一个例子，展示了我们在某一个 PR 上的一个文件里记录了一堆这样的决策。正如你所见，我前面已经分享过其中一些例子：有些事情已经决定了，有些已经修复了，但有些事情可能还需要人类的判断。我们会把这类情况标记出来，这样它就成了你需要审查的内容。于是我们捕获了所有这些决策，但捕获之后拿它们怎么办呢？对于已经敲定的，我们可以快速扫一眼；对于智能体无法敲定、需要人类判断的，由我们来拍板。而且对于任何你觉得换作你会做出不同选择的地方，你都可以重新打开讨论。所以，无论是智能体做出的决策，还是人类做出的决策，现在你都可以真正地去和它辩论。你在这里做的核心事情，是作为审查者与作者进行讨论，而这正是协作变得重要的地方。这是你学习系统如何运转的地方。在这里，你真正在针对决策进行辩论，不只是和机器人辩论，也和实际编写代码的人类作者辩论。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So here's an example like one particular file where we have bunch of these decisions um on a particular PR. As you can see, I already shared some of these examples. Some things are decided, some things are fixed, but some things may require human judgment as well. We'll kind of like flag that so it becomes something you need review. So, we capture all of these decisions, but what do we do with them? We can skim what is settled, settle what the agent could not where they kind of require a human judgment. And you reopen any call you would make differently. So, there is a decision that something may like an agent made or a human made. Now you can actually argue with it. The main thing you're doing here is as a reviewer, you're having a discussion with the author and this is where the collaboration becomes important. This is where you're learning about how systems work. This is where you're actually arguing with the decisions and not just with the bot, but also with humans who are actually authoring the code.</p>
+</details>
+<p>于是，决策的生命周期超越了单个 pull request。你可以按周进行分析。现在你有了所有这些决策，你可以说：“好，针对这个特定功能、这次特定的代码变更，把本周做出的所有决策都给我。”也许你会看到一些让你觉得担忧的事情，然后回头去审视当初为什么会做出这些决策。你把这些交给你的智能体，现在智能体就知道了这些过去的决策——这有点像我们常说的“部落知识（tribal knowledge）”。现在你的智能体能够访问这些微决策，相当于拥有了一个持续自动积累的上下文。而后续跟进（follow-ups）也变得更容易追踪：所有那些你决定“我们在另一个单独的 pull request 里再做”的跟进事项，现在都可以轻松地浮现并被追踪。最后，这也是你可以不断制定出越来越好的规则的地方，这些规则本质上会成为你代码变更的标准。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So, decisions outlive a pull request. You can analyze weekly. Now you have all of these decisions. You can say, okay, for this particular feature, this particular code change, give me all the decisions that were made for this week. Maybe there were some things that you might see as concerning and go back and visit why these decisions were made. You give it to your agent. Now agent knows these past decisions. This is sort of like the tribal knowledge we talk about. Now your agents have access to these micro decisions sort of like a context which continues building automatically. And follow-ups become easier to track all of these decisions that you make as follow-up that we'll do it in a separate pull request now can be easily surfaced and tracked. And finally, this is where you can continue making better and better rules which now essentially become the standards of your code change.</p>
+</details>
+<h2 id="第六步ownership所有权" data-reading-heading="">第六步：Ownership（所有权）</h2>
+<p><strong>Ownership（所有权）</strong>。不幸的是，直到今天，模型依然无法为代码或它们犯下的错误承担所有权。因此，责任发生了转移。作为作者，过去我们拥有代码——就像“好，这是我们写的，发生在它身上的任何事都由我们负责”。而现在，我们甚至都不知道里面写了什么。然后我们又谈到审查者，他们有点像是制约因素（gearing factors），他们是代码所有者（code owners）；如果有团队以外的人提交审查请求，实际上仍然是由他们来拥有这段代码。但请从团队的角度思考所有权：现在我们真正能够拥有的，是用来验证代码是否正常工作的规则。所以，不要再去想“拥有代码”，去拥有护栏，拥有规则，拥有这些框架。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Ownership. You know, models unfortunately still today cannot own the code or mistakes they make. So, the responsibility has moved. As authors, we used to own the code. It's like, okay, we wrote it, we are going to own anything that happens to it. Now we don't even know what's written. And then we talked about the reviewers. They're sort of like the gearing factors. They are the code owners. They're the ones who effectively still will own the code if somebody else from outside the team submits a review. But think about ownership from a team. Now we can actually own the rules that verify whether the code works. So instead of thinking about owning the code, own the guardrails, own the rules, own these frameworks.</p>
+</details>
+<p>因此，作为人类，现在我们的职责不再是逐行审查代码。我们根本跟不上。如果你还在逐行读代码，我相信它现在还能奏效，但想象一下正在发生的质量滑坡——你每天要处理的审查越来越多。我们现在必须去拥有那些检查代码的规则。不要拥有代码，去拥有验证代码的东西，并保持你对系统的理解。如果我们失去了对系统的这种理解，我们就不知道自己在构建什么，也不知道事情是如何运转的。这正是产生我们所谓“上下文债务（context debt）”的地方。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So as humans, now our responsibility is not the line-by-line review. We can't keep up. If you are still reading the code, I'm sure it still is working, but like imagine the quality degradation that is happening, more reviews you have to deal with every day. You we have to now own the rules that check the code. Instead of owning the code, own what is verifying the code and maintain your understanding of the system. If we lose this understanding of the system, we don't know what we are building, we don't know how things work. This is where it creates our context debt.</p>
+</details>
+<h2 id="一年后的效果与-90-天落地建议" data-reading-heading="">一年后的效果与 90 天落地建议</h2>
+<p>好，快速回顾一下一年后的成果，以及我们目前的数据。正如我前面提到的，我们的变更量翻了 4 倍。我们的中位合并时间大幅下降，现在是 3.4 小时，而过去是 2.1 天。同样有趣的是，PR 中的讨论串数量减少了。现在我们在 PR 里不再发现那么多需要修正的错误和问题了。我们正在做的，是在我们做出的决策层面展开这些讨论。所以我们的工作界面本身已经改变了：我们依然在讨论很多相同的事情，但它们发生在不同的表层，而不是在逐行的代码上。而且回滚（revert）的数量下降了。这意味着，尽管我们做的传统审查更少了，但我们的代码质量反而比一年前提高了。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Okay, so a quick review of a year later. And the numbers kind of like where we are. So as I already mentioned, kind of like we have for xed our changes. Our median time to merge has gone down drastically. It's 3.4 hours where it used to be 2.1 days. And also interestingly, the number of threads in the PRs have decreased. Now we are kind of like not finding as many correction mistakes, as many issues in the PRs. What we're doing is having these discussions in the in the decisions we make. So our surface area itself has changed. We're still discussing many of these things, but they're happening at a different surface level. It's not on line-by-line code. And the number of reverts have dropped. So that means our quality has now improved over a year ago even though we are doing lesser reviews.</p>
+</details>
+<p>不用把这里的内容全读完，我前面差不多都已经分享过了。这是一个 pull request 的例子，过去要打开 5 天，现在只要两个半小时。我觉得最重要的一点是，现在我们还拥有了所有这些证明：我们捕获了所有这些截图，有这些请求引用，这意味着我们现在拥有比以前更好的可审计性。我们可以直接去找审计人员，向他们展示所有这些东西都经过了验证，而且我们有足够的证据证明它是有效的。而最核心的一点在于，我们已经把审查的界面从 diff 切换到了审查证据、审查决策。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So don't need to read all of this. I kind of like already shared. This is an example of a pull request. Used to be open five days. It's like two and a half hours. I think the most important thing is now we also have all of these proofs. We capture all of these screenshots. We have these requests citations, which means now we have better auditability than we had before. We can actually go to our auditors and show like all of these things were verified and we have enough evidence that this works. And one of the most important things is we have changed our surface from being the diff to reviewing the evidence, to reviewing the decisions.</p>
+</details>
+<p>现在我们的时间都花在哪里？我们花大量时间打磨这些规则、这些不变量，在决策上充分辩论，并设法进一步了解如何改进我们的验证系统。今天我们手动做的所有测试、QA 或任何其他工作，每周我们都会回头去想：怎么把它们自动化？这并不是一件你能立刻做成的事，必须随着时间逐步构建。前 90 天是最艰难的：第一个月你基本上在做双倍工作，你既要看曲线，又要审查规则，还得确保一切都在正常运转；第二个月你会开始看到“好，规则起作用了”，你做的改动越来越少；到第三个月末，你会开始发现，审查意图和证据其实更有价值、也更有用。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So where our time goes now, we spend a lot of time refining these rules, these invariance. We debate a lot on the decisions and we figure try to learn more about how do we improve our verification systems. Everything that we manually do testing, QA, anything today, we always go back every week and try to figure out how do we automate that. And this is not something which you can do immediately. This is something you have to build over time. First 90 days are the hardest. First month we are just doing double work. We are kind of reviewing the curve. We are reviewing the rules. We are making sure everything is working. Second is kind of like where you start seeing okay like you know the the the rules are working. We are kind of like making lesser and lesser changes. By the end of month three, you will start seeing sort of like the intent and evidence is actually more valuable and more useful to review.</p>
+</details>
+<p>所以，明天就行动起来：挖掘你们最近的 1,000 条审查评论，从中挑出排名前 20 的问题，把它们写成检查项。你不需要手动做所有这些事，直接让你的智能体帮你完成就行，我相信它能总结出规则来。最关键的是把它们扔进你的 CI 里，让这些规则针对每一次变更自动运行。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So we start tomorrow mine your last 1,000 review comments, take the top 20 out of those and write them as checks. You don't need to do it all of this manually. You can just ask your agent to do all of it. I'm sure it will come up with rules. The main thing is just throw that in your CI. Let these rules run for every change.</p>
+</details>
+<p>所以，请别再读 diff 了，改读这些东西吧：<strong>意图（intent）</strong> 是变更存在的原因；<strong>验收标准（acceptance criteria）</strong> 是你如何知道它应该如何表现；<strong>不变量（invariants）</strong> 是“如何实现”的护栏——验收标准和不变量的区别在于，不变量是代码质量规则，而验收标准是行为变更；<strong>决策（decisions）</strong> 是最重要的部分之一，包含了你的观点、权衡以及我们正在做的所有选择；而 <strong>证据（evidence）</strong> 则是我们产出的证明。这里顺便推荐一下我们的 Verify 体验，我们在其中捕获意图、证据和决策，你们随时可以去看看。在这条路上，我们都在一起探索。你可以把思考过程外包，但你不能把理解外包。谢谢大家。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So please stop reading the def. Read these instead. The intent is why we why the change exists. Acceptance criteria is how you know it actually how it's supposed to behave invariance or the guardrails of the how so difference between acceptance criteria and invariance or invariance are code quality rules acceptance criteria is a behavior change. And decisions is one of the most important things which is your opinions, the trade-offs, all the things that we are doing and evidence is the proof that we make. Here's a quick plug of verify experience where we capture the intent, the evidence and the decisions. You can always go check it out. And we are all under this together. We can outsource your thinking you can't outsource your understanding. Thank you.</p>
+</details></div>
+    
+    <footer id="reader-tools" class="reader-tools" data-pagefind-ignore>
+      <div class="reader-actions">
+        <button id="toggleAllDetailsBtn" data-label="英文原文" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v18h-6a3 3 0 0 0-3 0 3 3 0 0 0-3 0H3Z"/></svg>
+ <span class="btn-text">展开全部英文原文</span></button>
+      </div>
+    </footer>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Latent Space" class="entity-link company-link">Latent Space</a>, <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Verify" class="entity-link product-link">Verify</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
