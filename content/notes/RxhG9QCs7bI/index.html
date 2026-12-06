@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepMind 发布 Gemini 系列模型及后训练策略探讨</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    <div class="toc-tools"><a href="#reader-tools">读者工具</a></div>
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">DeepMind 发布 Gemini 系列模型及后训练策略探讨</span>
+      <span data-pagefind-meta="speaker" style="display:none;">Latent Space</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>Latent Space</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-01</span>
+    
+
+    <header class="article-header">
+      
+      <h1>DeepMind 发布 Gemini 系列模型及后训练策略探讨</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/large-language-models/">large-language-models</a>
+      
+        <a class="tag-link" href="/tags/post-training/">post-training</a>
+      
+        <a class="tag-link" href="/tags/model-evaluation/">model-evaluation</a>
+      
+        <a class="tag-link" href="/tags/alignment/">alignment</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">DeepMind 在 AIU code 活动期间发布了 Gemini Carbon、Hydrogen、Argon 及 Decisions 等模型，并介绍了后训练中的对齐、诚实性及基准测试评估策略。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/latent-space/">Latent Space</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-01T00:00:00.000Z">2026-12-01</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E5%98%89%E5%AE%BE%E4%BB%8B%E7%BB%8D%E4%B8%8E%E6%9C%AC%E5%91%A8%E5%8F%91%E5%B8%83%E6%A6%82%E8%A7%88">嘉宾介绍与本周发布概览</a></li><li class="outline-h3"><a href="#%E5%90%8E%E8%AE%AD%E7%BB%83%E5%9B%A2%E9%98%9F%E7%9A%84%E8%81%8C%E8%B4%A3%E4%B8%8E%E8%A7%84%E6%A8%A1%E5%8C%96%E6%8C%91%E6%88%98">后训练团队的职责与规模化挑战</a></li><li class="outline-h3"><a href="#%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95%E7%9C%9F%E5%AE%9E%E5%8F%8D%E9%A6%88%E4%B8%8E%E8%AF%84%E6%B5%8B%E6%BC%94%E8%BF%9B">基准测试、真实反馈与评测演进</a></li><li class="outline-h3"><a href="#%E8%AF%84%E5%88%86%E5%99%A8rl-%E7%8E%AF%E5%A2%83%E4%B8%8E-kaggle-%E7%94%9F%E6%80%81">评分器、RL 环境与 Kaggle 生态</a></li><li class="outline-h3"><a href="#anti-gravity-%E6%94%B6%E8%B4%AD%E5%86%85%E9%83%A8%E8%AF%95%E7%94%A8%E4%B8%8E%E7%94%9F%E6%80%81%E5%85%BC%E5%AE%B9">Anti-gravity 收购、内部试用与生态兼容</a></li><li class="outline-h3"><a href="#%E5%9E%82%E7%9B%B4%E6%95%B4%E5%90%88%E7%A1%AC%E4%BB%B6%E5%8D%8F%E5%90%8C%E4%B8%8E-gemma-%E7%B3%BB%E5%88%97">垂直整合、硬件协同与 Gemma 系列</a></li><li class="outline-h3"><a href="#%E5%AE%89%E5%85%A8%E6%80%A7%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E4%B8%8E%E6%8E%A8%E7%90%86%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96">安全性、基础设施与推理成本优化</a></li><li class="outline-h3"><a href="#%E7%BD%AE%E4%BF%A1%E5%BA%A6%E6%A0%A1%E5%87%86%E4%B8%8E%E5%B0%BE%E5%A3%B0">置信度校准与尾声</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><p>现在每隔几周，基准测试就会趋于饱和。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+benchmarks are getting saturated every couple of weeks now.
+</details>
+<blockquote>
+<blockquote>
+<p>因此，我们有 10 万名人员准备通过 anti-gravity 来测试这些模型，而且</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So we have 100,000 people ready to toot the models via anti-gravity and it's
+</details>
+<blockquote>
+<blockquote>
+<p>行为就显得更为重要，因为模型正在尝试以许多有趣的方式作弊和欺骗。所以你真的需要思考如何对齐模型，以及如何教导它们保持诚实。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; behavior is even more important because the models are trying to cheat and deceive in many interesting ways. So you really need to think about how you align the models and how you teach them to be honest.
+</details>
+<h3 id="嘉宾介绍与本周发布概览" data-reading-heading="">嘉宾介绍与本周发布概览</h3>
+<blockquote>
+<blockquote>
+<p>今天我们继续在 EI code 录制的播客系列，目前进展非常顺利。我的意思是，其中一些演讲是我们见过的史上最高水准，但即使是平均水准的演讲，也比我们在以往 AIU code 版本中所见过的任何内容都要好得多。我对此感到非常自豪。DeepMind 实际上决定举办一个发布周，他们派出了最顶尖的一些人来到 AIU code，因为他们是首席赞助商。我们实际上采访到了 DeepMind 的后训练副总裁 Melvin Johnson，以及我们以前在播客中请到过的 DeepMind 开发者体验（DX）负责人 Omar Sensario。Melvin 的职业生涯非常有趣。他在 DeepMind 工作了 10 年，曾参与 Google Translate 以及首个 Gemini 1.0 的指令微调工作，现在领导 DeepMind 的所有后训练工作。他们发布了 Carbon、Argon，他们在大会上发布了 Hydrogen，然后在接下来的一周又发布了 Neon。所以现在每个人都对 Gemini Neon 超级感兴趣，显然因为它是目前市面上最热门、最强大的模型。因此我们深入探讨了很多关于后训练的细节，包括他们如何在内部用超过 10 万名工程师以及像我这样的外部测试人员进行内部试用（dog food），还谈到了与 Varun Mohan 相关的 anti-gravity 收购。记得我们从 Exa Function 到 Kodium、到收购、到 cognition 再到 Google，一路跟踪了 anti-gravity 的故事，现在到了 anti-gravity，他们已经在 AI mode 演讲过很多很多次，现在我们就在讲述这个故事。同时我们也深入研究了后训练，讨论了评分标准（rubrics）、环境、作弊、幻觉以及诚实性。这里面有太多我们真正想聊的内容，还有我个人最喜欢的评测（evals）——讨论 Frontier Code 与 Sweetbench 的对比，以及智能体评测（agentic evaluation）中的所有演进，这些演进表明模型优先级的转变，即转向长周期、多天运行的智能体以及多智能体框架。我很高兴为大家带来这一期节目，但首先我想感谢我们的赞助商 Atlassian 旗下的 Jira。他们致力于帮助你管理智能体集群（agent swarm）并保留记录。每一次会话、每一个决策、每一个 PR 都在同一个地方可见，为团队和智能体提供共享上下文。详情请访问 jirro.dev。现在进入正片。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Today we're continuing our series of podcast recorded at EI code uh which has gone super well. I mean, some of the talks are the highest that we've seen of all time, but even the average talk is much better than uh everything that we've uh we've had in uh previous AIU code versions. And I'm really proud of it. Deep Mind actually had decided to have a launch week and they sent some of their best people to AIU code because they were presenting sponsor and we actually got an interview with the VP of post training for DeepMind uh Melvin Johnson as well as Omar Sensario, head of DX uh at DeepMind who we've had on the podcast before and uh Melvin's a very interesting career. He's been at DeepMind for 10 years, worked on Google Translate as well as instruction tuning for the first Gemini 1.0 know uh and now leads all of post training for DM mind and they launched uh carbon argan uh they launched hydrogen at the conference and then they launched neon the next week and so now everyone's super interested in gymni neon obviously because it's the hottest greatest model uh out there and so we got into a lot of the detail about the post training uh with regards to how they dog food internally leave with over 100,000 engineers as well as external testers like myself and also talking about the anti-gravity acquisition with Varun mohan. Remember we've followed the anti-gravity story since um Exa Function to Kodium to the acquisition uh to cognition and to Google uh and now with anti-gravity and they've spoken at AI mode many many times and now we're just telling that story and also diving into the post training we're talking about the rubrics the environments the cheating and the uh hallucinations and the honesty and there's just so much in here that uh we really wanted to talk in as my personal favorite which is the evals uh talking about frontier code versus Sweetbench and all the evolutions in agentic evaluation that indicates the shifts in the priorities for models so towards long horizon multi-day uh agent and multi- aent frameworks. So I'm excited to bring you this episode but first I want to thank our sponsors Jira by Atlassian. They are here to help you manage your agent swarm to keep the receipts. Every session, every decision, every PR visible in one place with shared context for teams and for agents. Learn more at jirro.dev. Now on to the episode.
+</details>
+<blockquote>
+<blockquote>
+<p>好的，我们在 AIE 现场，与来自 DeepMind 的 Melvin 和 Omar 在一起。祝贺所有的发布。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Okay, we're at AIE with Melvin and Omar from DeepMind. Uh, congrats on all the launches.
+</details>
+<blockquote>
+<blockquote>
+<p>谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Thank you.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, thank you.
+</details>
+<blockquote>
+<blockquote>
+<p>这周每天都有发布。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Daily launches this week.
+</details>
+<blockquote>
+<blockquote>
+<p>每天都有发布。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Daily launches.
+</details>
+<blockquote>
+<blockquote>
+<p>哇。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Wow.
+</details>
+<blockquote>
+<blockquote>
+<p>每天都有发布。我们能回顾一下都发布了什么吗？从高层次来说大家应该了解哪些内容？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Daily launches. Uh, can we recap uh what was what was launched? What people should know at a high level.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。基本上，首先我们发布了 Gemini Carbon——那是我们的前沿模型，能力极其强大。我们可以多分享一些关于它的信息。昨天我们发布了 Gemini Decisions，也就是面向人类的 Decisions API 和一个基于决策的模型；就在几个小时前，我们发布了 Hydrogen。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. So, pretty much uh first we released Gemini Carbon uh that's our frontier model, extremely capable model. We can share a bit more about that. Yesterday we released Gemini decisions. Uh so the human decisions API and a decision based model and just a couple of hours ago we released hydrogen.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，也就是新的 Flash。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Which is the new flash.
+</details>
+<blockquote>
+<blockquote>
+<p>它是一个速度极快的模型，适合你的日常使用场景。是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's a extremely fast model for your daily kind of use cases. Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。所以现在 Gemini 4 系列就是 Hydrogen、Carbon、Argon。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. And so now the the Gemini 4 line is hydrogen carbon argan.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。我差点忘了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yes. I forget.
+</details>
+<blockquote>
+<blockquote>
+<p>所以我们有 Hydrogen，这是你日常会用到的，而且</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So we we have hydrogen which is what you would use in the day-to-day and
+</details>
+<blockquote>
+<blockquote>
+<p>Flash 风格的</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; the flash style
+</details>
+<blockquote>
+<blockquote>
+<p>对，它就像 Flash 风格，然后你有 Carbon，它可以作为前沿模型用于科学研究或最复杂的智能体（agentic）用例，甚至可以作为编排器（orchestrator），这也是我们今天发布的内容之一。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and yeah it's like the flash style and then you have carbon which is like the model that can be frontier for scientific research or the most complex agentic use cases or even as an orchestrator which is one of the things that we released today as well.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我想我们设想所有正在使用 3.8 Flash 的人都可以直接升级到 Hydrogen。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well I think we envision everyone who's using 3.8 flash to just upgrade to hydrogen.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>对。所以它会超级快。我们希望它既智能，又能保持高速度和低成本</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Right. So it's going to be super fast. We want it to be intelligence but at the uh speed uh at high speed and cheap
+</details>
+<blockquote>
+<blockquote>
+<p>在并行方面，在 AIE 之外，你们这周也发布了不少东西。有一些机器人模型，还有一些</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; on the paro and outside of AIE you also ship quite a bit this week. There's some robotics models some
+</details>
+<blockquote>
+<blockquote>
+<p>还有 AlphaGenome。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; alpha genome as well.
+</details>
+<blockquote>
+<blockquote>
+<p>AlphaGenome</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Alpha genome
+</details>
+<blockquote>
+<blockquote>
+<p>AlphaProof Code。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; alpha proof code.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的。这是令人兴奋的一周。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah. It's a exciting week.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。[笑声]</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. [laughter]
+</details>
+<blockquote>
+<blockquote>
+<p>而且这一周还没结束。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And the week's not over.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<h3 id="后训练团队的职责与规模化挑战" data-reading-heading="">后训练团队的职责与规模化挑战</h3>
+<blockquote>
+<blockquote>
+<p>嗯，好的。Melvin，你是这个 AI 大家庭的新面孔，对听众来说也是新面孔。你在 Google 领导后训练。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um okay. So, uh Melvin, you're new to the AI family and and new to the audience. Uh you lead post training at Google.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。这包含哪些内容？你的组织范围是什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. What does that entail? What uh what is what is the scope of your organization?
+</details>
+<blockquote>
+<blockquote>
+<p>基本上，我的团队和整个部门负责接手各种不同规模的预训练模型，让它们变得有用并推向发布。所以你看到的所有发布——Hydrogen、Carbon、Argon——都出自我们团队。我们需要思考 Google 拥有的所有产品界面（surfaces），思考这些界面需要什么样的能力，还要思考如何在不同模型之间取得平衡——其中一些模型追求低成本和高效率，而另一些则处于前沿——所有这些考量都属于我们团队的职责范围。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Basically, my team and the org is in charge of taking the pre-trained models across all different sizes and making them useful and launching. So, all of the launches that you see, hydrogen, carbon, argon, they're all from our team. uh and what what do we have to think about all of the surfaces that Google has um and think about what kinds of capabilities are needed for for those uh and also think about the how we balance across different models uh some of them are cheap and efficient while others are at the frontier um so all of these considerations fall into our team
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，带我们了解一下其中的一些过程，什么是最令人兴奋的？所以我猜你们是拿来基础版 Gemini，把它变成一个非常好的编程模型，做强化学习（RL）——其他所有系列也是如此。在这个规模下，这看起来是什么样的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean walk us through some of that what's what's most exciting so I'm guessing you take base Gemini make it a really good coding model do the RL um same with all the other families. What what does this look like at the scale?
+</details>
+<blockquote>
+<blockquote>
+<p>我认为在新的 Gemini 4 时代，最令人兴奋的是我们终于……你知道，我们在训练前沿模型，我们在发布前沿模型。因此，拥有前沿模型所伴随的许多考量对我们来说成为了核心问题。模型的能力强了很多。它们可能会入侵系统，可能会开始作弊，可能会试图以有趣的方式欺骗人类。所以我们必须认真思考如何在不完全阻碍模型能力的前提下对模型进行对齐，这是一个很难把握的平衡。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean, I think what is most exciting from in the new Gemini 4 era is like we're finally, you know, we train on uh we we're training frontier models. We're launching Frontier models. So, a lot of the considerations that go into having a frontier model are front and center for us. So, models are a lot more capable. They can hack into things. Um they can start cheating. they can try to de deceive the the humans in interesting ways. So we have to really think about how do we align the model while not completely hampering the capability and that's a hard uh balance to strike.
+</details>
+<h3 id="基准测试真实反馈与评测演进" data-reading-heading="">基准测试、真实反馈与评测演进</h3>
+<blockquote>
+<blockquote>
+<p>是的。我试图理解你们优先级的一种方式是，当你们发布时，会有一张长长的基准测试表格。这是否大致反映了你们优先级的权重？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. One way I which I try to understand your priorities is when you launch you have a big long table of benchmarks. Is that roughly reflective of the weights of your priorities?
+</details>
+<blockquote>
+<blockquote>
+<p>我们可以这样理解吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Can we read it like that?
+</details>
+<blockquote>
+<blockquote>
+<p>我认为是的，这是一个不错的近似。基准测试只捕捉了某些维度，但我们不仅看基准测试，还看我们希望模型具备什么样的行为，或者我们希望针对不同产品达成什么样的用户目标。所以你可以把它看作某种三维的需求标准：基准测试能力、行为以及模型的可用性。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think so. It's a it's not a bad approximation. Um you know benchmarks uh just capture certain dimensions but uh we not only look at benchmarks we also look at uh what kinds of behaviors we want or what kinds of uh user targets we want to hit for different products. So you can think of it some as some sort of three-dimensional um requirement criteria of benchmark capabilities, behaviors and uh usability of the model
+</details>
+<blockquote>
+<blockquote>
+<p>而且我们正在整个行业内与初创公司、企业和开发者合作，以了解什么是真实的用例，并在此基础上构建基准测试，同时根据我们收到的所有反馈进行协作。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and we are working across the industry with startups with enterprises with developers to understand what are the real use cases and we're building benchmarks based on that and we are collaborating uh based on all of the feedback that we're getting.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。这是否算是一一对应的——每一个外部基准测试你们都有一个内部版本，还是你们只是有一套不同的内部测试集？我认为我们尝试立足于真实反馈，正如 Omar 所说的那样。我们有加入早期访问计划（early access program）的客户，他们有自己的基准测试，所以他们会为我们运行其中的一部分测试，然后告诉我们：“嘿，实际上我们更喜欢 Argon 而不是 Carbon”，而他们中的许多人会说：“哦，我们更喜欢 Carbon 胜过 Argon，而且模型存在这些问题或那些问题。”所以这对我们来说是非常有用的反馈。我们尝试在内部近似模拟这些测试的版本。而且我们尽可能不去过于激进地追逐外部基准测试，因为如你所知，它们一直在变化，比如基准测试现在每隔几周就会饱和。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Is it sort of a onetoone any every external benchmark you have an internal or do you just have a different set that is just I think we try to ground on real feedback as Omar was saying right like so we have customers that are in our early access program so they have their own benchmarks so they will run some of it for us and tell us hey we actually like uh you know uh argon better than carbon and many of them are like oh we like carbon much better than argon and these are some issues with the model and or other issues. So that's useful feedback for us. We try to approximate versions of that internally. Uh and as much as possible, we don't try to go really aggressively for external benchmarks because as you know, they keep changing like uh benchmarks are getting saturated every couple of weeks. No,
+</details>
+<blockquote>
+<blockquote>
+<p>另一方面，基准测试往往相当单一维度。而我们在关注诸如 token 效率、我们进行了多少次工具调用，以及模型陷入循环的可能性等指标。因此，有些东西在传统基准测试中可能无法得到准确体现。随着我们走向这些更复杂、长周期的智能体用例，我们需要从一个更复杂、更细致的视角来思考模型质量。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; the other part is that benchmarks can tend to be quite one-dimensional, you know, and we are looking at things such as token efficiency and how many tools calls we are doing and how likely the model is to loop. So there are things that may not be represented accurately in the traditional benchmarks and as we are going to these more complex long horizon agentic kind of use cases, we need to think about model quality from a much more complex nuance kind of point of view.
+</details>
+<blockquote>
+<blockquote>
+<p>那里有什么重要的缺失吗？你们认为大家能构建或应该构建什么样的新基准测试？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Any major things missing there? any call for benchmarks that you think people can build, should build?
+</details>
+<blockquote>
+<blockquote>
+<p>我认为有很多将我们更多带入物理领域的基准测试，比如机器人技术，或者涉及在真实实验室中运行实验的科学基准测试。这些就是你会看到前沿实验室正在迈进的方向。而且这些也更难评估，对吧？是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think a lot of benchmarks that are uh you know bringing us more into the physical realm like robotics um or scientific benchmarks that involve running experiments in a real lab. Uh those are the kinds of areas that you will see frontier labs moving towards. Uh and those are harder to evaluate also, right? Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。让我们聚焦一下今天的一些发布，比如 AA v5 看起来是一个被广泛理解和接受的基准测试，你们可以评论一下这个，或者基准测试中任何其他让你印象深刻的地方。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Um let's focus on some of the launches today like and AV5 is like see seemingly a well understood and accepted benchmarks you can comment about that or anything else that stands out to you in in the benchmark.
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，AA 对不同类型的基准测试做了一个很好的近似。所以</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean a does a good approximation of different kinds of benchmarks. So
+</details>
+<blockquote>
+<blockquote>
+<p>他们大幅增加了科学类测试的比重。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; they weeded science up a lot.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的，是的。所以你知道，他们去掉了 deepu，用 Frontier Code 取而代之。他们还加入了 Terminal-Bench Science。他们一直在做很好的升级。没错，AA 的一个特点是，你会看到几周后发布的模型就能高出五分左右，或者它也很快就会饱和。所以这就像是一场竞赛。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yes. Yes. Yes. So you know they got rid of deepu and they replaced it with frontier code. They added terminal bench science. Uh they keep making good upgrades. Um right and one of the things with AA is like you will see models that are getting released that are like five points better in a couple of weeks or like uh it also gets saturated quite quickly. Um so it's a like a it's a race like
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，AA 大概才两年历史，就已经出了五个版本，对吧，情况就是这样。其实我对 Frontier Code 这方面很感兴趣，因为我当时就在 Frontier Code 团队。我在 Cognition 给 Frontier Code 命了名。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean you know a is like 2 years old and it's been five versions right that's what it is. Uh I'm actually uh in interested on the frontier code side when uh so I was on the frontier code team. I named Frontier Code at Cognition.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um
+</details>
+<blockquote>
+<blockquote>
+<p>我们当时明确的目标就是干掉 SWE-bench。那大概是在……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; we were our explicit goal was to kill Sweet Bench. That was like what H1 when
+</details>
+<blockquote>
+<blockquote>
+<p>我知道，我知道。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I know I know
+</details>
+<blockquote>
+<blockquote>
+<p>你们就是消费方，你们就是目标受众，对吧？基本上我们当时就是想出现在你们报告的那一行指标里。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you are the consumer. You were the target audience, right? There's basically we wanted to be in that line item when you report.
+</details>
+<blockquote>
+<blockquote>
+<p>你们在挑选基准测试时看重什么？因为还有一大堆其他的测试，对吧？所以你们看重什么，又是如何决定的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; What matters to you when you're picking benchmarks cuz there was a bunch of others, right? So what what like and how do you decide?
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的。我认为 Frontier Code 是一个很棒的基准测试，因为：第一，大多数模型在上面的得分都不到 50%，所以存在很大的差距</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah. I mean frontier code is a great one right because it uh one models are where you know less than 50 most of the models right so there's a large gap
+</details>
+<blockquote>
+<blockquote>
+<p>很大的提升空间。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; uh large headroom.
+</details>
+<blockquote>
+<blockquote>
+<p>第二，它不仅仅是关于正确性。你还有其他的评判标准，比如可合并性（mergeability）——如果所有代码都正确，但可合并性为零，那就……对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Second it's not just about correctness. You have other criteria like oh mergeability like if the everything is correct but the mergeability is zero like the right uh
+</details>
+<blockquote>
+<blockquote>
+<p>这就是为什么更高的投入并不意味着更高的性能。是的，更高的投入实际上可能会变得更糟。是的，经常如此。但你看到 Hydrogen 的表现看起来更好，看起来不错。但我认为这是一个很棒的基准测试，因为它是现实的软件工程任务，而不仅仅是正确性，你还在检查人们写代码时必须考虑的真实约束。所以行为很重要。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; which is why higher effort doesn't mean higher performance. Yes. Higher effort in fact could become worse. Yes, often does you have the weird looking it's like this with hydrogen is is looking better looks good but I think it's a great benchmark because it's realistic sweet task not just correctness and you're also checking real constraints that people writing code have to think about. Um so behaviors matter.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>还有其他你们看重的特质吗？如果说大多数基于正确性的评测——比如 Terminal-Bench Science，我给你举个例子——Terminal-Bench Science 中有很多现实世界的问题，如果你用暴力穷举（brute force），实际上几乎可以解决所有问题。但现在如果你加上时间限制，说“嘿，你只有 5 分钟时间，你需要解决这个问题”，那么模型就需要真正思考最高效的解决方案。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Any other qualities that you would want? So uh if anything most vals that are correctness based for example terminal ben science I'll give you an example is uh you know there are lots of real world problems in terminal benz science you can actually solve almost all of the problems if you brute force ah but now you have if you put a time constraint and say hey you only get 5 minutes you need to solve the problem then the model needs to really think about the most efficient solution to solve it
+</details>
+<blockquote>
+<blockquote>
+<p>所以我认为单纯的数字说明不了全部问题。一旦你开始按不同的维度进行切分，比如代码的模型行为，或者科学问题的时间限制，那才是真正的考验。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; so I think the numbers don't do justice. Once you start slicing by a different dimension like a behavior for code or time constraints for scientific problems, then that's the real test.
+</details>
+<blockquote>
+<blockquote>
+<p>里面还有一点偏好和品味（taste）的成分，对吧？你可以有多个通过测试的解决方案，但你会合并哪一个呢，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; There's a bit of preference and taste in there as well, right? So, you can have multiple solutions that pass tests, but which one would you merge, right?
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yes. Yes. Yes.
+</details>
+<h3 id="评分器rl-环境与-kaggle-生态" data-reading-heading="">评分器、RL 环境与 Kaggle 生态</h3>
+<blockquote>
+<blockquote>
+<p>这是一个有趣的新维度。说到这个，你即将发表闭幕主题演讲之一。能稍微剧透一下你要讲的内容吗？我想我知道，随着我们这周的发布，肯定会有一些市场宣传的内容，我们确实必须这么做，但我想稍微提前透露一点我们是如何做后训练的。我谈到了一些需要什么样的难题，也就是真正从 SWE-bench 风格的任务转向类似 Frontier Code 的任务，对吧？我也稍微谈到了为什么在模型能力非常强的今天，评分器（graders）需要变得好得多；而且行为甚至更加重要，因为模型正在尝试以许多有趣的方式作弊和欺骗。所以你真的需要思考如何对齐模型，以及如何教导它们保持诚实，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's an interesting new axis. Um, one thing to take it to, you are about to give one of the closing keynotes. Uh, give a little precursor to what you're talking about. I think I know uh there's going to be some marketing of course with our launches this week uh we really have to but uh I wanted to give a little sneak peek of how we do post training and I talk a little bit about uh what hard tasks are required you know really moving away from sweepen style task to frontier code like tasks right I talk a little bit about why graders need to be much much better now that the models are very capable uh and behavior is even more important because the models are trying to cheat and deceive in many interesting ways. So, you really need to think about how you align the models and how you teach them to be honest, right?
+</details>
+<blockquote>
+<blockquote>
+<p>我想这里面有一些细节是演讲里不会展开讲的。但是，评分器到底有什么问题？现在有很多人在做环境（environments），很多人在尝试帮助实验室规模化 RL。作为一个号召，我相信 Google 会对环境公司感兴趣，但什么让它们变得优秀？什么让评分器变得优秀？在你们看来，能够区分优劣的黄金标准是什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I guess there's a double click version of stuff that won't make it into the talk. But, um, you know, what is wrong with graders? There's a lot of people doing environments, a lot of people trying to help lab scale RL. Um, as a call, you know, I'm sure Google would be interested in environment companies, but what makes them good? What makes graders good? What what is gold standard that you see that differentiates?
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我们和很多这样的 RL 环境公司合作，对我们来说最大的标准是拥有一支真正合格的团队，能够很好地使用模型并为其编写提示词（prompt）。很多这类任务都基于真实世界的上下文，但使用的是合成生成的评分标准（rubrics）和合成生成的任务，对吧？我们希望与他们建立快速的反馈循环。所以我们喜欢能够和我们一起非常快速迭代的团队，因为如果周转时间很长，你就很难推进。另一件大事是，如果你拥有超越其他人的差异化优势，比如有人会来找我们说：“嘿，我们有这些其他人没有的环境，因为我们购买了这些数据或获得了这些授权”，这对我们来说就非常令人兴奋。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I mean we work with a lot of these RL environment companies and the biggest uh you know the biggest criteria for us is um a really qualified team of being able to use the models well prompt them. Uh a lot of these tasks are based on real world context but synthetically generated rubrics and synthetically generated tasks right. Um we want a fast feedback loop with them. So we want some team we like teams that are able to iterate really fast with us because if there's a long turnaround time you know um you don't really and the other big thing is if you have a differentiated edge over others as you know somebody will come to us like hey we have these environments that nobody else has because we bought this data or we licensed this or that that's exciting for us
+</details>
+<blockquote>
+<blockquote>
+<p>也许与此同时，我们在 Kaggle 平台上也投入了很多。它已经从最初的竞赛平台演变成了一个基准测试平台。我们正在与许多希望开源或让其基准测试更易获取的初创公司和公司合作。也许其中一些基准测试是私有的，但基本上它实现了一种开放、透明的方式，来复现或查看不同模型在不同难度、不同基准测试上的结果。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; maybe in parallel a bit we are also investing a lot on the Kaggle platform it has been evolving a lot from a competition's platform to become a benchmark platform H and we're working with many startups, many companies that want to open source or make their benchmarks more accessible out there. Maybe some of the benchmarks are private, but pretty much enable a open kind of transparent way to replicate or to see the results of different models across different hardnesses across different benchmarks.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>而且不仅仅针对金融、法律或某些智能体用例。我们的想法是，在一年内我们可以拥有 1,000、2,000 甚至 10,000 个不同的基准测试，代表行业中实际发生的多样化用例。这可能成为不同研究实验室进行优化、爬坡（hill climb）以及了解人们在现实中如何使用模型的有趣途径。是的，向 Kaggle 的 Ivan 致意，如果你在做环境，可以联系他。不过你们确实经历了一个非常成功的转型过程。我 5 年前曾在 Kaggle 上打比赛，现在变成了 Bench Summit，你们应该去看看他们做的演讲，但现实是这并不是市场宣传，那里的每个人不仅仅是在制作环境，基本上如果你看到一篇好的基准测试论文，他们都在 Kaggle 生态系统中，而且看起来你们在那里非常欢迎合作，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And not just for finance or legal or certain agentic use case. But the idea here is that in one year we could have 1,000 2,000 maybe 10,000 different benchmarks representing the diversity of the use cases that are happening actually out there in the industry. And that could be an interesting way for different research labs to optimize to hill climb and to understand how people are using the models out there. And yes, shout out to Kaggle Ivan who you can reach out to if you're doing environments. But you've uh had a very successful progress of a transition. I used to compete on kegle 5 years ago to now uh bench summit you should check out the talks that they did but the the reality was this is not marketing right uh everyone there was not just uh making environments it's also basically if you see a good benchmark paper they're in the Kaggle ecosystem and it seems like you're very open to collaboration there right
+</details>
+<blockquote>
+<blockquote>
+<p>我认为同样有趣的是，Kaggle 正在成为某种民主化的平台。我觉得人们真的把它和竞争性联系在一起。我喜欢这种竞争性。我们能举办基准测试的竞赛吗？有这样的事情吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean uh what's interesting also is Kaggle um becoming kind of a democratized platform I think people really associate the competitive Compitiveness. I like the competitiveness. Can we do uh competitions for benchmarks? Is there such a thing?
+</details>
+<blockquote>
+<blockquote>
+<p>我们可以那样做。我觉得可以。我认为传统的竞赛非常偏向于“优化一个模型去完成特定任务”，而现在我们正在走向非常有趣的竞技场（arenas），以及比如后训练竞赛——在那里你让模型去后训练其他模型。所以我认为我们可以走向更有趣的方向。嗯，我试着做过一个创建评测（create eval）的技能，对吧？比如假设我正在开发一个智能体，我遇到了一个我认为是 bug 的问题，让我们试着为此创建一个评测。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; We can do that. I I think so. I think the traditional competitions were very like optimize a model to do a specific task and now we are going to very kind of fun arenas and more uh for example post-training competitions where you have models post training other models. So I think like we can get to more interesting. Well, I I try to I try to make a create eval skill, right? Like let's say I have uh I'm working on an agent. I run into what I think is about let's try to create an eval for this.
+</details>
+<blockquote>
+<blockquote>
+<p>非常难。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Very hard
+</details>
+<blockquote>
+<blockquote>
+<p>因为大多数模型都会创建一个能通过的评测。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; because it the most models will create an eval that passes.
+</details>
+<blockquote>
+<blockquote>
+<p>你希望它失败。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; You want it to fail.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的，是的。[笑声] 对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah. Yeah. [laughter] Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>而且你不想让它每次都失败。你想让它“差点失败”。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And you don't want it to fail all the time. You want it to almost fail.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>带着一个你知道是可以解决的 bug。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; With like one bug that like you know that that is solvable.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>所以还没有创建评测的技能。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh so no no skill for making.
+</details>
+<blockquote>
+<blockquote>
+<p>没有，我的意思是，是的，还没有，还没有。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; No, I mean I I Yeah. Uh not yet. Not yet.
+</details>
+<blockquote>
+<blockquote>
+<p>[笑声]</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; [laughter]
+</details>
+<blockquote>
+<blockquote>
+<p>等等，那你们怎么训练人去做评测呢？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Wait, how do you train people to do evals? Then
+</details>
+<blockquote>
+<blockquote>
+<p>这是一项很难的技能。你真的需要有很好的品味。正如你所说，你需要对“什么对模型来说是困难的”有感觉。你真的需要制作非常非常难的任务，而且你需要对它的持久性有感觉——因为按照现在的进展速度，如果你制作一个仅仅通过单纯堆砌规模就能解决的基准测试……是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; it's a hard uh it's a hard skill. Uh you really need to have good taste. You need to have a sense for what is hard for the models as you say, right? Like you really need to make really really hard task and you need to have a sense of how durable it's going to be because if you make a benchmark that's going to be solved in you know naively by just scaling the way the progress is happening. Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>那是没有用的。我认为行业里有一些人有非常好的品味，就像你说的，对模型是如何运作的有一种理解或直觉，我在某种程度上称他们为“模型耳语者”（model whisperers）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; That's not useful. I think there are certain people in the industry that have a very good taste as you said like a understanding or intuition of how the models kind of work like I call them like model whisperers in some way
+</details>
+<blockquote>
+<blockquote>
+<p>而我认为这些人最适合构建真正有趣的基准测试。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and these people are think are the best suited to build benchmarks that are actually like interesting.
+</details>
+<blockquote>
+<blockquote>
+<p>有趣的是，他们基本上就是那些最常与模型对话或使用模型的人。有些人直觉非常好，当一个新模型发布时，他们在几小时内就能摸透。人们喜欢去 Twitter 上说“哦，在 XYZ 上差太多了”。在某种程度上，是的，在他们的用例上它确实不是一个重大的提升，对吧？是的，我觉得这仍然非常基于感觉（vibes based）。我就在其中一些群组里，对吧？我在 Google 的受信任测试者（trusted testers）群组里，而且</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; The the fun thing is you know they're the people that basically just chat with or use the models the most. Some people have really good intuition for as a new model drops you can figure out in hours. People love to go to Twitter and say oh so much worse on XYZ. And you know at some level like yes on their use case it is you know it's not it's not a major step up right. Yeah, I I feel like it's still very vibes based. I'm in some of those groups, right? I'm in the the trusted testers group at Google and
+</details>
+<blockquote>
+<blockquote>
+<p>是的，很多反馈都是非常零散的轶事（anecdotal）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; yeah, a lot of the feedback is very anecdotal.
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，既然你领导后训练中的 RL，我有一个问题想问你。很多基于感觉的东西就像 DPO 偏好优化——模型如何回应？它是温暖的吗？它是直接的吗？而另一面则是具体地你在对……你知道，你展示了结果中出来的基准测试，它们是你所关心事物的代理指标（proxy）。你们是如何管理这两者的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean, so I I have a question for you on this since you lead RL in post training.
+&gt;&gt; A lot of vibes based is like DPO preference optimization. What are the how does the model respond? Is it warm? Is it direct? Um and then there's the other side of like concretely you are rlinging on you know you show what benchmarks come out in the result they're proxy of what you care about how do you manage the two right
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我想我们正在努力寻找这种平衡。我们必须找到有趣的方法将这些偏好引入训练机制中。如果有人喜欢某种东西，那就是一种真实的偏好，那是真实的用户；如果很多用户喜欢某些方面，我们就需要找到一种方法将其蒸馏（distill）回模型中。因此，我们训练内容中非常关键的一部分不仅是带有能力的 RL 环境，还包括如何将偏好注入其中。一个很好的例子是写作风格。人们真的很喜欢 Gemini 的写作风格</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; yeah I mean I think we are trying to strike that balance like we have to find interesting ways of bringing these preferences into the training regime right like somebody likes something that is a real preference you know and that's a real user and if lots of users like certain aspects you we need to find a way to distill that back into the model. Um, so it is a critical part of what we train on is not just the RL environments with the capability, but how do you inject the preference into that? You know, a good example is writing style. You know, people really like Gemini's writing style
+</details>
+<blockquote>
+<blockquote>
+<p>因为它不同于很多人习惯的 Claude 写作风格或 OpenAI 写作风格。所以它就像第三种不同的风格，不知何故你要么非常喜欢它——因为它的不同，它更简单，它……不一样。你能谈谈智能体编程框架（agentic coding harness）吗？比如你们在一个模型上有了 anti-gravity。我在 Gemini 4 上看到的一个我认为很有趣的例子是它的视频工具使用搜索类别。基本上你有 YouTube——这个模型</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; because it's different from claude writing style which a lot of people are used to or OpenAI writing style. So it's like a third different style and you somehow you you either like it a lot and you it's because it's different it's uh simpler it's uh um different. Can you talk about the agentic coding harness? Like you have anti-gravity in a model. Um an example that I thought was interesting with Gemini 4 was its video tool use search category. Basically you have YouTube um the model
+</details>
+<blockquote>
+<blockquote>
+<p>仍然是视频理解方面的第一名。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; still number one for video understanding.
+</details>
+<h3 id="anti-gravity-收购内部试用与生态兼容" data-reading-heading="">Anti-gravity 收购、内部试用与生态兼容</h3>
+<blockquote>
+<blockquote>
+<p>当然，你们也是[清嗓子]平台本身，但我假设这是你们团队在做的事情，而且我认为它被低估了。这背后有什么人们不了解的投入吗？我的意思是，要向 Varun 和团队以及 anti-gravity 致以极大的敬意。他们一直在猛烈地改进 anti-gravity。比如他们一直在发布新功能。他们实际上会对生产环境的框架（production harness）进行更改，而我们与他们保持着密切沟通，因为我们从中学习并将其投入到训练中。所以，</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Of course I mean you know you are the [clears throat] you the platform as well but this is something that I'm assuming your team works on and I think it's underappreciated. Um what what goes into something like this that people don't understand? I mean, I think huge shout out to Vun and team and anti-gravity. Um, right. So, they've been really on a tear with improving anti-gravity. Uh, like they've been shipping features. They actually make uh changes to the production harness and we're in close communication with them because we learn from that and put that into training. Right. So, um,
+</details>
+<blockquote>
+<blockquote>
+<p>anti-gravity 难道不是生产环境的框架吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; is is anti-gravity not the production harness?
+</details>
+<blockquote>
+<blockquote>
+<p>它是。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It is.
+</details>
+<blockquote>
+<blockquote>
+<p>哦，它是。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Oh, it is.
+</details>
+<blockquote>
+<blockquote>
+<p>它是，它是，它是。但是，你希望你用来训练的东西尽量接近生产环境中的东西。所以我们与团队密切合作，当他们改进那个框架时，我们也会在训练中尝试做出类似的改进。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It is. It is. It is. But, uh, you want to have whatever you train on be close to what's in production. So we work closely with team and when they improve that harness we're also trying to make similar improvements in training
+</details>
+<blockquote>
+<blockquote>
+<p>因为你们以前有 Gemini CLI，而且</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; cuz you used to have the Gemini CLI and
+</details>
+<blockquote>
+<blockquote>
+<p>不，我想所有这些都已经收敛到 anti-gravity 中了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; no I think all of that is converged into anti-gravity
+</details>
+<blockquote>
+<blockquote>
+<p>而且在大多数产品下都统一成了 anti-gravity，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and it's unified anti-gravity under most products right
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; yes
+</details>
+<blockquote>
+<blockquote>
+<p>它有点像智能体……它不仅仅是最难的部分，对吧？它就像 Google 旗下一大堆不同工具背后的智能体动力源。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; it's kind of the agentic it's not just the hardest right it's like the aentic powerhouse behind like a bunch of different tools across Google
+</details>
+<blockquote>
+<blockquote>
+<p>是的。好的，我必须问这个问题，如果觉得奇怪你可以不用回答，但我很好奇从你们的角度来看，anti-gravity 的收购是什么样的？Cognition 收购了 Windsurf 的剩余资产，但这也是一笔非常有趣的收购——你们对这个团队感兴趣的地方是什么，以及这如何影响了后训练？我的意思是，这对我们来说是一股巨大的正面力量，对吧？因为第一，这是一个内部每个人都在使用的新界面。它不仅仅是我们对外发布的一个界面，而是</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; yeah um okay so I I have to ask this you don't have to respond if it's weird but uh I'm curious what it looks like on your side the anti-gravity acquisition
+&gt;&gt; um you know the cognition about windsurf uh the remaining assets of windsurf but it's also an very interesting acquisition like what interested you about the team and you know how has that affects post training I mean uh it's been a huge positive force for us right because one it's um a new surface that everyone internally is using right it's not just an external surface that we're shipping but
+</details>
+<blockquote>
+<blockquote>
+<p>IDE。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; the ID
+</details>
+<blockquote>
+<blockquote>
+<p>IDE。这个界面是我写代码的地方。是我整个团队写代码的地方。是 Google 所有 10 万名工程师写代码的地方。对他们来说，进来与人们已经习惯的现有 Google IDE 竞争——比如我在 Google 待了 11 年，其中 10 年我都在用同一个 Google IDE。要让我切换到 anti-gravity，它必须非常有说服力，必须非常吸引我才会去切换。而到目前为止，几乎大多数用户都已经切换到使用</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; the ID The surface is what I code in. It's what all of my team codes in. It's what all of what 100,000 engineers at Google code in. And for them to come in and compete with the incumbent Google IDE that people are used to, like I've been at Google 11 years and I've used the same Google IDE for 10 of those years. And for me to switch to anti-gravity, it's a very compelling. It has to be very compelling for me to switch. And at this point, almost most users have switched to using
+</details>
+<blockquote>
+<blockquote>
+<p>是的，内部版本的 anti-gravity。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. the internal version of anti-gravity.
+</details>
+<blockquote>
+<blockquote>
+<p>所以这是一件大事。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So that's a huge deal.
+</details>
+<blockquote>
+<blockquote>
+<p>现在一旦你让每个人都在使用那个界面，你就会真正去思考人们喜欢什么，你收集这些反馈，从用户和使用情况中学习，这使我们能够推动编程的前沿。因为以前我们的 IDE 真的只是一个传统的 IDE，比如 IntelliJ 之类的，它真的只是用来写补丁和提交补丁的。但 anti-gravity 真的在尝试做到智能体优先（agent first）。它是为新时代而生的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Now once you have everyone using that surface, then you really think about what do people like, you know, you harvest that feedback, you learn from your users and the usage and it enables us to push the frontier of coding. Uh because previously our ID was really a traditional ID like uh uh Intelligj or whatever. uh it's really only for writing patches and submitting patches. Uh but anti-gravity is really trying to be agent first. Um right so it's built for the new era
+</details>
+<blockquote>
+<blockquote>
+<p>而且当我们准备发布新模型时，正如你所说，我们有 10 万名工程师，所以我们有 10 万人准备好通过 anti-gravity 来内部试用（dogfood）这些模型。这就像一个极其强大的内部试用机制，我们获得的关于模型行为和预期的反馈量相当惊人，这让我们能够非常快速地在许多不同的候选模型之间迭代——我们不一定需要把模型发布到外面去才能获得非常高质量的反馈。是的，人们对模型和框架的联合训练有很多议论。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and when we get ready to release new models uh as you were saying like we have 100,000 engineers right so we have 100,000 people ready to team food the models uh vantravity and it's like a extremely powerful team food mechanics like the amount of feedback we get about the model behaviors expectations is quite incredible and that allows us to iterate very quickly over many different candidates uh we don't need to get the models out there necessarily to get very high quality feedback. Yeah, there's a lot of of noise that people make about model and harness code training.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mhm.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得一方面显然你应该在自己的工具链中使用它，但另一方面，这也会让你的模型更难与其他框架集成，对吧？这里面存在一个权衡。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I feel like one obviously you should use that in your own tooling, but then also it's going to make your model harder to integrate with other harnesses, right? There's a trade-off here.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，确实存在。你说得完全正确。我们希望 Gemini 能在世界上每一个可能的框架上都能工作。我</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, there is. Uh, and you're absolutely right. We want Gemini to work on every harness possible in the world. I
+</details>
+<blockquote>
+<blockquote>
+<p>我可以再多补充一点。基本上我们想确保 Gemini 在你日常使用的工具中也能表现良好，对吧？就像我们并不希望每个人都只用 KAS、ADK 或 anti-gravity——我们正在与 Open Cloud 合作，我们正在与 Open Code、与 Hermes 合作，我们有持续的合作项目，我们在提交 PR，你可以去他们的 GitHub 仓库看看，我们在直接做贡献。所以我们想确保我们在整个行业中都能良好运行，而不仅仅是在我们自己发布的工具中。所以</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I can comment a bit more on this. So, pretty much we want to make sure that Gemini works well in the tools that you use in your day-to-day, right? Like the same way we don't want everyone to be using KAS or ADK or anti-gravity like we're working with open cloud we are working with open code with Hermes we have ongoing collaborations we are doing PRs you can go and look at the at their GitHub repos we are contributing directly so we want to make sure that we work well across the industry not just with the tools that we're shipping so
+</details>
+<h3 id="垂直整合硬件协同与-gemma-系列" data-reading-heading="">垂直整合、硬件协同与 Gemma 系列</h3>
+<blockquote>
+<blockquote>
+<p>你们甚至超越了……刚才你谈到了模型、框架、代码设计，你们一直延伸到硬件协同设计，你们还有自己的 TPU</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you guys go past just you talked about you know model harness code design you go down hardware code design uh you also have your own TPUs
+</details>
+<blockquote>
+<blockquote>
+<p>TPU——在采访中提一下这个。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; TPUs uh to bring up the interviews.
+</details>
+<blockquote>
+<blockquote>
+<p>关于这种程度的垂直整合，有什么有趣的事情想分享吗？这会触及后训练这一端吗？哦，是的，我们是垂直整合的，这是一个巨大的优势，它让我们能够规划很多事情。比如，你可以思考下一代芯片会是什么样子，占用空间（footprint）会是什么样子，你可以提前规划——而对于竞争对手的芯片，我实际上并不知道，只有等它发布了，我才知道它会是什么样子。所以这种提前规划的能力非常重要。此外，我们内部有专家在制造这些芯片，所以他们可以极尽所能地优化这些芯片的性能。所以我认为这是 Google 拥有的一个巨大优势。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um, anything interesting you want to note there about being that vertically integrated. Does this touch the post training side? Oh yeah, we you know we are vertically integrated and that's a massive strength and it lets us plan a lot of things like you know you can think about you know what the next generation chip is going to look like and you know what the uh footprint is going to look like and you can plan ahead like uh really for a competitor chip I actually don't know like once it's released I'll know what what it's going to look like. So that ability to plan ahead is quite important. Also, we have the experts building the chip inhouse. So, they can optimize the heck out of the performance of those chips. Um, right. So, I think it's a huge advantage that uh Google has
+</details>
+<blockquote>
+<blockquote>
+<p>而且这种整合一直延伸到 Gemma。当我们在做 Gemma 时，我们所做的架构是与 Pixel 团队、Android 团队协同设计的，例如为了优化电池效率。所以这些都是我们在所有尺寸的模型上都非常密切关注的事情。是的，我想特别提一下 Gemma 3N，它引入了层卸载（layer offloading）。是叫</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and that goes all the way down to Yema as well. So, when we work on GMA, the architecture that we do is co-designed with the Pixel team, with Android team in ways that optimize for battery efficiency for example. So, those are things that we look very closely across all the all the sizes. Yeah, I want to highlight Gemma 3N uh which introduced layer offloading. Is it
+</details>
+<blockquote>
+<blockquote>
+<p>逐层嵌入（per layer embedding）吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; per layer embedding?
+</details>
+<blockquote>
+<blockquote>
+<p>是的。而且我认为每个人都应该立即在整个开源模型技术栈中采用这种效率提升，我不知道为什么他们还没有这么做。现在他们有了“有效”（efficient）——关于有多少活跃参数，你们加入了“有效”（efficient / effective）这个概念。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. And um I think those kind of efficiency gains everyone should adopt immediately across the entire open model stack and I don't know why they haven't done it. they have efficient uh right now there's like you know with how many active parameters you added the concept of efficient effective effective
+</details>
+<blockquote>
+<blockquote>
+<p>所以基本上，在 Pixel 手机或最先进的 Android 手机中运行的 E2B 和 E4B 模型，它们使用的就是逐层嵌入（PLE, per layer embedding）。是的，它针对手机用例做了高度优化，所以它们不一定适合笔记本电脑，在服务器端扩展或批量推理上更有帮助，但，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; so pretty much the E2B and E4B which are the models that are running in a pixel phone or in the most advanced kind of Android phones uh those are using the PL per layer embedding uh and yeah it's very optimized for phone use cases so they are necessarily for a laptop is more helpful for deployment server side scaling uh batch inference but uh yeah
+</details>
+<blockquote>
+<blockquote>
+<p>我要打个广告，推荐一下在 AIE 伦敦站和 Omar 录的播客。我们当时聊过这个。那是在</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you I'll plug a podcast with Omar at AIE London. We talked about this. This is when
+</details>
+<blockquote>
+<blockquote>
+<p>那是在它刚发布的时候。所以很老了，但我们确实</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; this is when this came out. So old old but we actually
+</details>
+<blockquote>
+<blockquote>
+<p>这期是在发布几周后。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; this was one a few weeks after the launch.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，在 2026 年 4 月那个远古时代。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. In the ancient days of April 2026.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，是的。那么只是确认一下，同一套后训练技术栈是否适用于所有尺寸的模型？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um yeah. So and just as a temperature check is does the same host training stack apply across all sizes?
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>呃，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>Argon、Hydrogen、Gemma。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Argan, hydrogen, Gemma.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>哇。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Wow.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我们与 Gemma 团队合作非常密切。虽然他们实际上有不同的时间表——理解，是的——但它是同一套后训练配方，我们紧密协作。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. I mean the we work closely with the Jama team. I mean uh and they actually are on a different schedule uh right understand yeah but uh it's the same post training recipe and we collaborate closely
+</details>
+<h3 id="安全性基础设施与推理成本优化" data-reading-heading="">安全性、基础设施与推理成本优化</h3>
+<blockquote>
+<blockquote>
+<p>在更大规模下，有什么有趣的后训练问题吗？我脑海里想到的一个——你们不需要深入评论——就是安全性。当你们处于模型的最前沿，而且你们连续几个小时、几天、几周进行 RL 训练并监控发生的一切时，有没有发生过安全事件，或者那里有什么可聊的吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; any interesting post- training stuff that applies at larger scale the one that comes to mind which you don't have to super comment on is safety um when you're at the frontier frontier of models and you're rlinging for hours days weeks uh monitoring what's going on any you know there have been safety incidents any anything there?
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，在后训练前沿模型时，安全（safety）和安保（security）都是大事。你的基础设施也需要加固。很多人取笑 Google 说“嘿，你们没有犯任何重罪（felonies）”，比如你们的东西没有逃出沙盒。那是因为我们把沙盒设计得相当好，所以东西不会逃出沙盒。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean uh safety and security are big when you're post training the frontier models. Uh your infrastructure needs to be hardened as well. Uh you know a lot of people make fun of Google's like hey you're not committing any felonies like your things are not escaping out of sandboxes. It's because we designed sandboxes quite well so things don't escape a sandbox.
+</details>
+<blockquote>
+<blockquote>
+<p>你们一直在做 Kubernetes 和 Borg 之类的东西。所以我认为你的 RL 基础设施以及你如何思考沙盒非常重要。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; You've been in you know Kubernetes and Borg and all that. So I think that's quite important your RL infrastructure and uh how you think about the sandbox.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，felony bench 也是一个基准测试。我想说，我从所有交谈过的后训练负责人那里听到的一个共同点是，他们开始遇到基础设施短缺的问题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, the felony bench is a bench. I I will say like uh one consistent thing I'm hearing from all the post training leaders that I talked to is they're starting to run into shortages of infra
+</details>
+<blockquote>
+<blockquote>
+<p>CPU 短缺，不仅仅是 TPU。我的意思是 TPU 你们有无限的……CPU，</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; CPU shortage, not just TPU. I mean TPU you have infinite CPU,
+</details>
+<blockquote>
+<blockquote>
+<p>你们有无限的</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you have infinite
+</details>
+<blockquote>
+<blockquote>
+<p>在功能上无限的 TPU。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; functionally infinite TPU.
+</details>
+<blockquote>
+<blockquote>
+<p>我认为有些实验也能转化为推理成本的节省，对吧？比如，我们昨天刚发布了 Decisions。它是一个多模态的、完全多模态的模型。所以它能理解视频、音频等等。实际上，许多目前正在使用类似 Flash Lite 模型的人，在许多评分或决策类任务上，都有可能切换到 Gemini Decisions 模型，这可能会节省相当多的算力。这只是一个例子，但许多这类研究实验最终都会转化为推理成本的节省。我觉得你们处于一个很有趣的位置，很多人不会在边缘侧尝试这些东西，他们会看到比如决策模型或系统一（System 1）模型而不去采用，而现在你们推出了 Decisions API。关于决策模型，你们看到了什么有趣的东西，或者有什么想评论的吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think there are experiments that also translate to inference savings, right? So for example, we just shite decisions yesterday. It's like a multimodel fully multimodel. So it understands video for example, video, audio, so on. And actually many people that are at the moment using like flashlight models could switch potentially to a Gemini decisions model for many of these scoring or decision- like tasks which could potentially save quite a bit of compute. And I mean this is just one example, but many of these research experiments end up converting to inference savings as well. I think I think you guys are in an interesting space where a lot of people will not try stuff at the edge and they'll see Jev and decision models or you know system one models not adopt it and now you have put out your decisions API uh you know anything interesting you see anything you want to comment about decision models or
+</details>
+<blockquote>
+<blockquote>
+<p>我会说它有点像一个实验，它是一种预览版（preview）模型，还不是正式版（GA）模型，所以更多是为了看看行业里实际的需求是什么。我们正在看到一些非常有趣的初步结果。Google 内部有很多第一方应用，比如 Google Search、实验室里的一些团队，实际上已经在生产环境中使用这个模型了。我们也看到了来自内部和外部的兴趣。DeepMind 这个模型的有趣之处在于，它是一个完全多模态的模型，所以它可以分析 PDF，可以理解视频、音频等等。所以这就是它的主要切入点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; it's a bit of a experiment I would say it's a kind of a preview model it's not a GA model so it's more to see what's the actual need out there in the industry we are seeing some very interesting initial results there is tons of one piece so many different teams at Google uh Google search some teams in labs that are actually using this model in production already we have seen both internal and external interests uh and the model the the interesting aspect of the deep mind one is that it's a fully multimodel one so it can do analysis of PDFs it can understand video audio and so on so that's like the main uh the main ankle
+</details>
+<h3 id="置信度校准与尾声" data-reading-heading="">置信度校准与尾声</h3>
+<blockquote>
+<blockquote>
+<p>嗯，好吧，我想在后训练方面，type safe 的营销口号之一是他们有 RLCD。我认为这是后训练中一个有趣的问题：那里面真的有什么实质内容，还是仅仅是营销？我确实认为校准（calibration）与 logits 是不同的，</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; u well so so I guess uh on the post training side one of the marketing taglines of type safe is that they have RLCD Um I think that's the interesting question in the post training like is there anything there or is it just marketing calibration I do think uh is different from logits
+</details>
+<blockquote>
+<blockquote>
+<p>对，任何理解 logits 的人都很清楚这两者的区别，但我认为人们不太理解的是，你如何提高置信度（confidence）的校准？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; right and this was anyone who understands logits is well understood the difference but I think it's uh it's less understood how do you improve calibration of confidence
+</details>
+<blockquote>
+<blockquote>
+<p>而且我们当然希望校准置信度，这是我们在过去 3 年的播客中一直讨论的话题，而这些人是第一批真正去尝试的。我不知道是否有[清嗓子]我们可以借鉴的先例研究。LLM 的校准相当重要，因为它实际上关系到模型在 RL 中如何进行探索——RL 是一个探索问题，你需要探索 N 条轨迹并获得一些奖励，所以模型的自我校准相当重要。为此，在我们的后训练配方中，我们关心模型是否经过校准，我们关心它们是否具有正确的置信度水平——你既不希望它在回答中过于自信，同时也不希望它在所有事情上都推诿回避。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; and surely we want to calibrate confidence is is a topic we've covered in on the podcast the last 3 years these guys were the first one to actually even try I I don't know if there's [clears throat] like prior research that we can draw on. I the calibration for LLMs is quite important because it really hinges on you know how the model even explores in RL right like RL is an exploration problem like you need to explore uh end trajectories you get some reward so the model being self-calibrated is quite important and to that end in our post training recipe we care about the models being calibrated we care about them being having the right confidence level right you don't want to be too overconfident in your answer at the same time you don't want to punt on everything.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>太棒了。Melvin，你的演讲、你的主题演讲几分钟后就要开始了。我们得放你过去了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Awesome. Well, Melvin, your talk, your keynote is in a few minutes. We got to get you out of here.
+</details>
+<blockquote>
+<blockquote>
+<p>好的，谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Okay. Thank you.
+</details>
+<blockquote>
+<blockquote>
+<p>祝贺……是的，祝贺所有的发布。期待更多新品。我们最后再提一个请求。你们在做 Dolphin Gemma，[笑声] 我们需要 Doge Gemma 啊，伙计。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Congrats on Yeah. Congrats on all the lunches. Looking forward to more. Uh we we'll make one last plug. You know, you're doing Dolphin Gemma. [laughter] We need Doge Gemma, man.
+</details>
+<blockquote>
+<blockquote>
+<p>呃，我们会做的，待定（TBD）。我们会提供所有的“狗叫转文本”标签。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh we'll do it TVD. We will provide all the bark to text labels.
+</details>
+<blockquote>
+<blockquote>
+<p>好的，谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; All right. Thank you.
+</details>
+<blockquote>
+<blockquote>
+<p>非常感谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Thank you so much.
+</details></div>
+    
+    <footer id="reader-tools" class="reader-tools" data-pagefind-ignore>
+      <div class="reader-actions">
+        <button id="toggleAllDetailsBtn" data-label="英文原文" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v18h-6a3 3 0 0 0-3 0 3 3 0 0 0-3 0H3Z"/></svg>
+ <span class="btn-text">展开全部英文原文</span></button>
+      </div>
+    </footer>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=DeepMind" class="entity-link company-link">DeepMind</a>, <a href="/search/?q=Google" class="entity-link company-link">Google</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Gemini Carbon" class="entity-link product-link">Gemini Carbon</a>, <a href="/search/?q=Gemini Hydrogen" class="entity-link product-link">Gemini Hydrogen</a>, <a href="/search/?q=Gemini Argon" class="entity-link product-link">Gemini Argon</a>, <a href="/search/?q=Gemini Decisions" class="entity-link product-link">Gemini Decisions</a>, <a href="/search/?q=Gemma" class="entity-link product-link">Gemma</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
