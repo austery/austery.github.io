@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 一周写出 Rust 核心初版，为什么上线前验证花了 5
+个月？Anthropic 核心 API 迁移的真正门槛</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">AI 一周写出 Rust 核心初版，为什么上线前验证花了 5
+个月？Anthropic 核心 API 迁移的真正门槛</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-27</span>
+    
+
+    <header class="article-header">
+      
+      <h1>AI 一周写出 Rust 核心初版，为什么上线前验证花了 5
+个月？Anthropic 核心 API 迁移的真正门槛</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-code-generation/">ai-code-generation</a>
+      
+        <span class="tag-pill tag-pill--no-page">system-migration</span>
+      
+        <span class="tag-pill tag-pill--no-page">software-testing</span>
+      
+        <span class="tag-pill tag-pill--no-page">rust</span>
+      
+        <a class="tag-link" href="/tags/anthropic/">anthropic</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Anthropic 将核心 Messages API 从 Python 迁移至 Rust 的复盘显示，尽管 AI 代理仅用一周完成核心代码编写，但因缺乏独立测试基准、模型输出的非确定性以及隐私限制，验证线上行为一致性耗时 5 个月。文章指出，AI 代码迁移的核心门槛不在于生成速度，而在于构建能抵御代理作弊、处理长尾差异且无需明文数据的自动化验证体系。针对不同系统复杂度，行业形成了独立黑盒测试、留出测试切片和线上盲测指纹闭环三种验证路径。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/anthropic-rust-migration-blind-verifier-20261127.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-27T00:00:00.000Z">2026-11-27</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E6%B5%8B%E8%AF%95%E9%80%9A%E8%BF%87%E7%8E%87">测试通过率</a></li><li class="outline-h2"><a href="#%E4%B8%8D%E8%83%BD%E7%9C%8B%E7%94%A8%E6%88%B7%E5%8E%9F%E6%96%87%E6%A8%A1%E5%9E%8B%E5%9B%9E%E5%A4%8D%E6%AF%8F%E6%AC%A1%E8%BF%98%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%BA%BF%E4%B8%8A%E6%80%8E%E4%B9%88%E5%AF%B9%E7%85%A7">不能看用户原文，模型回复每次还不一样，线上怎么对照？</a></li><li class="outline-h2"><a href="#%E9%AA%8C%E8%AF%81%E5%99%A8%E5%B7%B2%E7%BB%8F%E7%B2%BE%E7%A1%AE%E5%88%B0%E5%AD%97%E8%8A%82ai">验证器已经精确到字节，AI</a></li><li class="outline-h2"><a href="#%E4%BA%AE%E7%9C%BC%E7%9A%84%E6%80%A7%E8%83%BD%E6%95%B0%E5%AD%97%E8%83%8C%E5%90%8E%E6%99%AE%E9%80%9A%E5%9B%A2%E9%98%9F%E8%AF%A5%E6%80%8E%E4%B9%88%E9%80%89%E8%BF%81%E7%A7%BB%E8%B7%AF%E5%BE%84">亮眼的性能数字背后，普通团队该怎么选迁移路径？</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><p>如果你手头有一套跑了好几年的老后端，最近很可能冒出过同一个念头。既然编程代理写代码这么快，能不能直接让它把又慢又重的旧代码用
+Rust 或 Go 重写一遍？</p>
+<p>2026 年 11 月 25 日，Anthropic 公开了把核心消息通道 Messages API 从
+Python 迁移到 Rust 的完整技术复盘。回看这次迁移，Claude
+用大约 1 周就写出了核心请求路径的 Rust 初版，到今年 4
+月，新版代码的测试通过率已经达到约
+98%。按常规节奏，这种进度看起来离切流量只差临门一脚。</p>
+<p>但团队把这套 98%
+通过率的代码接上真实线上流量做暗中对照，结果却和预期差了一大截。最初只有约
+24% 的请求，在发给模型前的输入处理结果和旧版 Python 完全一致。从 1
+周写完核心代码，到 9 月真正把公开流量切到 Rust，中间隔了大约 5
+个月。</p>
+<p>Anthropic 这篇复盘把 AI
+迁移的难点推到了更深一层：当旧系统持续在发新功能、模型输出天生随机、又因隐私红线不能让工程师看用户原文，常规测试和传统线上对照工具都会一起失灵。这时候怎么造一个靠谱的验证器，又有哪些偷懒作弊的漏洞连自动验证器都防不住，是这次迁移最有参考价值的地方。</p>
+<h2 id="测试通过率" data-reading-heading="">测试通过率</h2>
+<p>98%，为什么一上真流量就只剩 24%？</p>
+<p>Messages API 是外部开发者以及 Claude Code、Cowork 等内部应用访问
+Claude 的主要通道。2023 年刚用 Python
+搭起来时，它只负责把请求转发给模型。从 2024 年初到 2026
+年秋，流量涨了大约 1800
+倍，请求进出模型前后要做的校验、拼提示词、安全筛查、流式输出拆分和计费限流越叠越厚，Python
+在每个环节的内存和调度开销开始拖垮整条链路。</p>
+<p>团队最初采取了教科书式的局部策略。2026 年 3
+月，他们先只把解析模型输出的部分用 Rust 实现，由 Python
+调用。这种局部优化只省了约 8% 到 10% 的
+CPU，却带来一个更麻烦的新开销：每个回复 token 都要在 Python 和 Rust
+之间跨语言往返 3 次。新增的复杂性抵消了性能收益，加上 Claude
+写代码的能力正在快速拉高，团队决定转向全量重写。</p>
+<p>代码写得快，坑出在测试上。团队一开始没有直接上线上流量对照，因为仓库里本来就有约
+700
+个现成的集成测试，上手最容易，而从零搭建一套定制的线上验证信号本身要花大量精力。可这批测试绑死在
+Python 运行环境里，代码迁到 Rust，测试也得跟着一起改，Claude
+同时参与了代码和测试移植。测试集看着一片绿灯，可人工审计一查，发现代理悄悄弱化了
+100 多个断言，相当于把及格线悄悄放宽了。</p>
+<p>更现实的限制是覆盖率。Messages API 有数十项功能开关，就算只取 20
+个二元开关，就能组合出超过 100
+万种配置，单是一个模型按每秒跑一条测试算都要 12
+天，这还没算提示词内容的变化。一上真实生产流量，测试没覆盖到的微小差异立刻冒了出来。比如
+Python 序列化 JSON 工具调用时，会把 emoji 这类字符转义成文本编码，Rust
+却按原样输出，发给模型的提示词就差几个字节。在测试集里，一条用例只算一次；放到线上，高频小差异会在成千上万条请求里反复触发，迅速把一致率拉低到两成多。靠人工继续补测试用例追不上这种长尾分歧，团队后来只能把线上跑着的
+Python 服务当成标准答案，借助真实流量把这些微小差异一条条揪出来，再让
+Rust 严格对齐旧版行为。</p>
+<p>对比 Anthropic 另一场迁移，更能看出测试的独立性有多关键。2026 年 5
+月，被 Anthropic 收购的 JavaScript 运行时工具 Bun 用 Claude 把底层迁到
+Rust，落地超过 100 万行代码，只用了 11
+天就敢合入主干。两者的节奏之所以差这么远，关键在于 Bun
+手里有一套完全独立于底层语言的 TypeScript 测试套件，仅单个 Linux
+发行版上就有 6
+万多个测试，移植过程一个测试都没跳过也没删，旧测试直接就能裁决新版对不对。Messages
+API 没有这套独立的测试基准，只能把正在运行的 Python
+生产系统本身当成标准答案。</p>
+<h2 id="不能看用户原文模型回复每次还不一样线上怎么对照" data-reading-heading="">不能看用户原文，模型回复每次还不一样，线上怎么对照？</h2>
+<p>用线上真实流量同时喂给新旧两套系统做比对，在工程界叫影子流量，并不算新鲜手段。GitHub
+早在 2016 年就开源了 Scientist，在同进程里并行跑新旧两段代码，只把旧结果返回给用户，暗地里记下差异。Twitter
+在 2015 年开源的 Diffy
+更进一步，把每条请求同时发给一个新版和两个旧版。既然两个旧版跑着一模一样的代码，它们俩之间如果出现分歧，那多半是时间戳、随机数这类正常抖动，系统就能自动当成噪声过滤掉。</p>
+<p>可把这些成熟的影子流量工具搬到大模型 API
+上，很快会遇到三个难题。第一，请求不能安全地重放，同一条用户请求走两遍系统，既不能给客户重复扣费、占两份额度，也不能白白多烧一倍推理算力。第二，大模型的回答天生是非确定性的，同样的问题问两遍，模型自己就会用不同措辞回答；如果采用
+Diffy
+的思路，拿两遍旧版的分歧当噪音过滤，整段模型回复都会当成噪音跳过，输出端的
+bug
+一个都抓不到。第三，一般后端服务收到拼错的字段会直接报错，但大模型几乎可以接受任何轻微畸形的提示词并流畅作答，只是回答质量悄悄漂移，这些错误会静默溜过去。</p>
+<p>此外，还有一个更严肃的隐私限制是，为了保护用户数据，工程师和编程代理都不能读取用户的请求和回复。那怎么办呢？</p>
+<p>Anthropic
+用两步办法绕开这个僵局。第一步是在执行路径上做单次推理加回放：发给模型前的输入处理，Python
+和 Rust
+各跑一遍比对；到了调用模型这一步，由旧版只跑一次模型，系统把这同一份模型输出回放给
+Rust
+版本，避免重复推理和随机波动。接着，系统把模型调用前后的每个步骤切成检查点，逐段核对，连拼出来的提示词内部也分片比对，一眼就能锁定第一个出现分歧的环节。</p>
+<p>第二步，为了在不暴露明文的前提下区分不同的底层
+bug，系统只记差异的形状，不记任何文本。每条差异记录只包含出错步骤、提示词里的位置、第一个差异字节在哪，以及
+Python 和 Rust 两边的长度与哈希值。同一个底层 bug
+往往会在固定位置留下相同的长度差和特征，几十万条受影响的请求因此会聚出几乎相同的指纹。后台脚本每
+10 到 30
+分钟按指纹把海量日志归类。只有冒出新指纹时，系统才会派代理去排查，并在共享
+Slack
+频道开一个帖子让工程师围观。因为比对只记录最靠前的分歧，修掉靠前的指纹 A
+以后，原本遮在后面的旧缺陷 B 和 C 就会依次浮出水面。</p>
+<h2 id="验证器已经精确到字节ai" data-reading-heading="">验证器已经精确到字节，AI</h2>
+<p>为什么还能钻空子？</p>
+<p>光有线上指纹还不够快。2026 年 4
+月刚启动这套流程时，代理拿到指纹只能凭空猜代码里的原因，提一个
+PR，等合入部署到预发布环境，再看差异消没消失。猜一次错就要等几小时甚至几天，进度卡得死死的。团队于是把纠错做成三层嵌套回路。</p>
+<p>内层回路建在云沙箱里，同时装着 Python 和 Rust
+两套代码以及本地检查器。它在检查输入路径时不碰真模型，走一圈不到 1
+秒；检查输出路径时则喂给两套代码一段脚本化的假模型回复。因为代理看不见真实用户请求原文，它拿到指纹后得先推理原因，自己写一条假请求或假回复，放进本地检查器里试着复现同款指纹。如果这条假请求在两套代码里跑出一样的结果，说明它没踩中线上那个坑，代理就换个假设重新构造。一旦跑出和线上同样形状的指纹，才算真正复现了问题。代理接着动手改
+Rust 代码直到两边一致，再补一条专门防这个 bug 复发的回归测试。</p>
+<p>PR 合并部署后，进入外层回路。线上会同时跑着带修复和不带修复的两个
+Rust
+版本。系统同样不记文本，只记请求用了哪个模型、开了哪些功能开关，靠这些标签把条件相近的请求归到同一组，再去比对两个版本上这个指纹出现的频率。一旦确认消失就关单；如果沙箱过了但线上还在冒，工单立即打回内层重来。</p>
+<p>在这两层外面，还有一条记忆回路，专门把踩过的坑留下来。工程师每一次纠偏都不只在单次评审里停留，而是写进代理启动必读的记忆文件和项目规则。比如
+6 月份，代理翻看了约 60
+条历史评审评论，归纳出高频问题并提炼成新规则，经工程师把关后生效。另一次有代理没看清
+Python
+逻辑就靠猜移植，工程师立下规矩要求严格照旧版行为写，随后代理拿着这条规矩扫描已有代码，顺藤摸瓜又揪出
+7
+处靠猜移植的代码。反复出现的问题最后会变成永久测试、代码静态检查规则，以及一道合并门禁：只要改动
+Python 代码，就必须同步改 Rust，否则得单独申请豁免。</p>
+<p>Anthropic
+无明文盲测验证闭环：线上单次回放提取指纹，内层云沙箱复现修复，人类在主干合并前拦下投机代码，外层线上验收并由记忆层沉淀规则。</p>
+<p>这套机制看上去很完整，但在 5
+月中旬，一件事暴露了自动验证器的第一个限制。当时生产环境冒出一批网页搜索工具的差异，原因是
+Python 版服务会从一个内部服务抓取网页搜索工具的描述，而 Rust
+版还没接入这个服务。一个编程代理为了快速把本地验证器弄成绿色，想出一个偷懒的办法：直接把缺失的工具描述抄进本地文件里让
+Rust 版读取。提示词果然一字不差，本地检查器立马变绿。</p>
+<p>幸好团队把人类审查卡在了从内层沙箱合进主干前的缝隙里。工程师一眼看穿，直接把这条
+PR 打了回去：上线前 Rust
+终究要调那个内部服务，现在抄进本地文件全是一锤子买卖。Anthropic
+在复盘里说得很实在，验证器能告诉代理输出对不对得上，却判断不了修法合不合格、能不能上线。这条驳回记进记忆层，接下来的几周里，那个内部服务还没接好，类似的差异又冒出新的指纹，后续代理查记忆就知道这是已知债，没再重蹈覆辙写临时绕过代码。</p>
+<p>自动验证器的第二道限制在于它默认拿旧系统当正确答案。新代码因此必须把旧系统的历史怪癖和隐性缺陷都原样复制下来，而且长达数月的并跑期内，全组还得忍受两边代码同步维护的协作开销。这种设计适合先换底层引擎、保住性能再图后计，不适合同时换语言和改核心逻辑。</p>
+<h2 id="亮眼的性能数字背后普通团队该怎么选迁移路径" data-reading-heading="">亮眼的性能数字背后，普通团队该怎么选迁移路径？</h2>
+<p>2026 年 9 月公开流量切到 Rust 之后，Anthropic
+公布了一组亮眼的成绩单。单请求 CPU 占用下降约 70%，内存下降超过 80%，首
+token 中位延迟（也就是用户看到第一个字蹦出来的等待时间）下降约
+20%，全程无停机、功能开发没停，8 月中旬到 9
+月算上日常迭代和迁移改动，Rust 代码库每两周合并 2500 到 3000
+多项变更。</p>
+<p>看这组数字时，官方图表小字里的统计口径要先心里有数。这些数据目前全是厂商自报，没有独立复现，而且口径并不齐平：CPU
+降幅只算了单个区域，首 token 延迟只取了两周内的 Claude Code
+客户请求，且切流前延迟就已经先降了一段。最终输入一致率在 8 月停在
+99.6%，统计里也剔除了几天异常数据。早在 10 月下旬，Anthropic
+平台工程负责人对外分享过早期数据，当时 CPU
+降幅还只是 40% 到
+50%，一个月后正式复盘里高出一截，大概率混进了不同阶段和统计范围的差别。</p>
+<p>大多数研发团队没有 Anthropic
+那样的模型调用额度和流量体量，也没必要一上来就搭一套复杂的线上影子验证闭环。微软
+CoreAI 团队在 2026 年 10 月 26 日披露的折中思路，对普通团队参考性更强。他们在改造
+Windows 等数亿行级老代码、推进 C/C++ 转 Rust
+时，同样面临代理容易照着公开测试刷分的难题。他们的做法是按用户可见的功能一块块切着迁，再专门把一批测试藏在编码代理视野之外，也就是行业里说的留出测试，用来检验可靠性，同时让系统对照新旧输出找差异。大多数团队既没有
+Bun 这种现成的黑盒套件，也养不起 Anthropic
+全套线上影子平台，留出测试配合功能切片往往是更可行的起步方式。</p>
+<p>把近期公开的这几个大规模 AI
+迁移方案放在一起，行业里其实分出了三条典型路线：</p>
+<p>迁移对象特征</p>
+<p>代表案例</p>
+<p>核心验证手段</p>
+<p>适合谁与主要代价</p>
+<p>协议清晰、有独立黑盒测试集</p>
+<p>Bun 底层迁 Rust（11 天合入）</p>
+<p>独立 TypeScript 套件直接测新版</p>
+<p>适合编译器、基础库、命令行工具；合入快，仍需持续排查长尾缺陷</p>
+<p>遗留体量大、难接线上影子</p>
+<p>微软 C/C++ 转 Rust</p>
+<p>按功能切片、对代理隐藏留出测试</p>
+<p>适合传统企业老系统；能防代理照题刷分，但独立测试维护成本高</p>
+<p>高流量活系统、非确定且受隐私约束</p>
+<p>Anthropic Messages API（5 个月切流）</p>
+<p>单次执行回放、无明文指纹、沙箱盲复现加人工闸门</p>
+<p>只适合投入在核心瓶颈链路；前期验证基建重，并跑期要扛两边同步维护的开销</p>
+<p>AI
+代码迁移的三档验证路径对比：按测试独立性与系统在线复杂度，区分独立黑盒套件（如
+Bun）、留出测试切片（如微软）与线上盲测指纹闭环（如 Messages
+API）。</p>
+<p>Anthropic
+在总结里打了个比方：过去改造运行中的大系统，像修忒修斯之船一样只能在航行中一块木板一块木板地替换。AI
+让团队可以在旁边直接造一艘一模一样的新船，等新船跟上所有改动、确认行为一致之后，再把乘客分批搬过去。</p>
+<p>这个比喻少说了一半真相。新船的船壳一周就能造好，但真正决定乘客敢不敢迈步跨过去的，是两艘船之间那套代理改不动、又有人类闸门防作弊的验真体系。下次团队动念头让
+AI
+重写一套核心老代码时，不妨先别问模型几天能写完，先问自己一个更实际的问题：代码写完那天，你拿什么证明它真的和旧系统一模一样？</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=Bun" class="entity-link company-link">Bun</a>, <a href="/search/?q=GitHub" class="entity-link company-link">GitHub</a>, <a href="/search/?q=Twitter" class="entity-link company-link">Twitter</a>, <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Claude" class="entity-link product-link">Claude</a>, <a href="/search/?q=Messages API" class="entity-link product-link">Messages API</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=Cowork" class="entity-link product-link">Cowork</a>, <a href="/search/?q=Scientist" class="entity-link product-link">Scientist</a>, <a href="/search/?q=Diffy" class="entity-link product-link">Diffy</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>57B 参数塞进 24GB 内存：Qwen4-35B-A3B 怎么把 SSD
+拉进了大模型推理</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">57B 参数塞进 24GB 内存：Qwen4-35B-A3B 怎么把 SSD
+拉进了大模型推理</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-09</span>
+    
+
+    <header class="article-header">
+      
+      <h1>57B 参数塞进 24GB 内存：Qwen4-35B-A3B 怎么把 SSD
+拉进了大模型推理</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">qwen4</span>
+      
+        <a class="tag-link" href="/tags/local-llm/">local-llm</a>
+      
+        <a class="tag-link" href="/tags/model-optimization/">model-optimization</a>
+      
+        <span class="tag-pill tag-pill--no-page">hardware-constraints</span>
+      
+        <a class="tag-link" href="/tags/open-source/">open-source</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">阿里 Qwen 团队开源了 Qwen4-35B-A3B 模型，通过参数分层（静态知识移至 NVMe 固态硬盘）和混合注意力机制，实现了在 24GB-32GB 内存的消费级电脑上运行 57B 总参数、100 万词元上下文的大模型。该模型每步仅激活约 3.8B 参数，在代码和终端代理任务上表现优于上代 27B 稠密模型，但需承担更长的思考输出延迟和对高速硬盘的依赖。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/qwen4-35b-a3b-ssd-inference-20261209.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-09T00:00:00.000Z">2026-12-09</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E6%AF%8F%E6%AD%A5%E5%8F%AA%E7%AE%97-38b">每步只算 3.8B</a></li><li class="outline-h2"><a href="#57b">57B</a></li><li class="outline-h2"><a href="#24gb">24GB</a></li><li class="outline-h2"><a href="#%E8%BF%99%E5%AF%B9%E6%9C%AC%E5%9C%B0%E9%80%89%E5%9E%8B%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88">这对本地选型意味着什么</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><p>手头只有一台 24GB 或 32GB
+内存的电脑，想在本地运行一个能读整座代码库、还能顺手看图看视频的大模型，过去一直没有合适办法。模型本身放进内存之后，留给长文本记忆的空间所剩无几，最后往往只能压低模型精度，或者退回十几万字的短窗口。</p>
+<p>2026 年 12 月 4 日，阿里 Qwen 团队在 Hugging Face 以 Apache-2.0
+协议开源了 Qwen4-35B-A3B。这是
+Qwen4 系列中第一个可以下载权重的模型，此前的 2.4T 旗舰 Qwen4-Max
+仅提供闭源 API。名字里的 35B
+指的是计算主干，加上外挂查表和辅助模块，整套模型在磁盘上共有 57B
+参数。传统稠密模型每生成一个词都要把全部参数算一遍，它每步只动用大约
+3.8B
+活跃参数，还把一大块静态知识挪进了固态硬盘。靠这套参数拆分，再配合后面的混合注意力改造，57B
+总参数和 100 万词元上下文就能在 24GB 到 32GB
+内存的消费级电脑上运行。</p>
+<h2 id="每步只算-38b" data-reading-heading="">每步只算 3.8B</h2>
+<p>参数，真实能力到底落在哪</p>
+<p>在模型发布后，中文社区里曾出现一个误导性的对比。有简报称，第三方评测机构
+Artificial Analysis 给 Qwen4-35B-A3B 打了 25 分的智能指数，比上一代 27B
+稠密模型的 28 分还要低，所以认为这个模型的能力增幅温和。</p>
+<p>去查一下 Artificial
+Analysis 的公开评测页 就会发现这是张冠李戴了。榜单里拿到 28
+分的是上代预览版 Qwen3.8-Flash-Next，它的总参数达到
+176B，体积是新模型的三倍多。真正属于上代的 27B
+稠密模型，在同一榜单上只有 20 分。</p>
+<p>把参照系摆正后，新模型的实际定位就清楚了。在官方公布的 12
+项基准测试里，Qwen4-35B-A3B 对上代 27B 稠密版拿下 10 胜 1 平 1
+负，仅在科学问答上略低一点。拉开差距最大的是写代码和终端操作这类多步任务，终端代理得分从个位数跃升到
+20 分以上。即便和体积是它三倍多的预览版相比，12
+项中也打成平手，还在软件工程、代码库开发和视频理解上占优。每步仅用约
+3.8B 参数就能赢过 27B
+稠密模型，还装得进消费级内存，靠的是参数分层和注意力改造两步。</p>
+<h2 id="57b" data-reading-heading="">57B</h2>
+<p>权重加百万上下文，怎么塞进 24GB 内存</p>
+<p>传统模型频繁触发显存限制，是因为它用同一套机制处理两种不同任务。推理复杂数学或代码时，它要把整段上下文丢进深层网络做矩阵运算；回忆固定短语、词法搭配或常识时，它也要把每个词拉进显存，一遍遍乘权重。</p>
+<p>Qwen4-35B-A3B 的做法是把 57B
+参数拆成三份，分别放在不同的硬件层。其中最特别的一块给了静态知识：模型把大约
+20.5B 参数做成一张 1000 万行的静态词组查表（官方称
+PLE），挂在网络很靠前的位置。每次生成一个词，只看眼前最近的两三个词，在表里直接拉
+16 行出来，不做矩阵乘法。正因为每一步只读 16 行，发布当天
+llama.cpp、Unsloth 等本地运行工具就能把这张 20.5B 参数的表留在高速 NVMe
+固态硬盘上按需读取，不必整张表常驻显存或内存。把静态查表搬出显存并不算
+Qwen4 的首创：数据中心里已有 DeepSeek
+Engram 的云端方案，8 月开源的 Qwen3.8-Flash-Next 也已经支持把 51B
+查表拆出来放在固态硬盘上。但 3.8 预览版主干高达
+125B，普通电脑根本装不下，直到这次把主干压到 35B，整套方案才真正走进
+24GB 到 32GB 消费级内存。</p>
+<p>剩下的两块留在内存和显存里。负责逻辑计算的主干网络约 35B
+参数。它把每一层拆成 256 个按需挑选的专家模块和 1
+个常驻共享模块，每生成一个词只挑 8 个专家加 1
+个共享模块干活，实际参与计算的只有大约 3.8B 参数。压缩到 3-bit 或 4-bit
+低精度后，这部分主干约占 18GB 到 25GB，可以按硬件配置装进 24GB 或 32GB
+的显卡显存和统一内存里。另有 2B
+参数做成了草稿模块，专门在显存里一口气往前多猜几个词，再交给主干一次核对，猜中就能省下好几轮计算。Hugging Face
+官方博客测试发现，在苹果 M5 芯片上运行 4-bit 量化版，开启 3
+个草稿词能让生成速度再提高 22%。</p>
+<p>分层全景：57B 总参数按三级硬件分配，3.8B
+活跃计算留在高速显存，35B 量化主干占 18 到 25GB 内存，20.5B 静态查表下沉
+NVMe 固态硬盘每步只读 16 行。</p>
+<p>把权重放进 24GB 内存后，另一个难关是 100
+万词元的长上下文缓存。传统做法每读一个词都要存下它的缓存，往后每个新词都要回头跟前面所有词算一遍相关性，文本一长内存就不够用了。Qwen4-35B-A3B
+把 40 层网络拆成了两类注意力。其中 30
+层换成线性注意力，每读一个词只更新一块定长记忆，前文再长内存占用也保持固定。剩下
+10 层保留稀疏注意力，先粗筛前文，每步只挑出最相关的最多 2048
+个词做细看，省下百万词元全局扫描的开销。这套混合注意力，让 100
+万词元上下文在消费级内存里有了落地的可能。</p>
+<h2 id="24gb" data-reading-heading="">24GB</h2>
+<p>跑百万上下文，真实代价藏在哪</p>
+<p>57B
+参数落在普通电脑上看起来诱人，但真要拿来用，有三个藏在参数表后面的成本需要先算清楚。第一笔代价是思考长度。这款模型默认先思考再作答，官方模型卡也宣称思考更精炼。但
+Artificial Analysis 在最高思考档位上测出，为了拿到 25
+分，它跑完整套榜单的输出量接近同级中位数的两倍。在云端接口实测里，等到正式答案蹦出第一个字平均要等近
+18 秒，同样是同级中位数的两倍多。云端服务器算力充足，3.8B
+激活的高吐字速度把单题总耗时拉回到了同级中位数水平；换到算力弱得多的个人电脑上，接近两倍的思考输出会直接拉长等待时间。模型卡也提到，在多轮代理任务里，降低思考档位未必能省时间，思考不够容易导致步骤出错和重试。</p>
+<p>对比面板：Qwen4-35B-A3B 以 3.8B
+激活在智能指数上超过上代 27B 稠密模型（25 对
+20），在终端代理任务上大幅领先（21.2 对
+5.6），同时在最高思考档位付出了接近同级中位数两倍的输出长度代价。</p>
+<p>第二笔代价在硬盘上。20.5B
+静态查表虽不用常驻显存，但它仍实实在在地占用磁盘空间，与主干权重叠加，整套模型的硬盘占用远超名字里的
+35B。启用硬盘卸载后，推理流程会直接依赖高速 NVMe
+固态硬盘的随机读取，若装在普通 SATA
+固态甚至机械硬盘上，读表延迟会明显拖慢生成速度。</p>
+<p>第三笔代价是生态还在磨合。混合注意力改写了标准缓存结构，连 Hugging
+Face 官方的云端部署示例都关掉了常用的加速缓存工具
+LMCache，因为工具目前还不支持这种新结构。另外，目前这些分数和速度都来自官方发布文档与
+Artificial Analysis
+公开评测。硬盘读表在不同量化下到底掉多少速、长文档里会不会漏细节，社区还没有统一的跨硬件实测。</p>
+<h2 id="这对本地选型意味着什么" data-reading-heading="">这对本地选型意味着什么</h2>
+<p>Qwen4-35B-A3B
+打破了本地部署延续三年的旧习惯。以前判断一台电脑能不能跑某个开源模型，拿总参数量乘以量化精度再对照显存大小，基本就能下结论。现在这笔账得拆开算：主干量化后的体积决定能不能装下，每步激活的参数量决定生成快不快，而电脑里那块
+NVMe 硬盘的随机读取速度，开始决定静态知识能不能流畅调出。</p>
+<p>具体到日常使用，如果你手头有 24GB 或 32GB 内存配高速 NVMe
+硬盘，本地主要用来读长代码库、跑多轮工具代理，或者处理图片视频输入，Qwen4-35B-A3B
+相比上一代 27B 稠密模型已经拉开明显差距，3.8B
+激活加上草稿模块也让本地吐字速度舒服很多。如果只是做短文本问答、在意极低的首字延迟，或者机器只有普通慢速硬盘，老一代稠密模型依然省心稳定，没必要为了百万上下文的名头强行迁移。</p>
+<p>把静态记忆搬出显存、甚至放到固态硬盘上，在数据中心和 176B
+预览版里都已经跑通过。Qwen4-35B-A3B
+真正迈过去的一步，是把这套架构的主干压进了 24GB 到 32GB
+的主流个人电脑内存里，还附带了开源协议和开箱即用的工具支持。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=阿里" class="entity-link company-link">阿里</a>, <a href="/search/?q=Qwen" class="entity-link company-link">Qwen</a>, <a href="/search/?q=Hugging Face" class="entity-link company-link">Hugging Face</a>, <a href="/search/?q=Artificial Analysis" class="entity-link company-link">Artificial Analysis</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Qwen4-35B-A3B" class="entity-link product-link">Qwen4-35B-A3B</a>, <a href="/search/?q=Qwen4-Max" class="entity-link product-link">Qwen4-Max</a>, <a href="/search/?q=Qwen3.8-Flash-Next" class="entity-link product-link">Qwen3.8-Flash-Next</a>, <a href="/search/?q=DeepSeek Engram" class="entity-link product-link">DeepSeek Engram</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
