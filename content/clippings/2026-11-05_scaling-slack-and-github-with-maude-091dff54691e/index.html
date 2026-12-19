@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scaling Slack and GitHub with Maude Lemaire</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Scaling Slack and GitHub with Maude Lemaire</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-05</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Scaling Slack and GitHub with Maude Lemaire</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">scaling</span>
+      
+        <a class="tag-link" href="/tags/system-architecture/">system-architecture</a>
+      
+        <span class="tag-pill tag-pill--no-page">slack</span>
+      
+        <span class="tag-pill tag-pill--no-page">github</span>
+      
+        <a class="tag-link" href="/tags/performance/">performance</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文通过 Slack 和 GitHub 的扩展案例，探讨了大规模软件系统的工程挑战。Maude Lemaire 分享了在 Slack 通过限制自定义表情和构建专用工具解决“惊群效应”及 WebSocket 负载测试问题的经验，以及在 GitHub 处理 Rails 单体应用和数据库分片限制（如散列查询问题）的教训。此外，文章还讨论了在 AI 时代保持人类工程判断力的重要性，以及平台工程师与产品工程师轮岗的建议。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/scaling-slack-and-github-with-maude" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-05T00:00:00.000Z">2026-11-05</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#scaling-slack-and-github-with-maude-lemaire">Scaling Slack and GitHub with Maude Lemaire</a><ol><li class="outline-h3"><a href="#brought-to-you-by">Brought to You by</a></li><li class="outline-h3"><a href="#in-this-episode">In this episode</a></li><li class="outline-h3"><a href="#takeaways-from-the-conversation-with-maude">Takeaways from the conversation with Maude</a></li><li class="outline-h3"><a href="#the-pragmatic-engineer-deepdives-relevant-for-this-episode">The Pragmatic Engineer deepdives relevant for this episode</a></li><li class="outline-h3"><a href="#timestamps">Timestamps</a></li><li class="outline-h3"><a href="#references">References</a></li><li class="outline-h3"><a href="#ready-for-more">Ready for more?</a></li></ol></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h1 id="the-pragmatic-engineer">The Pragmatic Engineer</h1>
+<p>Subscribe</p>
+<p>Sign in</p>
+<p>The Pragmatic Engineer</p>
+<p>Scaling Slack and GitHub with Maude Lemaire</p>
+<p>105</p>
+<p>1</p>
+<p>6</p>
+<p>1×</p>
+<p>0:00</p>
+<p>Current time: 0:00 / Total time: -1:18:32</p>
+<p>-1:18:32</p>
+<p>Audio playback is not supported on your browser. Please upgrade.</p>
+<h2 id="scaling-slack-and-github-with-maude-lemaire" data-reading-heading="">Scaling Slack and GitHub with Maude Lemaire</h2>
+<p>Maude Lemaire shares lessons from scaling Slack and GitHub, improving performance at Cursor, and using AI while keeping engineering judgment in human hands.</p>
+<p>Gergely Orosz</p>
+<p>Nov 05, 2026</p>
+<p>105</p>
+<p>1</p>
+<p>6</p>
+<p>Share</p>
+<p>Transcript</p>
+<p>Listen and watch now on YouTube, Apple, and Spotify. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+<h3 id="brought-to-you-by" data-reading-heading="">Brought to You by</h3>
+<p>• turbopuffer – The tpuf eng team is completely redesigning their storage architecture from first principles. And they’re documenting all of it! They made epic progress; take a look: turbopuffer.com/v3</p>
+<p>• Antithesis – use AI agents to work on critical systems without worrying about correctness. Antithesis runs your complete system in a hostile environment, analyzes its behavior, and reproduces every issue perfectly. Learn more</p>
+<p>• Entire – Entire launched its own Git forge, shipped Continuous Memory, and reinvented the pull request (called Trails). Trails are a much more natural workflow when agents keep pushing new changes, after iterating on feedback – and you have more context and control on when a change is ready to merge. Check it out</p>
+<p>The reimagined concept of the pull request for agentic development: Entire calls them ‘</p>
+<p>Trails</p>
+<p>’</p>
+<h3 id="in-this-episode" data-reading-heading="">In this episode</h3>
+<p>What is involved in scaling up large, popular products at places like Slack and GitHub?</p>
+<p>We get an insider’s view on this from Maude Lemaire, a principal engineer and author of ‘Refactoring at Scale: Regaining Control of Your Codebase.’ She spent nearly eight years at Slack, where she led the backend performance infrastructure team, before joining GitHub to tackle database scaling challenges. Most recently, she worked on improving performance at Cursor – including time to first token.</p>
+<p>In this episode of The Pragmatic Engineer, Maude and I dig into the challenges of scaling some of the world’s largest software products. We explore how Slack handled growing numbers of enterprise customers, how it evolved its approach to load testing, and the lessons Maude learned during nearly eight years of scaling Slack’s infrastructure.</p>
+<p>She also tells us what it was like joining GitHub in 2024 when Copilot was taking off, the challenges of working with GitHub’s gigantic Rails monolith, and how Maude uses AI in her work – while keeping judgment calls and decision-making firmly in her own hands.</p>
+<h3 id="takeaways-from-the-conversation-with-maude" data-reading-heading="">Takeaways from the conversation with Maude</h3>
+<p>Here are eight interesting points from our discussion:</p>
+<ol>
+<li>
+<p>Performance should matter even if there’s no competition. In 2015, the homepage of Rent the Runway took up to 10 seconds to fully load due to a high-resolution hero image on the site. Maude was told it wasn’t an issue because there were no competitors to worry about. She thought differently: “The best competition is competition with yourself, knowing that you can do better, knowing that you can drive a better experience, ” she said. Maude spent some free time on speeding up the website without asking for permission to do so because it was the right call.</p>
+</li>
+<li>
+<p>Slack limits custom emojis to 23 to avoid thundering herds. Here’s an example of a thundering herd: the CEO of a 100,000-member Slack channel posts “everyone gets Friday off!” In response, people start posting custom emojis – hundreds of them. The problem is that every single custom emoji has to fan out to all 100,000 users. With 10 custom emojis, that’s 1,000,000 fan-outs, with 100 it’s 10,000,000; a lot of network load! Slack limits custom emojis to 23 to avoid this problem. In reality, the absent 24th custom emoji is not missed.</p>
+</li>
+<li>
+<p>Event floods can cripple the machines of Slack’s power users. Event floods are the cousin of thundering herds: they occur when a single client is overwhelmed by events coming through its own WebSocket. For example, when an IT worker is logged into lots of busy channels and they all receive the “everyone gets Friday off!” message – along with all the associated custom emojis and messages. This “power user” gets a sudden influx of messages with no deduplication and they struggle.</p>
+</li>
+<li>
+<p>Load testing 500,000 WebSocket connections the simple way would have cost $150,000 per run. A new customer with 500,000 users was about to sign up to Slack, and Maude needed to run a load test to confirm the service could handle the load. Initially, she planned to spin up headless Chrome instances – each instance running a Slack session, and that would have cost $0.37 per five-hour session, per instance. The total price would’ve been crazily expensive. Instead, Maude built a tool called Koi Pond that spins up slimmed-down versions of Slack (‘Koi’), written in Go to establish the WebSocket connections.</p>
+</li>
+<li>
+<p>Active Record downside: too much database load! GitHub used to be a Ruby on Rails monolith, which used Active Record as a database abstraction layer. This caused unexpected load: GitHub’s home page fetched live data from the database for most reloads, and loading the home page regularly triggered 100 SQL queries across three database clusters. This revealed a downside of abstractions like Active Record to Maude: when devs used it, they didn’t know or care about the additional load they unwittingly placed on the database while fetching data for whatever they were working on.</p>
+</li>
+<li>
+<p>GitHub could not add more than 16 database shards because of scatter query problems. A scatter query is one without a primary key (a sharding key), and it needs to be run across all shard instances. But more shards make such queries slower.</p>
+</li>
+</ol>
+<p>Back in the day at GitHub, lots of queries made through Active Record (many on the homepage) were scatter queries. This limitation prevented GitHub from adding more than 16 shards. I find this detail fascinating: it shows why a developer-friendly abstraction (Active Record) can actually cause severe pain at the infra level!</p>
+<ol start="7">
+<li>
+<p>For platform work, Maude personally verifies everything she gets from an LLM. When doing foundational work, Maude pays close attention to verifying the output of LLMs because she believes that ambitious structures can only be built on stable foundations. It’s an interesting approach to separate “foundational” and “non-foundational” work in order to give more attention to the former, most critical, type.</p>
+</li>
+<li>
+<p>Platform and product engineers should rotate more. The best platform engineers Maude has worked with are product engineers who reimplemented similar features a few times, grew frustrated with the repetitive toil, and so built tools to remove it once and for all. But an issue arises when platform engineers become detached from product development and drift away from engineers’ experience of using the product. To remedy this, Maude suggests rotation cycles where a platform engineer joins a product team to build a feature, and a product engineer joins the platform team.</p>
+</li>
+</ol>
+<h3 id="the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">The Pragmatic Engineer deepdives relevant for this episode</h3>
+<p>• Real-world engineering challenges: building Cursor</p>
+<p>• Pushing software engineering limits with “napkin math”</p>
+<p>• What is happening with code reviews?</p>
+<p>• Why reliability is hard at scale: learnings from infrastructure outages</p>
+<p>• What is Reliability Engineering?</p>
+<p>• Migrations Done Well</p>
+<p>• Shipping to Production</p>
+<p>• The Platform and Program Split at Uber</p>
+<p>• The present, past and future of GitHub</p>
+<p>• Why performant code matters (but gets widely ignored), with Casey Muratori</p>
+<p>• Designing Data-intensive Applications with Martin Kleppmann</p>
+<h3 id="timestamps" data-reading-heading="">Timestamps</h3>
+<p>00:00 Intro</p>
+<p>03:15 Early years and path to software engineering</p>
+<p>07:32 First job at Rent the Runway</p>
+<p>09:17 The HipChat data leak</p>
+<p>10:54 Joining Slack and the challenges of scaling</p>
+<p>26:30 Load testing and thundering herds</p>
+<p>32:29 Event floods</p>
+<p>38:30 Evolving load testing at Slack</p>
+<p>48:38 Joining GitHub in 2024</p>
+<p>56:52 The challenges of the Rails monolith</p>
+<p>1:02:26 How Maude uses AI</p>
+<p>1:12:40 Advice for engineers interested in product/platform work</p>
+<h3 id="references" data-reading-heading="">References</h3>
+<p>Where to find Maude Lemaire:</p>
+<p>• X: https://x.com/QcMaude</p>
+<p>• LinkedIn: https://www.linkedin.com/in/lemairemaude</p>
+<p>• Website: https://maudethecodetoad.com</p>
+<p>Mentions during the episode:</p>
+<p>• The Manager’s Path: A Guide for Tech Leaders Navigating Growth and Change: https://www.amazon.com/dp/1491973897</p>
+<p>• Building Koi Pond: Simulating Millions of Slack Clients: Strange Loop, LeadDev, Presentation PDF</p>
+<p>• Load Testing with Koi Pond: https://slack.engineering/load-testing-with-koi-pond/</p>
+<p>• Thundering herd problem: https://en.wikipedia.org/wiki/Thundering_herd_problem</p>
+<p>• Flamework: https://github.com/exflickr/flamework</p>
+<p>• Vitess: https://vitess.io/</p>
+<p>• Prisma: https://www.prisma.io/</p>
+<p>• Uchat: https://www.uber.com/us/en/blog/uchat/</p>
+<p>• Mattermost: https://mattermost.com/</p>
+<p>• Rent the Runway: https://www.renttherunway.com/</p>
+<p>• Year 2038 problem: https://en.wikipedia.org/wiki/Year_2038_problem</p>
+<p>• HipChat: https://en.wikipedia.org/wiki/HipChat</p>
+<p>• Refactoring at Scale: Regaining control of your codebase: https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523</p>
+<p>• Thread about building uChat on X:</p>
+<p>Gergely Orosz</p>
+<p>@GergelyOrosz</p>
+<p>Oh, HipChat broke down for Uber even before</p>
+<p>(Atlassian btw really fumbled HipChat - it could have become what Slack is today, it had the momentum! And then it just... died, and Atlassian retired it for good)</p>
+<p>Benjamin Booth</p>
+<p>@benjaminbooth</p>
+<p>@GergelyOrosz By Oct, we weren’t close to anything releasable. Forget secure, on the App Store, tested, etc. Halloween was and may still be a critical night for Uber, due the drunken revelree. Again, Uber had expensive outages exacerbated by unavailable HipChat. 2017 NYE was our focus.</p>
+<p>3:26 PM · Mar 14, 2026</p>
+<p>·</p>
+<p>10.7K Views</p>
+<p>1 Reply</p>
+<p>·</p>
+<p>28 Likes</p>
+<p>• Cal Henderson on X: https://x.com/iamcal</p>
+<p>• GitHub: https://github.com</p>
+<p>• The present, past and future of GitHub: https://newsletter.pragmaticengineer.com/p/github</p>
+<p>• Azure: https://azure.microsoft.com</p>
+<p>• Cursor: https://cursor.com</p>
+<p>• Real-world engineering challenges: building Cursor: https://newsletter.pragmaticengineer.com/p/cursor</p>
+<p>—</p>
+<p>Production and marketing by Pen Name.</p>
+<h4 id="discussion-about-this-episode">Discussion about this episode</h4>
+<p>Comments</p>
+<p>Restacks</p>
+<p>THIS EPISODE IS PRESENTED BY</p>
+<p>The Pragmatic Engineer</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Subscribe</p>
+<p>Listen on</p>
+<p>Substack App</p>
+<p>Apple Podcasts</p>
+<p>Spotify</p>
+<p>YouTube Music</p>
+<p>YouTube</p>
+<p>RSS Feed</p>
+<p>Appears in episode</p>
+<p>Gergely Orosz</p>
+<p>Recent Episodes</p>
+<p>Building a bare-metal cloud provider with 48 people: Railway</p>
+<p>Dec 9</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Ramp builds with AI</p>
+<p>Dec 2</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Anthropic builds software in 2026 with Katelyn Lesse</p>
+<p>Nov 25</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software factories and code reviews with Harjot Gill</p>
+<p>Nov 18</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering after code becomes cheap with Satya Nadella</p>
+<p>Nov 16</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering at Google &amp; CS education with Titus Winters</p>
+<p>Oct 29</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>The revised rules of engineering management with Will Larson</p>
+<p>Oct 21</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<h3 id="ready-for-more" data-reading-heading="">Ready for more?</h3>
+<p>Subscribe</p>
+<p>© 2026 Gergely Orosz</p>
+<p>·</p>
+<p>Privacy</p>
+<p>∙</p>
+<p>Terms</p>
+<p>∙</p>
+<p>Collection notice</p>
+<p>Start your Substack</p>
+<p>Get the app</p>
+<p>Substack</p>
+<p>is the home for</p>
+<p>writing,</p>
+<p>podcasting,</p>
+<p>and</p>
+<p>media founders.</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Maude Lemaire" class="entity-link person-link">Maude Lemaire</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Slack" class="entity-link company-link">Slack</a>, <a href="/search/?q=GitHub" class="entity-link company-link">GitHub</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Rent the Runway" class="entity-link company-link">Rent the Runway</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Koi Pond" class="entity-link product-link">Koi Pond</a>, <a href="/search/?q=Active Record" class="entity-link product-link">Active Record</a>, <a href="/search/?q=Copilot" class="entity-link product-link">Copilot</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

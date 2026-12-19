@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>不用雇博士也能用数学管住 AI 代理？看懂 AWS Greenlight
+的真实贡献与边界</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">不用雇博士也能用数学管住 AI 代理？看懂 AWS Greenlight
+的真实贡献与边界</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-09</span>
+    
+
+    <header class="article-header">
+      
+      <h1>不用雇博士也能用数学管住 AI 代理？看懂 AWS Greenlight
+的真实贡献与边界</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">aws-greenlight</span>
+      
+        <a class="tag-link" href="/tags/ai-agent/">ai-agent</a>
+      
+        <a class="tag-link" href="/tags/formal-verification/">formal-verification</a>
+      
+        <a class="tag-link" href="/tags/ai-safety/">ai-safety</a>
+      
+        <span class="tag-pill tag-pill--no-page">dogwood</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">AWS 在 re:Invent 2026 上发布预览版服务 Greenlight，旨在通过形式化验证解决 AI 代理执行任务时的安全与合规问题。该服务将复杂的数学证明转化为开发插件，利用开源策略语言 Dogwood 和自动推理求解器，让普通开发者无需博士级专业知识即可为代理设定并验证业务规则。尽管 Greenlight 降低了使用门槛，但仍面临翻译偏差、系统工程细节（如日志延迟、并发问题）以及开放式场景适用性有限等边界。文章建议根据任务风险等级选择治理策略，核心红线应置于外置确定性网关，而非盲目堆叠重型治理。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/aws-greenlight-formal-verification-20261209.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-09T00:00:00.000Z">2026-12-09</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E5%90%8C%E6%A0%B7%E5%8F%AB%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A%E5%B7%A5%E7%A8%8B%E5%B8%88%E8%BF%87%E5%8E%BB%E4%B8%80%E7%9B%B4%E7%94%A8%E4%B8%8D%E4%B8%8A">同样叫形式化验证，为什么普通工程师过去一直用不上？</a></li><li class="outline-h2"><a href="#aws">AWS</a></li><li class="outline-h2"><a href="#%E8%BF%9B%E4%BA%86%E6%99%AE%E9%80%9A%E5%BC%80%E5%8F%91%E8%80%85%E7%9A%84%E5%B7%A5%E5%85%B7%E7%AE%B1%E6%95%B0%E5%AD%A6%E8%AF%81%E6%98%8E%E8%BF%98%E6%98%AF%E8%B7%A8%E4%B8%8D%E8%BF%87%E5%93%AA%E4%B8%89%E9%81%93%E5%9D%8E">进了普通开发者的工具箱，数学证明还是跨不过哪三道坎？</a></li><li class="outline-h2"><a href="#%E5%90%8C%E4%B8%80%E5%91%A8%E5%86%92%E5%87%BA%E7%9A%84%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E7%BB%99%E4%B8%80%E7%BA%BF%E6%9E%84%E5%BB%BA%E8%80%85%E4%BB%80%E4%B9%88%E9%80%89%E5%9E%8B%E5%8F%82%E8%80%83">同一周冒出的三条路线，给一线构建者什么选型参考？</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><p>让AI代理去修改代码、查询数据库或进行退款，很多团队很快就会面临一个困境。每一步都需要人类点击确认，AI代理的速度优势几乎完全丧失；而如果完全放手让其自主执行，又担心模型可能出现幻觉，比如删除不应该删除的记录或转移超额款项。</p>
+<p>在 2026 年 12 月 1 日的拉斯维加斯 re:Invent 大会上，AWS
+发布了预览版服务 AWS
+Greenlight，核心卖点是用数学逻辑证明代理绕不过企业设定的规矩。这种靠数学做验证的办法在计算机领域叫形式化验证。过去，形式化验证一直是极少数顶级云厂商和博士团队才会使用的工具，普通开发团队既写不出规范，也雇不起专家。AWS
+这次把它做成了开发插件，接进 Claude Code、OpenAI Codex
+等编码代理里。开发者输入一句 govern my agent，按 AWS
+官方说法，几分钟到几小时内就能起草并校验策略。</p>
+<p>这套办法到底怎么干活？为什么以前普通工程师一直用不上？AWS
+这次真正做对了什么，又有哪些边界连数学证明也跨不过去？把背后的工程取舍摊开来看，答案并不神秘。</p>
+<h2 id="同样叫形式化验证为什么普通工程师过去一直用不上" data-reading-heading="">同样叫形式化验证，为什么普通工程师过去一直用不上？</h2>
+<p>一提到形式化验证，很多人会想到 Lean
+4
+那类数学证明软件：人或者大模型写出几十页推导过程，软件像严苛的阅卷老师一样逐行检查有没有跳步。AWS
+在云基础设施和 Greenlight
+里用的是工业界另一条路线，叫自动推理，底层跑的是专门的数学求解器。两条路线的用法差别很大。Lean
+4
+擅长证明复杂的数学定理，表达能力强，但必须有人把每一步推导写出来。自动推理更像一台巨大的数独求解器，你不需要教它怎么证明，只要把系统的规则写成逻辑约束，它就会把所有合法的输入和步骤组合穷举一遍，只告诉你一件事：存不存在哪怕一条路径可以绕过你的规则？如果存在，它当场给你一条具体的反例；如果不存在，等于在数学上排除了所有违反这套规矩的路径。</p>
+<p>这和传统的软件测试很不一样，测试是你自己想出 100
+个用例去跑一遍，没测出问题就只能祈祷上线后别出事；自动推理则是把全空间扫一遍。AWS
+的自动推理团队由杰出科学家 Byron Cook
+带队，过去十多年一直在用这套方法验证自己的核心系统。比如 IAM Access
+Analyzer 靠它算出账号里到底谁能访问哪些资源，S3 Block Public Access
+靠它验证千万种网络和权限组合里有没有漏网之鱼把存储桶暴露到了公网。</p>
+<p>那为什么过去普通软件团队几乎都用不上？主要是三个拦路虎。</p>
+<p>第一，翻译门槛高：求解器不懂我们公司的英文审批手册、退款规定或安全规范，只认严格的逻辑语言。以前一家公司若想在业务系统上用形式化验证，得重金请专家驻场，花几个月把业务文档翻成数学规范。</p>
+<p>第二道是通用代码太难算完。Python 或 Java
+这些通用编程语言太自由，允许任意循环和复杂外部状态。一旦拿形式化验证去检验这类通用代码，可能的运行路径会呈指数级暴涨，求解器算到超时，甚至在理论上就算不完。</p>
+<p>第三道是落地与维护脱节。就算我们花大价钱证明了纸面模型没问题，线上代码改两行，旧证明就作废了。求解器报错时打印出来的往往是密密麻麻的逻辑符号，普通业务工程师看不懂错在哪，更谈不上顺手修好。</p>
+<h2 id="aws" data-reading-heading="">AWS</h2>
+<p>怎么把博士干了十年的活，压成开发插件？</p>
+<p>AWS 并没有打破通用代码算不完的理论限制。翻开 AWS
+Greenlight
+的用户手册，能看到四个环环相扣的工程取舍，把上面三道门槛降了下来。</p>
+<p>第一个决定，是彻底放弃验证大模型权重或通用 Python
+代码，转而造了一门故意做减法的开源策略语言 Dogwood。AWS
+之前开源过细粒度授权语言 Cedar，但 Cedar
+只能孤立地判断单次请求能不能放行。AI
+代理的麻烦在于它会连续调用多个工具，很多规矩依赖前后顺序。Dogwood 就在
+Cedar
+上加了一层克制的扩展，让规则能看懂同一个会话里之前的调用历史。下面这段来自
+AWS
+开源框架 Strands 文档 的真实规则，一眼就能看明白它长什么样：</p>
+<pre><code>&lt;code&gt;permit(principal, action == Action::"search", resource);
+
+permit(principal, action == Action::"delete_record", resource)
+when temporal {
+  formerly within 1h Action::"search"::response{}
+};&lt;/code&gt;
+</code></pre>
+<p>这段规则的意思是：默认拒绝所有未放行的工具调用。它允许代理调用
+search 来查询，但如果代理想调用 delete_record
+来删除记录，则必须在过去 1 小时内 search
+已经成功返回过结果。Dogwood
+故意不给开发者通用的循环和任意计算能力。牺牲掉编程自由，换来求解器能全自动穷举单个会话里所有可能的调用序列，普通工程师完全不用学怎么手写数学证明。</p>
+<p>第二个决策是，用大模型干繁琐的翻译活，再用确定性工具帮人类把关。Greenlight
+运行在开发者的编码代理里，直接读取公司的规章制度、安全规范和历史调用日志，自动起草
+Dogwood 策略。大模型翻译难免有差错，上线前 Greenlight
+会自动跑五轮检查。前两轮是基础核对：先查工具名和字段拼写，再拿代理过去的真实日志回放，标出新规则会拦下哪些历史操作。接着动用求解器扫描多余规则、穷举所有调用顺序，比如验证未经经理审批能否发起超额退款。最后还会自动生成一正一反两个示例会话跑一遍。</p>
+<p>担心单次翻译碰上模型不稳定，工程上常会让大模型把同一段规矩多翻几次做交叉核对，但翻出的结果可能写法不同，人眼很难分清哪些只是换了语序，哪些把同时满足两个条件错翻成了只要满足其中一个。AWS
+官方博客还介绍了一套开源的语义比对工具，它能自动忽略等价写法，只把多次翻译真正产生逻辑分歧的那几行挑出来，让工程师重点审查。</p>
+<p>第三个决策，是放弃用数学去管大模型的大脑，改去锁死代理外部的执行关卡。大模型本身是概率系统，把规矩写在提示词里，它为了完成任务仍然可能绕开或忽略。Greenlight
+只在离线开发阶段起草和验证策略，不拦在线上请求的必经之路上，哪怕
+Greenlight 服务本身宕机，线上代理照常运行。经过人工审批的 Dogwood
+策略，会部署到代理外部的执行层。云端走 AWS 的 AgentCore
+托管网关，可以先开仅记录模式观察，再切强制拦截；本地或容器环境则走开源沙箱
+Strands
+Box，支持 macOS 和 Linux，逐条拦截命令和工具调用。</p>
+<p>第四个决策，是把报错翻译成开发者的语言。Greenlight
+发现规则有漏洞时，会在终端里直接贴出一条具体的反例调用链，让你一眼看懂代理按哪几步调用能绕过上限。如果策略部署在云端网关上，它还能顺手调用
+AWS 的权限和网络分析工具，核对代理的执行角色权限和网络出口路径。</p>
+<p>AWS Greenlight
+将离线的自然语言编译与求解器证明和线上的外置网关或沙箱拦截分成两条路径</p>
+<h2 id="进了普通开发者的工具箱数学证明还是跨不过哪三道坎" data-reading-heading="">进了普通开发者的工具箱，数学证明还是跨不过哪三道坎？</h2>
+<p>做到这一步，很容易让人觉得 AI 代理的安全问题快有解了。但翻开 AWS
+自己写的Greenlight
+局限性官方文档，会发现哪怕形式化验证变便宜了，还是有三道坎跨不过去。</p>
+<p>第一个坑是翻译抄歪和工具撒谎，数学求解器一概不管。此前有数据科学家审计过一批由
+AI
+生成的数学证明，发现其中近四成在把题目翻译成验证代码时悄悄把条件缩水了。Greenlight
+面对的是同一个本质难题：求解器只证明写出来的 Dogwood
+规则逻辑自洽，不管大模型读公司手册时有没有漏掉隐含例外，也看不到下游工具内部到底干了什么。因此官方文档把验证结果分出了好几种状态。除了彻底通过的
+Verified，还有带前提的通过，比如规则依赖某步身份核验工具，分析器只能假设那个工具真的按规矩干活了，看不到它的内部代码。</p>
+<p>第二道坎是真实系统的工程细节比抽象数学模型脏得多。AWS
+在局限文档里毫不遮掩地列出了几个实际问题，每一个都能让纸面证明在生产环境里出纰漏：</p>
+<p>日志落盘延迟：Strands Box 大约每秒批量保存一次调用历史。沙箱如果中途崩溃或强制停止，最近一小段调用记录就会丢失，依赖历史频次或前置条件的规则随后可能放行违规调用。</p>
+<p>数值精度差异：AgentCore 网关比对当前调用的金额前，会先四舍五入到小数点后 4 位。如果策略写的是金额大于 500.0 就拦截，实际传入 500.00004 照样会放行。</p>
+<p>并发调用失效：在 Strands 代理框架里，如果模型一轮里同时发出查询和删除两个动作，默认的并发执行器会在查询还没跑完记入历史前，就同时检查删除权限，导致系统误把合法的删除拦下来，开发者必须手动切到串行执行。</p>
+<p>规模上限与超时：历史回放一次最多测 40 条策略，调用顺序的穷举检查最多支持 200 条。策略太复杂时，求解器在时间限制内算不完，只能返回一个既不算通过也不算失败的 Inconclusive。</p>
+<p>第三道坎是适用范围的天然边界。Dogwood
+擅长管住规则能提前枚举清楚的业务，比如退款限额、贷款合规审查、航司退改签流程。换到开放式编程或运维环境，代理手握终端和文件系统，能组合出的越界路径列不穷尽，靠两百条静态白名单规则无法把所有坏事提前写死。</p>
+<h2 id="同一周冒出的三条路线给一线构建者什么选型参考" data-reading-heading="">同一周冒出的三条路线，给一线构建者什么选型参考？</h2>
+<p>同一周里，云厂商、模型实验室和高校各自拿出了一套确定性约束方案。它们各自补齐了代理管控里不同的缺口。AWS
+Greenlight
+走的是事前白名单证明路线，在代理上线前用数学把已知的业务红线封死。</p>
+<p>Anthropic 前沿红队在 12 月 3 日公开了蜜罐凭据研究，走的是运行中动态陷阱路线。他们把假密钥、假密码或假路径埋在代理不该触碰的敏感目录和配置里，并在模型开始思考前加了一道开源拦截程序实时扫描上下文。代理一旦在探索环境时读到这些假字符串，请求就在进入模型推理前直接中断，拦截信号还能从子代理向上传播到父代理。在涵盖上千个沙箱逃逸场景的
+Siren 评测集上，这套方法拦下了 93%
+的逃逸尝试，正常任务零误报。有意思的是没拦住的那
+7%：代理没踩雷，主要是因为它没去探测环境，早已知道精确目标路径并直接执行了脚本。蜜罐擅长抓开放环境里的未知越界探索，白名单擅长堵精确路径上的已知红线，两套手段正好互补。</p>
+<p>德克萨斯大学奥斯汀分校同期发布的代理框架
+ext，则把求解器用在了相反的方向。代理跑长任务时，对话一长，运行框架按死规矩反复压缩历史记录，常常把代理压缩到丢失上下文、任务卡死。ext
+把操作者设定的安全规则留在底层框架里，允许代理自己写简短、断网、没有循环的
+Python
+脚本，动态调整上下文压缩、思考深度和预算策略。每次加载前，系统用求解器花约
+24
+毫秒验证新脚本满足所有安全规则。数百次测试零违规，也让同一模型绕开了任务卡死的毛病。AWS
+用求解器把代理关进业务笼子，这套框架则用求解器给代理的自我优化兜底，让系统敢放心放手。</p>
+<p>12
+月第一周三条代理约束路线在介入时机、防范目标与适用场景上的对照</p>
+<p>回到我们一线工程师和团队自己的系统，看到云厂商把数学证明摆上货架，最容易踩的坑是盲目堆叠重型治理。形式化验证确实变便宜了，但写清业务边界、维护策略与工具接口同步、处理回放和并发限制，依然有实打实的维护成本。</p>
+<p>更务实的做法是根据任务后果和规则的清晰程度来配置防线。对于个人或团队的低后果工作流，比如整理资料、写本地脚本、起草草稿，高质量模型配合清晰的提示词和版本回滚已经足够，强行加上形式化策略网关只会拖慢日常迭代。一旦代理开始触及真实资金、客户数据和不可逆的外部写操作，就把最核心的几条业务红线从提示词里抽出来，放到外置的确定性网关里，哪怕只有十来条Dogwood或Cedar规则，也比反复在提示词里叮嘱模型有效得多。至于写代码、跑运维这种开放式高权限场景，不要指望用静态规则把每条路都堵死，把精力放在容器沙箱、短期最小权限身份和蜜罐熔断上，才更贴近真实的风险分布。</p>
+<p>AWS Greenlight
+之所以重要，是因为它把形式化验证从论文和顶级公司的内部系统带到了普通开发者的终端里。把翻译交给大模型，把穷举交给求解器，把拦截交给外置闸机，这条过去只有博士团队才跑得通的流程，如今很快就能上手。具体规则写没写全、线上系统有没有精度和落盘的坑，还是要靠懂业务和懂工程的人来把关。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Byron Cook" class="entity-link person-link">Byron Cook</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=AWS" class="entity-link company-link">AWS</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=德克萨斯大学奥斯汀分校" class="entity-link company-link">德克萨斯大学奥斯汀分校</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Greenlight" class="entity-link product-link">Greenlight</a>, <a href="/search/?q=Dogwood" class="entity-link product-link">Dogwood</a>, <a href="/search/?q=Cedar" class="entity-link product-link">Cedar</a>, <a href="/search/?q=Strands" class="entity-link product-link">Strands</a>, <a href="/search/?q=AgentCore" class="entity-link product-link">AgentCore</a>, <a href="/search/?q=Strands Box" class="entity-link product-link">Strands Box</a>, <a href="/search/?q=ext" class="entity-link product-link">ext</a>, <a href="/search/?q=Siren" class="entity-link product-link">Siren</a>, <a href="/search/?q=Lean 4" class="entity-link product-link">Lean 4</a>, <a href="/search/?q=IAM Access Analyzer" class="entity-link product-link">IAM Access Analyzer</a>, <a href="/search/?q=S3 Block Public Access" class="entity-link product-link">S3 Block Public Access</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=OpenAI Codex" class="entity-link product-link">OpenAI Codex</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

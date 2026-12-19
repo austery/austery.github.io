@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Software factories and code reviews with Harjot Gill</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Software factories and code reviews with Harjot Gill</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-18</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Software factories and code reviews with Harjot Gill</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-code-review/">ai-code-review</a>
+      
+        <a class="tag-link" href="/tags/software-factory/">software-factory</a>
+      
+        <a class="tag-link" href="/tags/developer-productivity/">developer-productivity</a>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/engineering-culture/">engineering-culture</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">CodeRabbit CEO Harjot Gill 分享了其公司通过每月投入约 25 万美元的 AI 算力，实现每月提交超过 5,000 个 Pull Requests 的“软件工厂”模式。文章探讨了 AI 驱动下代码审查流程的变革，认为人类审查将转向对规划和最终资产的审核，而非逐行代码。同时，文章分析了这种高投入策略在加速产品迭代和构建竞争优势方面的合理性，以及其对工程师招聘标准（如系统思维和策略游戏经验）的影响。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/software-factories-and-code-reviews" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-18T00:00:00.000Z">2026-11-18</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>9 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#software-factories-and-code-reviews-with-harjot-gill">Software factories and code reviews with Harjot Gill</a><ol><li class="outline-h3"><a href="#brought-to-you-by">Brought to You by</a></li><li class="outline-h3"><a href="#in-this-episode">In this episode</a></li><li class="outline-h3"><a href="#takeaways-from-the-conversation-with-harjot">Takeaways from the conversation with Harjot</a></li><li class="outline-h3"><a href="#additional-thoughts">Additional thoughts</a></li><li class="outline-h3"><a href="#the-pragmatic-engineer-deepdives-relevant-for-this-episode">The Pragmatic Engineer deepdives relevant for this episode</a></li><li class="outline-h3"><a href="#timestamps">Timestamps</a></li><li class="outline-h3"><a href="#references">References</a></li><li class="outline-h3"><a href="#ready-for-more">Ready for more?</a></li></ol></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h1 id="the-pragmatic-engineer">The Pragmatic Engineer</h1>
+<p>Subscribe</p>
+<p>Sign in</p>
+<p>The Pragmatic Engineer</p>
+<p>Software factories and code reviews with Harjot Gill</p>
+<p>100</p>
+<p>10</p>
+<p>1×</p>
+<p>0:00</p>
+<p>Current time: 0:00 / Total time: -1:26:37</p>
+<p>-1:26:37</p>
+<p>Audio playback is not supported on your browser. Please upgrade.</p>
+<h2 id="software-factories-and-code-reviews-with-harjot-gill" data-reading-heading="">Software factories and code reviews with Harjot Gill</h2>
+<p>CodeRabbit CEO Harjot Gill explains how he shipped over 5,000 pull requests in a month, why he believes human code review is dead, and what he gets from spending $250,000 a month on AI.</p>
+<p>Gergely Orosz</p>
+<p>Nov 18, 2026</p>
+<p>100</p>
+<p>10</p>
+<p>Share</p>
+<p>Transcript</p>
+<p>Listen and watch now on YouTube, Apple, and Spotify. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+<h3 id="brought-to-you-by" data-reading-heading="">Brought to You by</h3>
+<p>• turbopuffer – a ridiculously scalable, fast and cheap hybrid search engine, built on top of object storage, used by cutting-edge companies like Anthropic, Linear, Ramp and many others. Many companies that switch to turbopuffer are cutting their search bills by 50% or more and getting much faster results. Check it out.</p>
+<p>• Entire – Entire launched its own Git forge, shipped Continuous Memory, and reinvented the pull request (called Trails). Trails are a much more natural workflow when agents keep pushing new changes, after iterating on feedback – and you have more context and control on when a change is ready to merge. Check it out</p>
+<p>• WorkOS – WorkOS built Airlock, the authorization layer for AI agents. It evaluates every request against the agent’s intent + your rules, and either allows it, denies it, or routes it to a human. Works with Claude Code, Codex &amp; MCP gateways. Learn more</p>
+<h3 id="in-this-episode" data-reading-heading="">In this episode</h3>
+<p>In this conversation, we step into the world of an AI-pilled CEO to explore how their startup works. This episode might as well be a way of succeeding that contradicts the growing convention that AI spending costs are too high and must be clamped down on.</p>
+<p>Harjot Gill is founder and CEO of CodeRabbit, an AI code review business, and he shipped over 5,000 pull requests last month, spending on AI at a monthly run rate of $250,000(!) It’s certainly not a conventional approach and Harjot gets into detail about the thinking and reasoning behind it.</p>
+<p>In this episode of The Pragmatic Engineer Podcast, we talk about his background in building software and founding infra startups for the last 30 years, and how things changed into the era of building software factories at CodeRabbit. We talk about why he believes human code review is dead, and how his team maintains quality while shipping at unprecedented speed.</p>
+<p>We also get into the rising costs of AI development, why Harjot is convinced that tech startups need more funding than ever, and how AI is changing recruitment and the skills for success.</p>
+<h3 id="takeaways-from-the-conversation-with-harjot" data-reading-heading="">Takeaways from the conversation with Harjot</h3>
+<ol>
+<li>Janitorial work formed a large part of his 5,000 PRs last month, pushed with agents. He sets off his agents to improve systems like the CI, fixing flaky tests, and refining caching. A lot of the PRs are generated during his commute, and at evenings and nights. In a few cases, he steers agents to make the UI feel better. Examples of stuff Harjot has built:</li>
+</ol>
+<p>A write-ahead log (WAL) on top of object stores using Rust (the agent ran for six weeks!). This WAL is now in production.</p>
+<p>Migrating all of CodeRabbit’s services over to Bun – running over a weekend</p>
+<p>A new CI system after the previous one had performance issues</p>
+<ol start="2">
+<li>
+<p>CodeRabbit spends millions of dollars per month on AI, with a team of 40 engineers. Harjot estimates that a PR costs him around $150 in a personal spend of around $250-$275K per month. He compares it to marketing teams with 10 marketers at VC-funded companies who can drive $100M in spend. I point out that his startup is an outlier; the AI spend I hear about elsewhere is in the region of between $200-$2,000 per month, per dev. Finding out how this spend makes sense was one reason I was keen to meet Harjot.</p>
+</li>
+<li>
+<p>For dev tooling startups like CodeRabbit, massive AI spend can be justified by launching new, AI-related products faster. It feels to me that CodeRabbit is not a typical company: its AI spending is a form of R&amp;D if it creates new solutions that can be commercialized and sold. It’s not the same at places with fixed customer bases willing to pay a certain amount for an existing product, and no more.</p>
+</li>
+</ol>
+<p>Also, Harjot says that they got quoted $13M/year for a CI solution to handle their PR output, but the price made him decide they’d build their own CI system using agents. It took a week, and the new CI cost 50% less than the quote, with similar performance.</p>
+<ol start="4">
+<li>
+<p>In 2021, Harjot believed AI would write most of the code. When working at FluxNinja, Harjot found that code review was already becoming a bottleneck, with GitHub Copilot’s autocompletions somewhat speeding up writing code. He misjudged the potential market size, assuming only larger companies that bought code verification solutions like Snyk and SonarSource, would buy AI-code review tools – instead, it’s pretty much everybody!</p>
+</li>
+<li>
+<p>Harjot believes agents need to be “hill climbing”; they need to have ways to verify their own work</p>
+</li>
+</ol>
+<p>These are the layers that he believes are necessary, including ones he and the team use:</p>
+<p>Formal models like TLA+ and Lean. For one of their products, the engineering team utilized TLA+, and found race conditions that the code review overlooked. More recently, Harjot is experimenting with another formal method, Lean.</p>
+<p>Local deterministic simulations. One of the infra pieces built at Harjot’s startup is a simulation harness to fuzz different interleavings (concurrent operations).</p>
+<p>Emulating real APIs. Harjot mocks up and emulates APIs like Google Cloud APIs as part of testing.</p>
+<p>Dev environments. Agents can spin up services in environments like Google Cloud and Vercel, and confirm they work correctly on development deployments</p>
+<p>Production: staged rollouts. Harjot believes in releasing features with feature flags, and doing progressive rollouts. He said they often have an agent observe the performance characteristics of the rollout, check the logs, and continue the wider rollout when things are stable. This last part reminds me of OpenAI’s Perf Factory inside its software factory.</p>
+<ol start="6">
+<li>
+<p>Human code review is dead, long live the human review! Harjot thinks that we will stop reviewing code generated by agents. Instead, we’ll spend more time reviewing the planning and final asset. Inside of CodeRabbit, engineers are reviewing releases (multiple PRs), not individual PRs.</p>
+</li>
+<li>
+<p>Engineers can be banned from committing without human review. The company has a “review exempt list” of devs who can push to production without anyone reviewing their releases. When an outage happens, the team traces the PR that broke prod, and the dev who pushed it gets a ‘strike.’ Rack up enough strikes and releases have to be reviewed by colleagues. I personally like this idea of giving trust to devs to push to prod, but pairing it with accountability: the trust gets revoked if you cause production to be unstable!</p>
+</li>
+<li>
+<p>Fine-tuning models stopped being worthwhile. CodeRabbit used to invest in fine-tuning models used in AI review, but Harjot says that new frontier models moving faster means that it would be tough to maintain their own fine-tuned ones, so it’s not worth it.</p>
+</li>
+<li>
+<p>There are “war rooms”. To get important stuff done, engineers, product folks, and designers gather in the room and steer the agents as together they build a prototype, then a working product. This approach reminds me of Uber in 2016, except ‘war room’ efforts took 2-3 weeks, people flew in from different offices, and it meant aligning on the plan and putting a rudimentary prototype together. The teams finished the remaining work over a matter of months.</p>
+</li>
+<li>
+<p>What Harjot looks for when hiring engineers: agency, breadth of experience, and systems thinking. He posted an unconventional job ad, only inviting candidates who had shipped 1,000+, non-slop PRs in the past 30 days, or had played 500+ hours of strategy and management games like Civilization, Age of Empires, Transport Tycoon, or Factorio. Harjot says he cannot unsee the similarities between running dozens of agents in parallel and playing a strategy video game involving tracking what dozens of units do.</p>
+</li>
+</ol>
+<h3 id="additional-thoughts" data-reading-heading="">Additional thoughts</h3>
+<p>This conversation gave me lots to think about. My kneejerk reaction was to question why anyone would spend so much on AI each month; I would assume it’s just wasteful. So, I’m delighted to learn more about where Harjot is coming from. I sense he is pushing the limit of what a single human developer can do when running hundreds of agents in parallel, and he still has more ideas than can be built. Plus, he doesn’t have to worry about his AI spending budget!</p>
+<p>Could spending be much cheaper for the same usage? Harjot and CodeRabbit are paying frontier API costs, not using open models. We cover how profitable coding use cases are for inference vendors and frontier companies due to KV cache nuances in this week’s inference deepdive, and how the $200/month Max plans for individuals and small businesses offer usage closer to $8,000-14,000/month in API usage, due to the same KV cache profitability detail. Moving to open models could surely reduce a good part of this spend, but at the cost of some capability.</p>
+<p>The engineer + strategy gamer combination helps push AI agent usage? Harjot is not some nontechnical “vibe coder”: he’s been coding for 30 years, and mostly used Neovim before moving over to AI agents. He’s long been obsessed with infra and distributed systems, and in his younger years, played Civilization. He detects parallels between the two activities and it’s interesting that he incorporated them into a job description.</p>
+<p>The “Dracula effect” is real with AI agents. I often see the “Dracula effect” of AI agents draining people, like Steve Yegge mentioned in February. Harjot also reports disturbed sleep, like waking up at night to nudge his agents.</p>
+<p>Well-funded AI-pilled startups could enjoy a massive upside of building with AI. Over the course of our conversation, I started to understand why it makes sense for Harjot and CodeRabbit to spend so much on AI. They need to build solutions that AI-native startups want to use, and CodeRabbit being AI-pilled itself confers the advantages of firsthand insights and empathy with customers. There’s much that can be learned from how Harjot and CodeRabbit work, all while this approach looks set to remain niche at a time when most companies are tightening the reins on AI spend.</p>
+<p>CodeRabbit’s business is being an AI infra startup, and the time-to-market with new products is a massive differentiator. In that context, it makes sense for CodeRabbit to build a lot of software internally and then productionize some of it, contributing to their revenue and valuation possibly increasing down the road. I find it useful to learn about such approaches, even if you decide that this direction would not be feasible for yourself, your team, or company.</p>
+<h3 id="the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">The Pragmatic Engineer deepdives relevant for this episode</h3>
+<p>• Inside OpenAI’s agentic software factory</p>
+<p>• What is happening with code reviews?</p>
+<p>• What’s the ROI of software engineers’ spending on AI?</p>
+<p>• Why Ramp built its own in-house coding agent, Inspect</p>
+<p>• AI SRE: what is it, how could it change on-call – and does it work?</p>
+<p>• Context engineering with Dex Horthy</p>
+<p>• Formal methods with Hillel Wayne</p>
+<p>• Building Codex with Tibo Sottiaux</p>
+<h3 id="timestamps" data-reading-heading="">Timestamps</h3>
+<p>00:00 Intro</p>
+<p>03:17 How Harjot shipped over 5,000 pull requests in a month</p>
+<p>08:46 Harjot’s path into tech and his first startups</p>
+<p>12:25 Early conviction around AI and founding CodeRabbit</p>
+<p>14:40 Switching to AI coding</p>
+<p>20:35 Software factories explained</p>
+<p>25:37 What’s replacing human code review</p>
+<p>38:44 Technical debt and deslopping tests</p>
+<p>46:05 Evals</p>
+<p>50:25 Formal methods</p>
+<p>52:05 AI cost at CodeRabbit</p>
+<p>54:57 Startup funding in 2026 and the value of AI spend</p>
+<p>1:08:20 Hiring</p>
+<p>1:13:03 Work pace, sleep, and burnout</p>
+<p>1:21:55 Skills for the AI era</p>
+<p>1:24:30 Book recommendation</p>
+<h3 id="references" data-reading-heading="">References</h3>
+<p>Where to find Harjot Gill:</p>
+<p>• X: https://x.com/harjotsgill</p>
+<p>• LinkedIn: https://www.linkedin.com/in/harjotsgill</p>
+<p>Book recommendation by Harjot The Black Swan by Nassim Nicholas Taleb: https://www.penguinrandomhouse.com/books/176226/the-black-swan-second-edition-by-nassim-nicholas-taleb/</p>
+<p>Mentions during the episode:</p>
+<p>Harjot’s post on his pull request stats and token spend:</p>
+<p>Harjot Gill</p>
+<p>@harjotsgill</p>
+<p>I shipped roughly 3000 PRs in a month (similar ballpark as</p>
+<p>@poteto</p>
+<p>) and my spend is roughly ~$200K a month in tokens. The value created by all that code is in millions, if not in billions!</p>
+<p>Theo - t3.gg</p>
+<p>@theo</p>
+<p>I got some issues with this.</p>
+<p>The $132m/year is not real at all. Closer to $3m at today's prices, and as low as $1.2k within a year.</p>
+<p>Yes, $132m -&gt; $1.2k. Hear me out.</p>
+<ol>
+<li>The price listed is not accurate at all.</li>
+</ol>
+<p>$11m/month is just wrong. Real "api cost" is prolly $100k-$500k https://t.co/SYv99MvfTY</p>
+<p>10:29 PM · Oct 7, 2026</p>
+<p>·</p>
+<p>10.6K Views</p>
+<p>6 Replies</p>
+<p>·</p>
+<p>3 Reposts</p>
+<p>·</p>
+<p>49 Likes</p>
+<p>Harjot’s dotfiles: https://github.com/coderabbitai/dotfiles</p>
+<p>Tesla Full Self-Driving (Supervised): https://www.tesla.com/fsd</p>
+<p>AI tools for software engineers, but without the hype – with Simon Willison (co-creator of Django): https://newsletter.pragmaticengineer.com/p/ai-tools-for-software-engineers-simon-willison</p>
+<p>Alcatel-Lucent: https://en.wikipedia.org/wiki/Alcatel-Lucent</p>
+<p>University of Pennsylvania: https://www.upenn.edu</p>
+<p>When AI writes almost all code, what happens to software engineering?: https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what</p>
+<p>Git at any scale (Cursor’s post on Origin): https://cursor.com/blog/git-at-any-scale</p>
+<p>Write-ahead logging: https://en.wikipedia.org/wiki/Write-ahead_logging</p>
+<p>What is SOC 2 Compliance?: https://www.paloaltonetworks.com/cyberpedia/soc-2</p>
+<p>Jake Runzer’s post on the Railway incident:</p>
+<p>Jake</p>
+<p>@jakerunzer</p>
+<p>@JustJake</p>
+<p>@joshmanders</p>
+<p>@Railway</p>
+<p>@ngeloxyz</p>
+<p>Ah yup. That was indeed me. No mallace intended. I've been running some agents to do signups + agentic testing on similar platforms. Just halted the harness I was designing around this as it was definitely going off the rails and reaching too far</p>
+<p>4:29 AM · Nov 3, 2026</p>
+<p>·</p>
+<p>1.05M Views</p>
+<p>291 Replies</p>
+<p>·</p>
+<p>55 Reposts</p>
+<p>·</p>
+<p>740 Likes</p>
+<p>The Pulse: a new trend of CPU shortages: https://newsletter.pragmaticengineer.com/p/the-pulse-a-new-trend-of-cpu-shortages</p>
+<p>How Kubernetes is Built with Kat Cosgrove: https://newsletter.pragmaticengineer.com/p/how-kubernetes-is-built-with-kat</p>
+<p>Formal methods with Hillel Wayne: https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne</p>
+<p>Harjot’s post with CodeRabbit’s weekly commits chart:</p>
+<p>Harjot Gill</p>
+<p>@harjotsgill</p>
+<p>This week we didn’t see an uptick in shipping velocity. We stalled due to CI capacity issues with our provider, and to make things worse, even our cloud providers have run out of capacity to host our runners. VCs are getting excited about funding faster/cheaper runners while the…</p>
+<p>Harjot Gill</p>
+<p>@harjotsgill</p>
+<p>We at @coderabbitai shipped 5K PRs last week. Our tiny team is shipping more than a thousand-person dev team. And we are nowhere near hitting our maximum potential. If we industrialize software development correctly, 50K PRs a week are totally achievable, if not more. At this https://t.co/CjtLhs3oII</p>
+<p>8:56 PM · Oct 26, 2026</p>
+<p>·</p>
+<p>16.2K Views</p>
+<p>16 Replies</p>
+<p>·</p>
+<p>5 Reposts</p>
+<p>·</p>
+<p>58 Likes</p>
+<p>Harjot’s post on $8M+ seed rounds no longer being enough:</p>
+<p>Harjot Gill</p>
+<p>@harjotsgill</p>
+<p>What we are seeing at</p>
+<p>@coderabbitai</p>
+<p>and elsewhere on this parabolic trajectory is that even larger seed rounds ($8M+) are no longer enough to build a software business. Software factories need quality tokens and large-scale compute to run CI, sandboxes, and other infrastructure…</p>
+<p>10:22 PM · Oct 29, 2026</p>
+<p>·</p>
+<p>148K Views</p>
+<p>36 Replies</p>
+<p>·</p>
+<p>13 Reposts</p>
+<p>·</p>
+<p>145 Likes</p>
+<p>Why Ramp built its own in-house coding agent, Inspect: https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect</p>
+<p>Spotify Confidence: https://confidence.spotify.com</p>
+<p>Harjot’s post on shipping 5K PRs in a week, with CodeRabbit’s hiring criteria: https://www.linkedin.com/posts/harjotsgill_we-at-coderabbit-shipped-5k-prs-last-week-share-7518364258942758912-Bts_/</p>
+<p>Why We Sleep by Matthew Walker: https://www.amazon.com/dp/1501144324</p>
+<p>Polyphasic sleep: https://en.wikipedia.org/wiki/Polyphasic_sleep</p>
+<p>Harjot’s post on burnout:</p>
+<p>Harjot Gill</p>
+<p>@harjotsgill</p>
+<p>@GergelyOrosz</p>
+<p>CodeRabbit is my third startup now and I have worked just as hard for my previous two (Netsil and FluxNinja).  Burnout never happens due to hard work. It kicks in when hard work doesn’t lead to the desired outcome for a long time.</p>
+<p>On the family front, my two daughters were born…</p>
+<p>2:36 PM · Aug 14, 2025</p>
+<p>·</p>
+<p>7.41K Views</p>
+<p>8 Replies</p>
+<p>·</p>
+<p>33 Likes</p>
+<p>Inside Fast’s rapid collapse: https://newsletter.pragmaticengineer.com/p/the-scoop-fast</p>
+<p>Technology, tool and vendor mentions:</p>
+<p>CodeRabbit: https://www.coderabbit.ai</p>
+<p>Codex: https://chatgpt.com/codex</p>
+<p>Opus: https://www.anthropic.com/claude/opus</p>
+<p>Claude Code: https://claude.com/product/claude-code</p>
+<p>Neovim: https://neovim.io</p>
+<p>Netsil: https://www.linkedin.com/company/netsil</p>
+<p>New Relic: https://newrelic.com</p>
+<p>AppDynamics: https://en.wikipedia.org/wiki/AppDynamics</p>
+<p>eBPF: https://ebpf.io</p>
+<p>Nutanix: https://www.nutanix.com</p>
+<p>FluxNinja: https://www.fluxninja.com</p>
+<p>Tabnine: https://en.wikipedia.org/wiki/Tabnine</p>
+<p>GitHub Copilot: https://github.com/features/copilot</p>
+<p>LTX (SQLite replication file format): https://github.com/superfly/ltx</p>
+<p>Effect: https://effect.website</p>
+<p>XState: https://stately.ai/docs/xstate</p>
+<p>OrbStack: https://orbstack.dev</p>
+<p>Snyk: https://snyk.io</p>
+<p>SonarSource: https://www.sonarsource.com</p>
+<p>TLA+: https://lamport.azurewebsites.net/tla/tla.html</p>
+<p>Lean: https://lean-lang.org</p>
+<p>Sid Meier’s Civilization: https://civilization.2k.com</p>
+<p>Datadog: https://www.datadoghq.com</p>
+<p>Devin: https://devin.ai</p>
+<p>Bun: https://bun.com</p>
+<p>Rippling: https://www.rippling.com</p>
+<p>Age of Empires: https://www.ageofempires.com</p>
+<p>Transport Tycoon: https://www.transporttycoon.com</p>
+<p>Factorio: https://www.factorio.com</p>
+<p>—</p>
+<p>Production and marketing by Pen Name.</p>
+<h4 id="discussion-about-this-episode">Discussion about this episode</h4>
+<p>Comments</p>
+<p>Restacks</p>
+<p>THIS EPISODE IS PRESENTED BY</p>
+<p>The Pragmatic Engineer</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Subscribe</p>
+<p>Listen on</p>
+<p>Substack App</p>
+<p>Apple Podcasts</p>
+<p>Spotify</p>
+<p>YouTube Music</p>
+<p>YouTube</p>
+<p>RSS Feed</p>
+<p>Appears in episode</p>
+<p>Gergely Orosz</p>
+<p>Recent Episodes</p>
+<p>Building a bare-metal cloud provider with 48 people: Railway</p>
+<p>Dec 9</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Ramp builds with AI</p>
+<p>Dec 2</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Anthropic builds software in 2026 with Katelyn Lesse</p>
+<p>Nov 25</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering after code becomes cheap with Satya Nadella</p>
+<p>Nov 16</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Scaling Slack and GitHub with Maude Lemaire</p>
+<p>Nov 5</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering at Google &amp; CS education with Titus Winters</p>
+<p>Oct 29</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>The revised rules of engineering management with Will Larson</p>
+<p>Oct 21</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<h3 id="ready-for-more" data-reading-heading="">Ready for more?</h3>
+<p>Subscribe</p>
+<p>© 2026 Gergely Orosz</p>
+<p>·</p>
+<p>Privacy</p>
+<p>∙</p>
+<p>Terms</p>
+<p>∙</p>
+<p>Collection notice</p>
+<p>Start your Substack</p>
+<p>Get the app</p>
+<p>Substack</p>
+<p>is the home for</p>
+<p>writing,</p>
+<p>podcasting,</p>
+<p>and</p>
+<p>media founders.</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Harjot Gill" class="entity-link person-link">Harjot Gill</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=CodeRabbit" class="entity-link company-link">CodeRabbit</a>, <a href="/search/?q=The Pragmatic Engineer" class="entity-link company-link">The Pragmatic Engineer</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=CodeRabbit" class="entity-link product-link">CodeRabbit</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=GitHub Copilot" class="entity-link product-link">GitHub Copilot</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

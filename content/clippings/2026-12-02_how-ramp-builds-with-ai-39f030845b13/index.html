@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Ramp builds with AI - by Gergely Orosz</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">How Ramp builds with AI - by Gergely Orosz</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-02</span>
+    
+
+    <header class="article-header">
+      
+      <h1>How Ramp builds with AI - by Gergely Orosz</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">ai-coding-agent</span>
+      
+        <a class="tag-link" href="/tags/software-engineering/">software-engineering</a>
+      
+        <span class="tag-pill tag-pill--no-page">ramp</span>
+      
+        <a class="tag-link" href="/tags/ai-infrastructure/">ai-infrastructure</a>
+      
+        <a class="tag-link" href="/tags/model-routing/">model-routing</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文介绍了金融科技公司 Ramp 如何构建其 AI 原生工程体系。Ramp 开发了内部编码代理 Inspect、托管代理平台 Laminar 和模型路由器 Ramo Router，实现了自动化代码审查、云开发环境以及智能模型路由。文章还探讨了 Ramp 在降低 AI 成本（如利用闲时 GPU 容量）、停止微调以依赖模型扩展、以及无工程经理的“球员/教练”管理模式等方面的实践与见解。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-02T00:00:00.000Z">2026-12-02</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#how-ramp-builds-with-ai">How Ramp builds with AI</a><ol><li class="outline-h3"><a href="#brought-to-you-by">Brought to You by</a></li><li class="outline-h3"><a href="#in-this-episode">In this episode</a></li><li class="outline-h3"><a href="#takeaways-from-the-conversation-with-rahul-and-veeral">Takeaways from the conversation with Rahul and Veeral</a></li><li class="outline-h3"><a href="#the-pragmatic-engineer-deepdives-relevant-for-this-episode">The Pragmatic Engineer deepdives relevant for this episode</a></li><li class="outline-h3"><a href="#timestamps">Timestamps</a></li><li class="outline-h3"><a href="#references">References</a></li><li class="outline-h3"><a href="#ready-for-more">Ready for more?</a></li></ol></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h1 id="the-pragmatic-engineer">The Pragmatic Engineer</h1>
+<p>Subscribe</p>
+<p>Sign in</p>
+<p>The Pragmatic Engineer</p>
+<p>How Ramp builds with AI</p>
+<p>73</p>
+<p>1</p>
+<p>7</p>
+<p>1×</p>
+<p>0:00</p>
+<p>Current time: 0:00 / Total time: -1:34:20</p>
+<p>-1:34:20</p>
+<p>Audio playback is not supported on your browser. Please upgrade.</p>
+<h2 id="how-ramp-builds-with-ai" data-reading-heading="">How Ramp builds with AI</h2>
+<p>Ramp’s CTO and Head of Applied AI explain how the fintech built its own coding agent, automated code review, and turned internal AI tools into products.</p>
+<p>Gergely Orosz</p>
+<p>Dec 02, 2026</p>
+<p>73</p>
+<p>1</p>
+<p>7</p>
+<p>Share</p>
+<p>Transcript</p>
+<p>Listen and watch now on YouTube, Apple, and Spotify. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+<h3 id="brought-to-you-by" data-reading-heading="">Brought to You by</h3>
+<p>• turbopuffer – companies like Anthropic, Cognition, and Notion build their search infrastructure on turbopuffer because it is insanely reliable and performant at the frontier of AI scale. It also powers The Pragmatic Engineer search site. Sign up today and start building.</p>
+<p>• WorkOS Atlas – build internal apps with AI and deploy with company sign-in and access controls. Atlas secures every app with SSO, role-based access, and audit logs. Check it out</p>
+<p>• Linear: the product development tool that works seamlessly, with hundreds of engineers and thousands of agents generating even more changes. Most recently, Zalando migrated over 3,000 engineers and 19,000 GitHub repos to Linear. Get six months of Linear for Business for free.</p>
+<h3 id="in-this-episode" data-reading-heading="">In this episode</h3>
+<p>In the latest article, we covered the AI-native transformation of a finance company from before the AI era – and today’s podcast episode looks further into what Ramp has been doing. The deepdive explored why and how the business built its own AI infra from scratch, and has started launching products into the market like its model router and coding agent. This episode of the Pragmatic Engineer Podcast brings more details from two people who were there at the very start of Ramp’s AI-native pivot.</p>
+<p>Today’s guests are Rahul Sengottuvelu, CTO of Ramp, and Veeral Patel, a founding engineer and the Head of Applied AI there. We talk about with how Ramp’s CTO merges hundreds of pull requests, and how Ramp uses AI in “invisible” ways inside its product.</p>
+<p>We then get into Ramp’s systems: Inspect (coding harness), Laminar (managed agents platform), and Ramo Router (smart model routing). Rahul and Veeral explain how teams decide when to upgrade models, how they take advantage of spare GPU capacity, and how they curb AI costs.</p>
+<p>We also walk through what happens after Inspect opens a pull request. A reviewer agent can debate a change with the agent that wrote it, and some frontend bug fixes come with an AI-narrated before-and-after video. The episode closes with a look at how non-engineers contribute fixes, why engineering leads still code, what Ramp seeks in candidates who can push back against a model, and what it took to bring Inspect, Router, and Glass to customers.</p>
+<h3 id="takeaways-from-the-conversation-with-rahul-and-veeral" data-reading-heading="">Takeaways from the conversation with Rahul and Veeral</h3>
+<p>Here are 12 interesting takeaways from our conversation that aren’t in yesterday’s deepdive ‘Inside Ramp’s AI transformation’</p>
+<ol>
+<li>
+<p>Ramp’s CTO merges 100-300 PRs per month. Rahul says a good chunk of his merges come from Inspect automations, and the rest are things he’d otherwise delegate to engineers before AI. But now he can just do it himself with the AI coding agent.</p>
+</li>
+<li>
+<p>Ramp uses a mix of its own inference and AI providers. Ramp buys tokens from all the big labs and several open-source providers. For smaller models, it also runs its own inference; for example, for embedding models, re-rankers, and a few smaller LLMs served on SGLang or vLLM. They run their inference by using managed GPU providers, as well as buying GPU capacity from the bigger cloud players.</p>
+</li>
+<li>
+<p>AI tokens are practically half price at night and on weekends, due to the flex tiers of OpenAI and Anthropic. Both labs offer a tier without a guaranteed time-to-first-token. Veeral told me that outside peak load periods, this tier basically matches the standard tier in performance around half of the time. So, Ramp switches to it automatically.</p>
+</li>
+<li>
+<p>New API abstractions match smarter models at improving productivity. Rahul gives examples where new abstractions and primitives provided as much of a boost to productivity as new, more capable models:</p>
+</li>
+</ol>
+<p>Chat completions: made people think of agents less as “text completion” and more as an assistant</p>
+<p>MCP: a new way to have components communicate with one another</p>
+<p>Agent skills: these made prompts more reusable and compsable</p>
+<p>Jev’s decision API: a low-latency and very cheap building block that is surprisingly reliable</p>
+<ol start="5">
+<li>
+<p>AI spend has a long tail, so a few well-targeted optimizations beat dozens of small tweaks. Rahul says: “A small percentage of people or features or models contribute to the vast majority of the spend. And so, a small set of interventions will cut down your costs a lot!” For example, OpenAI’s Luna model is about 50x cheaper at a task-level than OpenAI Astra, meaning that hundreds of Luna users can spend less than a handful of Astra users.</p>
+</li>
+<li>
+<p>New joiner engineers no longer set up local development environments. The dev environment used by new joiners is Inspect, Ramp’s cloud-based dev environment. Engineers work in the web interface, or over the CLI or Slack, but they no longer have to do local setup.</p>
+</li>
+<li>
+<p>AI code review thoroughness is a trade-off vs cost. It’s possible to spend tens of thousands of dollars on doing a thorough code review of a single PR, by having agents debate each other. This is an extreme example to illustrate that the thoroughness of code review is typically traded off against the tokens spent on achieving it.</p>
+</li>
+<li>
+<p>Review Buddy and Stamp Buddy are the same agent with different setups. Review Buddy does AI code review, and Stamp Buddy decides if a human reviewer is needed. Both are Inspect sessions, just with different setups and running in independent sessions.</p>
+</li>
+<li>
+<p>Ramp is experimenting with PRs that push to production without human involvement. So far, these are not live, but the idea is that as Ramp becomes adept with Review Buddy and Stamp Buddy, they will allow certain code changes that are guaranteed low-risks to go to production without any human interaction.</p>
+</li>
+<li>
+<p>Ramp’s take on fine-tuning models: it’s a bet against model scaling improvements. Ramp used to fine-tune models, but has stopped this. A few reasons why:</p>
+</li>
+</ol>
+<p>Repeat work: fine-tuning needs to be repeated with new versions of models which may be much improved, rendering fine-tuning pointless</p>
+<p>Too many changes: with hundreds of features and lots of fine-tuning, it’s hard to tell what additional data has gone into the model</p>
+<p>Models acting weirdly: A typical fix for a model to avoid an error is to tell it what mistake to not make. However, when fine-tuning a model to avoid a specific class of errors, it may go out of distribution, and can start acting on the “fix” prompt in unexpected ways.</p>
+<p>Ramp still does fine-tuning rarely, in high-volume use cases where the team is certain there’s a durable “edge” achievable with fine-tuning.</p>
+<ol start="11">
+<li>
+<p>Ramp has no engineering manager role, and never has. I was surprised by this. Veeral says it’s because they never hired engineering managers who could not code, or did not code, and the company has always believed in the “player/coach” model.</p>
+</li>
+<li>
+<p>For performance reviews: business impact is the more important metric. We talked about how performance reviews are changing. Ramp focuses on business and customer impacts, not on the number of pull requests. It’s not that the number of PRs is ignored; it’s just not a primary metric. This topic recalls a discussion on the podcast about promotions performance reviews at Anthropic with Katelyn Lesse.</p>
+</li>
+</ol>
+<h3 id="the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">The Pragmatic Engineer deepdives relevant for this episode</h3>
+<p>• Why Ramp built its own in-house coding agent, Inspect</p>
+<p>• Inside OpenAI’s agentic software factory</p>
+<p>• How building software is changing at Anthropic</p>
+<p>• What’s the ROI of software engineers’ spending on AI?</p>
+<p>• Inference engineering for software engineers</p>
+<p>• AI SRE: what is it, how could it change on-call – and does it work?</p>
+<p>• How Uber uses AI for development: inside look</p>
+<p>• AI Engineering in the real world</p>
+<p>• Software factories and code reviews with Harjot Gill</p>
+<p>• Uber’s AI infra, from the inside</p>
+<h3 id="timestamps" data-reading-heading="">Timestamps</h3>
+<p>00:00 Intro</p>
+<p>02:50 How Veeral and Rahul joined Ramp</p>
+<p>04:51 How Ramp’s CTO merges hundreds of PRs in a month</p>
+<p>10:13 Putting AI into forms, dropdowns, and merchant names</p>
+<p>13:42 Ramp Labs and how teams choose models</p>
+<p>20:15 Fine-tuning, inference, and spare GPU capacity</p>
+<p>27:22 Laminar, Ramp’s managed agent platform</p>
+<p>34:38 Ramp Router and tracking AI spend</p>
+<p>40:20 Where Ramp looks to cut AI costs</p>
+<p>43:32 Onboarding and working with Inspect</p>
+<p>47:59 How agents review each other’s code</p>
+<p>51:21 On-call assistance, rollbacks, and human accountability</p>
+<p>56:03 AI-narrated before-and-after videos for bug fixes</p>
+<p>1:00:20 Glass, Ramp’s company-wide AI workspace</p>
+<p>1:04:42 How non-engineers contribute code and share agent sessions</p>
+<p>1:08:50 Engineering leads who still code</p>
+<p>1:10:27 Hiring and evaluating engineers who work with AI</p>
+<p>1:18:43 Building internal tools and bringing them to market</p>
+<p>1:25:46 How agents are changing the engineering job</p>
+<p>1:27:06 Building trust in AI and what comes next</p>
+<p>1:32:05 Book recommendation</p>
+<p>1:33:16 Closing takeaways</p>
+<h3 id="references" data-reading-heading="">References</h3>
+<p>Where to find Rahul Sengottuvelu:</p>
+<p>• X: https://x.com/rahulgs</p>
+<p>Where to find Veeral Patel:</p>
+<p>• Website: https://veeralpatel.com/</p>
+<p>• X: https://x.com/vral</p>
+<p>• LinkedIn: https://www.linkedin.com/in/patelveeral/</p>
+<p>Book recommendation:</p>
+<p>• Roll the Calls by Ari Emanuel, recommended by Veeral Patel: https://www.penguinrandomhouse.com/books/835662/roll-the-calls-by-ari-emanuel/</p>
+<p>Links:</p>
+<p>• Ramp’s acquisition of Cohere.io: https://ramp.com/blog/welcome-cohere</p>
+<p>• Why We Built Our Own Background Agent: https://engineering.ramp.com/post/why-we-built-our-background-agent</p>
+<p>• Building Laminar: Ramp’s Managed Agents Platform: https://builders.ramp.com/post/building-laminar</p>
+<p>• How we built OCA, our AI on-call assistant: https://builders.ramp.com/post/how-we-built-oca-our-ai-on-call-assistant</p>
+<p>• Introducing Router.com: https://ramp.com/blog/router-launch/</p>
+<p>• Introducing Glass: Learn things once: https://ramp.com/blog/introducing-glass</p>
+<p>• Ramp AI Index: https://ramp.com/data/ai-index#adoption#overall</p>
+<p>Technologies, tools, and vendors:</p>
+<p>• Ramp Inspect: https://inspect.com</p>
+<p>• Ramp Router: https://router.com/</p>
+<p>• Ramp Glass: https://ramp.com/glass</p>
+<p>• Ramp Labs: https://labs.ramp.com/</p>
+<p>• Jev AI: https://jevai.net/</p>
+<p>• Gong: https://www.gong.io/</p>
+<p>• CodeRabbit: https://www.coderabbit.ai/</p>
+<p>• NVIDIA NeMo Switchyard: https://github.com/NVIDIA-NeMo/Switchyard</p>
+<p>• Modal Labs: https://modal.com/</p>
+<p>• OpenCode: https://opencode.ai/</p>
+<p>• Modal Sandboxes: https://modal.com/docs/guide/sandbox</p>
+<p>• Cloudflare Workers: https://developers.cloudflare.com/workers/</p>
+<p>• Claude Managed Agents: https://platform.claude.com/docs/en/managed-agents/overview</p>
+<p>• SGLang: https://github.com/sgl-project/sglang</p>
+<p>• vLLM: https://vllm.ai/</p>
+<p>• Model Context Protocol (MCP): https://modelcontextprotocol.io/</p>
+<p>• OpenAI Structured Outputs: https://platform.openai.com/docs/guides/structured-outputs</p>
+<p>• Agent Skills: https://agentskills.io/</p>
+<p>—</p>
+<p>Production and marketing by Pen Name.</p>
+<h4 id="discussion-about-this-episode">Discussion about this episode</h4>
+<p>Comments</p>
+<p>Restacks</p>
+<p>THIS EPISODE IS PRESENTED BY</p>
+<p>The Pragmatic Engineer</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Subscribe</p>
+<p>Listen on</p>
+<p>Substack App</p>
+<p>Apple Podcasts</p>
+<p>Spotify</p>
+<p>YouTube Music</p>
+<p>YouTube</p>
+<p>RSS Feed</p>
+<p>Appears in episode</p>
+<p>Gergely Orosz</p>
+<p>Recent Episodes</p>
+<p>Building a bare-metal cloud provider with 48 people: Railway</p>
+<p>Dec 9</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Anthropic builds software in 2026 with Katelyn Lesse</p>
+<p>Nov 25</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software factories and code reviews with Harjot Gill</p>
+<p>Nov 18</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering after code becomes cheap with Satya Nadella</p>
+<p>Nov 16</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Scaling Slack and GitHub with Maude Lemaire</p>
+<p>Nov 5</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering at Google &amp; CS education with Titus Winters</p>
+<p>Oct 29</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>The revised rules of engineering management with Will Larson</p>
+<p>Oct 21</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<h3 id="ready-for-more" data-reading-heading="">Ready for more?</h3>
+<p>Subscribe</p>
+<p>© 2026 Gergely Orosz</p>
+<p>·</p>
+<p>Privacy</p>
+<p>∙</p>
+<p>Terms</p>
+<p>∙</p>
+<p>Collection notice</p>
+<p>Start your Substack</p>
+<p>Get the app</p>
+<p>Substack</p>
+<p>is the home for</p>
+<p>writing,</p>
+<p>podcasting,</p>
+<p>and</p>
+<p>media founders.</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>, <a href="/search/?q=Rahul Sengottuvelu" class="entity-link person-link">Rahul Sengottuvelu</a>, <a href="/search/?q=Veeral Patel" class="entity-link person-link">Veeral Patel</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Ramp" class="entity-link company-link">Ramp</a>, <a href="/search/?q=The Pragmatic Engineer" class="entity-link company-link">The Pragmatic Engineer</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=Cohere.io" class="entity-link company-link">Cohere.io</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Inspect" class="entity-link product-link">Inspect</a>, <a href="/search/?q=Laminar" class="entity-link product-link">Laminar</a>, <a href="/search/?q=Ramo Router" class="entity-link product-link">Ramo Router</a>, <a href="/search/?q=Review Buddy" class="entity-link product-link">Review Buddy</a>, <a href="/search/?q=Stamp Buddy" class="entity-link product-link">Stamp Buddy</a>, <a href="/search/?q=Glass" class="entity-link product-link">Glass</a>, <a href="/search/?q=OCA" class="entity-link product-link">OCA</a>, <a href="/search/?q=SGLang" class="entity-link product-link">SGLang</a>, <a href="/search/?q=vLLM" class="entity-link product-link">vLLM</a>, <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

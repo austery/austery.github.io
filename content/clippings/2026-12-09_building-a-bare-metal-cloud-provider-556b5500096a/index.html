@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building a bare-metal cloud provider with 48 people: Railway</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Building a bare-metal cloud provider with 48 people: Railway</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-09</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Building a bare-metal cloud provider with 48 people: Railway</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">railway</span>
+      
+        <span class="tag-pill tag-pill--no-page">bare-metal-cloud</span>
+      
+        <a class="tag-link" href="/tags/system-architecture/">system-architecture</a>
+      
+        <a class="tag-link" href="/tags/startup-strategy/">startup-strategy</a>
+      
+        <a class="tag-link" href="/tags/devops/">devops</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文介绍了 Railway 创始人 Jake Cooper 如何带领不到 50 人的团队从零开始构建并运营一个裸金属云提供商。文章涵盖了其从 AWS 转向自建数据中心的商业逻辑、利用高冗余设计实现远程运维的技术架构、以及应对 CPU 短缺和 AI 代理增长挑战的策略。此外，还讨论了 Railway 在软件工程上的投入（如使用 Rust、形式化验证）、独特的企业文化（反对周末加班、六周入职流程）以及从 10 月安全事件中的经验教训。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-09T00:00:00.000Z">2026-12-09</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#building-a-bare-metal-cloud-provider-with-48-people-railway">Building a bare-metal cloud provider with 48 people: Railway</a><ol><li class="outline-h3"><a href="#brought-to-you-by">Brought to You by</a></li><li class="outline-h3"><a href="#in-this-episode">In this episode</a></li><li class="outline-h3"><a href="#takeaways-from-the-conversation-with-jake">Takeaways from the conversation with Jake</a></li><li class="outline-h3"><a href="#the-pragmatic-engineer-deepdives-relevant-for-this-episode">The Pragmatic Engineer deepdives relevant for this episode</a></li><li class="outline-h3"><a href="#timestamps">Timestamps</a></li><li class="outline-h3"><a href="#references">References</a></li><li class="outline-h3"><a href="#ready-for-more">Ready for more?</a></li></ol></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h1 id="the-pragmatic-engineer">The Pragmatic Engineer</h1>
+<p>Subscribe</p>
+<p>Sign in</p>
+<p>The Pragmatic Engineer</p>
+<p>Building a bare-metal cloud provider with 48 people: Railway</p>
+<p>55</p>
+<p>7</p>
+<p>1×</p>
+<p>0:00</p>
+<p>Current time: 0:00 / Total time: -1:37:42</p>
+<p>-1:37:42</p>
+<p>Audio playback is not supported on your browser. Please upgrade.</p>
+<h2 id="building-a-bare-metal-cloud-provider-with-48-people-railway" data-reading-heading="">Building a bare-metal cloud provider with 48 people: Railway</h2>
+<p>Railway founder Jake Cooper explains how a team of fewer than 50 built a bare-metal cloud, runs it ‘remote’, and what the team learned from its recent security breach</p>
+<p>Gergely Orosz</p>
+<p>Dec 09, 2026</p>
+<p>55</p>
+<p>7</p>
+<p>Share</p>
+<p>Transcript</p>
+<p>Listen and watch now on YouTube, Apple, and Spotify. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+<h3 id="brought-to-you-by" data-reading-heading="">Brought to You by</h3>
+<p>• turbopuffer – companies like Anthropic, Cognition, and Notion build their search infrastructure on turbopuffer because it is insanely reliable and performant at the frontier of AI scale. It also powers The Pragmatic Engineer search site. Sign up today and start building.</p>
+<p>• Antithesis – Verify your system’s correctness without human review or traditional integration tests, and avoid bugs and outages. Railway is an Antithesis customer, and although I did not ask, Jake enthusiastically mentioned Antithesis during the episode.</p>
+<p>Antithesis launched a plugin that makes your coding agent effective at finding and fixing bugs. There’s also a new, self-service Team plan for $2,999/month. Use the code PRAGMATIC50 for 50% off your first month. Learn more</p>
+<p>• Linear: the product development tool that works seamlessly, with hundreds of engineers and thousands of agents generating even more changes. Most recently, Zalando migrated over 3,000 engineers and 19,000 GitHub repos to Linear. Get six months of Linear for Business for free.</p>
+<h3 id="in-this-episode" data-reading-heading="">In this episode</h3>
+<p>How do you build a cloud provider from scratch, running bare metal servers, in 2026?</p>
+<p>Today’s guest is Jake Cooper, founder and CEO of Railway, a startup founded in 2020 which has racked up more than 5 million users, and is the 11th fastest-growing startup by revenue on the Ramp 100 list. After leaving Uber, Jake built a simple tool to spin up Postgres instances; fast forward to today and Railway designs its own racks, runs them remotely, and rents cloud capacity when demand outpaces purchasable hardware. Incredibly, the company is still less than 50 people!</p>
+<p>We get into the math behind the move to bare metal servers, how Railway’s orchestrator decides where to move workloads, and what made Jake yank a cable on a rack serving production traffic without knowing what would happen next. Jake tells us why he’d rather have started off with Rust, how rising CPU prices affect the business, and why AI agents can’t stop recommending the platform.</p>
+<p>We get into the six-week onboarding process, unlimited AI spending, what Jake values most in engineers – and also why devs there hardly ever work weekends. And of course, we dig into the security incident in October, previously analyzed in-depth, including why the Railway engineering team paused builds while asking customers to rotate credentials, even though it meant customers could not redeploy their services with the rotated credentials!</p>
+<h3 id="takeaways-from-the-conversation-with-jake" data-reading-heading="">Takeaways from the conversation with Jake</h3>
+<p>I found this discussion very interesting – it’s not rare to talk with a team who built a bare metal data center at scale, from scratch! Here are 14 areas that I especially enjoyed talking about with Jake:</p>
+<ol>
+<li>
+<p>Railway might not exist if Uber hadn’t cut jobs during the pandemic. In March 2020, Uber’s ridesharing business collapsed overnight due to the Covid-19 outbreak. Jake was in his early twenties and felt comparatively relaxed about the prospect of losing his job at Uber in the predicted 20% cuts to staff, so he decided to “volunteer as tribute” and went on the layoff list. He was duly let go and Railway was founded a few months later.</p>
+</li>
+<li>
+<p>Railway started as a way to avoid AWS’s difficult dashboard. While at Uber, Jake hated going through the hopelessly designed, unintuitive, hard-to-use AWS dashboard whenever he wanted to spin up a Postgres instance. So, he created a tool that provisioned Postgres over a REST API. Then, he added the ability to kick off Redis and MySQL. People started asking to use it and Jake discovered demand for infrastructure provisioning that’s much more smooth than what AWS offers!</p>
+</li>
+<li>
+<p>Railway’s original promise: spin up any database in under five seconds. When launching the company, Jake’s goal was to make infrastructure fast, so he set the SLA for database provisioning to never take more than five seconds. The principle of working with infrastructure to keep it very fast has remained.</p>
+</li>
+<li>
+<p>Railway’s board members thought Jake was crazy to want to build data centers. A series of bad GCP outages gave Jake the idea for the company to build out its own bare metal data centers. This flew in the face of conventional wisdom which decrees that it’s uneconomical to build your own data center, and even large neoclouds like Vercel run on top of the likes of AWS and GCP. It reportedly takes four years for a server to “pay back” the investment in it, but Jake ran the numbers and he found it would only take 2.5 months to pay back the cost of each server, considering hardware prices and what Railway was charging for its product! Jake also mentions that the payback period increased as hardware became more expensive, but it still makes sense.</p>
+</li>
+<li>
+<p>Railway has a smart way to run data centers without onsite engineers. The company designs fully redundant machines. They designed their own racks and took the chance to make all components double or triple redundant, like the networking card, CPU, power supply, storage, etc. An engineer dared Jake to pull out a cable from a machine running production workloads. Jake did and nothing happened, proving the built-in redundancy worked.</p>
+</li>
+<li>
+<p>Railway’s way of building and its support forum make the company highly recommended by AI agents. The support forum, Central Station, was designed to be more like Stack Overflow than something like Intercom and Zendesk. Railway engineers’ answers to questions from users and their agents mean there’s a knowledge base running to hundreds of thousands of documents – and AI agents have been trained on it!</p>
+</li>
+</ol>
+<p>Railway Central: a custom-built support forum that agents also happen to prefer</p>
+<ol start="7">
+<li>
+<p>70%of Railway users are AI agents – it was 5% in January. Railway was right to bet on AI agents becoming more important in infra purchase and operational decisions. Jake said that managing Railway through Claude or Cursor is far more common now than using the web dashboards.</p>
+</li>
+<li>
+<p>They are feeling the CPU crunch. We previously covered the trend of CPU shortages, and Jake confirmed it’s impacting Railway: it’s commonplace that by the time they confirm an order, prices moved up 20-30% from an already recent quote. They buy when they can, and Jake is pretty confident that the business will grow with AI. He says:</p>
+</li>
+</ol>
+<p>“Inference makes tokens. Tokens make code. And code has to be hosted somewhere!”</p>
+<ol start="9">
+<li>
+<p>If Jake started Railway today, his language of choice would be Rust. Railway was originally built using TypeScript and Go, but Jake expects to remove all of Go from Railway’s stack next year. Rust is so powerful because of its best-in-class performance, paired with how well it fits into the “agent validation loop.” During compile time, Rust flags up far more types of error than other languages.</p>
+</li>
+<li>
+<p>Railway heavily invests in formal testing and built a Rust file system with agents and formal validation. They use Stateright (model checker for implementing distributed systems), TLA+ and Antithesis for systems verification and validation. They also built a custom distributed filesystem in Rust: it writes files to NVMe, gets a quorum from peers, and then copies files to NAS. The team built it using AI agents and formal verification.</p>
+</li>
+<li>
+<p>“Fight fire with fire” – a major learning from October’s security incident. Railway was breached in October, and the company has since published a thoroughly detailed postmortem. One big learning has been to try and “hack” themselves on a continuous basis. “Fighting fire with fire” like this involves running abliterated models against their own codebase before attackers do. It also means hardening services and removing all unnecessary, risky access, plus a clear comms policy for when needed. Jake believes that going for broad, public security disclosure is the way to go, and is what they’ve been doing.</p>
+</li>
+<li>
+<p>There’s a six-week onboarding process, and engineers don’t have to work weekends. The phases of onboarding:</p>
+</li>
+</ol>
+<p>Week 1-2: five onboarding tasks, each of which is trivial enough to validate when finished.</p>
+<p>Week 3-4: two more complex projects to plan, and an oncall shift to get a sense of how systems work.</p>
+<p>Week 5-6: an engineer should be able to answer the question of what the company needs next, and then go and build it.</p>
+<p>Jake also has an unconventional view about work on weekends compared to many startup founders:</p>
+<p>Healthy balance: Jake dislikes working on weekends. Source</p>
+<p>Jake Cooper</p>
+<p>Jake pushes back hard against the “996” model (9am to 9pm 6 days a week) on the basis that it’s a brutal schedule which leaves no energy for creativity. Despite that, Jake works five-and-a-half days since he’s a founder with a large vested stake in the company.</p>
+<ol start="13">
+<li>
+<p>The lifespans of systems at AI hypergrowth companies will be shorter, he expects.“[Back in the day] when building really solid systems, we designed for an 18-month period, for 1-2 orders of magnitude of growth,” Jake says. “Now, I argue it’s 6-9 months at best – but the growth is still one to two orders of magnitude. So, the burden of excellence goes up a lot for the engineering stuff. Also, you should be writing an almost infinite number of tests. They’re basically free now.”</p>
+</li>
+<li>
+<p>Jake’s take on what differentiates standout engineers: He identifies taste, structure, and agency as the key ingredients. Taste renders the ability to create solid, well thought-out designs. Structure allows creation of good, clear patterns for agents to follow and avoid sloppy code. Agency means everyone at Railway is expected to come up with work that matters, and then execute on it. My sense is that this agency is how Railway has been able to grow so large, to 5 million+ customers, with a team of under 50 people.</p>
+</li>
+</ol>
+<h3 id="the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">The Pragmatic Engineer deepdives relevant for this episode</h3>
+<p>• The Pulse: What can we learn from the Railway hack?</p>
+<p>• Pushing software engineering limits with “napkin math”</p>
+<p>• Inside Uber’s move to the Cloud</p>
+<p>• Scaling Uber with Thuan Pham (Uber’s first CTO)</p>
+<p>• The history of servers, the cloud, and what’s next</p>
+<p>• Startups on hard mode: Oxide. Part 1: Hardware</p>
+<p>• How to debug large, distributed systems: Antithesis</p>
+<p>• How Uber Built its Observability Platform</p>
+<p>• Software correctness &amp; supply chain security, with Sean Allen</p>
+<h3 id="timestamps" data-reading-heading="">Timestamps</h3>
+<p>00:00 Intro</p>
+<p>02:56 Railway’s scale today</p>
+<p>04:14 Uber</p>
+<p>08:27 How Railway started</p>
+<p>15:08 Railway’s original pitch</p>
+<p>19:45 The tech stack</p>
+<p>26:04 Railway’s orchestrator</p>
+<p>31:16 The CPU shortage</p>
+<p>35:08 AI-driven growth</p>
+<p>40:39 Google Cloud outages that pushed Railway to bare metal</p>
+<p>45:19 The economics of bare metal</p>
+<p>50:33 Running data centers “remotely”</p>
+<p>53:20 Returning to Google Cloud</p>
+<p>56:13 How Railway builds software</p>
+<p>59:05 Coding agents, sandboxes, and a custom filesystem</p>
+<p>1:01:14 How a team of 48 runs a cloud</p>
+<p>1:04:57 Why engineers rarely work weekends</p>
+<p>1:09:41 AI spending without a cap</p>
+<p>1:12:45 Railway’s six-week onboarding</p>
+<p>1:18:27 Railway’s October security incident</p>
+<p>1:30:14 What great engineers do in the AI era</p>
+<p>1:33:57 Book recommendation</p>
+<p>1:36:54 Takeaways</p>
+<h3 id="references" data-reading-heading="">References</h3>
+<p>Where to find Jake Cooper:</p>
+<p>• Website: https://justjake.me/</p>
+<p>• X: https://x.com/JustJake</p>
+<p>• LinkedIn: https://www.linkedin.com/in/thejakecooper/</p>
+<p>• GitHub: https://github.com/JakeCooper</p>
+<p>Book recommendations:</p>
+<p>• Getting to Yes: Negotiating Agreement Without Giving In by William L. Ury and Roger Fisher: https://www.amazon.com/dp/0395631246/</p>
+<p>• Designing Data-Intensive Applications by Martin Kleppmann: https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/</p>
+<p>• Clean Code by Robert C. Martin: https://www.oreilly.com/library/view/clean-code-a/9780136083238/</p>
+<p>• Code Complete by Steve McConnell: https://www.oreilly.com/library/view/code-complete-2nd/0735619670</p>
+<p>Links</p>
+<p>• Railway: https://railway.com/</p>
+<p>• Railway’s Metal migration announcement: https://railway.com/changelog/2025-06-27-metal-migration-complete</p>
+<p>• Railway Metal Gen 2: https://blog.railway.com/p/railway-metal-gen-2</p>
+<p>• Railway’s October 21 security incident report: https://blog.railway.com/p/incident-report-october-security-incident</p>
+<p>• Railway Central Station, the public support forum:  https://station.railway.com/</p>
+<p>• Uber Engineering on testing with isolated traffic: https://www.uber.com/us/en/blog/simplifying-developer-testing-through-slate/</p>
+<p>• Code Complete with Steve McConnell on The Pragmatic Engineer Podcast:</p>
+<p>• Railway live stats: https://railway.com/stats</p>
+<p>• Railway’s move off Google Cloud:</p>
+<p>Jake</p>
+<p>@JustJake</p>
+<p>Last month, we completed our Metal migration, turning off our Google Cloud machines</p>
+<p>This month, we deleted them</p>
+<p>✌️</p>
+<p>10:36 PM · Aug 15, 2025</p>
+<p>·</p>
+<p>174K Views</p>
+<p>56 Replies</p>
+<p>·</p>
+<p>12 Reposts</p>
+<p>·</p>
+<p>1.16K Likes</p>
+<p>• Jake’s take on working weekends:</p>
+<p>Jake</p>
+<p>@JustJake</p>
+<p>My hot startup take is that you should almost never work weekends</p>
+<p>My even hotter take is that if you are working weekends, you didn't go hard enough during the week or you suck at planning</p>
+<p>6:16 PM · Jun 13, 2025</p>
+<p>·</p>
+<p>883K Views</p>
+<p>277 Replies</p>
+<p>·</p>
+<p>199 Reposts</p>
+<p>·</p>
+<p>4.96K Likes</p>
+<p>Technologies, tools, and vendors</p>
+<p>• PostgreSQL: https://www.postgresql.org/</p>
+<p>• Redis: https://redis.io/</p>
+<p>• Cadence: https://cadenceworkflow.io/</p>
+<p>• Temporal: https://temporal.io/</p>
+<p>• Go: https://go.dev/</p>
+<p>• TypeScript: https://www.typescriptlang.org/</p>
+<p>• Rust: https://www.rust-lang.org/</p>
+<p>• TLA+: https://lamport.azurewebsites.net/tla/tla.html</p>
+<p>• Stateright: http://github.com/stateright/stateright</p>
+<p>• Envoy: https://www.envoyproxy.io</p>
+<p>• Railway for Agents, including the Railway MCP: https://docs.railway.com/agents</p>
+<p>• Google Cloud: https://cloud.google.com/</p>
+<p>• Amazon Web Services: https://aws.amazon.com/</p>
+<p>• OpenCode: https://opencode.ai</p>
+<p>• Fireworks AI: https://fireworks.ai</p>
+<p>• M3 / Chronosphere: https://m3db.io</p>
+<p>—</p>
+<p>Production and marketing by Pen Name.</p>
+<h4 id="discussion-about-this-episode">Discussion about this episode</h4>
+<p>Comments</p>
+<p>Restacks</p>
+<p>THIS EPISODE IS PRESENTED BY</p>
+<p>The Pragmatic Engineer</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Software engineering at Big Tech and startups, from the inside. Deepdives with experienced engineers and tech professionals who share their hard-earned lessons, interesting stories and advice they have on building software.</p>
+<p>Especially relevant for software engineers and engineering leaders: useful for those working in tech.</p>
+<p>Subscribe</p>
+<p>Listen on</p>
+<p>Substack App</p>
+<p>Apple Podcasts</p>
+<p>Spotify</p>
+<p>YouTube Music</p>
+<p>YouTube</p>
+<p>RSS Feed</p>
+<p>Appears in episode</p>
+<p>Gergely Orosz</p>
+<p>Recent Episodes</p>
+<p>How Ramp builds with AI</p>
+<p>Dec 2</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>How Anthropic builds software in 2026 with Katelyn Lesse</p>
+<p>Nov 25</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software factories and code reviews with Harjot Gill</p>
+<p>Nov 18</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering after code becomes cheap with Satya Nadella</p>
+<p>Nov 16</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Scaling Slack and GitHub with Maude Lemaire</p>
+<p>Nov 5</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>Software engineering at Google &amp; CS education with Titus Winters</p>
+<p>Oct 29</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<p>The revised rules of engineering management with Will Larson</p>
+<p>Oct 21</p>
+<p>•</p>
+<p>Gergely Orosz</p>
+<h3 id="ready-for-more" data-reading-heading="">Ready for more?</h3>
+<p>Subscribe</p>
+<p>© 2026 Gergely Orosz</p>
+<p>·</p>
+<p>Privacy</p>
+<p>∙</p>
+<p>Terms</p>
+<p>∙</p>
+<p>Collection notice</p>
+<p>Start your Substack</p>
+<p>Get the app</p>
+<p>Substack</p>
+<p>is the home for</p>
+<p>writing,</p>
+<p>podcasting,</p>
+<p>and</p>
+<p>media founders.</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Jake Cooper" class="entity-link person-link">Jake Cooper</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Railway" class="entity-link company-link">Railway</a>, <a href="/search/?q=Uber" class="entity-link company-link">Uber</a>, <a href="/search/?q=AWS" class="entity-link company-link">AWS</a>, <a href="/search/?q=Google Cloud" class="entity-link company-link">Google Cloud</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Postgres" class="entity-link product-link">Postgres</a>, <a href="/search/?q=Redis" class="entity-link product-link">Redis</a>, <a href="/search/?q=MySQL" class="entity-link product-link">MySQL</a>, <a href="/search/?q=Rust" class="entity-link product-link">Rust</a>, <a href="/search/?q=TLA+" class="entity-link product-link">TLA+</a>, <a href="/search/?q=Antithesis" class="entity-link product-link">Antithesis</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,508 @@
+/* Daily reader controls share the site palette and sticky header offset. */
+#shell {
+  --g: var(--theme-accent);
+  --mut: var(--theme-text-tertiary);
+  --line: var(--theme-border-subtle);
+  --tint: var(--theme-accent-tint);
+  --paper: var(--theme-surface-page);
+  --side: var(--theme-surface-subtle);
+  font-size: 15px;
+  line-height: 1.65;
+}
+:where(#shell) button,
+:where(#shell) a,
+:where(#shell) select {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  padding: 0;
+}
+:where(#shell) button:hover,
+:where(#shell) a:hover {
+  color: var(--g);
+  background: var(--tint);
+}
+:where(#shell) button,
+:where(#shell) select {
+  border-radius: 8px;
+}
+:where(#shell) button {
+  padding: 6px 9px;
+}
+
+:where(#shell) svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.by,
+:where(#shell) nav,
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.push {
+  margin-left: auto;
+}
+:where(#shell) small,
+.actions,
+:where(#shell) select {
+  font-size: 13px;
+  color: var(--mut);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  max-width: 976px;
+  margin: 48px auto 0;
+}
+aside {
+  position: sticky;
+  top: var(--site-header-offset, 56px);
+  align-self: start;
+  padding: 0 20px 20px 0;
+  border-right: 1px solid var(--line);
+  max-height: calc(100vh - var(--site-header-offset, 56px));
+  overflow: auto;
+}
+aside button {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  margin: 3px 0;
+}
+#modes small {
+  margin-left: auto;
+}
+
+.day-feed {
+  max-width: 700px;
+  padding-bottom: 80px;
+  min-width: 0;
+}
+:where(#shell) h1 {
+  font-size: 1.875rem;
+  margin: 0;
+  letter-spacing: -1px;
+}
+.active {
+  color: var(--g);
+  font-weight: 600;
+  background: var(--tint);
+}
+.saved svg {
+  fill: currentColor;
+}
+.by {
+  font-size: 14px;
+  gap: 8px;
+}
+.by b {
+  font-weight: 650;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  font: bold 17px Georgia;
+  color: var(--paper);
+  background: var(--g);
+}
+
+:where(#shell) nav {
+  gap: 22px;
+  margin-top: 19px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: var(--site-header-offset, 56px);
+  background: var(--paper);
+  z-index: 2;
+}
+:where(#shell) nav button {
+  border-radius: 0;
+  padding: 10px 0;
+  color: var(--mut);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+:where(#shell) nav .active {
+  background: none;
+  border-color: var(--g);
+}
+:where(#shell) nav small {
+  font-size: 11px;
+  margin-left: 5px;
+}
+.day-feed article {
+  display: block;
+  padding: 22px 0 20px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--site-header-offset, 56px) + 64px);
+}
+.copy {
+  margin-left: 42px;
+}
+.text {
+  font-size: 16px;
+  line-height: 1.83;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.actions button,
+.actions a {
+  padding: 3px 0;
+}
+.more,
+.ref,
+.end button {
+  color: var(--g);
+  font-weight: 550;
+}
+.ref {
+  font-size: 13px;
+  display: block;
+  border-left: 2px solid var(--g);
+  padding-left: 10px;
+  margin: 9px 0;
+}
+.thread {
+  border-left: 2px solid var(--line);
+  padding-left: 18px;
+  margin: 18px 0;
+}
+.end {
+  text-align: center;
+  padding: 25px 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+.end small {
+  display: block;
+  margin: 14px 0;
+}
+.mobile {
+  display: none;
+}
+.top {
+  gap: 5px;
+}
+.note {
+  font-size: 12px;
+  color: var(--mut);
+  padding: 8px 10px;
+}
+.by button {
+  padding: 5px 7px;
+}
+.by a {
+  color: var(--mut);
+  padding: 5px;
+}
+.tone-3 .avatar {
+  background: var(--theme-text-tertiary);
+}
+.by b a {
+  color: inherit;
+  padding: 0;
+}
+
+:where(#shell) select {
+  max-width: 135px;
+  padding: 6px 0;
+}
+:where(#shell) option {
+  color: var(--theme-text-primary);
+  background: var(--paper);
+}
+#msg {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--theme-text-primary);
+  color: var(--paper);
+  border-radius: 20px;
+  padding: 8px 18px;
+  z-index: 5;
+  white-space: nowrap;
+}
+#msg:empty {
+  display: none;
+}
+@media (max-width: 992px) {
+  .layout {
+    display: block;
+    max-width: 680px;
+    margin-top: 0;
+  }
+  .desktop,
+  .handle {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .day-feed {
+    margin: auto;
+    padding-top: 15px;
+  }
+  .copy {
+    margin: 0;
+  }
+  :where(#shell) h1 {
+    font-size: 22px;
+  }
+  .top {
+    gap: 2px;
+  }
+  :where(#shell) nav {
+    justify-content: space-between;
+    gap: 3px;
+    margin-top: 5px;
+    font-size: 14px;
+  }
+  :where(#shell) nav small {
+    margin-left: 3px;
+  }
+  .by {
+    gap: 5px;
+  }
+  .by b {
+    max-width: 42%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .by button {
+    padding: 6px;
+  }
+  .text {
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+  .day-feed article {
+    padding: 15px 0;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .avatar {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+/* Keep metadata panel padding out of inline reader disclosures. */
+:where(#shell) details {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+.day-feed details[open] {
+  padding-bottom: 0;
+}
+details summary {
+  font: inherit;
+  cursor: pointer;
+  color: var(--mut);
+}
+details summary:hover,
+.thread summary,
+#resume,
+.dates [aria-current] {
+  color: var(--g);
+}
+.dates {
+  max-height: 190px;
+  overflow: auto;
+}
+.dates a,
+aside details,
+aside details[open],
+#resume {
+  display: block;
+  padding: 6px 10px;
+}
+aside .desktop {
+  padding: 10px;
+  font-size: 14px;
+}
+#authors {
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 15px;
+}
+#authors button,
+.by b,
+.handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.by b {
+  max-width: 48%;
+}
+.by button,
+.by > a {
+  color: var(--mut);
+  min-width: 34px;
+  text-align: center;
+}
+.by button[aria-pressed='true'] {
+  color: var(--g);
+}
+.by button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.by [data-read],
+.top a {
+  font-size: 21px;
+  line-height: 1.1;
+}
+.top a {
+  padding: 5px 10px;
+  font-size: 27px;
+}
+.tone-1 .avatar {
+  background: var(--theme-text-secondary);
+}
+.tone-2 .avatar {
+  background: var(--theme-accent-hover);
+}
+.text a,
+.actions a,
+.thread a,
+#bookmarks a {
+  color: var(--g);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text.preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.actions details {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.thread {
+  font-size: 13px;
+}
+.thread > div {
+  scroll-margin-top: calc(var(--site-header-offset, 56px) + 64px);
+  padding: 10px 0;
+}
+.thread > div:target,
+article:target {
+  background: var(--tint);
+}
+.copy:has(.thread[open]) > .text,
+.copy:has(.thread[open]) > .ref,
+.copy:has(.thread[open]) .more {
+  display: none;
+}
+#bookmarks article {
+  overflow-wrap: anywhere;
+}
+#bookmarks button {
+  color: var(--mut);
+  font-size: 13px;
+}
+#x-source-filter {
+  display: none;
+}
+@media (max-width: 992px) {
+  aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 7px 0 0;
+    border: 0;
+    font-size: 13px;
+  }
+  #modes {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  #modes button {
+    justify-content: center;
+    padding: 7px 2px;
+    gap: 4px;
+  }
+  #modes small {
+    margin: 0;
+  }
+  aside details,
+  aside details[open] {
+    order: 1;
+    margin-left: auto;
+    padding: 4px;
+  }
+  aside details[open] {
+    width: 100%;
+  }
+  .dates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #authors {
+    display: none;
+  }
+  #x-source-filter {
+    display: block;
+    max-width: 95%;
+  }
+  .day-feed {
+    padding-top: 6px;
+  }
+  .by b {
+    max-width: 38%;
+  }
+  .by button,
+  .by > a {
+    min-width: 30px;
+    padding: 6px 3px;
+  }
+  .top small {
+    font-size: 11px;
+  }
+  .top a {
+    padding: 4px 7px;
+  }
+  .top h1 {
+    font-size: 20px;
+  }
+}

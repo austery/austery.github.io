@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>构建个人智能体：Exa 搜索 API 与 iMessage 集成实战</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    <div class="toc-tools"><a href="#reader-tools">读者工具</a></div>
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">构建个人智能体：Exa 搜索 API 与 iMessage 集成实战</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-17</span>
+    
+
+    <header class="article-header">
+      
+      <h1>构建个人智能体：Exa 搜索 API 与 iMessage 集成实战</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/personal-agent/">personal-agent</a>
+      
+        <span class="tag-pill tag-pill--no-page">web-search</span>
+      
+        <span class="tag-pill tag-pill--no-page">api-integration</span>
+      
+        <a class="tag-link" href="/tags/automation/">automation</a>
+      
+        <span class="tag-pill tag-pill--no-page">imessage</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Exa 工程师 Jacob Poissan 演示如何结合 Exa 搜索、OpenRouter 推理及 Link 消息服务，在本地搭建个人智能体并接入 iMessage。内容涵盖底层架构解析、API 配置流程及 OG 卡片等交互效果，旨在展示个人智能体的简易拼装方法。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=ENfIOhcxbWg" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-17T00:00:00.000Z">2026-12-17</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>6 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E5%BC%80%E5%9C%BA%E4%B8%8E%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87">开场与环境准备</a></li><li class="outline-h2"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-exa-%E5%8F%8A%E5%85%B6%E6%A0%B8%E5%BF%83%E4%BA%A7%E5%93%81">什么是 Exa 及其核心产品</a></li><li class="outline-h2"><a href="#exa-api-%E7%AB%AF%E7%82%B9%E4%B8%8E-highlights-%E6%9C%BA%E5%88%B6">Exa API 端点与 Highlights 机制</a></li><li class="outline-h2"><a href="#%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%AE%9E%E6%88%98%E9%85%8D%E7%BD%AE">整体架构与实战配置</a></li><li class="outline-h2"><a href="#link-%E9%9B%86%E6%88%90%E4%B8%8E%E6%8E%92%E9%98%9F%E6%8F%92%E6%9B%B2">Link 集成与排队插曲</a></li><li class="outline-h2"><a href="#imessage-%E4%BA%A4%E4%BA%92%E6%95%88%E6%9E%9C%E4%B8%8E%E6%89%A9%E5%B1%95%E8%AE%BE%E6%83%B3">iMessage 交互效果与扩展设想</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><h2 id="开场与环境准备" data-reading-heading="">开场与环境准备</h2>
+<p>[音乐] 好的。大家能听清我说话吗？酷。呃，大家的网络都能用吗？还行吗？好的。如果用不了，用你的手机热点可能是个好主意。嗯，我现在就在用我的热点。嗯，因为你们需要访问一些东西。呃，你们需要用到 Codex、Cloud Code 或者任何你想用的工具，因为我的指令主要会是提示词（prompts）。嗯，对。嗯，今天我们要聊的是 Exa 和个人智能体（personal agents）。所以，嗯，在我解释 Exa 是什么之前，嗯，我们是一个目前被多个个人智能体使用的网页搜索 API。嗯，但我想用一种非常简单的方式，基本描述一下像 Instinct、Muse、Grokbot 这类产品背后的底层架构是怎么搭建出来的。然后呃，通过一个开源仓库，你们可以跟着操作，连接不同的开源库来打造自己的智能体。嗯，对。我叫 Jacob Poissan。我是 Exa 的第一位前线部署工程师（four deployed engineer）。呃，我一年多前加入的。呃，不过到最后，希望你们能在本地笔记本电脑上把这个智能体跑起来，并且能通过 iMessage 或 WhatsApp 给它发消息。我想我们会用——我觉得最好用 iMessage 或 RCS。所以如果你用的是安卓手机，希望它开启了 RCS。如果没有，我们可以试试 WhatsApp 集成。嗯，对。这就是今天的想法。我们将使用来自 OpenRouter 的推理服务、来自 Exa 的网页搜索、来自 Kernal 的浏览器基础设施，呃，还有来自 Link 的消息服务，以及其他一些托管服务。你们应该还能收到这些很棒的小型 OG 卡片——带有 Exa 链接以及普通网页链接的卡片、表情符号反应（emoji reactions），如果你用 iMessage 的话还会有正在输入的动态气泡（typing bubbles），这挺好玩的。嗯，对。嗯，不过在我们开始之前，呃，我们得先在这里停一下。嗯，你们需要安装 node，所以呃，如果你们已经装了 NVM，这一步可以跳过。嗯，不过我建议克隆这个仓库，希望你们电脑上装了 Git。嗯，幻灯片也在这个仓库里，所以我很多链接都在仓库里面。所以我先在这里暂停一下，至少幻灯片先不往下翻了。嗯，对。有问题随时告诉我。你们就克隆一下仓库，打开幻灯片。嗯，趁着大家做这个的时候，我有点好奇，大家现在都在用什么工具？比如代码智能体（coding agents），大家是在用本地智能体还是云端智能体？我们快速过一圈。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>[music] All right. Can everyone hear me all right? Cool. Uh and is everyone's internet working? It's okay? Okay. If it's not working, you like use your hotspot's probably a good idea. Um I'm using my hotspot right now. Um cuz you'll need access to a few things. Uh you'll need access to Codex or Cloud Code or whatever harness you would like to use uh because my instructions will be mostly prompts. Uh but yeah. Um today we're going to be talking about Exa and personal agents. So, um before I explain what Exa is, um we are a we are a web search API that is used in several personal agents today. Um but I wanted to basically describe the underlying architecture behind how people like um Instinct, Muse, Grokbot are kind of created uh in a very like simple way. And then uh through an open source repo that you can kind of follow along and connect different open source libraries to make your own. Uh but yeah. My name is Jacob Poissan. I was the first four deployed engineer at Exa. Uh I joined just over a year ago. Uh but by the end, hopefully you'll have that agent running locally on your laptop and you'll be able to text it through either iMessage or WhatsApp. I think we'll do I think it's preferred to use iMessage or RCS. So if you have an Android phone, hopefully it's RCS enabled. If not, we could experiment with the WhatsApp integration. Um but yeah. That's kind of the idea today. We're going to be using uh inference from OpenRouter, web search from Exa, browser infrastructure from Kernal, uh and messaging from Link, as well as a few other hosting services services. And you should be able to get these nice little OG cards uh with Exa links as well as like normal web links, emoji reactions, and like typing bubbles if you're using iMessage, which is fun. Uh but yeah. Um but yeah, before we get started, uh we'll have to pause here. Um you'll to have node installed, so uh if you have NVM um installed, this is like you can skip NVM. Um but I would clone this repo, so hopefully you have Git on your computer. Um the slides are also within the repository, so I'll have a lot of these links uh within the repo. So I'll just pause here uh at least in terms of moving on from the slides. Um but yeah. Let me know any questions. I would just clone the repo, open the slides. Um And maybe while we're doing that, what is everyone using today? I'm kind of curious. Like for coding agents, are people using like local agents, cloud agents? Like we'll go go quickly around.</p>
+</details>
+<blockquote>
+<blockquote>
+<p>Cloud。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Cloud.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>Cloud？好的，不错。还有吗？好，很多 Cloud 用户。不错。Codex？好的，不错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Cloud? Okay, nice. Yeah? Okay, a lot of cloud users. Nice. Codex? All right, nice.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>Pinecone。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Pinecone.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦，不错。你知道 open code 里的网页搜索默认就是 Exa 吗，所以挺好的。我为了那个可是花了不少力气。Dax 人很好。对，刚进来的朋友，你们直接克隆仓库就行。随时可以拍照，然后嗯，过几分钟我会调查一下大家的进度和感受。我再确认一下，里面可能还有一份幻灯片的 PDF。对。所以进到仓库后，你们也可以直接打开 PDF，不用非得运行服务器来看幻灯片。举手示意一下，有多少人至少已经拿到仓库了？好的，酷。然后是 NVM。哦对，我会等一下 NVM。你们的智能体大概也能直接帮你们装好 NVM。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh, nice. You know web search in open code isxa uh by default, so Nice. I worked pretty hard for that one. Dax is a nice guy. Yeah, for those joining, you just clone the repo. Feel free to take a picture and then um I'll take a poll in a few minutes in terms of like how people are feeling. I'm double checking. There might also be a PDF of the slides. Yeah. So, once you're in the repo, you could just also just open up the PDF instead of like running the server uh to see the slides. By show of hands, how many people were able to at least get the repo? All right, cool. And then NVM. Oh yeah, I'll wait on the NVM. Your agent could also probably just install NVM.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>好的，酷。还有谁想要仓库但还没拿到的吗？好的，酷。对，如果你没有，你旁边的同学也会有带幻灯片的 PDF，所以如果需要往回看，随时看就行。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>All right, cool. Anyone that wants the repo that doesn't have the repo yet? Okay, cool. Yeah. And if you don't, your neighbor will have the PDF with the slides too, so if you need to go back, feel free.</p>
+</blockquote>
+</blockquote>
+</details>
+<h2 id="什么是-exa-及其核心产品" data-reading-heading="">什么是 Exa 及其核心产品</h2>
+<p>嗯，对。那么，Exa 是什么？呃，希望你们中有些人听说过我们，也许没有。嗯，我们是为 AI 智能体打造的搜索引擎。嗯，我们的索引中有超过 1000 亿个页面。我们追踪超过 2 万亿个 URL，每天抓取数百亿个页面。嗯，我们有两重身份。我们是一个独立的网页索引，同时也是一个数据提供商网络。所以，我们在名为 Exa Agent 的产品中连接了几个不同的外部数据源，我稍后会介绍它。嗯，但我们的立身之本是我们的搜索。嗯，一年前我加入公司时，我们主要做的是代码智能体。所以，呃，我们最早最重要的代码类客户之一就是 Cursor。呃，在我加入后不久，我们也得以与 Cognition 合作，在他们的智能体中提供网页搜索。然后就像你们很多人可能知道的，在 OpenCode 中，呃，我们也是那里主要的搜索提供商。嗯，我想我之所以接受 Exa 的工作，是因为我在上一家公司时，其实正在用 Exa 搭配 OpenAI 模型做市场推广（go-to-market）的数据丰富（enrichment）。然后我给我们的创始人发了一个演示，我说：“嘿，看看我做的东西。我想我要辞职，带着这个想法去申请 YC 了。”结果我没进 YC，但呃，我得到的是 Exa 的一份工作。所以我当时非常开心。呃，我是第一位产品工程师。呃，市场推广的数据丰富是我加入那里的主要论点之一。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um, yeah. So, what is Exa? Uh, hopefully some of you guys have heard of us, but maybe not. Um, we're a search for AI agents. Um, we have over 100 billion pages in our index. We track over two trillion URLs and we crawl tens of billions of pages a day. Um, we're two things. We're an independent web index, but we're also a network of data providers. So, we connect with several different external data sources within our product called Exa Agent, which I'll describe later. Um, but our bread and butter is our search. Um, when I joined the company a year ago, we were doing coding agents primarily. So, uh one of our first most important like coding customers was Cursor. Uh, shortly after I joined, we also um were able to work with Cognition on web search within their agents. And then as many of you guys know, maybe in OpenCode, uh we're also the primary search uh provider there as well. Um, I think the reason why I took the job at Exa is because I was actually working on go-to-market enrichment using Exa with um OpenAI models at my last company. And I sent uh our founder a demo and I was like, hey, look what I built. I think I'm going to quit and I'm going to like go apply to YC um with this idea. And then I didn't get into YC, but uh what I did get is a job at Exa. So I was very happy. Uh I was the first product engineer. Uh and go to market enrichment was like one of my main thesis um joining there.</p>
+</details>
+<p>嗯，不过今天我们要聊的是个人智能体。嗯，就像我说的，Grokbot、Instinct、Muse，所有这些还有 Poke，所有这些不同的个人智能体都冒了出来。呃，在我看来，这很有意思，因为个人智能体市场 80% 的东西其实就只是几样东西。就是记忆（memory）、模型、搜索和浏览器使用（browser use）。嗯，而且这些东西极其容易拼装在一起。你们今天就会看到，希望最后你们能做出点东西，或者至少你们会有这个仓库，你们可以直接把自己的智能体托管在笔记本电脑或任何地方，然后直接发一条 iMessage。我觉得剩下那 20%——我今天不会深入讲，但会提一下——是关于“主动性”（proactivity）的概念，也就是什么时候事情比较重要，以及如何触发这些响应。我最后会尽量提一下。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Uh, but today we're going to be talking about personal agents. Um, so as I said, Grokbot, Instinct, Muse, all of these and Poke, all of these different uh personal agents have popped up. Uh, and I think in my brain, it's um, it's interesting because the 80% of the personal agent like market is like just a few things. It's like memory, model, search and like browser use. Um, and those things are extremely easy to piece together. And you'll see today like hopefully you'll have something in the end uh or at the very least you'll have the repo where you can literally just host um like your own agent on your laptop or wherever and you just send an iMessage. I think the 20% which I'm not going to super cover today, but I'll touch on is kind of the idea of like proactivity and when things are kind of important and then how to kind of trigger those. So I'll try to touch on that at the end.</p>
+</details>
+<p>嗯，对，我觉得个人智能体挺有意思的。嗯，你们能看到，我们搜索中有一些不同的部分在过去六个月之前并不是我们关注的重点，因为 Exa 之前一直非常专注于代码智能体以及一般性的市场推广数据丰富和浏览。但个人智能体关心的是完全不同的搜索子集。呃，比如天气就是人们在购买产品时总会重点检查的事项之一。嗯，所以这是其中之一。还有比如我们索引了超过 2 亿个地点（places）。嗯，这是我们非常自豪的事情，因为人们非常关心 POI（兴趣点）。嗯，所以这也是我们今天会讲到的内容。它直接集成在我们的搜索里，所以很容易看到效果。呃，对，就是像日常决策，比如我该去哪里吃饭。嗯，实际上，我刚去上海参加了 AIE，我去了一家我的个人智能体推荐的餐厅。我本来没打算去，但后来我跟一个住在上海的人聊天，他们说：“我过去三个月左右去过这家餐厅大概四次，真的很好吃。”所以我们的搜索在餐厅推荐方面确实做得相当不错，因为当地人也会去我们推荐的餐厅。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um, but yeah, I think personal agents are quite interesting. Um, you're able to see like there's different parts of our search which we're not very focused on until the last six months because Exa has been very focused on coding agents and go to market enrichment in general like browsing. But personal agents care about like a completely different subset of search. Uh, like weather is uh like one of the biggest things that people always five check uh the search when they're trying to purchase the product. Um, so that's one of them. But also like we indexed over 200 million places. Um, this is something that like we're super proud of because people care a lot about like POIs. Um, so that's something that we'll also cover today. It's just integrated into our search, so it's pretty easy to see. Uh, and yeah, just like everyday decisions like where should I go eat. Um, actually, I was just in Shanghai for AIE, and I went to the restaurant that my personal agent suggested. And then I didn't I wasn't going to go, but then I talked to someone that lived in Shanghai, and they're like, "I went to this restaurant like four times in the last like three months or something, and it was really good." So our search does do uh restaurants quite well uh because locals also go to the restaurants that we suggest.</p>
+</details>
+<h2 id="exa-api-端点与-highlights-机制" data-reading-heading="">Exa API 端点与 Highlights 机制</h2>
+<p>嗯，我快速过一下这些端点（endpoints）。search 是我们的主要端点之一。嗯，基本上，你只需要提供一个自然语言查询，然后我们有海量的参数供你使用。但归根结底，你只需要一个查询，就能从你请求的结果数量中获得源 URL 和相关段落。嗯，对，你有几种不同的方式来获取返回结果。你可以只获取搜索结果，或者获取经过 LLM 综合处理的结果。你可以获取页面的高亮片段（highlights）、页面摘要，或者页面的全文。呃，今天我们将使用 highlights，我稍后会解释 highlights 是如何工作的以及我们为什么必须使用它们。我们还有一个 contents API。嗯，这基本上就是一次性从一个或多个 URL 获取内容，你可以做同样的事情。它嵌套在我们的 search 里，但你基本上可以用 contents 端点来请求互联网上的任何页面，然后我们要么去抓取它，要么从缓存中给你返回一个版本。这些都可以在 contents API 文档里控制。嗯，对，我觉得这主要用于静态页面，而不是动态页面。然后你还有浏览器使用（browser use）的概念，我会提一下我遇到过的一个比较酷的工具，叫 kernel，嗯，它更适合用来导航 JavaScript 和动态渲染的页面。这挺有用的。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um I'll go over that in points quickly. So search is one of our main endpoints. Um, basically, you're able to just provide a natural language query and then we have, like, a gazillion parameters that you could use. But at the end of the day, all you need is a query, and you'll be able to get source URLs and relevant passages from however many results you'd like to request. Um but yeah, you can get a few different like ways of getting the results back. You can just get the search results or you can get like an LLM synthesized result. You can get highlights of the page, you can get summaries of the page or like the full text of the page. Uh today we'll be using highlights, which I'll explain how highlights work later and why we have to use them. We also have a contents API. Um this is basically just fetching from one or more URLs at once and you can do the same. This is nested within our search, but you could basically use a contents endpoint to request like any page on the internet and then we'll either go crawl it or we'll return you a version of it from our cache. And that's all controllable within the contents API docs as well. Um but yeah, I think that this is used mostly for pages that are static, not dynamic. And then you also have like the concept of browser use, which I'll touch on one of like the cooler tools I've run into, which is kernel, um which is like more of a to navigate JavaScript and dynamically rendered pages. This is like useful.</p>
+</details>
+<p>呃，我们还有一个叫做 agent 的端点。Agent 非常有意思，它的出现是因为我们原本的假设是大家会在智能体里使用我们的 search，然后一切就会棒极了。但我觉得现实是，大多数人刚开始用这个产品时，嗯，他们其实不太清楚什么时候该用搜索，什么时候该用 LLM 风格的查询。他们可能会把 LLM 风格的查询丢进 search 里，并指望每次都能直接得到答案。Agent 更像是深度研究（deep research）。所以你输入一个目标，然后我们本质上会代表你执行一系列搜索，呃，你基本上就能得到带有行内引用的结构化输出，呃，以及其他一堆东西。它极其擅长处理诸如为招聘启事寻找候选人、寻找招聘启事本身之类的事情。比如“帮我找出湾区 B 轮融资公司中所有正在招聘这个职位的岗位”。它非常擅长处理这类请求。我们的主 search 对这类请求表现还行，但我认为编排搜索（orchestrating search）才是 agent 更擅长的。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Uh we also have an endpoint called agent. Agent is very interesting because it came about because people our thesis was that people would use the search in their agents and then everything would be like amazing. I think the reality is most people when they first use the product, um it's really unclear how to use search versus like uh LLM style query. They they might put an LLM style query into the search and expect to get the answer every time. What agent is is very like deep research like. So you put in like an objective and then we essentially conduct a bunch of searches on your behalf uh and you're able to basically get structured outputs with citations in line uh as well as a bunch of other things. Extremely good at things like finding candidates for like a job posting. Finding job postings themselves. Like find me every single position in the Bay Area at a series B company um that is hiring for like this role. It's like really good at that sort of um those sort of requests. Our main search it's like okay at this, but I think orchestrating search, that's what agent is more about here.</p>
+</details>
+<p>我们还有 monitors（监控）的概念。今天我们不会实现它，但它的想法是：我关心某个话题——比如我关心关于选举的新闻。这是我可以监控的东西，对吧？然后我会按固定的频率收到新内容的推送。然后我们还有监控字段（monitoring fields）的概念，比如“这是一家公司，现在告诉我他们下次什么时候融资，或者告诉我他们什么时候改了品牌名，或者什么时候招了新人”。这就是另一种形式的 monitors，它本质上只是对我们 search 的一层封装。除了 contents 是一个独立的产品外，我们的大多数端点都是对 search 的封装。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>We also have this concept of monitors. We're not going to be implementing it today, but it's this idea that I care about this topic or um so one we care about this topic. Like I care about news about like the election. This is like something I can monitor, right? And I'll get basically a feed of new stuff on a fixed cadence. And then we also have this concept of like monitoring fields, which is like here is a company now tell me when they fundraise next or tell me when they like go change the brand name or when they hire someone. Like this is like another version of monitors that exists and it's simply just a a wrapper over our search. Most of our endpoints are like wrappers over our search minus uh contents, which is a like a separate product.</p>
+</details>
+<p>就像我刚才提到的 highlights。嗯，它的出现是因为以前模型的上下文窗口相对较小。嗯，现在它们……也还是有点小。它们依然只有——我不知道，比如你可以拿到一百万 token 之类的。嗯，但我觉得即便是这样，用更少的 token，你也能在不需要压缩（compaction）的情况下装下多得多的对话。嗯，所以我们创造了 highlights 这个东西。这是我们发布的第五或第六个版本了。嗯，它所做的就是取一整个段落，然后它是完全抽取式的（fully extractive），所以我们不做任何 LLM 摘要。嗯，我们只是简单地从页面上把片段提取出来，然后放进每个结果里。呃，还有一种方法，我们会把页面上的每个结果取出来，然后把所有结果浓缩成一个 token 密度更高的片段并去重。嗯，不过这目前还在研究预览阶段。所以，嗯，你们也可以去我们的文档上看看。[清嗓子]</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>So like I was talking about highlights earlier. Um this is something that came to be because the model context windows were like relatively like small before. Um nowadays they're so they're kind of small. They're still like I don't know, like a like you can get a million tokens or whatever. Um but I think that still with fewer tokens, you can fit a lot more conversation without compaction. Um so we created this thing called highlights. This is like the fifth or sixth version that we've released. Um but all it does is it takes an entire passage and then um it's fully extractive, so we don't do any like LLM summary. Um we simply just pull the snippets off of the page then put them into each result. Uh and then there's also like this method where we might take each result off the page and then condense it into one uh token dense snippet for all the results and deduplicate them. Um but this is something uh in a research preview. So, um you can check it out on our docs as well. [clears throat]</p>
+</details>
+<p>不过对，我们要做的就是设置 <code>content highlights true</code>。然后我们就会只返回这些小片段。这是我的小 URL，叫 Robin。然后如果我们查询里包含“official price range”（官方价格区间），我就不会给你返回菜单。我基本会给你返回 Yelp 上关于预算区间的描述：是一个美元符号还是四个美元符号？嗯，查询词会影响高亮片段。所以智能体应该尽可能把有用的信息放进查询里。它不太像谷歌搜索，它更像是——我们的机器学习模型必须真正读懂你的查询内容，才能为你提取出正确的高亮片段。嗯，对，这在超长页面上也同样适用。所以，对餐厅来说这可能不是个好例子，但我骑摩托车，假设我有一本 50 页的巨大手册，我关心火花塞的保养间隔，但我不想用谷歌，那我就可以直接输入到 Exa 里，然后我们就会从印第安摩托车（Indian motorcycle）手册里把火花塞那一段精确地提取出来。这就是我经常给客户展示的例子。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>But yeah, all we would have to do is this content highlights true. And then we would be returning just these little snippets. This is my little URL that I have, which is Robin. And then we'll pull off if my query contains like official price range, I'm not going to return you like a menu. I'm going to return you basically what does Yelp say about the budget range? Like is it one dollar sign, four dollar signs? Um the query influences the highlight. So whatever you That's why the agent should put as much useful information into the query as possible. It's not really like a Google search. It's more of a um our ML model has to actually read whatever the query is to give you uh the correct highlight extraction there. Um but yeah, this can work over like extremely long pages as well. So, uh maybe a bad example for restaurants, but I drive a motorcycle and then let's say I have a gigantic 50-page manual and I care about like the spark plug interval maintenance and I don't want to use Google, then I can just put into Exa and then we'll pull up the exact passage from like the spark plug from the Indian motorcycle manual. So, that's an example I show to customers.</p>
+</details>
+<p>哦，对。嗯，我之前提到了 Exa Connect。我喜欢把它一分为二。有些合作伙伴的数据你直接通过我们的 search 就能找到。而有些合作伙伴的数据只能通过 Exa agent 获取。嗯，而且这也在变化——实际上我觉得我们的播客数据现在已经进到 search 里了。所以我们有 300 万档播客。所以现在我们的个人智能体基本上可以对整份播客文字稿进行推理了。嗯，所以这页幻灯片有点过时了。嗯，不过我们也把金融数据集放进了 search 里。但我觉得总体目标是：agent 可以调用来自外部 API 的工具，然后用你的搜索结果进行重排（re-rank），或者你也可以直接用 search，希望我们能够索引到大量这类信息。嗯，今天我们将更侧重于左边这部分。嗯，对。你只需要传入来自不同提供商的 API key——我待会儿可以给你们演示，挺巧妙的。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Oh, but yeah. Um I spoke about Exa Connect earlier. I like kind of bifurcating it. There's some partners that we just you could find through our search. And then there's some partners that are only through Exa agent. Um and this changes like actually I think our podcast data, I believe is in our search now. So we have 3 million podcasts. So now our personal agent can reason over basically entire podcast transcripts. Um so this slide's a little outdated. Um but we also have our financial data sets in our in our search now. But I think the overarching goal is like agent can call tools from external APIs and then re-rank them with your search or you can just use search and then hopefully we're able to index a lot of that information. Um and today we're going to be focusing more on the left side. Um Yeah. All you have to do is pass an API key from like different providers um which I could show you guys later, which is kind of neat.</p>
+</details>
+<p>不过对。嗯，我想把这些串联起来，在这个例子中，一次搜索大概是这样的：你把一个请求传给你的智能体，然后它会向我们的 Web API 分发一次搜索，接着它会给你返回一个 URL。这就是 Robin 的例子。让我们看看。你们能看到我的鼠标吗？看到了。不错。嗯，对。这就是一段对话大概会如何进行的例子，我待会儿可以在手机上给你们看，或者希望你们自己也能在手机上配置好。这样会很棒。酷。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>But yeah. Um I guess like piecing that together, like what a search would look like in this instance is you would pass like a request to your agent and then it would dispatch a search to our web API and then it would return you a URL. So this is the example of Robin. Let's see. You see my mouse? There we go. Nice. Uh but yeah. This is an example of like how a conversation would go and I can show you this on my phone later or you guys will have them hopefully set up on your phone. So be good. Cool.</p>
+</details>
+<h2 id="整体架构与实战配置" data-reading-heading="">整体架构与实战配置</h2>
+<p>对。这就是整体的架构。Mem0、Link——通过 OpenRouter、浏览器端的 Kernel，然后还有网页搜索接入。接着你只需要把记忆（memory）当成一种工具来喂给它，或者除了把记忆当成工具，它也可以在每一轮对话开始时直接被调用并传进去。嗯，这也挺常见的。嗯，对。其中有些是托管服务。我之前做过一次只用开源方案的演讲。我觉得 browser use 很棒。嗯，我今天在尝试用 kernel。嗯，对。Link 也是闭源的，但我觉得它们很好玩。对，今天我们基本上就是希望有时间让你们的笔记本电脑跑起来。嗯，基本上就是智能体循环（agent loop）、对话历史、Mem0 存储，然后我们会把消息发送到你们的手机上。酷。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Yeah. This is the overarching architecture. Mem0 link um through open router, kernel on the browser, and then you have access web search. Uh and then you just be feeding memory is like kind of a tool, but also like you instead of memory as a tool, it also can just be called at the start of every return and passed in. Uh this is also pretty common. Um yeah. Some of these are hosted services. I've like done a presentation where I've done only open source. I think like browser use is great. Um I'm experimenting with kernel today. Uh but yeah. And link is close source as well, but I think they're fun. And yeah, today basically we're just hopefully going to have time to get your laptop running. Uh basically just the agent loop, uh the conversation history, Mem0 storage, and then we're going to be dispatching messages to your phone. Cool.</p>
+</details>
+<blockquote>
+<blockquote>
+<p>酷。现在我们开始实操（overchat）。我觉得我们时间卡得刚刚好。嗯，所以希望仓库这里已经准备好了。嗯，我们要做的第一件事是我最喜欢的步骤，就是把 Exa（X）连接到 MCP。我们今天会用到 Exa API，嗯，但我觉得 MCP 对于获取编码文档非常有用。这一步是可选的，如果你想用智能体原生的搜索，那也没问题。呃，但我觉得看到我们的速度快得多会很酷。呃，所以把它装进你的智能体里还挺好玩的。所以，嗯，它基本上就是替换掉你的网页搜索工具，你只需要登录就行。它会使用你的免费额度，嗯，MCP 上也有免费层级（free tier）的额度。所以，我在这里停一下。嗯，如果你去 x.ai/mcp，你可以快速按照说明把 MCP 服务器下载到你喜欢的智能体工具（agent harness）里。如果觉得难，请告诉我，因为我们为了把它做简单花了不少功夫。呃，所以对，如果有什么缺失的地方，告诉我一声。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Cool. Now we're getting started with overchat. I think we're right on time. Um so, hopefully the repository is ready here. Um The first thing that we're going to be doing is my favorite step, which is connecting the X to MCP. We're going to be using the X API today, um but I think the MCP is very useful to get coding docs. This is optional, but if you want to use the agent's native search, that's fine. Uh but I think it's cool to see like we're much faster. Uh so it's kind of fun to have this into your agent. So, um it basically just replaces your uh web search tool and all you have to do is log in. It'll use your free credits, um and there's also like a free tier allowance on the MCP. So, I'll pause here for a second. Um if you go to x.ai/mcp, you can just quickly follow the instructions to uh download the MCP server onto your preferred agent harness. And if it's hard, let me know because we've worked pretty hard to to make it easy. Uh so yeah. If there's something missing, let me know.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>大家今天到目前为止觉得大会怎么样？还好吗？很多工作坊（workshops）？不错。我之前不知道今天全是工作坊。我进来的时候还以为我朋友会在楼下的展位呢。他们还在搭展位，所以人没在。不过我明天能见到他们。酷。希望至少大家都有这个 URL 了。嗯，所以我们进到仓库里。嗯，我们来试一件事。我们这里需要几样东西。可能不是这个。嗯，如果你从 PDF 或者从幻灯片（如果你能跑起来的话）复制这个提示词，呃，它应该会提示你去创建一个 OpenRouter key。嗯，你需要复制环境变量示例文件（environment variable example file）。这其中很多步骤都会是慢慢注册账号。不过希望其实能很快。OpenRouter 注册引导（onboarding）非常快。而且所有这些都有相当慷慨的免费额度。嗯，对。另外如果你想用不同的 API key，随意。你不需要非得用 Cohere，但我给 Mem0 用的是 Cohere 的嵌入模型（embeddings），所以你的智能体只需要在那里用别的东西替代就行。不过对，大家随意调整，我觉得改起来会挺容易的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>How's the conference so far today for you guys? Is it good? A lot of workshops? Nice. I didn't know today was just workshops. I came in. I thought my friends would be downstairs at my booth. They're still building the booths, so they were not here. But I'll see them tomorrow. Cool. Hopefully at least you guys have the URL here. Um So we're going to be in the repo. Um We're going to try one thing. We will need a few things here. This might not be it. Um So if you copy this prompt uh from the either the PDF or from if you're able to run the slides, uh you should be able to It should prompt you to go make an OpenRouter key. Um you're going to want to copy the environment variable example file. A lot of this is going to be like slowly making accounts. Hopefully quickly actually. OpenRouter is pretty fast at onboarding. But all of these have pretty generous like free tiers. Um yeah. Also if you want to use like a different API key, feel free. I don't you don't need to use uh Cohere specifically, but I'm using like the Cohere embeddings for Mem0, so your agent would just need to do use some other like thing there. But yeah. Feel free to like adapt it. I think it'll be pretty easy to do that.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>有人输入提示词了吗？它有没有提示你去打开 OpenRouter 之类的？我挺好奇的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Did anyone put in the prompt? Did it prompt you to like open up open router or something? I'm curious.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>顺便说一下，在 Codex 上</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>By the way, on the on the codex</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>请说。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>呃，就是路径。页面上的路径有点不对，不是上一步。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Uh it's just the path. It's a little bit wrong on the page, not not on the previous step.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>明白了。是在这一步吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I see. On the step?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是在 MCP 那里，当你点进你的</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>On the MCP, when you go to your</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦，是说这个链接吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh, for that this link?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>好的，我看看。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay, let's see.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>等等，是文档错了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Wait, is the doc wrong?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Sorry?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是文档错了还是——哦，我看到那不是文档链接。好的，酷。呃，这里。你说得对。这是 MCP 的角色。应该是 XAI docs get started XAMCP。不错，眼尖。我原以为这个会重定向到文档呢。酷。这是可选步骤，不过如果你们想做的话完全没问题。如果你们去我们的文档页面，它也是最靠前的几个链接之一。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Is the doc wrong or is the Oh, I see that it's not the doc link. Okay, cool. Uh Here we go. You're right. This is the MCP role. It's the XAI docs get started XAMCP. Nice. Good catch. I thought this redirected to the docs. Cool. Optional step, but if you guys want to do this, completely fine. It's also one of the first links on the docs if you guys go to our doc page.</p>
+</blockquote>
+</blockquote>
+</details>
+<p>有人成功跑通 OpenRouter 的提示词了吗？跑通了吗？它打开了？不错。它打开 OpenRouter 并完成那些操作了吗？太棒了。之后如果你们能运行 docker 命令看它是否正常工作，告诉我一声。告诉我一声。哦，嗯哼。对，OpenRouter 那个，你们都能找到吗？</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Was anyone able to run the open router prompt? Did it work? Did it open it nice? Did it open up open router and do all that? That's great. Let me know know if you're able to run the docker command to see if it works after. Let me know. Oh, mhm. Yeah. The open RAD one, where you were able to find it?</p>
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我谷歌搜了一下，然后</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, I googled it and</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>注册了，然后我拿到了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>and signed up and I got</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>酷。对，我知道所有的注册流程都得看不同供应商的脸色，对吧？对。酷。有人在获取 OpenRouter key 时遇到困难吗？应该像是个——对，不用急，慢慢来。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Cool. Yeah, I know that all the unboardings, it's at the will of the different vendors, right? Yeah. Cool. Anyone having trouble getting the open RADAR key? Should be like a Yeah. No worries. I'll take your time.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是的。仓库里有吗？嗯，在——我待会儿给你们看那个文件夹。它在 <code>workshop slides deck.pdf</code> 里。对。这样复制粘贴可能会更容易些。对。嗯哼。是不是说 key 不可用？你们把 key 粘贴进去了吗？这里。哦，抱歉。嗯，让 Codex 加载 ENV 来运行 starter。你可以 source 一下，也许是 <code>source .env</code>。呃，如果不行的话，至少只要 key 在环境变量里，应该就没问题了。那主要是为了检查 key 是否在环境变量里。还有其他人遇到同样的问题吗？如果你让你的智能体加载 starter 或运行 starter 后能跑通，告诉我一声。我这边也检查一下，确保我没有把 starter chat 搞坏。哦，你——哦，抱歉，你运行那个提示词了吗？如果你运行了提示词，那它应该会连接到 starter。没关系。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes. Is there a yes in the repository? Um the in the I'll show you the folder on one. It's uh It's in the workshop slides deck.pdf. Yeah. Might be easier to copy and paste. Yeah. Mhm. Isn't saying the key's not available. Were you able to paste the key? Here. Oh, sorry. Um ask Codex to load the ENV to run the starter. You might source, maybe it's source.env. Uh if it doesn't work, then at least if the key is in the environment, then you should be okay. It was mostly to check if the key's in the environment. Anyone else have the same problem? Let me know if you're able to get it working with if you ask your agent to load the starter or run the starter. I'm checking on my side, too. Make sure I didn't uh break the starter chat. Oh, did you Oh, sorry. Did you run the prompt? If you ran the prompt, then it should uh it should connect to the starter. No worries.</p>
+</blockquote>
+</blockquote>
+</details>
+<p>好的，酷。我们准备好集成 Exa 了吗？你们拿到 OpenRouter 的访问权限了吗？大概能用了。好的，酷。好的。Exa API 也是一样。这会是一个固定套路。所以，如果你们想提前看后面几页幻灯片，随意，但嗯，这只是针对 Exa API。所以，你们可能已经连好了 MCP。这有点不同。你需要一个 API key。嗯，不过对，直接运行提示词。获取——希望 Exa API key 很容易拿到。点一下就行。一旦你登录，它应该就是你看到的第一个东西之类的。现在，把它粘贴到环境变量里，运行提示词，然后呃，我们看看效果。接着如果你在之后想继续做 kernel.sh，我把这几页幻灯片快速翻过去让你们看一眼，然后再翻回来。但呃，kernel.sh 是浏览器。然后 mem0 我建议直接运行提示词。呃，这是一个开源库，所以应该没问题。你不需要 API key。它用的只是 OpenRouter 上的 Qwen 嵌入模型（embeddings）。然后我待会儿再给你们看这个，这是 Link。Link 可能是比较难的一个。呃，所以如果你没有配置 XMCP，你可以跳过第一行，因为那样它会直接使用普通的网页搜索工具。不过对。大家都能登录进 Exa 吗？酷。好的，我再给一分钟，然后——好的，我要把幻灯片切出来了。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>All right, cool. Are we ready to integrate Exa? You guys got the OpenRouter access? Kind of works. All right. Cool. All right. Same thing for Exa API. This is going to be a pattern. So, like if you also want to go ahead to do the next like couple slides, feel free, but um this is just going to be the Exa API. So, you might have already connected the MCP. This is a little different. You need an API key. Um but yeah. Just run the prompt. Get the Hopefully, the Exa API key is easy. It's one click. Once you sign in, it should be the first like thing you see or something. Now, just paste it into the environment, run the prompt, and then uh we'll see there. And then you just need If you want to go ahead and do kernel.sh after, I'll move to this I'll move quickly through the slides just so you see them and I'll go back. But uh kernel.sh is the browser. And then mem0 I would just run the prompt. Uh this is an open source library, so it should be fine. You don't need an API key. It's just the Qwen embeddings from OpenRouter. And then I'll show you this after, but this is Link. Link is probably the harder one. Uh so And if you don't have the XMCP, you can skip, I the first line cuz then it'll just use the normal web search tool. But yeah. Were people able to log into Exa? Cool. All right, I'll give another minute and then Okay, I'm just going to pull up the slide.</p>
+</details>
+<p>嗯，Kernel。你们可以使用 Exa search 来找 Chrome 文档，或者你们也可以直接访问 kernel.sh，然后我想你们可以从那里拿到文档，再用我屏幕上放的那个提示词交给你们的智能体。我觉得 Kernel 有个稍微让人困惑的地方，就是一旦你在右上角注册——在右上角这里，有个注册（sign up）。我用的是通行密钥（pass key）。哦，不，我不知道我的通行密钥在哪儿。谢天谢地我可以从讲台这里扫码。谁也别偷扫我的二维码。好的，我在手机上用通行密钥登录了。太棒了。Kernel 有点奇怪，因为你得搞一个沙盒（sandbox）之类的东西。我一开始也没太搞明白。嗯，你们直接在这里拿 API key 就行。嗯，我觉得我们时间控制得挺好的。我们应该至少能让它在一些手机上跑起来。只要确保你们在运行每页幻灯片上的提示词就行。嗯，如果实在不行，我们还有现成的 solution 文件，你们的智能体可以直接读取，但希望这不算作弊。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um Kernel. You You use Exa search to find the Chrome docs or you could just uh navigate to kernel.sh and then I believe you can go grab the docs from there and you can give them to your agent with that prompt I just have up up on the screen. I think one a little confusing thing about Kernel is that once you sign up on the top right, kind of On the top right here, you have this sign up. I have a pass key. Oh, no. I don't know where my pass key is. Thankfully, I could scan from the podium. Nobody steal my QR code. All right, I do my pass key on my phone. Amazing. Kernel's a bit weird cuz you have to do a sandbox thing. I It wasn't clear to me at first. Um You can just grab your API keys here. Um I think we're pretty good on time. We should be able to get this running on some phones at least. Just make sure that you're running the prompts from each slide. Um and if not, we always have the solution file which your agent can read, but hopefully it's not cheating.</p>
+</details>
+<blockquote>
+<blockquote>
+<p>好的。大家目前都到哪一步了？前排的几位，你们到 Exa 还是 kernel 了？你们到 kernel 了？拿到 API key 了吗？酷。这边几位呢？到 kernel key 了吗？Kernel？酷。对，如果卡住了，我结束后也会在场。而且我们还有 PDF。所以 PDF 也会指导你们完成剩下的部分。而且只要你们至少拿到了所有的 key，就可以直接运行 solution 文件。嗯，你们确实需要配置的一个东西是 link，我们过完 kernel 马上就做。这可能会稍微多花一点时间。好的。让我看看。呃，一旦你们过完 kernel，我建议直接把 mem0 的文档粘贴进去。骨架代码（skeleton code）里应该已经包含 mem0 了，但仍然需要实现这个函数。酷。好的，我们还在进行 kernel 配置。好的。我觉得我们进度不错。我想确保你们能过完 link 的配置，因为它稍微难点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>All right. Where are people at currently? You guys up front, are you on the Exa kernel? You're on kernel? You got the API key? Cool. How about you guys over on on this side? On kernel key? Kernel? Cool. Yeah. And if you get stuck, I'll be available after. And then also we have the PDF. So then the PDF will guide you through the rest, too. And then if you at least get all the keys, you can run the solution file. Um the one thing that you do need to set up is link, which we'll do shortly after kernel. This might take a slight bit longer. Okay. Let's see. Uh once you guys get through kernel, I would just paste the mem zero uh docs in. It should already have mem zero into the skeleton code, but it will still need to implement uh this function. Cool. All right, we're still on the kernel setup. Okay. I I think we're making good time. I want to make sure you guys get through the link setup because it needs a bit harder.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Thank you.</p>
+</blockquote>
+</blockquote>
+</details>
+<h2 id="link-集成与排队插曲" data-reading-heading="">Link 集成与排队插曲</h2>
+<blockquote>
+<blockquote>
+<p>有人把 memory 跑通了吗？好的。我把 link 的文档调出来，嗯，因为我们最后一个提示词会对照 key 做检查。所以如果还没来得及把 memory 那块配好，我只希望能至少让你们把 iMessage 或 RCS 消息发出去。所以，看这里。首先，我把这个移一下。然后，你们现在还不需要通读这个，但我建议你们直接去这个 URL：<code>docs.linkapp.com/channel/imessage</code>。然后那里有这个 <code>LLM./full.text</code> 或者 <code>LLMs.text</code>。你们把哪一个发过去都行。然后它应该就能至少把 iMessage 的 API 组件配好。如果你要用带 RCS 的安卓手机，你可以直接说明一下。嗯，让我看看这页幻灯片上有没有写。对。我觉得这算是次要的。所以文档先发给智能体，然后第二步，你们需要创建一个沙盒账号（sandbox account）。所以嗯，如果你点进右上角那个带地球图标的链接，那里有一个仪表盘（dashboard），但同时也有一个沙盒账号，你要点击那个沙盒账号来获取你的 key。这样基本上就会给你分配一个电话号码用来给智能体发短信。然后你得把它放进你的环境变量文件里，嗯，就是这里的第三点。呃，不过好在你有七天的试用期，所以你可以免费使用这个电话号码七天。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Was anyone able to get the memory working? Okay. I'm going to pull up the link docs um since we'll check our last prompt will just check against key. So if not able to get the memory stuff set up, I just want to get you guys able to at least get an iMessage or RCS message sent. So Here we go. First, I'll move this. And then you know, quite have to read this yet, but I would just go to this uh this URL docs.linkapp.com/channel/imessage. And then there's like this LLM./full.text um or the LLMs.text. You could just send either one. And then it should set up at least the API component of the iMessage. If you're going to be using like an Android phone with RCS, you would you could just indicate that. Um let me see if that's put onto this slide here. Yeah. I think this is like kind of secondary. So Docs one enter agent and then two you will have to make the sandbox account. So um if you click into this top right link with a globe, there's this there's a dashboard, but then there's a sandbox account and you're going to want to click the sandbox account to get your key. And that will set you up with a phone number basically to text the agent. And then you'll have to put that into your environment variable file uh which is just this third third bullet here. Uh But yeah, thankfully you get a seven-day trial, so you get a free phone number seven days.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>而且如果你用的是 RCS，呃，我想你依然是用这个 V3 API，没问题的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>And if you're using RCS, uh I think you'd still use this V3 API, which is fine.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我这边在试沙盒账号。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Mine said trying to sandbox account.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对，沙盒账号。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes. Sandbox account.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>它显示我在候补名单（waitlist）上。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>It says I'm on the waitlist.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>什么？等等，居然有候补名单？呃，等一下。我看看。我昨天注册的时候还没有候补名单呢。希望他们没把入口关了。什么？你在逗我吧。等等，所有人都进了候补名单吗？你进去了？该死。等等，这也太倒霉了吧。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>What? Wait, there's a waitlist? Uh hold on. Let me see. I signed up yesterday in a waitlist. Hopefully they didn't shut it off. What? You're kidding. Wait, did everyone get the the wait list? You got in? Damn. Wait, what is uh this unlucky</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>抱歉，我点了一下——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Sorry, I clicked</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>成了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Did it work?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>没有。呃，我想他们给我发了封邮件。我填了验证码，然后他们说——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>No. Uh I guess they sent me an email. I put my verification number and they said</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对，我也一样。在候补名单上。好吧。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, same. On the waitlist. Okay.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>它问我公司的网站是什么，以及我们有多少用户。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>It asked me like what my company website is and how many users we have.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>等等，我填的时候胡编的。我没填任何真实信息。我想我填的是个人用的。咦。等等，所以你填完表之后就进候补名单了？该死。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Wait, I lied when I put mine in. I didn't put anything real. I think I put it was a personal one. Huh. Wait, so you got waitlisted after entering the form? Damn.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对，它说——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, said</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>等等，是在 sandbox 里，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Wait, in sandbox, right?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是的。好的，等一下。给我一秒钟。我看看。对，我昨天挺轻松就进去了。我当时还特意确认过它是能用的。嗯……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep. Okay, hold on. Give me a second. Let's see. Yeah, I got in quite easily yesterday. I was making sure this was working. Um</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对，我填了超过十亿用户，然后我就没被留在候补名单里。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, I I put it more a billion users and I didn't stay in the waitlist.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>等等，你脱离候补名单了？等等。等等，你通过把用户数填多就脱离候补名单了？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Wait, you got off the waitlist? Wait. Wait, you got off the waitlist by putting more users?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我是以我真实公司的名义注册的。所以我填的是真实数据。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I signed up as it was for my my real company. So, I put in the true data.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>好的。等等，如果那真的管用的话，那我建议——你们也许可以换个邮箱试试看。我在想……来，我先看看你们谁的笔记本电脑。你能——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>All right. Wait, if that actually works, then I would uh You can probably try that with a different email maybe. I'm trying to think of Here, let me just check one of your laptops. Were you able to uh</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦，我……我没弄。抱歉。我……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh, I I didn't. Sorry. I I</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>没关系。没关系，没关系。刚才谁卡在候补名单了？是你，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>No worries. No worries, no worries. Who got stuck on the waitlist? It was you, right?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是的。我这边甚至只显示“预约常规演示”（book a general），而不是注册。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes. Mine just says like book a general instead of signing up.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我们这是被拿来做 A/B 测试了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>We're getting A/B tested.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>所以，呃，它上面基本上没有写“7 天”，而是写着“享受您的 7 天试用”，但就像——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>So, uh it has like basically instead of the 7 days, it said like enjoy your 7-day trial, but it's like</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>啊，等等。这个——这个我觉得我们能解决。等等，你能试试这个吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Ah, wait. This one This one, I think we can solve. Wait, can you try this?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦，它只显示——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh, it just says</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Ah.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>哦，也许把 login 去掉？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Oh, maybe take out login?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对。我记得我也遇到过这个问题。试试这个。好的，如果这里也被放进候补名单，那我向大家道歉，伙计们。我昨天可是用个人邮箱填的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah. I remember running into this one. Try this. Okay, if you get waitlisted here, then I'm I apologize, guys. I like put in my personal email yesterday.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对。说清楚点，这是个非常好的应用。我觉得最主要的问题在于，当你做一个 iMessage API 时，据我理解，你必须拥有一整套由实际物理硬件组成的机群来发送那些信息。所以，我的意思是，现在 Mac 短缺。这可能也是原因之一。呃，我不完全了解 Link 的业务，不过——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah. To be clear, very good application. I think the main thing is when you have an iMessage API, my understanding is you have to have a like a farm of actual physical hardware to send that information. So, I mean, there's a Mac shortage. So that might be part of it. Uh I don't know Link's business entirely, but</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我说了我下次想要更多，我现在有一个。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I said that I wanted more next time and I have one</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>好的。好吧，我们继续往下走，然后在终端里做模拟。嗯，不过我会走动一下，也在 iMessage 上展示一下反应效果。这太不凑巧了。抱歉，伙计们。我之前特意测试过确保能用的。有人成功生成 token 了吗？该死。好的。我想我们不幸正好赶上他们做 AB 测试了。好的。这里是 Link 的操作说明。呃，你需要用 ngrok 来设置接收消息的 webhook。或者我想你也可以用某些在线的 webhook 可疑服务。嗯，但我更倾向于用 ngrok。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay. Well, all right. We'll we'll continue and then we'll simulate in terminal. Um but I'll walk around and uh show the the reaction on iMessage as well. That's unfortunate. I'm sorry, guys. This I made sure to test as well. Did anyone Was anyone able to generate a token? Damn. Okay. I think we're getting AB tested on, unfortunately. Okay. Here's the instructions for Link. Uh you'll need ngrok to set up the webhook for messages. Or I guess you could use like some online webhook suspicious service. Um but I prefer to do this.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，他刚才跟我说我应该改用 Telegram。挺酷的。它不需要 ngrok 之类的东西。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Well, he was telling me I should try Telegram instead. It's cool. It doesn't need ngrok or anything.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>你可以那么做。对，只要他们真的——其实我不太清楚。Telegram 有消息 API。好的。这么做：让你的智能体把骨架代码适配成 Telegram。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>You can do that. Yeah, Telegram will as long as they actually don't know. Telegram has like an API for messages. Okay. Do this. Ask your agent to adapt the uh skeleton to to Telegram.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>什么？哦，我该怎么做？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>What? Oh, what do I do?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对。是啊，我之前也在想其他通讯软件，你看 WhatsApp 的问题在于——我觉得 WhatsApp 可以通过 Link 来用。也许它也有独立的方式。但对，试试用 Telegram 吧。这是个好主意。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes. Yeah, I was thinking of other messengers that See, the problem with WhatsApp, I think WhatsApp can be used through Link. Maybe it has an independent as well. But yeah, try using Telegram then. This is a good idea.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>WhatsApp 的话你需要一个开发者账号。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>WhatsApp is you need a developer account.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>对。所以我觉得 Link 只是在帮你代理那个流程。所以对，我打算试试 Telegram。如果它能跑通，那也会很棒。我会把反馈发给 Link 团队的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah. So then Link is just proxying that for you, I guess. So yeah. I'm going to try Telegram. If it If it works, then it'd be neat as well. I'll send the uh Link team feedback.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>所以它就是一堆 Mac mini 吗，还是……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>So it it just a bunch of Mac minis or</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我猜——</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I presume</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我猜是用你的凭证，或者为你创建凭证来使用它。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I presume your credentials or create your credentials for you to use that.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>所以我猜他们实际上不用任何（用户的）凭证。他们只是搭建一个——我想他们有自己的基础设施。也许就是 Mac mini 吧。嗯，因为不然没法发 iMessage。根本没有别的办法能发。所以他们可能有自己的 iCloud 账号关联到一个电话号码。然后用这些 Mac mini 来分发它们。而且由于 Mac 的特性，虚拟机（VMs）的数量可能也是有限的。嗯哼？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>So I presume they actually don't use any credentials. They just set up a They might They have their own infrastructure, I believe. It might Maybe it is Mac minis. Um cuz you can't do iMessage otherwise. Like there's no way to do So they they probably have their own iCloud account associated with a phone number. And then using the Mac minis, they probably distribute them. And there's probably some limited amount of VMs because the nature of Macs. Mhm?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>这需要单独的——他们能创建多少个号码？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Does that require a separate How many numbers can they create?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>一台机器的话，我不知道。我觉得肯定是一对一的。我怀疑它能——我知道这挺遗憾的，但我觉得 Mac 对电话号码的映射非常严格。不过对，这就是我喜欢这个平台的原因，因为没有其他平台在做 iMessage。所以我才选了它。对。他们可能做了一些某种形式的虚拟化。我不完全了解他们的业务，但里面肯定有些门道。不过我确切知道的是，从 AWS 租用——你可以在 AWS 上租 Mac 硬件，而且非常贵。呃，所以我觉着我们处境差不多。就像在 Mac 上用 OpenClaw 的人，如果他们想收发消息，你必须用 AWS 实例或者你自己的 Mac Mini 来搭建。所以对。不是给他们找借口，但确实可能存在某种硬件限制，导致他们只能服务这么多用户，尤其是在试用阶段。所以……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>For one box, I don't know. I think surely it's Surely it's one to one. I doubt that it's like I know that's unfortunate, but I think like Macs are very strict onto the like phone number mapping. But yeah, this is why I like the platform because no other platform was doing iMessage. So that's why I like chose it. Yeah. They might be doing some virtualization of some sort. I don't know their business entirely, but there might be something there. I know for a fact though that the um the people renting from AWS, like you could rent Mac hardware from AWS, and a really expensive. Uh so I think we're in the same It's kind of the same boat. Like people that were using OpenClaw on the Macs, if they wanted to get messages, you did have to set that up with like either the AWS instance or your own Mac Mini. So yeah. Not making excuses for them, but there's probably some hardware limitation that allows them to only serve so many people. Especially on a trial. So</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>Jens，你能发 iMessage 吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Jens, will you send iMessage?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我其实——我觉得主要是，他们可能会发 RCS。嗯，iMessage 我不确定。Twilio。对。对，所以这也是一个选项。我觉得我用 Twilio 的东西一直有点小问题，因为现在电话号码都有 2FA（双因素认证）和 KYC（了解你的客户）审查。嗯，所以对，Link 本来是个低门槛的选择。对。好的。对于拿到 Link 的同学，你们能用 ngrok 并按照这里的步骤操作吗？不错。好的，酷。你们从 Link 拿到电话号码了吗？酷。嗯，试着运行这个提示词，然后也许试着发一条消息看看。我想这会从你的笔记本电脑调用它，然后直接给那个号码发短信。哦，抱歉，你得先设置好 webhook。你已经拿到这个了吗？好的。你能搞定 Telegram 那块吗，还是没弄？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Um I actually do I think it's mostly They might send RCS. Um I don't know about iMessage. Twilio. Yeah. Yeah. So that's also an option. I think I've always had like a little bit of a problem using um like Twilio's stuff because there's the 2FA and um the KYC that you have to do for phone numbers nowadays. Um so yeah. This was like a low barrier option. Yeah. Okay. For the people that got Link, were you able to use the ngrok and do the the instructions here? Nice. Okay, cool. Did you were able to get a phone number from Link? Cool. Um try running this prompt and then maybe try sending a sending a message perhaps. I think this would call it from your laptop and just uh text that number. Oh sorry, you have to set up the webhook first. Did you already get this one? Okay. Were you able to do the Telegram stuff or did you not do it?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我现在正在弄。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I'm doing it right now.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>酷。太棒了。好的，酷。0 谁是 Miguel？为什么你有四台笔记本电脑？我在用隔空投送（airdrop）传东西。还挺好笑的。你现在有五台笔记本电脑了。我找不到我的笔记本电脑了。[喷鼻息声] 好的。你们拿到 link 了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Cool. Amazing. All right, cool. 0 Who's Miguel? Why do you have four laptops? I'm airdropping something. It's kind of funny. You have five laptops now. I can't find my laptop. [snorts] Okay. Were you to get the link?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我没在试了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I am not trying.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>很接近了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Close.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我卡住了。我正想找人帮忙，或者试着发短信。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I'm in a mover. I'm like asking for help or trying to text.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>我明白了。嗯，webhook 在笔记本上跑起来了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I see. Um Is the web hook running on the laptop?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yes.</p>
+</blockquote>
+</blockquote>
+</details>
+<h2 id="imessage-交互效果与扩展设想" data-reading-heading="">iMessage 交互效果与扩展设想</h2>
+<blockquote>
+<blockquote>
+<p>嗯，有人在弄了。好的，正在跑了（It's cooking）。好的。我把这页幻灯片留在这里，然后我四处走走，因为我不知道大家能不能把 iMessage 跑起来。嗯，如果你们之后某个时候能把 iMessage 跑起来——也许你们从 link 的候补名单里放出来了，然后能做到的话，我们的目标之一是，你们能够收到这些我们专门为个人智能体制作的漂亮的小型 OG 卡片。所以不用只发送一个干巴巴的链接，你们能收到一个漂亮的小卡片。呃，所以它大概长这样。就像一个漂亮的小型 iMessage 卡片。呃，不过默认情况下它不会那样做。呃，对，它大概长这样。对。挺巧妙的小卡片。这个不是天气，但你可以在 iMessage 上调出一个漂亮的小型天气卡片。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Um Someone's there. All right. It's cooking. Okay. I'm going to keep this slide up and I'm going to walk around since I don't know if people will be able to get the iMessage running. Um One of the goals, if you are able to get the iMessage running at some point, maybe you get off the wait list for link and you're able to do that. Um you're able to get these little nice little OG cards that we've made specifically for personal agents. So instead of sending just a lame link, you'll be able to get like a nice little pretty card. Uh so this is like kind of what it looks like. It's like a nice little iMessage card. Uh but by default, it wouldn't do that. Uh Yeah, it kind of look like this. Yeah. It's kind of neat. Little card. This one's not the weather, but you can pull up like a nice little weather card on your iMessage.</p>
+</blockquote>
+</blockquote>
+</details>
+<p>嗯，不过对。如果你们能把 iMessage 跑起来，你们能做的事情包括：把 URL 变成天气卡片，而且你们还能得到表情反应（reactions）。所以我不知道你们用过 Instinct 没有，但它在思考的时候，你能收到一个小的表情符号反应。呃，然后它还会假装正在输入（typing），而实际上它只是在思考，因为你没法做流式输出（streaming）。所以当它在流式处理时，你会看到一个小小的正在输入气泡。嗯，所以这挺好玩的。然后你们还可以用 OpenRouter 的语音 API（speech API），这样就能发送语音消息（voice notes）了。所以我之前让它给我发过一条语音消息。嗯，我确实有个小例子。它昨天好像还给我发了一首小诗。对，好吧，我觉得那条语音消息消失了，但我放一段关于天气的语音消息。你们听不到那首诗了。这只是默认声音，有点无聊。对，我放一下这段，等一下。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um but yeah. Things that you are able to do if you are able to get the iMessage running, you'd be able to get the URLs into weather cards and like you would also be able to get reactions. So I don't know if you guys have used Instinct, but you're able to get a little emoji reaction as it's thinking. Uh and then you'd be able to get like it'll pretend that it's typing when it's really just like thinking cuz you can't do streaming. So while it streams, you get like a little typing bubble. Um so that's fun. And then you could also use the OpenRouter speech API and then you can send voice notes. So I was able to get it to send me a voice note. Um I do have a little example. It like sent a little poem to me yesterday. Yeah, well, I think the voice note disappeared, but I'll do the voice note of the weather. You don't get the you don't get the poem. It's just the default. It's kind of boring. Yeah, I'll let this one hold on.</p>
+</details>
+<blockquote>
+<blockquote>
+<p>旧金山现在的天气相当不错。气温 67 度，晴空万里。感觉大概……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>The weather in San Francisco is pretty nice right now. It's 67 degrees and clear skies. Feels about</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote>
+<blockquote>
+<p>它会用 OpenRouter 上一个挺不错的默认声音。你随时可以用 ElevenLabs。我觉得 ElevenLabs 有一些挺好玩的声音。嗯，你也可以在 ElevenLabs 里使用我们的网页搜索。对，我想我们就此收尾吧，因为已经四点了。嗯，我觉得如果你们有很多时间，并且觉得把所有这些不同的个人智能体复刻出来、托管在自己的基础设施上会挺好玩的话——如果你们能把所有这些 API 都跑通，我会做的事情是：我会先连接你的邮箱和日历，然后我会针对“当你收到新推送（pinging）时”设置某种监控，你可以跑一下推理：根据用户的记忆，这件事对用户来说重要还是不重要？然后你可以直接发一条消息，希望这样不会太像垃圾信息。嗯，然后对，那基本上就足以决定哪些事情需要发提醒，接着你就可以按某种频率给机主发短信。嗯，比如 Instinct 自己主动给你发短信，除非遇到紧急的事情，否则最多一天也就一两次，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>It'll do It'll do a nice little default voice on OpenRouter. You could always use ElevenLabs. I think ElevenLabs has like some fun voices. Um You could also use our web search within ElevenLabs. Yeah, and I think just closing out cuz it is four. Um I think things that if you have a lot of time and it would be kind of fun doing to replicate like all these different personal agents and host them on kind of your own infrastructure. If you're able to get all those APIs working, the things that I would do, I would watch I would first connect your email and calendar and then I would set up some sort of like monitor over when you get a new pinging, you could run some inference. Is this important to the user or not based on their memory? And then you could just send a message and then hopefully it doesn't get too spammy. Um And then, yeah, that would just basically just deserve what gets an alert and then you'd be able to text the owner on some cadence. Um like instinct texts you at most like by itself like once or twice a day unless it sees something like urgent, right?</p>
+</blockquote>
+</blockquote>
+</details>
+<p>嗯，不过对，我大概就会那样去设计它。很抱歉大家没能把 Link API 配好。那确实没预料到。嗯，不过嗯，一定要去看看像 Telegram 这样的其他选择，也谢谢刚才的建议。嗯，其他一些开放消息平台，比如 WhatsApp，也有自己的开发者 API，但同样，你也需要 Meta 的 API key 之类的。不过对，感谢大家的参与。我不知道是不是有什么硬性的结束时间，但嗯，我也会在场内走动一下。嗯，我先把麦克风摘下来，然后走动一下。不过对，感谢大家参加。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+<p>Um but yeah, that's kind of how I'd go about designing that. Apologies that you guys weren't able to get the link API set up. That was not foreseen. Um but um definitely check out some other options like Telegram and thank you for that. Um another options that have like opening open messaging platforms like WhatsApp also has its own like a developer API, but again, you need like some meta um API key as well. But yeah. Thanks for joining. I don't know if there's like some sort of hard stop, but um I'll walk around as well. Um I'll just take off my mic and walk around. But yeah. Thanks for joining.</p>
+</details></div>
+    
+    <footer id="reader-tools" class="reader-tools" data-pagefind-ignore>
+      <div class="reader-actions">
+        <button id="toggleAllDetailsBtn" data-label="英文原文" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v18h-6a3 3 0 0 0-3 0 3 3 0 0 0-3 0H3Z"/></svg>
+ <span class="btn-text">展开全部英文原文</span></button>
+      </div>
+    </footer>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Exa" class="entity-link company-link">Exa</a>, <a href="/search/?q=OpenRouter" class="entity-link company-link">OpenRouter</a>, <a href="/search/?q=Link" class="entity-link company-link">Link</a>, <a href="/search/?q=Kernal" class="entity-link company-link">Kernal</a>, <a href="/search/?q=Instinct" class="entity-link company-link">Instinct</a>, <a href="/search/?q=Muse" class="entity-link company-link">Muse</a>, <a href="/search/?q=Grokbot" class="entity-link company-link">Grokbot</a>, <a href="/search/?q=Codex" class="entity-link company-link">Codex</a>, <a href="/search/?q=Cloud Code" class="entity-link company-link">Cloud Code</a>, <a href="/search/?q=Pinecone" class="entity-link company-link">Pinecone</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Cognition" class="entity-link company-link">Cognition</a>, <a href="/search/?q=OpenCode" class="entity-link company-link">OpenCode</a>, <a href="/search/?q=Twilio" class="entity-link company-link">Twilio</a>, <a href="/search/?q=ElevenLabs" class="entity-link company-link">ElevenLabs</a>, <a href="/search/?q=Meta" class="entity-link company-link">Meta</a>, <a href="/search/?q=Telegram" class="entity-link company-link">Telegram</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Exa" class="entity-link product-link">Exa</a>, <a href="/search/?q=iMessage" class="entity-link product-link">iMessage</a>, <a href="/search/?q=WhatsApp" class="entity-link product-link">WhatsApp</a>, <a href="/search/?q=RCS" class="entity-link product-link">RCS</a>, <a href="/search/?q=OpenRouter" class="entity-link product-link">OpenRouter</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>, <a href="/search/?q=Cloud Code" class="entity-link product-link">Cloud Code</a>, <a href="/search/?q=Instinct" class="entity-link product-link">Instinct</a>, <a href="/search/?q=Muse" class="entity-link product-link">Muse</a>, <a href="/search/?q=Grokbot" class="entity-link product-link">Grokbot</a>, <a href="/search/?q=Poke" class="entity-link product-link">Poke</a>, <a href="/search/?q=Pinecone" class="entity-link product-link">Pinecone</a>, <a href="/search/?q=Cursor" class="entity-link product-link">Cursor</a>, <a href="/search/?q=Cognition" class="entity-link product-link">Cognition</a>, <a href="/search/?q=OpenCode" class="entity-link product-link">OpenCode</a>, <a href="/search/?q=Link" class="entity-link product-link">Link</a>, <a href="/search/?q=Kernal" class="entity-link product-link">Kernal</a>, <a href="/search/?q=Twilio" class="entity-link product-link">Twilio</a>, <a href="/search/?q=ElevenLabs" class="entity-link product-link">ElevenLabs</a>, <a href="/search/?q=Telegram" class="entity-link product-link">Telegram</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

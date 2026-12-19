@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grokbot 1.0 发布：从 Agent 到 Bot 的演进与多人协作</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    <div class="toc-tools"><a href="#reader-tools">读者工具</a></div>
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Grokbot 1.0 发布：从 Agent 到 Bot 的演进与多人协作</span>
+      <span data-pagefind-meta="speaker" style="display:none;">Latent Space</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>Latent Space</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-04</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Grokbot 1.0 发布：从 Agent 到 Bot 的演进与多人协作</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/software-development/">software-development</a>
+      
+        <a class="tag-link" href="/tags/ai-tools/">ai-tools</a>
+      
+        <span class="tag-pill tag-pill--no-page">product-evolution</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">文章记录了 Grokbot 1.0 的发布，重点介绍了多人协作队友、主动型队友及生产级能力。讨论了 AI 领域从 Agent 向 Bot 的转变，以及框架（harness）在模型能力不足时的引导作用，并提及了产品重塑与用户反馈机制。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/latent-space/">Latent Space</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=wyM8cSv85hk" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-04T00:00:00.000Z">2026-12-04</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>11 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E8%8A%82%E7%9B%AE%E5%BC%80%E5%9C%BA%E4%B8%8E-grokbot-10-%E8%83%8C%E6%99%AF%E4%BB%8B%E7%BB%8D">节目开场与 Grokbot 1.0 背景介绍</a></li><li class="outline-h3"><a href="#%E5%A6%82%E4%BD%95%E6%88%90%E4%B8%BA%E4%B8%AA%E4%BA%BA%E5%8A%A9%E6%89%8B%E7%9A%84%E9%87%8D%E5%BA%A6%E7%94%A8%E6%88%B7%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5">如何成为个人助手的重度用户（四个阶段）</a></li><li class="outline-h3"><a href="#%E4%BB%8A%E6%97%A5%E5%8F%91%E5%B8%83%E4%BA%AE%E7%82%B9%E4%BC%9A%E8%AE%AE%E5%8F%82%E4%B8%8E%E4%B8%8E%E7%94%9F%E4%BA%A7%E5%8A%9B">今日发布亮点：会议参与与生产力</a></li><li class="outline-h3"><a href="#%E5%86%85%E9%83%A8-dogfooding-%E6%96%87%E5%8C%96%E4%B8%8E-11000-%E4%B8%AA-pr-%E7%9A%84%E7%9C%9F%E7%9B%B8">内部 Dogfooding 文化与 11,000 个 PR 的真相</a></li><li class="outline-h3"><a href="#%E6%BC%94%E8%AE%B2p-stack-%E4%B8%8E-skills-%E7%9A%84%E6%BC%94%E8%BF%9B">演讲、P stack 与 Skills 的演进</a></li><li class="outline-h3"><a href="#%E5%A4%9A%E4%BA%BA%E5%8D%8F%E4%BD%9C%E7%A4%BE%E4%BC%9A%E7%BA%BF%E7%B4%A2%E4%B8%8E-bot-%E4%B9%8B%E9%97%B4%E7%9A%84%E4%BA%92%E5%8A%A8">多人协作、社会线索与 Bot 之间的互动</a></li><li class="outline-h3"><a href="#%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E7%9A%84%E5%A4%9A%E6%A0%B7%E5%8C%96%E7%94%A8%E4%BE%8B%E4%B8%8E%E9%9D%9E%E5%B7%A5%E7%A8%8B%E5%B8%88%E7%94%A8%E6%88%B7">真实世界的多样化用例与非工程师用户</a></li><li class="outline-h3"><a href="#%E5%86%85%E9%83%A8%E5%BC%80%E5%8F%91%E4%B8%8E%E4%BA%A7%E5%93%81%E7%90%86%E5%BF%B5">内部开发与产品理念</a></li><li class="outline-h3"><a href="#%E5%9B%9E%E9%A1%BE-2026-%E5%B9%B4%E7%9A%84-ai-%E6%A0%BC%E5%B1%80%E4%B8%8E%E4%B8%AA%E4%BA%BA%E6%84%9F%E5%8F%97">回顾 2026 年的 AI 格局与个人感受</a></li><li class="outline-h3"><a href="#%E7%94%9F%E4%BA%A7%E5%8A%9B%E8%A1%A8%E6%BC%94%E4%B8%8E%E8%AF%95%E9%94%99%E7%9A%84%E4%BB%B7%E5%80%BC">“生产力表演”与试错的价值</a></li><li class="outline-h3"><a href="#%E9%87%8D%E5%A1%91-grokbot-%E4%B8%8E%E5%B0%BE%E5%A3%B0">重塑 Grokbot 与尾声</a></li></ol></nav></details>
+
+    </header>
+    <div class="article-body"><!-- chunk 1/2 -->
+<p>我们上个月合并了 11,000 个 pull request。这并不意味着我们有 11,000 个新功能。</p>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+We shipped 11,000 pull requests last month. That does not mean we have 11,000 new features.
+</details>
+<blockquote>
+<blockquote>
+<p>如果我哪怕有一周没有这个东西，我就完了，你懂吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; If I didn't have this thing for like a week, I'd be cooked, you know?
+</details>
+<blockquote>
+<blockquote>
+<p>就像今天我在 AIE，我的 bot 正在替我参加会议。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Like today I'm at AIE. Uh my bot's attending my meetings for me.
+</details>
+<blockquote>
+<blockquote>
+<p>我几乎都没法让两个 bot 互相聊天并保持连贯，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I can't barely get two bots to talk to each other and be coherent, right?
+</details>
+<blockquote>
+<blockquote>
+<p>对。嘿，去和 Ian 的 bot 聊一聊，把这事弄清楚，然后带一个 PR 回来找我们。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Right. Hey, go chat with Ian's bot and figure this out and come back to us with a PR.
+</details>
+<h3 id="节目开场与-grokbot-10-背景介绍" data-reading-heading="">节目开场与 Grokbot 1.0 背景介绍</h3>
+<blockquote>
+<blockquote>
+<p>嘿，各位听众，今天我们终于要做一期 Grokbot 专题节目了。这是我们正在进行的 AIE 编程报道的一部分，我们在那里录制了一批关于编程现状的节目。如果你还记得我们最早做过的几期播客之一，从 Cursor 只有五个人的时候起，我们就一直在密切关注 Cursor 和 Grokbot 的故事。今年，我们和 Cursor 做了一期关于他们“第三时代”的播客，也就是他们所说的向云端 agent（cloud agents）的转型，因为他们在今年年初开了一次非常戏剧性的全员大会，基本上是说 IDE 正在消亡。而且，我想你们当时可能也看到很多人担心大家会从 Cursor 退订转向 Cloud Code。很明显，他们极其成功地完成了转型。他们在八月推出了 Grokbot，同时也推进了 SpaceX 的收购，这笔收购最终也在八月以 600 亿美元成交。他们在九月宣布了 40 万周活跃用户，十月宣布了 80 万付费周活跃用户。而且他们开始以极快的速度推出各种新功能，出于显而易见的原因，在 X 上获得了巨大的传播。与此同时，今天的两位嘉宾 Lauren 和 Matt 也真正起飞了。Matt 因为他一直在讲的更新日志（change logs）而闻名。我第一次见到 Matt 时，他还在 Replit 做 DevRel，他实际上还在我的 DevRel 建议网站 DX Tips 上写过一篇关于如何制作优质视频的文章。后来他用行动证明了自己有多擅长制作开发者喜欢的视频。他的一些热门视频在他的帖子上获得了大约 4,000 万次观看，而 Elon 显然经常在评论区回复他，这对他的职业生涯来说确实是件好事。当然，Lauren 现在是有史以来排名第一的 AIE 演讲者，就在 AIE 结束大约一个月后。所以这个团队显然强得离谱，而我们录制这期节目正值 Grokbot 1.0 发布之际。如果你没看过发布公告，它基本上是把几个新功能打包到了一起：多人协作队友（multiplayer teammates）、主动型队友（proactive teammates），以及更多能力、更多的 computer use、更多连接器，还有更多足以配得上 1.0 版本的生产级能力。我在整个 agent 领域一直在追踪的一个趋势，就是从 agent 向 bot 的转变。在表面上，这看起来有点相似，基本上就是 bot 是 agent 这个词更酷、更短、更拟人化的表达。但我认为它正在发生微妙的变化，尤其是当人们在用 Muse、Instinct、Dots、Duet 以及所有这些类似功能探索个人 agent 领域的时候。bot 似乎更像是一个数字同事，对吧？这也是我们在 Anthropic IPO 播客中讨论过的内容。它一直在学习，它会加入你的会议，它会主动行动，它更像是下一代的 agent——以前人们曾试图给 agent 起各种不同的名字，比如主动型 agent（proactive agents）、环境型 agent（ambient agents）或持续学习型 agent（continual learning agents）。现在，我想大家基本上把这些概念都打包进了 bot 里。在 2026 年底，我看到的 agent 演进的唯一另一个方向，就是我们在播客中也讨论过的“引擎（engines）”概念，我非常确定我们在 2027 年会做更多相关报道。同样处于这一趋势中的还有 Cognition 收购了最早的短信机器人之一 poke.com，并将其改造成了 Devin bots，现在它已经成为 Cognition 历史上增长最快的产品之一。所以这一领域现在有非常非常多的动态。这是 AI 工程中最重要的单一领域之一，我们很兴奋能深入探讨。我们会聊到很多实现细节、使用场景、团队内部的分歧、起源故事以及给工程师的建议。所以，非常兴奋能深入这期节目。本期节目由 Atlassian 旗下的 Jira 赞助播出。管理你的 agent 集群，但要保留记录。每一次会话、每一个决策、每一个 PR 都在一处可见。为团队和 agent 提供共享上下文。访问 jira.dev 了解更多，感谢 Atlassian 对本期节目的支持。现在进入正题。好的，我们现在在 AI E 现场，和两位超级明星兼本播客的老朋友——来自 SpaceX SI 的 Lauren Tan 和 Matt Palmer 在一起。欢迎你们。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Hey listeners, today we're finally doing a Grokbot episode. This is part of our ongoing AIE code coverage where we recorded a bunch of episodes on the state of coding. And we've been close to the Cursor and Grokbot story uh ever since Cursor was five people, if you remember one of our earliest podcasts we did with them. This year, we did a podcast with Cursor on their third era what they called their transition to the cloud agents because they had an all hands at the start of this year, very dramatic, to basically saying that the IDE was dying. And uh, you know I, I think they you might have seen a lot of fears that people were unsubscribing from Cursor for Cloud Code. Uh they managed to transition enormously well obviously. Uh they launched Grokbot in August uh as well as uh working on the SpaceX acquisition and finally which also finally closed in August for $60 billion. They announced 400,000 weekly users in September and 800,000 paid weekly users in October. And they started launching enormous amounts of velocity on just like features and features and features and got enormous distribution on X for obvious reasons. And in parallel uh Lauren and Matt, the two guests for today, have been really taking off. Um Matt has been famous for his change logs that he's been talking about. First met Matt when he was working on DevRel at Replit and he actually authored a post on DX Tips, my DevRel advising site, uh on how to make great videos. And then he showed exactly how good he is at making developer videos that people love. Uh some of his top videos take have like 40 million views on his posts and Elon obviously being his reply guy is a really good thing for him career-wise. And of course Lauren now is uh the top AIE speaker of all time, of all time, you know, just like a month after AIE. So this team is obviously enormously cracked, and we are recording this on the occasion of Grokbot 1.0, which if you didn't see the launch post it's basically Grokbot bundling up a few ships, multiplayer teammates, proactive teammates, as well as more capabilities, more computer use, more connections, and just more production capabilities that merit a 1.0 release. Something I've been tracking in just in general for the agent space is this transition from agents to bots. And at the superficial level it seems kind of similar basically that bots are just like a cooler, shorter, more human representation of the word agents. But I think it's subtly changing, especially when people are exploring this space of personal agents with Muse and Instinct and Dots and Duet and all these other similar functionalities. And what bots seem to represent is more digital coworker, right? And this is something that we covered in the Anthropic IPO podcast. And it's always learning, it's joining your meetings, it's being proactive, it's much more that sort of next generation of agents that originally people were trying to call different things at agents like proactive agents or ambient agents or continual learning agents. Now, you know, I think everyone sort of bundling those concepts up into bots. The only other direction that I see agents evolving in and the end of 2026 is this concept of engines which we've talked about on the podcast as well and we'll be doing more coverage in 2027 I'm pretty sure. Also in this trend is Cognition buying poke.com which is one of the earliest text messaging bots and turning it into Devin bots which has now become one of Cognition's fastest growing products of all time. So there's just a lot and lot and lot of activity. This is one of the single most important areas of AI engineering and we're excited to dive in. We cover a lot of like the implementation details, the use cases, the disagreements on the team, the origin stories, and the recommendations to engineers. So, excited to dive into this episode. And this episode is made possible by Jira from Atlassian. Manage your agents warm, but keep the receipts. Every session, every decision, every PR visible in one place. Shared context for teams and agents. Learn more at jira.dev and thanks to Atlassian for supporting this episode. Now on to the episode. Okay, we're here at AI E with two of the superstars and friends of the pod, Lauren Tan and Matt Palmer from SpaceX SI. Welcome.
+</details>
+<blockquote>
+<blockquote>
+<p>谢谢邀请我们。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Thanks for having us.
+</details>
+<blockquote>
+<blockquote>
+<p>恭喜你们在各个方面取得的成功。其实我从你们还在 SpaceX SI 之前就一直在关注你们。你们基本上推出了排名第一的消费级编程 agent 和个人 agent。这感觉如何？这段历程是怎样的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Congrats on the success actually just overall in general. Like I've followed you guys since before you were at SpaceX SI. And you've launched basically the top consumer coding agent and like personal agent. How's that feel? What's the what's the journey like?
+</details>
+<blockquote>
+<blockquote>
+<p>感觉如何，Lauren？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; How's it feel, Lauren?
+</details>
+<blockquote>
+<blockquote>
+<p>绝对有点不真实。我觉得，我们在刚开始打造 Graff Bot 的时候，内部就有很多兴奋感，也看到了它的产品市场契合度（product market fit）。所以现在看到公司以外的大家也这么喜欢 Graff Bot，我们真的特别开心。从这个角度来看确实挺不真实的——几个月前我们还没有 Graff Bot，而现在我们不仅有了，还在以非常高的速度迭代发布。我们非常感谢所有对 Graff Bot 感兴趣、并试用它的人，也要感谢我们的用户使用 Graff Bot。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Definitely quite surreal. I think you know when we were first building Graff Bot, there was a lot of internal excitement and product market fit of it. And so we're just super happy that everybody else outside of our company is also enjoying Graff Bot so much. So it is quite surreal from that point of view that many months ago we didn't have Graff Bot and now we do and we're like shipping at a very intense velocity. But really appreciative of everyone who's interested, you know, trying out Graff Bot and thank you to our, you know, our users for yeah, for using Graff Bot.
+</details>
+<blockquote>
+<blockquote>
+<p>百分之百同意。我觉得做软件时很容易忘记的一件事就是：我们的目标是帮助别人。所以，在 X 上真的很有趣的原因之一，就是你可以直接听到你所帮助的用户的心声。无论是好的方面——他们告诉你这个产品有多好用；还是当东西出故障时——他们告诉你自己有多依赖这个产品。你会觉得，哇，这是真实存在的，这正在影响真实的人。能处于这样的位置非常幸运，很少有产品能让你做到这一点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; 100%. And you know, that's, I think, one thing that's it's easy to forget when you're making software is: that the goal is to help people. And so, it's one of the reasons it's really fun to be on X is because you can directly hear from the users that you're helping. And so whether that's good, they're telling you how useful the product is or when things break, they're telling you how much they depend on the product. It's like, oh wow, this is real and and this is affecting real people. And that's a very lucky position to be in. Very few products where you can do that.
+</details>
+<h3 id="如何成为个人助手的重度用户四个阶段" data-reading-heading="">如何成为个人助手的重度用户（四个阶段）</h3>
+<blockquote>
+<blockquote>
+<p>好的，我想问一个我觉得能帮到最多人的问题：你们俩基本上是用它时间最长的，也是用个人助手时间最长的。我想很多人刚开始用的时候，只是上手稍微用一下。而你们发布产品的速度快得像没有明天一样。过去六个月里，你们的使用方式发生了怎样的变化？大家应该怎么做才能更进一步？你们俩个人是如何成为重度用户（power users）的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Okay, my like one question that I think can help people the most, you guys have basically been using it the longest. You've been using personal assistants the longest. I think as people started out, some people have onboarded and slightly use it. You ship like No Tomorrow. How has usage changed in the past six months? What should people do to be more ambitious? How have you two personally become power users?
+</details>
+<blockquote>
+<blockquote>
+<p>对我来说，我是这样使用 Grappot 的。我觉得我的诀窍是连接很多连接器（connectors）。所以我把 Grappot 接到了所有东西上，从日历到 Google Sheets、我的银行账户、X money、X，几乎你能想到的所有东西。这让我的 Grappot 在抓取所有上下文时变得极其强大——否则我得自己复制粘贴给我的 agent。而且它也能主动帮我抓取这些信息。比如我有一些 bot，会自己去 X 上看那些它认为我应该关注的内容。所以连接器绝对是我使用 Grappot 非常重要的一部分。另外与此相关的是，我现在用得更多的一个功能其实是 Slack 集成，你可以把你的 bot 加到 Slack 里。所以我发现自己现在经常在 Slack 上和我的 bot 聊天。这解锁了一种新的多人协作能力：比如我和 Matt，或者其他同事，可以在一个 Slack 讨论串里一起协作，同时和 bot 对话，说“嘿，我们正想做这个功能”。Matt 有个好点子，我有个好点子，大家一起协作。我想我们昨天也发布了 Cursor Projects 多人协作功能，你可以在 Cursor 里获得同样的体验，当然你也可以通过 Grappot 来控制 Cursor Projects。所以我认为 Grappot 和朋友们正在变得越来越多人化（multiplayer），我觉得这会是这些助手的下一个大方向——把它们放到更真实的语境中。它们不再只是躲在桌面端 UI 后面了，而是有点像一个真正的同事，和你一起生活在 Slack、Teams 或你使用的任何工具里。所以我对此非常兴奋。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh I think for me, how I use Grappot. So uh I think the trick for me is having a lot of connectors. So I've connected Grappot to everything from a calendar to Google Sheets to my bank account, to X money, to X, to everything you can think of. And uh it's made my Grappot so powerful at uh grabbing all of the context that I would otherwise have to copy paste my agents. Uh and it can grab that for me proactively as well. Uh so you know, I have like bots that will go off and look at things on X that it that it thinks that I should pay attention to. Um so the connectors are definitely a really important part of how I use Grappot. Um and then also relatedly, one thing that I've used a lot more is actually a Slack integration where you can add uh your bot to Slack. And so I actually find myself talking to my bots a lot on Slack. And that unlocks this new multiplayer capability where you know, me and like Matt for example or other colleagues can collaborate on a Slack thread and we can talk to a bot and say, hey we we're trying to build this feature. You know, there's you know, Matt has a good idea, I have a good idea, let's collaborate. Uh we I think yesterday launched Cursor Projects multiplayer as well where you can have the same experience in Cursor and of course you can control Cursor Projects through Grappot. So the I think the world is Grappot and friends are getting much more multiplayer and I feel like that's going to be the next big thing for these assistants is putting them in more realistic context. Like they're not just hidden behind a desktop UI anymore. They're they're kind of like an actual colleague that's living with you in Slack or Teams or whatever you use. So, I'm really excited about that.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我想大概是因为每个人使用个人助手的经验水平都不一样，我喜欢告诉大家的是，你可以把它看作不同的阶段（levels）。比如你以前可能从未用过个人助手，你想立刻看到价值，那就下载 Grokbot，连接大概三个东西。比如可能是 X、Gmail、你工作用的某个工具（Notion、Slack 之类的），然后直接向它提问。那些你平时得切到 Gmail 标签页、用里面的搜索功能却还找不到想要东西的问题，对吧？今天早上我就想，哦嘿，我大概去年买了那双 Nike，买了一双鞋。我记不清是什么尺码，也记不清在哪下单的，甚至连是什么型号都忘了。你能帮我找一下吗？结果它就在 Gmail 里。我试过在 Gmail 里搜同样的东西，什么都没找到，搜出来一百万个不相关的结果。所以第一阶段（level one）就像 Lauren 说的，把所有东西都连上，然后直接向它提问。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, and um I guess maybe just because everybody's at a different level in their experience with personal assistants, what I like to tell people is like you can think about it as levels. Like maybe you've never used a personal assistant before. You want to see value immediately, download Grokbot, connect like three things. Like maybe it's X, Gmail, something you use for work, Notion, Slack, whatever, and then just ask it questions. Questions that you would normally have to go, oh, tab over to Gmail, use the search there and not find what you're looking for, right? Uh this morning I was like, oh hey, I bought these Nikes like last year. I bought the pair of shoes. I can't remember what size. I can't remember where I ordered them from. I don't even remember what model they were. Can you just like find it for me? And it was just like in Gmail. I tried to search the same thing in Gmail. I didn't find anything. You know, I got like a million unrelated things. So like level one is just like Lauren said, connect all the stuff and then just ask it questions.
+</details>
+<blockquote>
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yep.
+</details>
+<blockquote>
+<blockquote>
+<p>当我加入 Cursor 以及后来的 SpaceX SI 时，我们当时有一个早期原型版本的 Grokbot，我就用它来做入职引导（onboarding）。我当时跟内部的一些人说过这事：我的目标是，我不想给我的主管 Lee——也就是 Lee Robinson，向 Lee 致敬——发任何 Slack 消息。所以我就想，好吧，那些原本我得去问同事的问题，我能向 Grokbot 问多少个？如果你把你所有的知识库都连到 Grokbot，结果你会发现大多数事情都能在 Slack 里找到，你根本不需要去打扰别人或拖慢他们的进度。所以这就是第一阶段。然后我觉得第二阶段（level two）是，你审视自己每天在做的日常工作，然后思考：如果我要雇一个人来做这份工作，我能雇一个 bot 来做吗？现在它就像是你的 AI 队友了。接着也许第三阶段（level three）是，你拥有一整个团队的 bot 在做事。比如，哦，这个 bot 负责去 X 上寻找反馈，拿到反馈后交给另一个 bot，而那个 bot 会触发我在 Cursor 多人协作项目里设置好的云端 agent，对吧？所以你可以把它看作不同的阶段，但如果你只想立刻获得价值，那就下载它并把东西连上去。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um when I when I joined uh Cursor and then SpaceX SI, uh we had an early prototype version of Grokbot and I used it for onboarding. So my I told, you know, I told some people internally about this. My goal was I don't want to say I don't have to send any Slack messages to Lee, Lee Robinson, who's my manager. Shout out Lee. And so I was like, okay, how many questions can I ask Grokbot that I would otherwise have to go ask my coworkers? And if you connect all of your like knowledge bases to Grokbot, it turns out most of the stuff you can find in Slack and you don't have to bother people or bog them down. So that's like level one. And then I think level two is you introspect over the work that you're doing day to day and you think if I was going to hire someone to do this work, could I hire a bot to do it? And now it's like your AI teammate. And then maybe level three is like you have teams of bots that are doing things. Like oh, this bot is, you know, doing the the the work of going and looking for feedback on X and then it gets that feedback and it passes it off to this other bot that's kicking off cloud agents that I have set up in Cursor multiplayer projects, right? So you can think about it like levels, but if you just want to get value right away, just download it and connect stuff, you know.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我很欣赏你为大家梳理出这条路径，对吧？这种分阶段的采用方式非常棒。Lauren，你以大量消耗 token 和运行大量 bot 而闻名。如果还有第四阶段（level four），那会是什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I appreciate that you lay out the path for people, right? Levels is uh of adoption is really nice. Uh Lauren, you're famous for spamming a lot of tokens and bots. Is there if there's a level four, what would what would be level four?
+</details>
+<blockquote>
+<blockquote>
+<p>第四阶段？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Level four?
+</details>
+<blockquote>
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我觉得第四阶段也许就是人们开始谈论的那种“工厂（factory）”概念吧。我不一定喜欢这个词，尽管我觉得它是讨论这件事的一个挺有用的简称。对我来说，它的核心想法其实是把你的 agent 和 bot 赋能到这样一种程度：以前很多你必须亲手做的事情，现在你可以让一个 agent 端到端地完全独立完成。所以我想，对于编程 agent 来说，最终的目的地或许是它们能从构思一路走到编写代码、部署、监控、修复 bug，全部自动完成。而对于 bot——它更偏向个人助手的概念——我觉得未来是你真的会把它们当作同事，对吧？你可能会给它们发短信，你可能会给它们打电话，你可能会和它们对话。它们会记住关于你的事情。我觉得我们正在把这些能力构建到 bot 中，让它真正像一个非常能干的同事，就像你可以拥有的一个队友、共事者，这非常令人兴奋。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um I think level four maybe I guess, you know, people start talking about this idea of like a factory. Oh, I don't I'm not a fan of the term necessarily, although it's... I think it's a useful shorthand to talk about. To me, it's like... it's, you know, the idea is really like empowering your agents and bots to the degree where a lot of the things that you used to have to do by hand, you can now have an agent do completely end to end. And so I guess like the you know, the ultimate you know, the the the the ultimate destination perhaps is where for coding agents, you know, they can go all the way from ideation to writing the code to deploying it, to monitoring it, to fixing bugs and they do that automatically. And then with bots, right, which is more of the personal assistant concept, I think like the future is where you really actually see them as a colleague, right? You you might text them, you might call them, you know, you might have a conversation with them. They'll remember things about you. I think I think it's very exciting that we're building those capabilities into bot where it's really like a very capable colleague, you know, like a teammate, coworker that you can have.
+</details>
+<h3 id="今日发布亮点会议参与与生产力" data-reading-heading="">今日发布亮点：会议参与与生产力</h3>
+<blockquote>
+<blockquote>
+<p>确实，能看到未来的愿景以及这些东西的发展方向真是太棒了。今天你们发布了一堆东西：多人协作 agent（multiplayer agents）、Slack 和团队协作、会议参与（meeting participation）、生产力、共享学习（shared learning）、computer use 安全。长话短说（TL;DR），最令人兴奋的是什么？会议参与是个很有意思的功能。几年前这基本上是一整类创业公司的方向。现在依然是我们喜欢的功能，你知道，有些公司就是围绕这个建起来的。而你们这就像是“哦，顺便说一句，它还能加入你的会议”。它不仅仅是个会议记录工具，它还能拉取上下文、在聊天里互动等等。你们今天发布的东西里，最让人兴奋的是什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean, yeah, it's it's nice to see the vision of the future and where these things go. Today you guys launched a bunch of stuff, multiplayer agents, Slack and team, meeting participation, productivity, shared learning, computer use safety. TL;DR, what's most exciting? Meeting participation is a fun one. Basically was a category of startups a few years ago. Still features that we like, you know, there are companies built around this. This is a Oh, by the way, it can join your meetings. It's not just a meeting recorder, it's pulling context, it's chatting and stuff like What's most exciting about what you guys shipped today?
+</details>
+<blockquote>
+<blockquote>
+<p>对我来说，这还是回到了生产力（productivity）这个层面：当你把 bot 连接到很多不同的东西上时，它们现在就有能力做到不会因为缺乏信息而受限。就像人类需要大量上下文和信息才能做出好决策一样。当你的 bot 拥有了这些工具，现在比如它们可以加入会议，它们可以更主动地去为你抓取信息。比如我的 bot 知道我正在做性能（performance）方面的工作，而它正替我参加一个关于客户事务的会议，它就能留意到：“哦，有人提到了他们对于提升产品性能的一个想法。”在我无法参会的时候——比如今天我在 AIE，我的 bot 正在替我参会——我回去之后就能把这些信息和我其余的工作连接起来，对吧？所以 Grok bot 确实也在让我变得更高效。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think for me it's it comes back to the productivity productivity aspect of it where when you have your bots connected to lots of different things, they have now the ability to uh you know, they're not crippled by a lack of information. Like in the same way that you know, a human requires a lot of context and information to make good decisions. When your bot has that those tools and now like for example, they can join meetings, they can grab that they can be more proactive to actually grab information for you. Like if my bot knows I'm working on I don't know performance and it's attending a a meeting for me for unlike client stuff, uh it can listen out like oh you know, someone mentioned this idea they had for improving the perf of the product. Uh you know, while I wasn't able to attend the meeting like today I'm at AIE, uh my bot's attending my meetings for me and um I can go back and and then now connect that to the rest of the rest of my work, right? And so you know, Grok bot's actually making me more effective um as well.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，还有会议功能，Lauren 喜欢生产力，我喜欢会议功能则是因为：好吧，你可能会说“Matt，市面上有一百万个会议 bot 了，我为什么要让 Grok bot 加入我的会议？我现在进个会议，等候室里就已经有八个 bot 了，对吧？”把 bot 弄出去，通常这挺烦人的。这里有个小彩蛋给你们，大多数人不知道他们可以这么做。你可以设置你的 bot 头像，如果你把 bot 头像做成动态的……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. And I also meetings are so Lauren loves productivity. I love the meeting feature just because like okay, you're probably saying Matt like there are a million meeting bots like why should I have Grok bot join my meetings? I already join meetings and like eight bots are in the waiting room, right? Like get the bots. You know, often it's like annoying. Here's a little little uh Easter egg for you. Most people don't know that they can do this. You can tell your bot if you make your bot avatar like an animated
+</details>
+<blockquote>
+<blockquote>
+<p>嗯。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mm.
+</details>
+<blockquote>
+<blockquote>
+<p>GIF 或者 JIF。我不想冒犯任何人。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; GIF or GIF. I don't want to offend anybody.
+</details>
+<blockquote>
+<blockquote>
+<p>念 GIF。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's GIF.
+</details>
+<blockquote>
+<blockquote>
+<p>评论区又要开战了。如果你把它设为 bot 头像，当它加入你的会议时，就会显示那个头像，而且是动态的。首先这就是个小彩蛋，我觉得超酷。我记得 Lauren 第一次演示这个的时候，我当时都不知道有这个功能，她在我们的会议里放了一个类似武士刀的东西，好像是什么很酷的动漫，我当时就觉得，好吧，太帅了。第二点，可能也是更实用的一点，你在这里得到的其实就是一个属于你自己的会议助手，因为它不仅在会议里，它实际上还在聊天栏里。所以你可以说：“嘿，Lauren 上周在 X 上说了什么来着？”它就会直接在会议里把那条信息拉出来。所以如果你在做像我们现在这样的播客，如果你像 JRE（Joe Rogan Experience）那样，你就相当于随时拥有了自己的 Jamie，可以随时说：“嘿，帮我……”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Wars in the chat. Uh if you set that as the bot avatar when it joins your meeting, it'll have that avatar and it can be animated. So that's like an Easter egg first of all, which I think is awesome. So you can have I remember the first time Laura Lauren demoed this and I didn't know it was a feature and she had like some like katana thing that was like some sick anime I think in our in our meetings. So I was like okay, that's dope. Second and probably more practical. Basically what you're getting here is just like your own meeting assistant because it's not just in the meeting, it's actually in the chat. So you could be like you know, yo what did you know, Lauren say on X last week? It will just go pull that in the meeting. So you if you had a podcast like we're in right now, if you're like JRE like you have your own Jamie at all times that can just be like, yo, let me go
+</details>
+<blockquote>
+<blockquote>
+<p>帮我把那个调出来？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you pull that up?
+</details>
+<blockquote>
+<blockquote>
+<p>对，“嘿，你能把这个调出来吗？”也许我会把我的会议 bot 命名为 Jamie，对吧？所以我最喜欢这个，我觉得太酷了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yo, can you pull this up? And maybe I'll name my meeting bot Jamie, you know? So that's my favorite. I think it's so cool.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我都忘了。这确实是个非常酷的功能。对，你可以说：“嘿，Lauren 的会议 bot，去干这件事”，然后它就会在聊天栏里回复。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I forgot. That's like a really cool feature. Yeah, you can you can you can say like, hey, Lauren's meeting bot, you know, go do this thing and it'll respond in the chat.
+</details>
+<blockquote>
+<blockquote>
+<p>所以你把所有这些插件（plugins）都连上，对吧？现在 bot 即使在聊天栏里也能访问所有这些东西了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So you connect all these plugins, right? And now the bot just has access to all those things even in the chat.
+</details>
+<h3 id="内部-dogfooding-文化与-11000-个-pr-的真相" data-reading-heading="">内部 Dogfooding 文化与 11,000 个 PR 的真相</h3>
+<blockquote>
+<blockquote>
+<p>是啊。你们发布的速度太快了。你们自己是怎么跟上你们发布的所有东西的？你们也是像我们其他人一样去读博客文章吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. I mean, you guys are shipping so much. Like uh how do you stay on top of what you're shipping? Like uh you just also read the blog post like the rest of us? Like uh
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我觉得我们公司有一种非常健康且非常有活力的“dogfeeding（内部试用）”文化，我们会不断成为每一个新功能的早期重度用户。所以我常常——我是说我个人常常——了解新功能的方式，就是更新一下我的内部构建版本，然后发现“哦，这个新东西是什么？”接着我就去试用它，然后找到他们协作开发的那个 Slack 频道去提反馈，或者直接问我的 bot：“嘿，这个功能是谁做的、是干嘛的？”它就会给我解释。不过确实，现在为 Growbot 做贡献的人太多了，而且这个开发速度还在不断加快。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um I think I feel we have a really healthy and very vigorous uh dog feeding culture in the company where we are constantly, you know, like early adopting power users of every feature. Uh so I think uh we often learn I mean, I often learn about features myself by just updating my internal build and like, oh, what is this new thing? And then I go try it and then I find the the the Slack channel that where they're collaborating on it and I go and give them feedback or I ask my bot, hey, where who what is this feature? And it'll explain it to me. Uh but yeah, like the there's so many people contributing to Growbot now. Um and the the velocity is just only increasing.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>我们努力保持一种非常有纪律的产品开发方式。就像我在演讲里提到的，我们上个月合并了 11,000 个 pull request。这并不意味着我们有 11,000 个新功能。事实上，那些 PR 里可能只有不到 20% 是用于新功能的。其余的都用于打磨产品、修复 bug、让应用更可靠、更快、性能更好。所以我认为团队拥有良好品味和判断力的那部分并没有消失。在这样的团队里工作真的非常有趣。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh we try to have a very uh I want to say like disciplined approach to product development where you know, and on my talk I said that we shipped 11,000 pull requests last month. That does not mean we have 11,000 new features. In fact, only maybe like less than 20% of those PRs go to new features. The rest of it goes to uh polishing, you know, fixing bugs, making the the application more reliable, faster, more performant. Uh so I think yeah, that part of teams, you know, having good taste and judgment hasn't really gone away. Uh but uh yeah, it's it's very fun when you work on a team like that.
+</details>
+<h3 id="演讲p-stack-与-skills-的演进" data-reading-heading="">演讲、P stack 与 Skills 的演进</h3>
+<blockquote>
+<blockquote>
+<p>既然提到了你的演讲，我想夸一下你的叙事框架（framing pattern）。我非常喜欢演讲的风格和艺术，不仅仅是内容——内容当然很重要——但你开场说“除了我的代码，你们的代码都是垃圾（slop）”，然后到结尾又把这句话反转过来……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And while we're bringing up your talk, I just want to compliment you on the framing pattern. I I love the style and art of giving talks, not just the content. The content is obviously important. But uh you know, starting off with saying like your code is slop except mine and then kind of inverting it towards the end,
+</details>
+<blockquote>
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>天才。我不知道你是怎么想出来的。真是天才。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; genius. I don't know how you it. Yeah, genius.
+</details>
+<blockquote>
+<blockquote>
+<p>呃，其实是一个 graph bot 帮我想出这个标题的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh yeah, actually a graph bot helped me come up with the title.
+</details>
+<blockquote>
+<blockquote>
+<p>哦，当然。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Oh of course.
+</details>
+<blockquote>
+<blockquote>
+<p>我当时在头脑风暴，想我这个演讲该叫什么名字呢？因为你当时给我发邮件问“你的演讲标题是什么？”，我说“我不知道”。于是我就把 graph bot 指向我所有的 X 帖子，让它帮我想一个演讲标题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I was brainstorming. I was like, what do I call type this talk? And then then and then I was like because you were emailing me like, what is the title of your talk? And I'm like, I don't know. So I was like I pointed graph bot to all my X posts and come up with a talk title for me.
+</details>
+<blockquote>
+<blockquote>
+<p>对对对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah yeah
+</details>
+<blockquote>
+<blockquote>
+<p>然后它就想出了那个标题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And it came up with that.
+</details>
+<blockquote>
+<blockquote>
+<p>我原本其实以为你会讲更多关于 P stack 的东西。不过我喜欢你从比较宏观的层面去讲，因为并不是每个人都会去……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Who I was actually expecting you to do more P stack stuff. Um but I like that you were sort of high level about it like because not everyone is going to
+</details>
+<blockquote>
+<blockquote>
+<p>是的。我觉得关于 P stack，我确实在 X 上经常聊它。但我其实觉得从长远来看，那个 skill 插件会变得越来越小、越来越小。甚至也许有一天我会把 skills 删掉，因为模型本身会变得越来越强。不过我觉得我们花了很多时间的地方，其实是去读一些代码、思考我们的架构，这也是为什么我们能推进得这么快。所以虽然我当然很喜欢 P stack，但你不一定非得用它，而且我觉得模型会变得越来越聪明。但如果你用的话，里面确实有一些挺酷的 skills，比如我现在最喜欢的 skills 之一是我最近加的，叫做“in your own words（用你自己的话）”。这是一个非常非常短的 skill，大概就一句话。但它会告诉 agent，用 agent 自己的话把你说过的话复述一遍给你听。而且就像我刚才说的，现在 agent 变得非常非常能干，默认就能输出很棒的代码，真正的瓶颈已经变成了“意图（intent）”。agent 真的理解你说的话了吗？它正在构建的东西对吗？所以我经常用这个 skill，问它：“你真的理解我说的意思了吗？当我说我想做这件事的时候。”而且有时候我也会缺乏词汇量。比如我最近在做一个游戏，我想做点音乐，但我完全没有音乐背景。所以我经常用这个 skill，让它给我一些短片段，用它自己的话把东西复述一遍，这样我就能真正验证它是否在做我想要的事情。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. I think the thing about P stack is like I I do talk a lot about P stack on X. Uh but I actually feel that in the long term that skill plugin's going to shrink and shrink and shrink. Maybe I'll even delete skills because the models just get more capable. But I think where you know I've we've spent a lot of our time is like actually reading some of the code and thinking about our architecture and that's kind of why we're able to move so fast. Um so uh while I do like P stack of course uh you know you don't have to use it and I think models will get smarter and smarter. But if you do yeah there's some like there's some cool skills in there like one of my favorite skills now is this one I added called in your own words. It's a very very short skill. It's like one sentence. Uh but it tells the agent to just repeat what you said back to you but in the agent's own words. And uh because like I was saying that agents are getting so so capable and they can like print out great code by default. Uh the bottleneck has really become intent. Does the agent actually understand what you said and is it building the right thing? So I use this skill a lot uh and say like do you did you actually understand what I said? Like when I say I want to do this thing. Also sometimes I lack the vocabulary. Like you know I was making a game recently and uh I was trying to make some music and I have no music background. Uh so I I I use the skill a lot to like hey can you can you you know give me some give me some short clips. Give me you know repeat things in your own words so I can actually verify that you're doing the right thing that I want.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得这是你能给人们的关于编程 agent 最被低估的顶级建议之一。现在模型可以自己跑去工作好几个小时甚至好几天，你真的需要和它聊一聊。它理解你想要什么吗？最好的情况是，它能帮你更具体地理解你的想法，理解那些你可能没想到的事情——“这里有一些我们可能应该考虑、但你刚才没想到的点”。然后，一旦你有了一个很棒的 prompt，你们达成同步了，你就可以把它派出去干活了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think this is one of the most like underrated top one tip that you can give people about coding agents. Like now that models will go off and work for hours, days, uh, you really want to have a chat with it. Does it understand what you want? The best cases are where it helps you concretely understand your idea, understand things that you probably wouldn't have thought about. Here are things that we should probably think about that you were not thinking about. And then, you know, once you have a great prompt and you're like in sync, you shoot it off and send it off.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我觉得这很有意思，因为它又回到了我经常被问到的一个更大的问题，就是人们会问：“我还要学写代码吗？我还要学这个新东西吗？因为有了 agent，这些是不是完全过时了？”大多数时候，答案其实是：你能学得快得多。而且就像 Lauren 刚才描述的，你必须得会说那种语言——无论是音乐、代码还是视频。你知道，我做很多视频。如果我不知道什么是缓动曲线（easing curve），而我想让我的 agent 帮我做些动画，我光是解释我想要的动画就会很费劲。我怎么说“我想要这个东西这样动，先快后慢”？还是我直接说“指数缓动（exponential easing）”，对吧？但你学会这些术语的方式，正是通过和 agent 交流，就像你学会写代码一样。所以如果你使用 skills，以及像 Lauren 那样的插件，你就能开始内省，并真正保持好奇心。归根结底，我认为这就是工程的本质：认真尽责、保持好奇心并不断提问。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, and I you know, I think this is interesting because it ties back to a larger point that I get quite often, which is like people asking, well, should I learn how to code? Uh, should I learn this new thing? Is this like, uh, completely obsolete because of agents? Um, and most of the time it's kind of like, well, the things you can learn you can learn much faster. And what Lauren just described, which is like you have to speak the language, whether that's music or it's code or it's video. You know, like I make a lot of video. If I didn't know what an easing curve was and I wanted my agent to do some animations for me, I'm going to have a bad time trying to explain the animations that I want. Like, how do I say I want the thing to move kind of like this and it starts fast and goes slow or I could just say exponential easing, right? But the way you learn those terms is by actually communicating with the agents, the same way you learn how to write code. Um, and so if you use skills, you know, and plugins like like Lauren's, you can start to introspect and actually just be curious. And at the end of the day, I think that that's like what engineering is about. It's about being conscientious and curious and asking questions.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我刚才正想致敬一下 Matt 的直播，非常……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I was just shout out, uh, for Matt's live streams, which are very
+</details>
+<blockquote>
+<blockquote>
+<p>我超爱。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I love them.
+</details>
+<blockquote>
+<blockquote>
+<p>我也不知道它们算不算直播。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's I think I don't know if they're live streams.
+</details>
+<blockquote>
+<blockquote>
+<p>它们不是直播。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; They're not live streams.
+</details>
+<blockquote>
+<blockquote>
+<p>它们不是直播，但我能在 24 小时内做出来。这就是我的……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; They're not live streams.
+&gt;&gt; But I turn around in under 24 hours. That's my that's my
+</details>
+<blockquote>
+<blockquote>
+<p>对，它们显然都是用 Grok 剪辑的，而且你在背景里放了很多东西，那些小彩蛋我就不剧透了，大家可以自己去找找看，都很酷。你有自己喜欢的 skills 吗？基本上是 Lauren 算内部的 skill 意见领袖，还是她只是众多拥有自己 stack 的人里最突出的一个？有没有一个 M stack？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Right. And so they're all obviously edited by Grok, um, and you you have like, you know, things that you put in the background, Easter eggs that I would just tell people exist so they can go and look out for it. Right? They're all like sort of, uh, really cool. Do you have, um, skills that you like? Uh, you know, is uh, is basically Lauren the internal skill influencer or she's just the most prominent one of many many people that all have their own stacks. Is there an M stack?
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，首先我要说我是 Lauren 的超级粉丝，我一直都在用 P stack。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, so, um, first I'll say I'm a massive fan of Lauren's and I use P stack all the time.
+</details>
+<blockquote>
+<blockquote>
+<p>好吧。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Okay.
+</details>
+<blockquote>
+<blockquote>
+<p>你不用非得这么说，你可以实话实说的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; didn't have to say that. You can be honest.
+</details>
+<blockquote>
+<blockquote>
+<p>我没有撒谎。如果这不是真的，我会直说，我不会违心去说。但我在 pie stack 里注意到的是，很多我脑子里本来就有的想法，里面已经有现成的 skill 了。所以与其我自己重复造轮子、重写自己的 skills，我常常可以直接依赖 pie stack。比如里面有一些原则，名称上你得帮我纠正一下，因为我也用自动补全。比如有一个叫“attack the premise（质疑前提）”，对吧？还有类似思考“这个模型只是在打补丁凑方案，还是在思考问题背后的问题？好吧，我希望 agent 更务实一点”，对吧？所以我写代码时经常用那些东西。除此之外，我经常做视频，我有自己做视频的 skills。我特别引以为傲的一件事——我在 Vercel Ship 做过一次演讲，向 Vercel Ship 团队致敬——就是关于逆向工程 Slack UI 的。基本上就是把整个 UI 转成 React，这样我就能制作 Slack 的视频了。我当时的方法是给一个 Cursor Cloud agent 分配了一台开发机并启动了 Slack。然后我引导构建了一个用于提取 UI 的 skill。流程就是：好，我先通过对话让一个 agent 把这件事做出来并跑通，然后——这是 Lauren 的一个核心理念——好吧，如果一个 agent 能做到，我怎么把它再往上抽象一层，让一个 agent 能对任何 UI 重复这个过程？就这样我开始积累起自己的 skill 库。而且就像 Lauren 说的，每一代新模型出来，你都需要把它们拆掉或删掉，因为很多时候你会攒下太多 skills，它们会过时，然后你就只是在往上下文里塞一堆乱七八糟的东西。向 pie stack 致敬，“保护上下文（protect the context）”。她笑是因为我真的读过这些 skills 之类的东西。但你确实必须非常清楚放进 skill 里的是什么，确保它不是垃圾，并且能得到好的输出。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, I'm not lying. If I if it was, uh, untrue, I would say so. I wouldn't say it, but, um, what I've noticed in pie stack is that a lot of the same ideas that um I have inherently, there's already a skill for it. And so rather than me reinventing the wheel and rewriting my own skills, often I can rely on pie stack. uh examples are like there are these principles. So um you're going to have to correct me on the names cuz like I I also I use I use auto complete. There's like attack the premise, right? Like uh and there's like, you know, everything that you could think about is like, oh, is this model just uh patchwork the solution or is it thinking about the problem behind the problem? Like, okay, I want the agent to be a bit more practical, right? So I use a lot of that stuff for writing code. And then within that, um often I'm making video. I have my own skills for that. So one thing I'm big on, I gave a a talk at Vercel Ship, shout out to the Vercel Ship team um about reverse engineering the Slack UI. So basically turning the entire UI into React so that I could make videos of Slack. And the way I did that was I gave a Cursor Cloud agent a dev box and spun up Slack. And then I bootstrapped a skill for extracting the UI. So it's like, okay, well first I talk through an agent that does the thing and it worked. And then I This is a big idea of Lauren's. Okay, well if an agent can do it, how do I abstract that up another level so that an agent could just do that process again for any UI? So in that way I start to accumulate a library of these skills. And like Lauren says, it's like every model generation, you just need to tear them down or remove them because often, you know, like you just end up with too many skills, they become obsolete, then you're just piping all this random stuff into context. And shout out pie stack, protect the context. Like you have to She's She's laughing cuz I actually read this the skills and stuff. But uh um you have to to like really know what's going into a skill and make sure it's not slop and that you're getting out good outputs.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，其实有一个不太为人所知的事实，就是你拥有的 skills 数量实际上是有一个实际限制的……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um it's not very well known that actually there's a kind of a practical limit on the number of skills that you should have
+</details>
+<blockquote>
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>因为如果你开始拥有太多 skills，它们全都会切分上下文，甚至直接切到描述（description）那一层。然后你的描述就会被随机截断。所以我不知道大家知不知道这一点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; uh because uh if you start having too many skills, they they all split the context uh and like literally down to the description level. And so then you you'll just you'll just get randomly cut off in your in your description. So I don't know if people know that.
+</details>
+<blockquote>
+<blockquote>
+<p>对，就像，skill 是怎么工作的？它的名称和描述都在上下文里。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well it's like yeah, no. What is it How does a skill work? Well it's like, okay, the name and description is in the context.
+</details>
+<blockquote>
+<blockquote>
+<p>文件里。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; file.
+</details>
+<blockquote>
+<blockquote>
+<p>对，所以如果你的 skills 名称和描述写得乱七八糟，你就会彻底误导你的 agent。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, so if you have some janky description and name on your skills, you're going to be like just totally misleading your agent.
+</details>
+<blockquote>
+<blockquote>
+<p>而且还有一种类似“幽灵般的超距作用（spooky action）”，它不是孤立的。另一个 skill 的存在会影响你的 skill。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; there's also like sort of spooky spooky action where it's not sort of isolated. The existence of another skill can impact your skill.
+</details>
+<blockquote>
+<blockquote>
+<p>有意思。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; interesting.
+</details>
+<blockquote>
+<blockquote>
+<p>至少在它开始溢出上下文窗口的时候会这样，而它确实会溢出。所以我认为实际上一百个 skills 差不多是绝对上限了。不知道 Lauren 同不同意这一点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; If if it starts to at least overflow the context window, which it can do. So I think the practical 100 skills is like the absolute maximum. I I don't know if Lauren is that's what you're agreeing to.
+</details>
+<blockquote>
+<blockquote>
+<p>我完全同意。这也是为什么在 P SAC 里，所有的 skills 实际上都有一个叫做 <code>disable model invocation</code> 的 front matter 字段。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I I know I totally agree. And that's why for P SAC, all of the skills actually have this front matter field called disable model invocation.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yes.
+</details>
+<blockquote>
+<blockquote>
+<p>就算不是全部，大多数框架（harness）也都会遵守这个字段。它的作用基本上就是告诉框架：不要把那段描述自动注入到 agent 的默认上下文窗口里。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And most harnesses, if not all, will respect that. And basically what this what that does is it tells the harness do not auto inject that description into the agent's context window, like the default context window.
+</details>
+<blockquote>
+<blockquote>
+<p>这个知识点很实用。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; This is good to know.
+</details>
+<blockquote>
+<blockquote>
+<p>所以它更像是主动选择开启（opt-in），对吧？因为我非常清楚这个问题：你有很多不应该应用到每次对话里的随机 skills，它们会造成严重的上下文污染，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So it's more opt in, right? Because I'm yeah, very aware of this problem of you know, you have too much context pollution pollution from just random skills that aren't that should not be applied to every conversation, right?
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>所以我觉得 Lauren 使用 skills 的方式，很多时候就像一个宏（macro）一样——只有当我真的有意去调用它时才把它拉进来。而我觉得 skills 最初的设计，是让你像那种……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So I think yeah.
+&gt;&gt; the way that Lauren uses skills, a lot of it is like a macro expense. Like like pull this in only when I really intentionally call for it. Whereas I think the original design of skills, you're supposed to be like kind of
+</details>
+<blockquote>
+<blockquote>
+<p>就像一种短暂的环境背景，始终开启。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's like ephemeral ambience, always on.
+</details>
+<blockquote>
+<blockquote>
+<p>对，对。而很多事情你通常并不想要那样。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Right, right.
+&gt;&gt; And like you usually don't want that for a lot of things.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。通常不想要。另外我尽量做的另一件事，就是保持正文相对简短，并使用 assets 和 references 之类的东西。因为我觉得很多 v1 版本的 skills，正文动辄一万字，你看了就会想：“这玩意儿到底在搞什么？”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+&gt;&gt; Usually don't want that. And then the other thing I try to do is keep the body, like, relatively short and use the, you know, assets and references and whatnot. Just because I feel like a lot of V one skills were just, you know, the body would be like 10,000 words, and you're like, "What on earth is going on with this thing?" So
+</details>
+<blockquote>
+<blockquote>
+<p>是的。你们对自己写的 skills 会读得多深，会怎么走完创建它们的流程？比如我觉得我经常……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+&gt;&gt; How deeply do you guys read skills that you write, go through the process of creating them? Like I think I do a lot of
+</details>
+<blockquote>
+<blockquote>
+<p>Matt 读得比 Lauren 多。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Matt reads more than Lauren.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我经常……这对我来说有点新。我经常做的是：我已经做过这个任务五六次了，去看看之前的会话、看看上下文，和我一起合作、和我聊一聊来梳理它。而另一个极端是，微软研究院有类似 skill OPT 的东西，用梯度下降去优化写 skill 的最优方式，还发了研究论文。还有各种不同的极端，比如“我就是想把这个 skill 做出来，我以前从没做过，我想直接以 skill 起步”，这对有些人也有效。还有就是“我测试过、通读过”，然后 Matt，Matt 会读 skill 文件。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I do a lot of
+&gt;&gt; This is somewhat new to me. I do a lot of you know, I have done this task five or six times. Look at previous sessions, look at context, work with me, chat with me through it. On the other extreme, there's like Microsoft research has like skill OPT. It's gradient descent to optimize the optimal way to write a skill and like have research papers on this. There's like different extremes of just I want this skill done. I have never done it before. I want to start off as a skill. It works for some people. There's also, you know, I I've tested through this, read through it, and then, you know, Matt you Matt Matt reads reads skill files.
+</details>
+<blockquote>
+<blockquote>
+<p>很高兴我得了这么个名声——“这家伙居然在读 skills”。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; glad I'm getting this reputation as like this guy's over here reading skills.
+</details>
+<blockquote>
+<blockquote>
+<p>他看数据。这家伙会读书。这家伙会读。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; He looks at the data.
+&gt;&gt; This guy reads.
+&gt;&gt; This guy reads.
+</details>
+<blockquote>
+<blockquote>
+<p>不不，Lauren 也读。Lauren 读得比我还多。这是一群非常博览群书的人。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; No, no, but Lauren also reads.
+&gt;&gt; Lauren Lauren reads more than I do. This is a very well-read
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得你确实说到了很多非常好的点。对我来说，比如 P-Stack，很多这些 skills 其实就是保存下来的 prompt，它们能帮我省去……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean yeah, I I think um I think you touch on on a lot of really good points. I think uh for me, I like to think of uh like for example P-Stack like uh a lot of these skills are just kind of like saved prompts and they just kind of like save me the the
+</details>
+<blockquote>
+<blockquote>
+<p>省去打字。那可是省了一万字的打字啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; The typing. That means a 10,000 word typing too.
+</details>
+<blockquote>
+<blockquote>
+<p>不过我刚开始做的时候，它们确实更偏重于“怎么做（how）”，对吧？当时 agent 或模型还没有那么强，你可能就需要写更多指令，比如“嘿，首先你得做这件事，然后你得运行这个命令”，诸如此类。但我想随着模型和能力变得越来越先进、越来越强，需要放进 skill 里的东西真的可以缩减。但我认为这里面也有一个区别：对人类来说容易阅读的 skill，并不一定能转化为 agent 更好的表现。所以从这个角度来看，如果你是 skills 的真正重度用户，想以非常客观的方式来使用它们，那确实可以掉进做评测（evals）、消融实验（ablation studies）的兔子洞里——有一大堆术语可以去研究——来真正搞清楚这个 skill 到底有没有对你的 agent 配置产生实质影响。而且我觉得，如果这是一个你总是会用到的 skill，那也许你确实想做这类事情。但如果它只是一个简单的保存下来的 prompt，比如 Matt 用来剪辑视频的偏好设置，那你其实不需要对它做太多评测，只要结果……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; But when when I started, they were definitely much more about the how, right? When agents or models were not that as capable, then you might have more instructions like hey, first you got to do this thing, then you got to run this command and like you know, blah blah blah. But yeah, I think as models and capabilities get more advanced and and more capable uh the what needs to go into the skill can really shrink. Uh but I think there is a as a difference as well of like a a skill that is easy to read for a human doesn't necessarily translate to better performance for an agent. So I think from that perspective, if you're like a true power user of skills and you want to use them in a very objective way, then yeah, you can go down this rabbit hole of doing like evals, ablation studies, you know, like there's all this uh can of or not can of, but this soup of words that you can get into, uh, to really understand whether or not the skill is actually making a difference to your agent setup. Um and I think for yeah, if you're doing if if this is like a skill that's always used, then maybe you want to do stuff like that. But if it's a simple save prompt for like, you know, Matt's preferences to edit his video, like you don't really need to eval that too much as long as you you know, the the result.
+</details>
+<blockquote>
+<blockquote>
+<p>应该给你看看我做视频剪辑的一些东西，不过那都是老黄历了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; should show you some of the stuff I'm doing
+&gt;&gt; editing video. It's it's old.
+</details>
+<blockquote>
+<blockquote>
+<p>但确实，对于 PC，我也会评测我的 skills。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; But yeah, for PC, I do eval my skills as well.
+</details>
+<blockquote>
+<blockquote>
+<p>我刚才想说，我通常的做法是，我开始制作 skill——可能是 agent 在写——然后我会说：好，我们怎么验证这是一个成功的 skill？我想要某种结果，同时我也想要高效率。那么我们怎么减少 token 消耗？然后我会把它交给 Peace Stack，说：“好，把这个东西拿去，为你自己把它变得更高效。”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, I was just going to say, usually what I do is I start making the skill like the agent might be writing it, and then I will say seek this like like okay, how do we verify, you know, like this is a successful skill? Like I want some outcome, and then I also want some efficiency. So how do we reduce the tokens? And then I'll pass it off to Peace Stack and be like, okay, take this thing and make it more efficient for yourself.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。然后让 AI……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mhm.
+&gt;&gt; And like the AI
+</details>
+<blockquote>
+<blockquote>
+<p>是的，Peace Stack 也有一个类似 eval playbook 的东西，它会和你一起制定一个评分标准（rubric），然后用 LLM 作为裁判（LLM as a judge）去实际运行一些评测。而且它还会与来自不同模型家族（model family）的裁判进行交叉对比——与第一个、也就是父模型不同的家族——因为我实际发现，模型往往会偏爱自己家族生成的回复。所以当你把它和一个更像是对抗性的模型结合起来时，就能得到偏差更小的结果。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, Peace Stack has this like eval playbook as well, where it will run it will work with you to build a rubric and then uses LLMs as a judge to actually run, in run some evals. And it also will cross compare with, uh, a judge from a different model family from, from the first, from the parent; because what I actually found was that, uh, models tend to favor responses from their own family. So when you combine that with like a more like an adversarial model, then you can get a bit more less biased results.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，能调用其他模型的 skills 我觉得其实有点被低估了，哪怕只是像 council skill 那样——它现在已经挺流行了。我觉得那里有很多非常酷的东西。我其实也在某种程度上探索一些想法：如果存在下一代 skills，它自带更多东西、更有主见（opinionated），那会是什么样子？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, uh models that skills that call other models I think actually kind of underrated even as for like a council skill which is pretty popular. Um yeah, I I mean I think there's a lot of really cool things there. I I would say I'm actually kind of somewhat exploring ideas around if there was like a next gen of skills that shipped more things with it, it was a bit more opinionated, what would that look like?
+</details>
+<blockquote>
+<blockquote>
+<p>嗯。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Hm.
+</details>
+<blockquote>
+<blockquote>
+<p>我现在还不知道。比如我做的一件事是发布带有代码的 skills——其中一部分只是你可以复制粘贴或修改的示例代码，但也许其中一部分实际上应该是可运行的代码。也许其中一部分应该是调用日志（logs of invocation），每次你调用一个 skill，这个 skill 都会存储自己的日志。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um I don't know yet. So for example, one thing I do is I ship skills with code with um and some part of it is like it's just sample code you can copy paste or adapt whatever, but some part of it actually maybe should be running code. Um some part of it maybe should be logs of invocation and every time you invoke a skill the skill stores its own logs.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mhm.
+</details>
+<blockquote>
+<blockquote>
+<p>这会不会很有意思？我觉得这里还有更多事情可以做，用来改善记忆（memory）。因为实际上我们有些人正在试图把 skills 当作记忆来用，而我不知道它是不是为此而良好设计的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Would that be interesting, you know? Um I I I feel like there's more to do here that improves memory
+&gt;&gt; Yeah.
+&gt;&gt; because effectively where some of us are trying to use skills as memory and like I don't know if it's like well designed for that.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯。我同意。我觉得 skills 目前是一个非常有用但非常基础的原语（primitive）。很期待看到你和其他人能做出什么新东西。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Hm.
+&gt;&gt; I agree. I think I think skills are a very useful but very basic primitive right now.
+&gt;&gt; Yeah.
+&gt;&gt; And it'll be really interesting to see what you come up with and others
+</details>
+<blockquote>
+<blockquote>
+<p>你有没有试过这样：比如你写了一些代码，遇到了一个 bug，然后你对 skill 说：“嘿，你能把这个我真实遇到的 bug 记下来，尽量以后永远不要再犯吗？”结果你最后得到的只是一份 bug 列表。而实际上那是一个非常糟糕的 skill。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Have you Have you tried like you know if if you coded something and you had a bug, you're like well hey skill, like can you make an note of this real bug that I've experienced and try not to ever ever repeat it again. What you end up with is you just have a list of bugs. And actually that's a really bad skill.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，百分之百。我觉得这有点……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. 100%
+&gt;&gt; I feel like it's uh
+</details>
+<blockquote>
+<blockquote>
+<p>这是过拟合（overfitting）。我管这叫过拟合。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's over fitting. I call that over fitting.
+</details>
+<blockquote>
+<blockquote>
+<p>对，但那些都是模型犯过的 bug，我真的不想让它们再重复了，而且下次做下一个项目时，我希望调用那个 skill 就不会再发生这种事。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah but but like those those are model bugs that I really I don't want them to repeat again and next time my next project I I want to invoke that skill and just not have it happen.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我觉得你触及到了我思考和设计 P sec 时的一个非常好的点。就像 Matt 刚才说的，里面有一堆这种“原则类 skills（principal skills）”，我不知道怎么形容，它更像是把教训提炼成一条关于如何成为一名优秀工程师的核心不可变原则。比如“质疑前提（attack the premise）”，对吧？它讲的是，如果你在试图解决一个问题时碰壁了，那你就应该开始质疑前提——也就是你试图解决的那个实际处境，而不是直接假设你原有的假设都是对的，对吧？回去真正攻击那些假设。那不是那种……它更偏高层次，不像我刚才说的过拟合——把确实发生过的非常具体的意外一一列出来。你可以从具体意外开始，但我会试着把它提炼成更高层次的东西。而且我觉得随着时间推移，我预计 P sec 会逐渐消解，更多地只剩下这些教导 agent 如何思考的原则类 skills，甚至在某个时间点我可以直接删掉它们，因为 agent 默认就会这么做了。所以我其实觉得，也许 P sec 会成为一个“消失的插件”，一两年后，就不再有 P sec 了，直接用 graph logic 就行。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, so that I think that's you're touching on a really good point about, like, how I thought about and design P sec, where you know, like Matt was saying, there's a bunch of these like principal skills where it's really more about I don't know how to describe it it's like distilling, distilling down the lesson to a core immutable principle of how to be a good engineer. You know, like for example, like "attack the premise ,right" where which? which talks about, um, you know, if you're budding your head against trying to solve a problem, then you should start to question the premise, the the actual, you know, the the circumstance of what you're trying to to solve, and not just a suit make, not just assume that the assumptions you had are true, right? Go back and actually attack those things. That's not some that's not like that's more high level um and it's not like the well I was saying with the over fitting where you start listing the very concrete accidents that did happen. You can start there, but then I try to extract it into something higher level. And I feel like, over time, I expect P sec to kind of disintegrate more into just these principal skills that just teach the agent how to, and maybe even at some point I can just delete them because the agents will do them by default. So I actually think like maybe P sec will be the disappearing plugin you know in in two years or one year they'll be no more there's no more P sec just use graph logic.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得这就是 AI 工程师或者框架工程师（harness engineers）——不管我们管这工作叫什么——的一份奇怪的工作：你其实是在做那些还没有被训练进模型里的东西。因为如果它已经被训练进模型里了，你只需要一个超级薄的层，比如“用 pie”，对吧？用 pie 就行了，仅此而已。但现在所有的系统提示词（system prompt）都是在修 bug，所有的 skill 也都是在修 bug。因为模型还做不到。然后随着模型变得越来越好，你就在不断移除这些东西。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I I think that's a weird job of AI engineers or harness engineers or whatever it is we call this job um which is you're you're kind of doing the the stuff that hasn't been trained into the model yet
+&gt;&gt; Right.
+&gt;&gt; because if it was trained into the model you can just have a super thin layer of like use pie, right? Use pie and that's it. But like all the system prompt stuff is just bug fixes and all the skill stuff is just bug fixes. Because the model doesn't do it yet.
+&gt;&gt; Agree.
+&gt;&gt; And then you're just removing things as the models get better, yeah.
+&gt;&gt; Yeah.
+</details>
+<h3 id="多人协作社会线索与-bot-之间的互动" data-reading-heading="">多人协作、社会线索与 Bot 之间的互动</h3>
+<blockquote>
+<blockquote>
+<p>我觉得在某种程度上，也有针对特定事情对模型进行定制（tailoring）的部分。比如你们在 Grok bot 里发布了多人协作队友（multiplayer teammates）。这看起来不仅仅是系统提示词，也不仅仅是 skills。我让你们自己来解释，但我觉得这很有意思，对吧？它不只是加入会议，它还能从组织里的其他人身上学习，对吧？所以我创建的一个 bot，会从我在 Slack 上使用它的同事那里学习。所以打造这样一款产品的方式就是：模型一年后可能会很强大，但它确实需要一些引导，去学习在这种与其他场景不同的环境下该如何表现，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think at some level there's also like tailoring models to be good at certain things. For example, you ship multiplayer teammates with Grok bot. This seems like you know it's not just system prompts, not just skills. I'll let you guys explain it, but it seems interesting to me, right? It's not just join meetings, it's also learning from other people in an org, right? So a bot I create will learn from my coworkers using it in Slack and stuff. So there's a way to create a product for that that's like the model can be great a year from now, but it does need some guidance towards how to behave in this setting that's different than others, right?
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我想我们的同事 Jidaya 在 AIE 上做过一次关于框架（harness）的演讲。我觉得你说到了一个很好的点。我认为现在确实是框架在某种程度上托着模型走。也许六个月到一年后，框架会变得越来越小。但我确实认为，可能还会有一些新的体验、新产品和新想法，是还没有被捕捉进模型权重里的，那时你可能仍然需要一个定制的框架。所以我觉得这是一个非常有趣的领域。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I think I think the the one of our colleagues Jidaya did a talk on this about how the harness at AIE that Yeah, I think I think you're touching on a good point. I think the the harness is carrying the model a little bit right now. I think maybe 6 months to a year the harness will will maybe like shrink more and more. But I I do think there's also like maybe new experiences and new products and new ideas that maybe aren't captured in the weights yet that will you might still want to have custom a custom harness for. So I think yeah, it's it's a very interesting space.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我觉得这也许就是一个很好的例子：像多人协作交互、以及 Grok bot 开始处理的这些各种奇奇怪怪的知识工作任务，以前到底有多少被真正观察到过呢？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, I mean I think that maybe this is a great example of like how many multiplayer interactions like all of these sort of weird knowledge work tasks that Grok bot is starting to to tackle. How much of that has really been observed before?
+</details>
+<blockquote>
+<blockquote>
+<p>我不确定，不过如果你相信通用人工智能（general intelligence）和“苦涩的教训（bitter lesson）”，那我想在某个时间点，模型会学习或泛化出足够多的知识，从而能够真正适应这些情况。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I'm not sure, but I mean I guess you know if you if you believe in in general intelligence then and the bitter lesson then I guess at some point the models will just learn or generalize their knowledge enough that they can actually adapt to these situations.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，在大多数情况下，它们确实有点做到了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+&gt;&gt; Yeah, for the most part they kind of do.
+</details>
+<blockquote>
+<blockquote>
+<p>作为一个用户，我觉得这有点让人不知所措和困惑。然后我在这里的情况是，我几乎都没法让两个 bot 互相聊天并保持连贯，对吧？我们现在到底处于什么水平？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; As a user, I find it a bit overwhelming and confused. And then I'm I'm over here like I can't barely get two bots to talk to each other and be coherent, right? What what is like a where are we at?
+</details>
+<blockquote>
+<blockquote>
+<p>首先，向 Lance 致敬，那篇文章写得很酷。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Also first shout out Lance, that was a cool article.
+</details>
+<blockquote>
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>你有多少个？四五个？十个二十个？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh
+&gt;&gt; What you have like four or five? You have 10 20?
+</details>
+<blockquote>
+<blockquote>
+<p>我自己的 bot 吗？我大概有 10 到 15 个。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Like my bots? I mean I have 10 or 15.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。而且它们都会互相聊天，都是自主的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh-huh.
+&gt;&gt; Um
+&gt;&gt; And they all talk to each other they all autonomous
+</details>
+<blockquote>
+<blockquote>
+<p>是的，是的。它们有类似这样的 agent……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; they do they do. Yeah they they have like this agent
+</details>
+<blockquote>
+<blockquote>
+<p>所以我就想确认一下，那就是当前的最高水平了。那大概是你的巅峰状态，所以普通人大概在巅峰的 50% 左右。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So I just want to establish like that is the level. That's maybe your your peak and so maybe people are like 50% of peak.
+</details>
+<blockquote>
+<blockquote>
+<p>其实这也很难，因为 agent——或者至少是模型——目前还不太理解“身份（identity）”。所以在多人协作的语境下，最容易绊倒它们的事情之一就是：到底是谁在说话？而且它们似乎也不理解“社会线索（social cue）”。比如……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean it's it's also quite hard because agents do not or like at least models do not Actually this is an interesting thing but models do not understand identity very well at the moment. So one of the things that that trips them up in like a multiplayer context is like who is talking? And and they also don't seem to understand like social cue. So if like you know if like
+</details>
+<blockquote>
+<blockquote>
+<p>我也是。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Same.
+</details>
+<blockquote>
+<blockquote>
+<p>比如，如果有个大人物在我们的项目群聊里，也许我们应该多听听产品负责人的话，对吧？而不是听 Lauren 在那儿胡说八道。所以它其实捕捉不到人类本来能捕捉到的那些社会线索。因此我觉得在这些地方，框架（harness）可能得介入进来，帮着教导 agent 这到底是什么意思。但随着时间推移，模型变得越来越聪明，它们会泛化自己的知识，以某种方式理解人类是如何协作的。到那时我们就不再需要那个框架了，但就目前而言，我确实认为身份这部分相当棘手。不过我们也有一些例子，因为每个 bot——每个 rock bot——都可以被添加到 Slack 里，所以我们的 bot 也在互相协作。比如我的 bot 会和 Ian 的 bot 对话，然后我告诉它：“嘿，去和 Ian 的 bot 聊一聊，把这事弄清楚，然后带一个……”我们就这样协作。它现在的运行效果还行，还可以更好，但我认为这预示着未来的方向：bot agent 就像一个真正的同事，你几乎会把它看作一个虚拟的人。我觉得我们还没完全到那一步，但我觉得在 6 个月内，你肯定能看到，我会开始更加把我的 bot 拟人化，比如“嘿，那边的 potato”，我会开始更把它当作一个人来看待。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Like like if you know like some big shot was in our chat in our project chat and maybe we should listen more to the head of product, right? Versus you know Lauren who is you know by just talking talking nonsense. So it doesn't really pick up on those social cues that humans would otherwise do. So I think there are some parts there where maybe the harness has to come into play to help you know teach it what that even means like into to an agent. But maybe over time again like the models get smarter and smarter and they'll just generalize their knowledge and somehow understand how humans collaborate. Then we don't need that harness anymore but yeah as of right now I do think the identity part is quite tricky. But I do we have had some examples where because every bot can be added to Slack every rock bot. So we have our bots are also collaborating with each other. So like my bot talks to like Ian Ian's bot for example and then I I tell like hey go talk with Ian's bot and figure this out and come back to us with a And and so we collaborate in that sense. It's it's okay how it works. Could be better but I think it's a sign of things to come where again, you know, like a bot agent is like a like a true co-worker, like a like you think of them almost like a a virtual person. I don't think we're quite there yet, but I think in 6 months or you're can certainly see like, you know, I'll start to give I'll start to anthropomorphize my bot more and be like, you know, like uh potato over there, you know, it's like I start to think of them more like a person.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。这很有意思。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+&gt;&gt; It's interesting.
+</details>
+<blockquote>
+<blockquote>
+<p>这是一个很有意思的组合。我觉得有很多人仍然把单个 bot 当作自己的“这是我的行政助理（EA），我的人”之类的。你们把健康事务、工作事务都放进去，就像“我想把所有健康事务都设置好”，然后现在你又让你的“健身教练”去写代码，就因为你确实能这么做而且还挺管用。人们的使用方式挺有意思的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's an interesting mix. I feel like there's a lot of people that are still single bot as my, you know, this is my like EA, my person, whatever. You guys get health stuff, work stuff, and it's like, I would like to set all health thing, and now you're having your like fitness coach write code just cuz you know, you kind of can and it works. It's it's interesting how people
+</details>
+<blockquote>
+<blockquote>
+<p>那是最接近 AGI 的版本，对吧？某种跨界融合，让你对自己整个人生拥有完整的视角。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; That is the most AGI version, right? Like some kind of crossover where you you have a full perspective of your whole life.
+</details>
+<h3 id="真实世界的多样化用例与非工程师用户" data-reading-heading="">真实世界的多样化用例与非工程师用户</h3>
+<blockquote>
+<blockquote>
+<p>我觉得这非常值得讨论，对吧？你是拥有各领域专家，还是只用一个管你生活的 bot？如果你能拥有更多，你想要更多吗？你可能永远不会去管理一百个或一千个自己的“员工”，但你需要更多吗？我想大家会看哪种方式适合自己。关于这个有个有趣的问题，你们是内部试用 Grok bot 最多的人，同时也有数百万人也在使用它。有没有什么有趣的使用案例，或者人们用 Grok bot 做出的让你们感到惊讶的事情，让大家看了会觉得“好吧，我也可以做点更大胆的事”？有什么特别突出的例子吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think it's very open for discussion, right? Like do you have experts? Do you have one for your life? Do you like if you can have more, do you want more? You're probably never going to manage a hundred or a thousand employees of yourself, but like, you know, do you need more? I I think people will see what fits, right? Uh the the fun question on this or I guess everyone is you guys dog food Grok bot the most. Millions of people also use it. Any interesting use cases, stuff that surprised you that people have done with Grok bot that, you know, that people should look at to be like, okay, I could do something more ambitious? Any anything that stands out?
+</details>
+<blockquote>
+<blockquote>
+<p>对我来说，因为我是一名工程师，所以很明显我用 Grok bot 的场景都非常偏向工程。但我觉得最让我惊讶的一件事，是当我们刚开始做 Grok bot 时，它对非工程师群体来说，真的感觉就像是一个“iPhone 时刻”，你懂吗？怎么说呢，我们经常用 Cursor，我们知道做 agentic 编程的威力，还有我做的那些把 token 用到极致的操作。但我们在 GTM（市场拓展）或者会计等部门的同事，以前并没有过同样的体验。当我们看到他们眼睛亮起来的时候——这其实很有意思，不是针对谁，但把你每天做的工作自动化其实挺难的，把你日常做的工作转化为自动化其实是一项技能。而我觉得 Grokbot 给了我们最自然的形态：你只需要和一个 agent 对话。对很多人来说，这是他们第一次使用 agent 来做非编程类工作。所以对我而言，最让我感到快乐的部分，就是我们真正在把 AI——或者我猜是 SI——带给大众，并帮助他们完成工作，对吧？人们真的开始看到，这些东西能让他们的生活变得更好，让工作和生活都变得更好。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh I think for me, well, you know, because I'm an engineer, so obviously my use cases for Grok bot are very engineering oriented. But I think the thing that's uh surprised me the most is like how much, like when we first started working on Grok bot, it actually felt like the iPhone moment for people who are not engineers, you know? Like, in the in the sense of we we used Cursor a lot, you know, we we knew we knew the power of doing agentic coding and, you know, all the token maxing that I do. But like our our colleagues in like GTM or uh I don't know like accounting did not have that same experience. And when we saw like how their eyes lit up and you know they started this is actually very interesting. Not a slight on anyone but really it's actually quite hard to automate the work that you do and not it's it's actually a skill to translate the work that you do every day into automation. And I think Grokbot has given us the most like natural form factor for that where you just talk with an agent. It's like for many people it's like their first agent that they've used uh to do non-coding work. So for me that's the part that brings me the most joy is that you know like we're truly bringing AI and or SI I guess to to the masses and you know, helping them with their work, right? People actually can start to see that these things can help make their lives better, help their work and lives better.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我太喜欢这个了。而且我显然会和很多人聊。我喜欢非常战术性、非常务实的使用案例。所以比如我出去和 Matthew Berman 聊天——向我们节目的大朋友、AI 信仰者 Matthew Berman 致敬——他就说：“对，它就看看我的邮件和我妻子的邮件，然后调整我们的日历，我们就不用再为孩子和他们疯狂的学校日程操心了，也不用去管学区发来的那些超级难读的邮件之类的。”我就觉得，对啊，这就是成年和成家之后那些琐碎又拖累生活其余部分的事情，而它能缓解这些负担。或者比如我有一次航班延误了，我约了车去机场接我。大家都讨厌听航班的例子，行吧随便，但就像“嘿，Matt，你忘了重新预约接你的车了”，等我落地时那本来会非常烦人，等等。所以我真的很喜欢这类东西，而且看到“哇，外面的普通人正在把 Grokbot 用得这么好，工程师们也是”，这真的很棒。比如你在 X 上看，我看到这种模式越来越普遍：工程师们把它当作任何其他个人助手来用，有点像一个编排器（orchestrator），比如“哦，我在这些云端 agent 里排好了我的 skills”，然后 Grokbot 就帮我触发那些 skills，或者进行编排，或者从不同的上下文中拉取信息，再引导给这些更重量级的框架。我们之前聊到过 Grokbot 是一个更轻量级的框架。所以看到这种两极分化真的很有意思：一方面，有人可以用 Grokbot 管理家庭、管理生意——我最喜欢讲的故事是我家附近咖啡店的老板，他是 Grok 的超级重度用户，他用 Grokbot 来帮忙经营他的咖啡店，这太厉害了；但另一方面，也有很多我非常敬重的工程师，当我开始在 X 上看到真正受人尊敬的工程师使用这个产品时，这证明了 Lauren 和团队有多优秀，因为他们认可这个产品。它是高质量的软件，如果它不能把事办成，工程师是不会用的。你知道的，我只要看到一个工程师在用某个东西，就会想，他们可没时间浪费，如果不喜欢，他们早就自己写一个了，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, um, I love, I love that. And I mean, obviously, I talk to a lot of people. I think I love like very tactical, like pragmatic use cases. And so just to hear like I'll go out, I'll talk to, uh, shout out Matthew Berman, big, big friend of, uh, of our show and and and AI believe, and he's like, "Yeah, you know, just like, it looks at my email and my wife's email and like adjust our calendar, and we just don't have to worry about all the stuff we worried about like with our kid and their crazy school schedule, or like the emails we get from the school district that are super hard to read and all this other stuff." And I'm like, "Yeah, like, that's just kind of mundane part of being an adult and like having a family that just bogs down the rest of life, and it can alleviate those things." Or like, you know, um, I had a flight that got delayed and I had a car to pick me up from the airport. Everybody hates like flight examples okay whatever I'm not like I'm not in touch or whatever but like hey Matt you forgot to reschedule the car that was going to pick you up and like that would have been really annoying when I landed etc. Um so I really love that stuff and I think it's really amazing to see like oh okay people in the wild just like normal people are getting really amazing use out of Grokbot and then so are engineers, right? Like, if you go on X, I see this pattern emerging more and more where engineers are just using it like any other personal assistant sort of like an orchestrator of, like, "Oh, I have my skills lined up in these cloud agents," and then Grokbot is just kicking those skills off for me, or orchestrating, or pulling from different parts of context and directing to these more, like, heavyweight harnesses. We talk about, you know, Grokbot being a bit more of a lightweight harness. So it's really interesting to see the dichotomy of like, yes, like someone can use Grokbot to manage their family, their business. The story I love to tell is like my local coffee shop the owner's super super, you know, heavy Grok user and he uses Grokbot to help run his coffee shop and that's like outstanding. But then also like engineers, I have a lot of respect and and when I start seeing people on like on X, like really respected engineers using the product, it's it's a testament to how good Lauren and the team are because they they appreciate it. It's it's high quality software and engineers wouldn't use it if it didn't get stuff done. You know, it's just like I know if I see an engineer using something that's like, you know, they don't have time, they're going to build their own thing if they don't like it, right? So
+</details>
+<blockquote>
+<blockquote>
+<p>是的。顺便说一句，我觉得也应该向 Claire Vo 致敬，她分享了一个非常酷的 bot 模板叫做 Tradbot。不知道你们听没听说过，它基本上能帮她打理家庭。它能帮她生成一些简报（newsletters），里面会讲她的孩子们在学校表现如何、什么时候谁该去托儿所接孩子，诸如此类的。但确实，我觉得一个 agent 能在生活和工作上帮助你的概念，对世界上很多人来说还非常新，对吧？对于我们身处 AIE 领域的人来说，我们处于最前沿，尝试这些东西，我们走得太靠前了，而后面还有一大批长尾人群还没有跟上 agent 能做到的最新进展。而且我觉得作为一个行业，我们真的有责任把大家一起带上来，对吧？因为人们对人工智能可能有很多误解……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. I also want to like on that note, I think like shout out to Claire Vo who has this really cool bot uh template that she shared called Tradbot. Don't know if you've heard of it, but it basically helps her run her her family. It it helps her create like these newsletters that uh you know, talk about like her kids, how they're doing in school, uh you know, when who should pick who should pick them up from daycare, blah blah blah. Like but yeah, I think I think that's where you know, the concept of an agent helping you with your life and work is very new for a lot of the world, right? As for us in the AIE space, we are super, you know, at the frontier and trying out these we're, we're so far ahead, and there's a long tail of people who are, you know, not caught up to the latest of what agents can do. And I think as a, as an industry, like, we really owe it to ourselves to actually bring people along, right? Because people have a lot of maybe misconceptions about artificial intelligence
+</details>
+<blockquote>
+<blockquote>
+<p>是的。当他们看到它真的能帮到他们的生活和工作时，他们就会以更正面的眼光看待它，对吧？因为它在实实在在地帮助他们。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+&gt;&gt; and you know, when they see that it can actually truly help them with their lives and work, you know, they'll see it in a more positive light, right? Because it's actually helping them.
+</details>
+<blockquote>
+<blockquote>
+<p>非常可爱。我们待会儿屏幕共享展示一下 TradBot。我们刚才忘了提，抱歉，忘了提还有一个应用市场（marketplace），你可以一键导入 bot。它的定位很清晰：“我不是工作邮件分类和财务应用，我是处理日常事务的，比如学校表格、账单、RSVP 回复不遗漏。”所以推荐一下，大家应该试试。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Very cute. We'll we'll do a screen share TradBot. We forgot to mention, sorry, uh we forgot to mention that there's a marketplace so you can one-click import bot. It's a very I'm not a work email triage finance app. I'm a general, you know, school forms bills RSVP's don't slip, so shout it out someone someone should try it.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。而且我想补充一点，因为我觉得这个点非常好，这也是我们思考如何打造产品的方式：我觉得很多人把注意力集中在“我们要把某个职业或某件事自动化掉”这种用例上，但现实中，AI 可以帮你做那些没人想做的无聊事情，让你提升自己的生活和体验，把更多时间花在你在乎的人身上，花在更有创意、更有趣的事情上。没有人想去做账，没有人想一张张保存收据，然后像会计一样逐张给那些收据分类。但作为一个小企业主——Swix，你有会计团队或者有人帮你做这些，对吧？但对于小企业来说，“我可以找一个 bot 帮我做，我雇不起人”，而这提升了我的生活质量，让我能专注于自己的工作，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah, and you know, I'll just add on to that, cuz I think this is a really good point and. And it's how we think about building the product is like, you know, AI I feel like a lot of people focus on these use cases that are like, "We're automating away this profession or this like thing," but when in reality, AI can just like help you do boring stuff that nobody wants to do and allow you to elevate, elevate your life and your experience to spend more time with people that you care about, to spend more time doing creative, fun stuff. Nobody wants to do account, you know, nobody wants to like be saving off receipts, you know, and then individually categorizing as an accountant, individually categorizing those receipts, but a small business owner, Swix, right? You have probably an accounting team or you have like people to do this for you, but it's like I can just have a bot do that for me in my small business. I can't pay somebody and that elevates the quality of my life so I can focus on my work, right?
+</details>
+<blockquote>
+<blockquote>
+<p>我需要检查我手下人类员工的工作，因为我的人类员工会犯错，然后我就想，好吧，现在我需要在每个人类员工旁边都跑一个 agent。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I I need to check my human's work cuz my humans make mistakes and then I'm like, well, okay, you know, now I need to run an agent aside alongside every other human.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，所以我觉得如果能做出一个令人愉悦的产品，帮人们让生活稍微轻松一点，或者多陪陪家人，这本身就非常有意义。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, so you know, I think there's something to be said for like if you can create a delightful product that helps people just make their lives a little bit easier or spend more time with their family, there's a lot to be said there.
+</details>
+<blockquote>
+<blockquote>
+<p>我们也应该提一下 Dr. EggBot，它目前在 bot 应用市场上排名第一。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; We should also shout out Dr. EggBot which is currently number one on the bot marketplace.
+</details>
+<blockquote>
+<blockquote>
+<p>我用 Dr. EggBot，排名第一，然后还有 TinkaBot，另一个很棒的 bot。TinkaBot 可以把任何 API 包装起来，变成一个工具——其实是一个 MCP、一个插件，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I use Dr. EggBot number one, then TinkaBot, another great bot. So TinkaBot wraps any API and turns it into a tool an MCP a plugin actually, right?
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>所以有了 TinkaBot，基本上每次我想创建一个自定义插件时，我都会说：“哦，TinkaBot，去看看 Typefully，帮我做一个能和我的 bot 一起用的小插件。”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So you have TinkaBot basically anytime I want to create a custom plugin I say, oh TinkaBot, you know, check out Typefully, make me like a little plugin that I could use with my with my bots.
+</details>
+<blockquote>
+<blockquote>
+<p>顺便说一句，这两个都是 Lawrence 的 bot。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Both Lawrence bots by the way.
+</details>
+<blockquote>
+<blockquote>
+<p>我就是个托儿。我就整天跟着 Lauren 转，逢人就讲我是怎么用她的东西的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I'm I am just a shill. I just follow Lauren around and tell everybody how I use her stuff.
+</details>
+<!-- chunk 2/2 -->
+<blockquote>
+<blockquote>
+<p>不，你们有一些很棒的人做出了很有特色的机器人。致敬 Lenny、Overheard，还有特色机器人 Eric、IAMBot。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; No, you've got some great people that have featured bots. Shout out Lenny, Overheard, featured bot Eric, IAMBot.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mhm.
+</details>
+<blockquote>
+<blockquote>
+<p>很有意思的是</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's interesting like
+</details>
+<blockquote>
+<blockquote>
+<p>这些机器人比 OpenAI 的 GPTs 更成功。你还记得他们当初推出自定义 GPT 时，大家都在发布那些东西。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; that these bots are having more success than the OpenAI like GPTs. Like you remember back when they introduced custom GPTs people were like kind of shipping those things.
+</details>
+<blockquote>
+<blockquote>
+<p>还有插件（Plugins）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Plugins too.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，看到这些年来它的演变真的很有意思。这大概是人们尝试打造个人智能体的第三或第四年了，而现在这件事才真正开始发生。我真的很好奇，这其中有多少是产品的原因，又有多少只是在等模型变强。呃，这显然很难说。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, it's it's like really interesting to see this evolve over the years. Like it's probably like year three or four of this like attempt at like building personal agents and now it's really starting to happen. I really wonder how much is product versus how much is just waiting for the models to get good. Uh it's obviously hard to tell.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，我觉得这是两者的结合。我认为，想法过于超前于时代是完全有可能的，对吧？比如当技术，甚至人们的态度，或者人们想要使用这个东西的方式非常不同的时候，对吧？而且我觉得对于 Grokbot，我们可能正好赶上了好时机，同时我们一直在构建的很多东西，呃，我想也是非常互补的，因为你知道 Cursor 已经在云端智能体上深耕了很长时间。所以我们在那些基础设施上花了很多时间，当我们在构建 Grokbot 时，我们之前构建的很多东西都可以作为基础来继续搭建，对吧？呃，比如让每个机器人都有自己的电脑、虚拟机，呃，你知道，而不是只能住在你的电脑里，因为一旦机器人有了自己的电脑，它实际上就开始感觉更像一个同事，像一个有自己东西的人。嗯，所以我觉得，是的，我知道，我觉得，你知道，要向那些在我们之前尝试过不同想法的人致敬，你知道。我觉得时机确实很重要。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, I feel like it's a it's a mix of both. I think I think it's definitely possible to have ideas that are too ahead of their time. Right? Like when the technology or even the the attitudes or you know how people want to use the thing is very different. Right? And I think with Grokbot I think we just had maybe great timing in terms of and also like a lot of the things we have been building had been uh I guess very complimentary cuz like you know Cursor has been uh working on like cloud agents for a very long time. So we spent a lot of time on that infrastructure and when we were building Grokbot like a lot of the things that we built were things we could build upon, right? Uh like with every bot having its own computer, virtual machine uh you know versus having to only live in your computer because once the bot has its own computer it actually starts to feel more like a colleague, like a person with you know its own stuff. Um so I think that yeah I know I think that you know shout out to the people who came before us who tried different ideas, you know. I think yeah timing is timing is important.
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，我觉得这是一个热门领域，这可能是个有点尖锐的问题，但你知道还有其他几个玩家。有什么想特别提到的吗？那些默认就在那里的产品。你知道有 Instinct、Muse、Dots，嗯 Claude Duet。大家都有自己的版本。呃，你有什么想致敬的吗？有什么想评价一下其他产品的吗？还有你</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean I think it's a hot space, probably spicy question, but you know there are a few other players. Anything to shout out? Things that are default. There's you know Instinct, Muse, Dots, um Claude Duet. Everyone has a version. Uh anything you want to shout out? Anything you want to comment on the others? Also you
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，我只想说，你列出的那些东西，它们并不是同一类产品。所以如果你看看 Grokbot 是什么以及它能做什么——我的意思是，我只是实事求是，我就说实话。Grokbot 有一台电脑，对吧？它是一个能够访问虚拟机的智能体。所以它可以访问终端、浏览器，所有你在 Linux 虚拟机上会有的东西。如果你让它安装兼容 Linux 的软件，它就能做到，对吧？嗯，而且它也是 Cursor 生态系统的一部分。所以任何 Cursor 插件也都是 Grokbot 插件。知道这一点的人还不够多。嗯，你知道，还有跨各个平台的应用。我之所以这么说，是因为并非所有那些产品都做同样的事情。但 Grokbot 确实能做到参加会议、在会议中主动参与、在会议之外也保持主动、直接集成到 Slack 中。嗯，所以当你想到一个在云端运行、主动且全天候在线的 AI 队友时，我认为这就是我们今天能拥有的最接近的形态。而且我们每周都在发布新功能——我是说，我每周都做这些视频。我每天、每周都在想，我到底该怎么记住所有这些要在镜头前讲的功能？我真不知道。所以我想说，在我看来，这就是它与众不同的地方。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean I'll just say like those things you listed off they're not the same products and so if you look at what Grokbot is and what it makes I mean I just like I I'll I'll be I'm factual. I'll tell the truth. It's like Grokbot has a computer, right? And it is an agent that has access to a VM. And so it can, you know, has access to a terminal, a browser, all the same things you would have on a Linux VM. If you ask it to install software that is compatible with Linux, it can do that, right? Um and then it's also a part of the Cursor ecosystem. So any plugin that's a Cursor plugin is also a Grokbot plugin. Not enough people know that. Um you know, apps across every platform. And And not all of those products The reason I say this is because not all of those products do the same thing. But Grokbot does have this join meetings, take proactive be proactive in meetings, be proactive outside of meetings, integrate directly into Slack. Um and so when you think about what a proactive uh always-on kind of AI teammate is that runs in the cloud, I think this is the closest thing that we have today. And we're shipping I mean every single week I make these videos. I'm like every day every week I'm like how am I going to memorize all these features to talk about on camera? Like I don't know. So I'd say that's what sets it apart in my mind.
+</details>
+<h3 id="内部开发与产品理念" data-reading-heading="">内部开发与产品理念</h3>
+<blockquote>
+<blockquote>
+<p>说得非常大胆。不，我是说看到这种热情很好。我很想听听一个幕后故事，然后我们可以从 Grokbot 稍微泛化开来，因为我们刚才聊了挺多 Grokbot 的。嗯，你们内部会有哪些分歧？比如，带我们了解一下设计和产品流程的幕后吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Said with very bold words. No, I mean it's it's good to see the passion. I I would love uh one behind the scenes and and then we can we can sort of generalize out of Grokbot because we we focused a lot on Grokbot. Um what what is what's something what's some kind of disagreements that you guys have internally? Like, you know, take us behind the scenes of the design and uh products process?
+</details>
+<blockquote>
+<blockquote>
+<p>太多了。我觉得，嗯，我们经常有——我觉得我们团队里有很多对产品和用户体验非常有热情的人。很大程度上是因为我们非常频繁地“吃自己的狗粮”（dog food，内部使用自己的产品）。比如我们基本上只通过 Grokbot 来工作。所以大家对自己的偏好和喜欢的工作方式会形成非常强烈、但又保持开放态度（weakly held）的看法。而且我觉得我们确实经常就某些功能应该如何运作展开非常有建设性且健康的分歧。呃，你知道，我们早期其实常遇到的一个分歧是，这种持续的张力：我们应该在 Grokbot 里构建一个定制的 UI，还是让它更偏向智能体化（agentic）？对吧？我们觉得自己已经找到了一个不错的平衡点。呃，但即使在今天，如果你比较 Grokbot 应用里现在的 UI 功能数量和我们刚发布时的数量，你实际上会发现并没有太大区别。对吧？还是同样风格的 UI。你知道，我们没有往里面塞满一大堆按钮、模态框和到处弹出的对话框。嗯，所以，你知道，这是一个不断演进的产品愿景。我们总是在互相讨论我们想如何演进这个产品。但是的，有时候确实会就产品该往哪个方向发展产生健康的分歧。呃，很多时候这都是出于好意，就是想打造尽可能最好的体验。而且有时候，你知道，我觉得对我们来说，时刻记住那种张力也很重要：是的，你可以为它构建定制的东西，还是直接依托模型的能力，让它们来为你完成。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So many. I think um well we constantly have So uh I think we have a lot of people who are very passionate about the product and the user user experience. In large part because we dog food our own tools so much. Like we only basically work through Grokbot. And so people form these very strong opinions weekly held about their, you know, their their preferences and how they like to work. And I think we do often have very productive and healthy disagreements about how certain things should work. Uh you know, like a common one that we had early on actually is this there's this constant tension between should we build a custom or bespoke UI in Grokbot versus make it more agentic? Right? And we we kind of feel like we've I think we've struck a good balance. Uh but even today if you compare the number of like UI features that we have in Grokbot's applications versus when we launch, you actually find that there's not a whole lot of difference. Right? It's the same style UI. You know, we haven't overloaded it with a bunch of buttons and thing models and dialogues that that pop up everywhere. Um and so uh you know, that's a constantly evolving uh I guess product vision. We're all always talking to each other about how we want to evolve the product. But yeah, you you do sometimes just get into uh again like healthy disagreements about where the product should go. Uh, a lot of it just comes from a good place of, you know, wanting to build the best possible experience. And sometimes as well, we, you know, I think it's, it's always important for us to remember the that tension again of, uh, yes, you can build, you know, something bespoke for it versus just lean into the model capabilities and, like, have them, uh, do it for you.
+</details>
+<blockquote>
+<blockquote>
+<p>我只想说，我最喜欢这个团队的一点就是大家非常愿意接受意见，而且，你知道，如果你说的话是对的，每个人都会听你的。这里非常追求真理、任人唯贤，大家都会倾听用户的声音。我们都在 X 上，我们都在回复评论，然后我们就试着找出对用户来说什么是最好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I'll And I'll just say one of the things I love the most about the team is just how uh receptive everyone is and um you know, if you say something and it's like if you say something that's true, everybody listens to you. It's like very you know, truth-seeking, meritocratic like everybody listens to users. We're all on X. We're all like responding to comments and then we just try and figure out what's best for our users.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。我一直在构建这样一个关于“智能体实验室”（agent lab）的论点，实际上 Grokbot 和 Cursor 团队就是建立在“模型实验室”（也就是训练模型的人）之上的智能体实验室。嗯，我曾想过一种方式：其实每个人都应该有自己的 Grokbot 分支（fork），对吧？解决分歧的唯一方法就是用我的分支、用你的分支，看看不同的分支效果如何，看看那样行不行。不过这可能太混乱了。我不知道，但</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. I I one way you know, I've been through sort of building this thesis of an agent lab and effectively the Grokbot and Cursor team is an agent lab on top of the model lab which is the the people training the models. Um one way I thought about it is actually everyone should have their own Grokbot fork um and that and right? Like the only way to resolve disagreements is you you have like use my fork, use your fork and like see like have different branches and see if that works. It might be too chaotic. I don't know, but
+</details>
+<blockquote>
+<blockquote>
+<p>呃，我们确实有类似的东西，我们使用了大量的功能开关（feature flags）。所以，你知道，很多时候我会自己去开发一个东西，不告诉任何人，把它放在一个开关后面，然后我会说：“嘿，试试这个实验”，然后我会把大家都加进去。告诉我你们的想法，他们就会告诉我“我喜欢”或者“我讨厌”。我觉得这也是我们内部试用文化的一部分，我们实际上不会发布那些没有在内部获得“产品市场契合度”（product market fit）的功能。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh we have something kind of like that where we have we use a lot of feature flags. So uh you know, oftentimes I will just go off and build something without telling anyone and put it behind a flag and then I'll say hey, try out this experiment and you know, I'll opt you I'll opt you all in. Tell me what you think and they'll tell me, I love it, or I hate it. And I think that's part of our dog fooding culture as well, where we actually do not ship features that do not get internal product market fit.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，这就是为什么你会看到，虽然我们有像 11,000 个 pull request 这样疯狂的数字，但并不是说我们发布了 11,000 个功能。呃，事实上，我们一直在下线（unshipping）一些东西。呃，这又回到了最初关于拥有真正产品愿景的事情上。呃，我认为就目前而言，这是智能体仍然无法替代的东西，对吧？我们有很好的人员分布，不同的人负责 Grabot 的不同部分，比如产品体验、设计。我们有很多优秀的设计师和产品经理，工程方面也是如此。我觉得我们都有很大的灵活性和自主权。而且我想说 Grabot 的开发非常“自下而上”（bottoms up）。就像我刚才说的，我们有大量的功能开关，用来尝试不同的想法。最终胜出的是产品市场契合度，而不仅仅是某个人说“我想要这个功能”，对吧？它真正关乎的是那种内部的产品市场契合度。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um and that's why you see like, you know, even though we have like these insane number of like 11,000 pull requests, it's not like we're shipping 11,000 features. Uh in fact, we're unshipping things all the time. Uh and and that comes back to the original thing about you know having a actual product vision. Uh that's something that I think as of right now you still cannot replace, right? With with with an agent. We we have a good distribution of people who own different parts of Grabot, like the product experience, the design. We have lots of great designers and PMs and the engineering side as well. I think we all have a lot of flexibility and autonomy. And I would say the development of Grabot is very bottoms up. Like I was saying like we have tons of feature flags where we're trying out different ideas. And then ultimately what wins is product market fit, not just anyone saying I want this feature, right? It's it's really about that internal product market fit.
+</details>
+<h3 id="回顾-2026-年的-ai-格局与个人感受" data-reading-heading="">回顾 2026 年的 AI 格局与个人感受</h3>
+<blockquote>
+<blockquote>
+<p>好的，把视野从你们目前所处的位置拓宽一点，嗯，当你们回顾 AI 领域的 2026 年时，总体感觉如何？你知道，这是疯狂的一年，发生了很多事情。除了你们俩在职业上都做得非常好之外，你们对整个大环境有什么看法？嗯，这个问题我留得开放一点，你们想到什么就聊什么。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Okay, broadening out from just you know where you are currently, um how do you feel about just 2026 in general when you look back in AI? You know, it's been a crazy crazy year, lots of stuff. Outside of you your your own both careers professionally doing super well, what do you think about the landscape in general? Um I I'll leave that open-ended for you, whatever triggers.
+</details>
+<blockquote>
+<blockquote>
+<p>我有一些看法。我是说，我不知道。我发现自己天生就是个乐观主义者，我喜欢看到人们最好的一面，这就像是我世界观的一部分。所以，嗯，很大程度上我的职业生涯一直致力于尝试做出有趣的东西并与人分享。而现在，我能做的比一年前多出大概一百倍。而且它还在加速。所以当我想到我未来能够做的所有事情，以及我第一件事就是不用再做的事情——理想情况下我永远不用打开我的电子邮件，对吧？比如理想情况下我永远不用在日历上安排会议，或者报销、做预算，或者任何类似“成年人琐事”的事情。理想情况下 AI 可以完成大部分这些工作，对吧？然后我就可以把时间花在拍视频、去徒步、和同事做有趣的工作上。对我来说这非常令人兴奋，而且看到像 Grok Bot 这样我以前从未知道自己需要的产品，然后它出现了，现在我就像：“哇，如果我有一周没有这个东西，我就完了”，你知道吗？嗯</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I have takes. I mean, I don't know. I'm just naturally like I found I'm naturally an optimist and I like to see the best in people and that's just like part of my worldview. And so um you know largely I've built my career on trying to make fun things and share them with people. And now I can do that like a hundred times as much as I used to do like one year ago. And it's only accelerating. And so then when I think about all the things I'll be able to do in the future and the things that I'll number one not have to do, uh ideally I'd never open my email, right? Like ideally I'd never have to schedule a meeting on my calendar or do my expenses or do budgeting or any like adult stuff. Like ideally the AI can do most of that, right? And then I can spend my time like making videos, going on hikes, doing fun work with my colleagues. Like to me that's incredibly exciting and to see products like Grok Bot that I never knew I needed, right? And then it came along and now I'm like wow, if I didn't have this thing for like a week I'd be cooked, you know? Um
+</details>
+<blockquote>
+<blockquote>
+<p>有意思的是，我们适应新东西的速度太快了，拿到手之后你就会觉得“没有它我没法活”。甚至像编程 AI 就是一个例子，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's funny how fast we adapt to stuff that like you're given you're like I couldn't live without this. Even like coding AI is just an example, right? Like
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>我们以前都自己动手做这些事，现在就变成了“我其实不太会写代码了”。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; we all used to do stuff before and now it's like I can't really code.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，真的。所以，我就不多啰嗦了。我只想说，Sean 你刚才提到了一些视频方面的事情，以前我从来没有时间或资源，而且即使我花钱请剪辑师，要实现一个想法也需要很长时间。但现在就像是我能想到的任何东西，我都能把它做进视频里。这太疯狂了。作为一个喜欢创作东西的人，对于想要利用这些工具的艺术家或创作者来说，这真的非常令人兴奋。所以我非常兴奋，非常乐观，而且我非常期待接下来会发生什么。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, no for real. So you know, I I won't yap too much about it. I'll just say like you know, Sean you mentioned some of the video stuff like I never had the time or resources and even if I was paying an editor it would just take so long to realize a vision. But now it's like anything that I can think up I can have in a video. That's insane. Like as as someone who likes to create stuff like for a artist or a creative that wants to lever these tools like that's that's really exciting. So I'm very excited. I'm very optimistic and I'm very um I'm looking forward to to what's coming next.
+</details>
+<blockquote>
+<blockquote>
+<p>我还想说，获取人类注意力变得越来越难了，因为所有人的基准质量水平都在像这样往上涨。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I would also say it's increasingly harder to get human attention because the the baseline level of quality for everyone is going up like this.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，会有一定程度的粗制滥造（slop），但同时你仍然非常需要你的技能和你的内容创作技能，因为你依然必须脱颖而出，超越其他人正在产出的所有内容。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Um there's some level of slop slop ness, but then then you need like your your your your skills and your content creation skills are still very needed because you still have to rise above whatever else everyone else is producing.
+</details>
+<blockquote>
+<blockquote>
+<p>而且我想说一个反直觉的事情是，我表现最好的一些内容恰恰是保真度最低的。呃，就是我在街上走着拍的。然后是的，我会在上面做些剪辑，但大家总是说，哦你知道，那感觉不会过度制作。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And the the counter intuitive thing I would say is that some of my best performing content is the lowest fidelity. Uh it's just me walking down the street. And then yeah, I put edits on top of it, but people always say oh you know, like that doesn't feel overly produced.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>所以这里面有一种</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So there's a
+</details>
+<blockquote>
+<blockquote>
+<p>人们喜好的变化很有意思，但现在内容多了很多，发布内容的人也多了很多，而人们的注意力持续时间依然很短，尤其是在被更多内容淹没的时候。所以</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; interesting what people change, but like there's a lot more content, a lot more people putting stuff out and people still have very low attention spans, especially as they're flooded with more. So
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>不过 Lauren，你期待什么呢？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; But I Lauren, what are you looking forward to?
+</details>
+<blockquote>
+<blockquote>
+<p>呃，期待</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh looking forward to
+</details>
+<blockquote>
+<blockquote>
+<p>你感觉怎么样？你在期待什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; are you feeling? Are you what are you looking forward to?
+</details>
+<blockquote>
+<blockquote>
+<p>呃，我觉得我有很多感受。我觉得 2026 年对我个人来说当然是非常令人兴奋的。呃，你知道，我在年初的时候感到非常疲惫不堪（burnt out），而现在我感到精力充沛，对所做的工作充满热情，这对我个人来说当然很棒。但我觉得我内心也有一部分在担心，呃，就像我之前说的，我觉得我们身处这个 AI 工程领域，我们在思考和使用智能体或聊天机器人方面，真的远远走在了大多数人的前面，对吧？而且你知道，在构建 Rock bot 和其他产品时，我感到肩负着很大的责任，要真正去思考，不要失去同理心，对吧？不要忘记其他人。这也是我想继续做的事情，嗯，因为即使在我尝试发布的很多内容中，我也试着去祛魅，对吧？比如人们现在如此沉迷于“AI 将改变一切”，仿佛它是一个能解决每一个问题的神奇新事物。而我觉得，我更喜欢把它与多一点的实用主义结合起来，同时思考如何带大家一起踏上这段旅程，让他们不会对这项技术感到恐惧，而是学会看到——我希望他们能学会看到——它其实可以非常积极。它实际上可以帮助我们，作为人类，作为文明，去真正做我们享受的事情，因为这又回到了我个人的故事：曾经感到精疲力竭，而现在我有了更多乐趣，我觉得自己正在做出最好的作品，我也希望每个人都能这样。我希望每个人都能觉得自己能做出最好的作品。所以，嗯</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Uh I mean I think I feel a lot of things. I think 2026 has been very exciting for me personally, of course. Uh you know, uh I early at the start of the year I felt very burnt out and now I feel so recharged and excited about the work that I do, which is awesome of course for me. I think there's also a part of me that worries about um you know like what I was saying earlier I think uh you know us being in this AI engineering space we are so we're really far ahead in terms of how the you know majority of people are thinking and using agents or chatbots right? And you know, I feel a lot of, uh, I guess responsibility, you know, in building Rock bot and other products to really think about, you know, don't, like, have the empathy, right? Don't, don't forget about, you know, other people. And then that's something I want to continue doing, um, because even with a lot of the content that I try to put out, I try to, you know, demystify things, right? Like people are getting so caught up in "AI is going to change everything," is going, you know, like this magical new thing that will solve every, every single problem. And I think that, um, I like to pair it with a bit more pragmatism and also kind of think about how to bring people along on that journey so they're not scared by this technology, uh, and instead they'll learn to see I hope they'll learn to see that, you know, it can be very positive. It can actually help us, uh, as, you know, humans, as, as civilization, you know, actually doing the things that we enjoy, cuz it comes back to my personal story of, uh, you know, like feeling burnt out, and now that I'm having more fun, you know, I feel like I am doing my best work, and I want that for everyone. I want everyone to feel like they can do their best work. So um
+</details>
+<blockquote>
+<blockquote>
+<p>这表达得太好了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; It's an excellent way of saying it.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，这就是我今年和明年的个人目标：继续做这件事并传递这个信息。而且如果人们要听你的分享，那么你自己就应该亲自去尝试这些东西并形成自己的观点。如果不真正去大量消耗 token（token maxing）并尝试这些东西，是很难做到这一点的；比如，如果我没有做过那么多的 token maxing，我就不会形成所有这些观点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, that's, that's, yeah, that's like my personal goal for this year and next year is: to continue doing that and sharing that message. And if you if people are going to be listening to you, then you, you should, you should be trying out these things for yourself and developing an opinion. And it's very hard to do that without really, you know, token maxing and trying out these things that; like, I wouldn't have built all these opinions if I didn't do all of that token maxing.
+</details>
+<h3 id="生产力表演与试错的价值" data-reading-heading="">“生产力表演”与试错的价值</h3>
+<blockquote>
+<blockquote>
+<p>目前有什么迹象能说明人们已经走得太远了，让你觉得“不，你显然错了”？举个例子，有些人在把大语言模型（LLM）拟人化这件事上划清了界限，比如“它们是真实的人，我关心模型的福祉，关心它们的感受”。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; What what's a sign currently that people have gone too far like you're like no like clearly you're you're wrong. So for example some people draw the line at um person LLM personification person like um right like these are real people, I care about the model welfare, care about their feelings.
+</details>
+<blockquote>
+<blockquote>
+<p>当你开始谈论机器意识并深入钻研的时候。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; When you start talking about the machine consciousness and dive deep.
+</details>
+<blockquote>
+<blockquote>
+<p>那是一种情况。另一种情况是：“好吧，你这周花了 1000 亿个 token。你发布了什么？”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; That that's one version. The other version is like okay, you have spent 100 billion tokens this week. What did you ship?
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>没有答案。对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; No answer. Right?
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。是啊，我当然觉得，关于意识那个问题，我不知道。我觉得我不想自信地说“是”或“不是”，因为谁知道呢，对吧？我不知道它会如何演进。所以我不想——我想把我的观点留到以后再说。至于第二点，关于 token 使用量的问题，是的，我确实同意。我觉得人们可能会陷入我所谓的“生产力表演”（productivity theater），就是你知道你在忙着“搭建我的工厂配置”，觉得“这会超酷的，当我做这个事的时候，它就会触发那个事”。而我就在想，你认真的吗？但接着问题就来了：“好吧，那些 token 到底花到哪儿去了？”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Yeah, I certainly think that the I mean the two the the consciousness one I I don't know. I think like I feel like I I I don't want to like confidently say one way or another whether because I think that who knows, right? Like I I don't know like how how it will evolve. So I don't want to I want to reserve my opinion for later. Then on the second piece, I think that the with the token usage thing yeah, I I do agree. I think that people can get into what I call, like, "productivity theater," where you know you're working on my, I'm working on my factory setup you know, it's going to be so cool, does when I do this thing it kicks off that thing. And I'm like, really you're? but yeah, like, and then the questions come, like, "Well, okay, where the tokens actually going?"
+</details>
+<blockquote>
+<blockquote>
+<p>反正我把工厂建好了。它真漂亮。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well I built the factory. It's so nice.
+</details>
+<blockquote>
+<blockquote>
+<p>我建好了工厂，但我没有——工厂什么也不生产。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I built the factory but I have no the factory produces nothing.
+</details>
+<blockquote>
+<blockquote>
+<p>生产力陷阱，对吧？我有 Notion、Heptabase 还有所有这些工具，你在管理你的生产力，但你什么都没做，别人问：“那你完成了什么？”你用一周时间做出了一个很棒的系统。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; The productivity trap, right? I have a notion heptabase and all these and like you're you're managing your productivity but you're not doing anything like well what did you get done? You made a great system in a week.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>我的意思是，这和 Grokbot 的理念联系非常紧密，某种程度上它很简单，非常以聊天为先（chat forward），这也许正好处于那条钟形曲线的中间。你的目标是什么？你完成你打算做的事情了吗？如果你的目标是发布某个东西，而你并没有发布，却把所有时间都花在配置你的环境上，那么这就是在糟糕地花钱——因为 token 就是钱。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I mean this ties very closely to the idea of Grokbot that's like you know in a way it's simple, it's like very chat forward and that might be in the middle of that uh of that bell curve perhaps. What was your goal? Did you get the thing done that you intended to do? If your goal was to ship something and you're not shipping something and you're spending all your time configuring your setup, well then that is a poor use of money which is what tokens are.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得这也是钟形曲线的一种形式，对吧？比如你全力冲刺，然后再退回来，对吧？就像你经历了一遍之后，你会说：“呃，不不不，其实 Apple Notes 就挺好的”，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think that's a form of the bell curve, right? Like you full send and then you come back, right? And that's like you go through it and you're like uh no no no but you know Apple Notes is fine, right? Like
+</details>
+<blockquote>
+<blockquote>
+<p>我会第一个告诉你，我在所有这些东西上都浪费过时间和金钱。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I'll be the first one to tell you I've wasted time and money on all of these things.
+</details>
+<blockquote>
+<blockquote>
+<p>我也浪费过，绝对的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I've wasted yeah definitely.
+</details>
+<blockquote>
+<blockquote>
+<p>浪费时间和金钱，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; wasting time and money, right?
+</details>
+<blockquote>
+<blockquote>
+<p>因为你浪费过，然后你就有了某种基础，会发现“其实有这么一部分结果证明并没有白费，老兄”。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; like like because you have wasted then you're then you have some basis of like actually there was this part which turned out to not be a waste, man.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>而且，没有其他人</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And like well, no one else
+</details>
+<blockquote>
+<blockquote>
+<p>一种学习。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; a learning.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，我想你可以称之为学习。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, you could call that learning, I guess.
+</details>
+<blockquote>
+<blockquote>
+<p>这就是我们所说的学习。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; That's what we call learning.
+</details>
+<blockquote>
+<blockquote>
+<p>是的，有点像“学到的教训”，因为即使你最终可能并没有把它作为你工作流的一部分来使用，也许两个月后，基于那次经历，你会获得灵感，对吧？所以</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, it's something like lessons learned cuz even if the you may not actually end up using that as part of your workflow, maybe you'll be inspired 2 months later, right, based on that experience. And so
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得，因为我所做的事情的危险之一在于，我们是一台炒作机器。这感觉有点不负责任。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think cuz like one of the dangers of my what I do is that we are a hype machine. It feels a bit irresponsible.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得你也可以这样看，甚至在 AI 出现之前，也有很多我做出来的东西，后来我又删掉并重建了。而那并不是浪费我的时间。我学到了做这些事情的正确方法是什么。在 AI 领域，也有很多我做出来的东西，我现在不用了，而且我重建或调整了它们。生产力工具也是一样。所以通过这个视角来看，如果你能从中学到东西——我觉得这可能就是区别所在——如果你从中学习，并根据系统的输入改变你的行为方式，以获得不同的输出，那就是一种学习体验，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think this you could also look at it like even pre-AI, there was plenty of there were plenty of things I built that I then deleted and rebuilt. And that wasn't a waste of my time. I like learned what the right way to do these things were. There are plenty of things with AI that I've built that I do not use and that I have rebuilt or adapted. Same thing with productivity tools. And so I think through that lens, if you learn I think that might be the differentiator. If you learn from it and change the way that you're behaving based on the inputs to the system to get different outputs, that is a learn that is a learning experience, right?
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我觉得这就像你做代码重写（code rewrites）时的平行情况。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, I think it's like the same parallel with like when you do like code rewrites.
+</details>
+<blockquote>
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Mhm.
+</details>
+<blockquote>
+<blockquote>
+<p>你知道，人们常说，哦，我从 PHP 换成了 Rust 之类的。然后他们会赞美说：“哦，因为用了 Rust，我们才能做到这个，它快太多了。”但实际上，它并不只是一比一的移植。你也利用了你在构建第一个版本时学到的经验，以稍微不同的方式构建了第二个版本。所以，并不是说第一个东西毫无价值，或者第二个东西在各方面都更优越。这就像是</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; You know, often people say like, oh, I went from like I don't know, PHP to Rust or something. And then they'll they'll like laud like, oh, you know, because of Rust, we were able to do this. It's so much faster. But in actuality, it wasn't just a 1-to-1 port. You also you used the learnings that you had building the first thing to build the second thing slightly differently. And so you know, there there is not like the first thing had no value or the second thing is superior in every way. It's like
+</details>
+<blockquote>
+<blockquote>
+<p>如果你一开始就用 Rust 来写，相信我，结果会糟糕得多。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; If you just built it first in Rust, trust me, it would have been much worse.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，如果你一开始手写 Rust，可能会更糟。你会搬起石头砸自己的脚。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, if you wrote it by hand in Rust, maybe it would be worse. You shoot yourself in the foot.
+</details>
+<blockquote>
+<blockquote>
+<p>但现在这样也挺好的，对吧？人们会说：“哦，做这个，用 Rust 写。就用 Rust 写吧，因为我觉得那样会更快。”</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; But it's fine now too, right? People are like, oh, build this, do it in Rust. Just just do it in Rust cuz I think it'll be faster.
+</details>
+<blockquote>
+<blockquote>
+<p>为了剧情发展（For the plot）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; For the plot.
+</details>
+<blockquote>
+<blockquote>
+<p>就为了剧情发展而做吧。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Just do it for the plot.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>我确实觉得，你知道，现在有这样一个问题：会不会有某种东西取代 GitHub？我觉得如今语言的选择确实没那么重要了。显然，把东西从提示词（prompts）转换成可执行文件确实需要消耗很多 token。但是的，那是我确实在思考的事情。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I I I do think like, you know, there's this whole question of will something replace GitHub? I think like the the the choice of language does matter less these days. Obviously, it does take a lot of tokens to convert things from prompts to executables. But yeah, that's that's something I I do think about.
+</details>
+<blockquote>
+<blockquote>
+<p>跟几个月的阅读量差不多。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; the same as months of reading.
+</details>
+<h3 id="重塑-grokbot-与尾声" data-reading-heading="">重塑 Grokbot 与尾声</h3>
+<blockquote>
+<blockquote>
+<p>这就引出了一个问题。我本来打算在这里结束的，但我必须问一下，如果让你们带着所有这些学到的经验重写 Grokbot，你们会做哪些不同的事情？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; This does beg the question. I was going to end here, but like I have to ask, if you were to rewrite Grokbot Uh, all your learning, what would you do differently?
+</details>
+<blockquote>
+<blockquote>
+<p>我们会怎么重写它？呃，我不知道。我觉得——好吧，诚实的回答并不是在敷衍。事实上，我们一直在不断地重写它。我们一直在从如何思考和演进产品的角度，不断重塑 Grokbot。是的，我觉得我们一直在思考：我们如何打造尽可能最好的体验？我们如何做到遵循“苦涩的教训”（bitter lesson）或者保持“AGI 信念”（AGI pilled），不去构建那些 6 个月后就会过时的东西？所以我觉得从这个角度来看，你必须一直不断地重塑它，否则你就是在为 6 个月前而不是 6 个月后构建工具。如果是那样的话，那就是对我们的用户和客户不负责任了，对吧？所以我认为这就是这份工作的本质，我们必须不断重塑，思考这一切将如何改变。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; How would we rewrite it? Uh, I don't know. I think I think we Well, the honest answer is not a cop out. It's like we are rewriting it on a constant basis. Like we are constantly reinventing Grokbot in terms of how we think and evolve the product. Yeah. I think we constantly think about how do we build the best possible experience? How do we be, you know, bitter less than or AGI pilled, right? And not build stuff that's going to be obsolete in 6 months. So I think from that lens, you kind of have to always be reinventing it constantly or you're going to be building the thing that you you'll be building the tool for 6 months ago rather than 6 months ahead. And then if you're, you know, then that's doing it a service to our users and customers, right? So I think it's it's the the the nature of the job where we kind of have to constantly reinvent think how will how will it all change?
+</details>
+<blockquote>
+<blockquote>
+<p>我想说在某种程度上你必须这样做，对吧？好的“驾驭工程”（harness engineering）的一部分，就是针对模型今天所处的位置设置某种限制。而正如我们所见，随着模型变得越来越好，你可以剥离掉一些护栏（guard rails），或者至少改变其中的一些。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I would say at some level you have to, right? Part of good harness engineering is it's kind of limitations for where the model is today. And as we've seen as models get better, you can, you know, strip back some of the guard rails or at least change some of them.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。太棒了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah. Awesome.
+</details>
+<blockquote>
+<blockquote>
+<p>我觉得——哦，抱歉，你先请。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I think Oh, sorry. Go ahead.
+</details>
+<blockquote>
+<blockquote>
+<p>哦，我本来打算就此收尾了，除非你还有什么想说的</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Oh, I was going to wrap it there, but unless you have
+</details>
+<blockquote>
+<blockquote>
+<p>我只是想说，少谈一点构建层面，我一直在问自己的一件事是，我们如何谈论这类产品，才能让它们引起人们的共鸣，甚至引起那些从未用过 AI 的人的共鸣。所以，你知道，产品开发很大程度上——而且越来越大程度上——是关于分发（distribution）和讲故事。所以问题在于，我们在讲什么样的故事？而且在某种程度上，这可能更重要，因为那会反过来塑造产品的功能。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I was just going to say less on the building side, one thing I'm constantly asking myself is how we can talk about products like these such that they resonate with people and even people who have never used AI before. And so, you know, much of product development, increasingly an amount of product development is distribution and telling a story. And so it's like what is the story that we're telling? And in some ways that might be more important because that then shapes what the product does.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊，因为你可以把任何东西变成现实。所以你最好把故事讲对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah, because like you can make anything a reality. So you might as well get the story right.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>是啊。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>那么在结束之前，最后一个问题是，这是你们第一次做客 Latent Space，除了试用 Grokbot 之外，大家还能怎么帮到你们？有什么想对听众说的吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So before we wrap, you know, closing question is basically it's your first time on Latent Space. How do people help you outside of try Grokbot? Anything you have for the audience?
+</details>
+<blockquote>
+<blockquote>
+<p>嗯，我觉得使用 Grokbot 是一个很好的方式，而且我觉得，你知道，我们非常喜欢听到用户的反馈。你实际上可以给我们发——我其实不知道有多少人知道这一点，但你实际上可以让你的机器人给我们发送反馈。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, I think using using Grokbot is a great way and and I think, you know, we we love hearing feedback from our users. You can actually send us I actually don't know a lot of people know this, but you can actually tell your bot to send us feedback.
+</details>
+<blockquote>
+<blockquote>
+<p>哦。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Oh.
+</details>
+<blockquote>
+<blockquote>
+<p>所以这其实是一个隐藏功能，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; So that's actually a like hidden Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>你把它发到 X 上，就会有成千上万的人发现它。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; You put it on You put it on X and there'll be thousands of people that will find it.
+</details>
+<blockquote>
+<blockquote>
+<p>我会直接把反馈发给工程师，但是</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; I'd send feedback to directly to the engineers, but
+</details>
+<blockquote>
+<blockquote>
+<p>哦，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Oh yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>然后当你那样做的时候，是的，它会真的向我们的 Slack 频道发送一条消息，然后我们有一些机器人会拾取它，并实际针对这些事情开展工作。所以，一定要继续给我们发反馈，你知道。你们所有的反馈我们都能听到，而且我想支持我们最好的方式，是的，就是使用 Graph Bot，在 X 上 @ Bot，给我们反馈，并且要坦诚。比如告诉我们哪里做得不够好，我们会努力改进的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; And then when you do that, then yeah, it will send us literally like a message that goes into our Slack channel and then we have some bots that will pick it up and actually like work on those things. So yeah, definitely keep keep the feedback coming, you know. We hear you on all of the feedback that you have and I guess the best way Yeah, the best way to support us is, you know, by using Graph Bot and tagging Bot on X and, you know, giving us your feedback and being honest with it too. Like tell us where it's not great and we'll we'll work hard to improve it.
+</details>
+<blockquote>
+<blockquote>
+<p>要坦诚，使用产品。我们想听你们的声音。我们在倾听你们。我在 X 上，Lauren 也在 X 上。我可能在 X 上泡得有点太久了，但如果你回复我的帖子，我都会看。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Be honest, use the product. We want to hear you. We listen to you. I'm on X. Lauren's on X. I might be on X a little too much, but if you respond to my stuff, I read it.
+</details>
+<blockquote>
+<blockquote>
+<p>非常感谢你们。祝贺你们度过了不可思议的一年。你们也是很棒的故事讲述者，看到这里聚集起来的人才密度真是太惊人了。这太庞大了，就像 Cursor 和现在 SpaceX（原文：SpaceX as I has）所拥有的深厚人才储备一样，对吧？和这么棒的同事一起工作一定很开心。希望收听节目的朋友也能申请并尝试加入你们。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Well, thank you so much. Congrats on the incredible year you guys have had. You're also great storytellers and it's it's amazing to see the talent density that's come up. It's It's just enormous like the the deep bench that Cursor and now SpaceX as I has, right? Like it must be so great to work with awesome coworkers. Hopefully people listening can also apply and try to join you as well.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yep.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yep.
+</details>
+<blockquote>
+<blockquote>
+<p>也祝贺今天 Bot 1.0 的发布。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Also congrats Bot 1.0 launch today.
+</details>
+<blockquote>
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Yeah.
+</details>
+<blockquote>
+<blockquote>
+<p>1.0</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; 1.0
+</details>
+<blockquote>
+<blockquote>
+<p>谢谢你。是的，1.0</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; you. Yeah. 1.0
+</details>
+<blockquote>
+<blockquote>
+<p>大家快去试试吧。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Give it a Give it a shot, everyone.
+</details>
+<blockquote>
+<blockquote>
+<p>太棒了。谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Awesome. Thank you.
+</details>
+<blockquote>
+<blockquote>
+<p>谢谢大家。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en"><summary>英文原文</summary>
+&gt;&gt; Thanks, everyone.
+</details></div>
+    
+    <footer id="reader-tools" class="reader-tools" data-pagefind-ignore>
+      <div class="reader-actions">
+        <button id="toggleAllDetailsBtn" data-label="英文原文" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v18h-6a3 3 0 0 0-3 0 3 3 0 0 0-3 0H3Z"/></svg>
+ <span class="btn-text">展开全部英文原文</span></button>
+      </div>
+    </footer>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=SpaceX" class="entity-link company-link">SpaceX</a>, <a href="/search/?q=Cognition" class="entity-link company-link">Cognition</a>, <a href="/search/?q=Atlassian" class="entity-link company-link">Atlassian</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Grokbot" class="entity-link product-link">Grokbot</a>, <a href="/search/?q=Devin" class="entity-link product-link">Devin</a>, <a href="/search/?q=Jira" class="entity-link product-link">Jira</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
