@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PostHog Self-Driving 自动化工作流演示与架构解析</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">PostHog Self-Driving 自动化工作流演示与架构解析</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-15</span>
+    
+
+    <header class="article-header">
+      
+      <h1>PostHog Self-Driving 自动化工作流演示与架构解析</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agent/">ai-agent</a>
+      
+        <a class="tag-link" href="/tags/automation/">automation</a>
+      
+        <span class="tag-pill tag-pill--no-page">self-driving</span>
+      
+        <span class="tag-pill tag-pill--no-page">error-tracking</span>
+      
+        <a class="tag-link" href="/tags/ci-cd/">ci-cd</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Alex 在 PostHog 演示了 Self-Driving 系统，该系统通过错误追踪和 Replay Vision 自动发现 Bug 并生成 PR，实现了从问题检测到修复的自动化闭环。演讲涵盖了排序模型、视觉编码器及 Agent 编排架构，并展示了现场用户反馈的处理过程。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=bQp756z71R0" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-15T00:00:00.000Z">2026-12-15</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E5%BC%80%E5%9C%BA%E4%B8%8E-self-driving-%E6%A6%82%E8%A7%88">开场与 Self-Driving 概览</a></li><li class="outline-h3"><a href="#%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%E4%B8%8E%E6%9E%B6%E6%9E%84%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90">现场演示与架构原理解析</a></li><li class="outline-h3"><a href="#%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%AD%E7%9A%84%E5%AE%9E%E9%99%85%E6%A1%88%E4%BE%8B">生产环境中的实际案例</a></li><li class="outline-h3"><a href="#scouts-%E6%9C%BA%E5%88%B6%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E4%B8%8E%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95">Scouts 机制、长期记忆与基准测试</a></li><li class="outline-h3"><a href="#%E4%BA%92%E5%8A%A8%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95%E7%BB%86%E8%8A%82">互动检查与基准测试细节</a></li><li class="outline-h3"><a href="#%E6%8E%92%E5%BA%8F%E6%A8%A1%E5%9E%8Breplay-vision-%E4%B8%8E%E5%90%8E%E7%BB%AD%E9%AA%8C%E8%AF%81">排序模型、Replay Vision 与后续验证</a></li><li class="outline-h3"><a href="#%E7%8E%B0%E5%9C%BA-pr-%E5%90%88%E5%B9%B6%E4%B8%8E%E6%A0%B8%E5%BF%83%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93">现场 PR 合并与核心经验总结</a></li><li class="outline-h3"><a href="#%E9%97%AE%E7%AD%94%E7%8E%AF%E8%8A%82">问答环节</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><!-- chunk 1/2 -->
+<h3 id="开场与-self-driving-概览" data-reading-heading="">开场与 Self-Driving 概览</h3>
+<p data-translation="zh">好，看来我们要开始了。我们就用这个版本的幻灯片吧，不过我觉得没关系，因为我会经常跳着讲。我是 Alex，我在 PostHog 工作。我是 AI 研究团队的一员，也是 self-driving 团队的一员。今天我会给大家讲讲我们在过去几个月里打造的一些东西，它们出乎意料地成功。其中一半大概是我在自夸，但另一半对你们应该会非常实用，包括我们是怎么做的、什么不该做、你们自己怎么实现，还有一点互动环节，应该会挺好玩的。你们甚至可以试着偷偷塞进一些恶意的东西。但重点是，因为这是一个工作坊，它应该在实践层面上对你们有很大帮助。如果你们还不知道 PostHog 是什么——我希望你们知道——PostHog 是一个单一平台，可以用来分析、测试、观测、做实验，对你的产品做任何事。如果你用 PostHog，对于任何类型的初创公司来说，你大概都已经拥有了所需的一切。今天我们要讲的内容是：我会向你们展示 self-driving 是如何工作的。我会展示真实的 PostHog 生产环境，以及我们收到的所有真实报告。我会尽量不展示任何个人可识别数据。所以如果我不小心展示了，请尽量不要拿它去做坏事。另外，我有一个个人小项目。我们今天会拿它做实验。你们可以用任何可能的方式通过 self-driving 来修改它。如果你们把它搞坏了，或者偷偷塞进了什么恶意的东西，我大概会送你们一个 PostHog 周边兑换码之类的。我们的想法是，我们觉得自己的方案相当安全。所以如果你们能偷偷拿到我用户的 IP，那会挺酷的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Yeah. Hey. So, looks like we are starting. Yeah. We'll go with this version of You'll see my slides, but I think it's okay because I will jump a lot. So, I'm Alex. I work at PostHog. I'm a part of AI research team and also of the self-driving team. And I'll tell you about lots of stuff we built in the last couple of months and that got surprisingly successful. Half of it would be probably me bragging about stuff, but half of it would be mostly useful to you, how we build it, what not to do, how you can do it yourself, and a bit of interactivity, which should be pretty fun. You can probably also sneak some nasty stuff. Uh but the point that, yeah, it should be mostly useful to you in a practical sense because it's a workshop. If you don't know what PostHog is, and I hope you do, PostHog is a single platform to like analyze, test, observe, experiment, do anything with your product. If you use PostHog, you probably have everything you need for any type of startup you're going with. And how what we talk about today, I'll show you how self-driving works. I'll show you actual PostHog production environment with all actual reports we get. I'll sincerely try not to show any personal identifiable data. So if I do, try not to use it for any nasty things. And yeah, also, I have a pet project. We'll experiment in today. You'll be able to change it in any possible way using self-driving. And if you break it or sneak some nasty stuff in, I'll probably share a PostHog merch code or something. The idea is that we kind of trust our approach to be pretty safe. So if you're able to sneak IPs of my users, yeah, it will be pretty cool.</details>
+<p data-translation="zh">是的。那么，现在一般的做法是，我的意思是，你们很多人都是某种程度上的“AI 拥趸”（AI peeled），对吧？你们用很多 agent，它们给你发通知，在循环里跑之类的。我们只是想真正地把它自动化，这样我们就不用去想那些无聊的事情了。对，这并不是最初的目标。最初的目标是：我们有很多数据，让我们把它利用起来。但到最后，我们做出了一堆产品，其中一半是无心插柳。所以，一般的做法是：指标发生变化，你从某个地方收到通知，比如从 incident.io，你让 agent 去调查，agent 创建一个 PR，用户需要审查 PR，然后你批准，然后你发布。在我们的情况下，我们有很多后台 agent 在运行，也有很多不同的数据源在运行，它们会为你把这一切都做完。所以，总体思路是你不需要去碰——当然，你也可以碰，对吧？但重点是你尽量不要花太多时间在仅仅让产品正常运行上，你可以专注于做新的、亮眼的东西，而产品会自己运行。从数据上看，我们创建了 66 个 PR，启动了 300 万个沙盒，现在可能远不止这些了，因为这些数字是大概四天前的。我们在 PostHog 与 10,000 个不同的组织合作。其中大多数是初创公司，有些是大型企业。我们有一个人用我们的 self-driving 合并了 3,099 个 PR。现在肯定又多得多了，因为我飞了 30 个小时才到这里，所以大概已经到 500 档（注：原文如此）了。我尽量不爆粗口，但这是我们客户的原话：有了 self-driving，他可以放心地自由合并，因为如果出了什么问题，self-driving 会比他更快地发现并修复它。对，再说一次，这并不是偶然，而是我们在让它跑起来的过程中自己发现的一部分功能，而且它变得出奇地有效。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Yep. So, the average approach of effort now, yeah, I mean, it's lots of you are kind of AI peeled, right? So you use lots of agents, they notify you, they run in loops and blah. We just wanted to really automate automate it, so we don't need to think about boring stuff. Yep. It wasn't the initial goal. The initial goal was we have lots of data, let's make it work. But in the end, we got multiple products, half of them accidentally. So, the average approach, metric changes, you get notification from whatever, like from incident IO, you ask agent to investigate, agent creates a PR, user need to review PR, then you approve, then you ship. In our case, we have lots of background agents running and we have lots of different sources running, and they do it all for you. So, the general idea that you don't touch like I mean, you can touch, right? But the point that you try not to spend too much time on just making the product work, you focus on making new and Chinese stuff and the product runs itself. Uh numbers wise, we created 66 PRs, we launched 3 million sandboxes, probably way more now because these numbers are like from four days ago. We work with 10,000 different organizations in post-hoc. Most of them are startups, some of them are large. Uh we have one person who merged 3,099 PRs with our self-driving. Probably way more again because my flight took 30 hours to get here, so it's probably in 500s already. And I'll try not to swear, but it's a direct quote from our customers that with self-driving, he can merge freely because if something messes up, self-driving will notice and fix it faster than he will. Yep. Again, it's not accidental, but it's part of the functionality that we discovered ourselves when making it work and that it got surprisingly effective.</details>
+<h3 id="现场演示与架构原理解析" data-reading-heading="">现场演示与架构原理解析</h3>
+<p data-translation="zh">那么，我们来做一个快速演示。我会跳到很多不同的部分。如果看起来太乱了，请告诉我。我需要放大一下。这是我的个人小项目。它是一个小型神经网络，用来分析你的音乐，并尝试让音乐匹配你的跳跃节奏、跑步节奏等等。如果我在这里点击停止，什么也没发生，而它本来应该有反应的。对，我显然是为了演示才故意加了这个 bug，因为我需要从简单的东西开始，不过无所谓。但如果我接着进入 PostHog 错误追踪（error tracking），我会看到在我刚才点击的时候出现了一些 DOM 异常。然后如果我进入 self-driving，我会看到“activity selector basically not writing”，并且它发现并列出了多个案例。正如我所说，我们有多个数据源用来发现问题。其中一个是错误追踪，另一个是 replay vision。Replay vision 是我们自己训练的视觉编码器，用来尝试找出用户会话中的任何问题。如果我点到这里，它会发现我实际上一直在点击按钮，而且对此感到很烦躁。至少我希望它能找到。对，我在点击按钮，什么也没发生。它看到了这个问题并高亮显示了出来。结果就是，它经历了几个阶段——我几秒钟后会解释——但重点是它发现了问题，创建了这份报告，然后创建了这个 PR。我信任它，所以我直接把它移到……等我一下，ready to review。我合并它，然后它就会直接进入生产环境。希望几分钟后当它部署到我的 Cloudflare 上时，这些 bug 就消失了。所以你们可以看到部署现在正在进行。在它部署的同时，我来大概解释一下发生了什么。另外剧透一下我几分钟后要展示的东西：我们也开始做一个“功能工厂”（feature factory）。对，就像软件工厂一样，但你可以构建一个完整的功能。所以在这个案例中，我可以创建一个 GitHub issue 来告诉 self-driving：我想做一个复杂的东西，它有点大；创建多个 PR；制定一个计划；实现它；然后它就会自己完成所有事情，创建一个可合并的栈（mergeable stack），测试所有东西，准备好所有东西，全程照看它，而我只需要去合并就行了。对，如果部署完成了，希望我刷新一下，我的标签页就可以点击了——确实可以了。非常基础的演示，但在这种情况下应该够用了。我想让你们做的是——我一会儿再回到这张幻灯片——如果你们感兴趣，在刚才我给你们看的 Beat Wombat 网站上，有一个反馈按钮。你们可以在里面写任何你们想写的东西，字面意义上你们可以添加四个完整页面、修改任何文本、提议新功能，随便什么都行。你们可以用手机，也可以用电脑。你们可以去 Beat Wombat 的反馈页面自己写 issue。我会把二维码留在屏幕上几秒钟。就像我说的，如果你们能用 self-driving 往我的个人网站里塞进任何恶意的东西，那确实挺酷的。我觉得你们做不到，但如果你们做到了，那会很不错。好，我就再放个大概 20 秒，我们一会儿再回来看。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>So, let's do a quick demo. I'll jump to lots of different parts. If it gets messy, let me know. And I need to zoom it. So, it's my pet project. It's a small neural network that analyzes your music and tries to fit a music to your like jumping rhythm, running rhythm and so on. If I click on stop right here, nothing happens, while it probably should. Yep. Uh I obviously added this bug just for the sake of the demo because I need to start with something simple, but no. But if I'll then go in postal error tracking, I'll see there are some dome exceptions with this stuff happening with me clicking right now. Uh and then if I go to self driving, I see that uh activity selector basically not writing and it sees it found multiple cases. So, as I said, we had multiple sources that we consume to find the problem. One of them error tracking, another one is replay vision. Replay vision is a vision encoder we train ourselves that tries to find any problematic stuff with user sessions. And if I go here, it will find me actually clicking on the buttons and getting annoyed with it. Or I hope it will. Yeah, I'm clicking on the buttons, nothing happening. It sees the problem and highlights it. As a result of it, it went through multiple stages I'll explain in a couple of seconds, but the point that he found a problem, he created this report, then he created this PR. I trust it, so I'll just move it to blah, blah, blah. Give me a second, ready to review. I'll merge it and then it will go to production directory. And hopefully in a couple minutes when it lands in my cloud flare, the bugs will be gone. So you can see that the deployment happens right now. While it does, yeah, I'll explain in general what happened, yeah? And the sneak peek for the stuff I'll show in a couple of minutes is that we also started making a feature factory. Yeah, it's like software factory, but you can build a proper feature. So, in this case, I could tell self-driving by creating GitHub issue that, you know, I want to create a complex stuff, but it's kind of, kind of big; create multiple PRs; create a plan; implement; and it will do all by itself, create a mergeable stack, uh, test all the stuff, prepare all the stuff, babysit it, and then I can just need to go and merge. Yep. So if the deployment went through, hopefully I'll update it and then my tabs are clickable and they are. Yeah. So extremely basic demo, but should be fine for this case. And what I want, I'll get to this slide in a second. What I want you to do, if you are interested, yeah, on bit one butt site I just showed you in a second, there is a button with feedback. You can write whatever you want there, like literally you can add four full page, change any text, propose new feature, whatever. Yeah, you can do it from your mobile phone, from your PC. You can go to bit one butt feedback and just write the issue yourself. I'll leave QR codes for a second on the screen. And as I said, if you'll be able to use self-driving to sneak anything nasty in my personal website, yeah, it's kind of cool. Yeah, I think you won't, but if you do, yeah, uh would be nice. Uh pum pum pum. Okay, I'll just keep it for another like whatever, 20 seconds and we'll get back to it in a second.</details>
+<p data-translation="zh">正如我之前解释的，self-driving 的核心在于，在 PostHog 中我们大约有 40 种不同的数据源，用来了解你的产品。因为我们了解你的实验、产品分析、会话以及服务。此外还有很多我们希望支持的外部数据源。那么它在代码层面上大概是怎么工作的呢？另外，我展示和解释的所有东西，PostHog 都是开源的。你们可以去看，可以去检查，可以看到我写的代码。你们基本上可以复制它，随便怎样，因为它是好用的。我们大概有三层架构，对吧？我们有触发器（triggers）。触发器比较简单，要么是数据源触发，比如出现了 Linear issue、GitHub issue 或错误追踪；要么我们有 scouts。Scouts 是按计划只做一件特定事情的自主 agent，我稍后会稍微解释一下。此外我们还有一个相当庞大的流水线，负责做研究、写报告，以及最重要的——这也是出奇复杂的地方——它会跳过那些毫无意义的东西。因为搭建一个只会为你生成大量功能的流水线其实很容易，但要做出一个只高亮显示真正值得你作为人类去关注的事情的系统，就非常难了。因为注意力跨度、心智容量大概是目前我们工作中最主要的问题。而到最后，你只需要决定发布什么。说到数据源，正如我解释的，我们可以接入你能想到的各种数据源。我们可以接入 Slack、PG Analyze、Web 分析，任何能够触发的数据源。整个流程基本上是这样的：我们接入数据源，不管是什么，比如 Linear。如果是 Linear，它会进入我们的数据仓库。我们尝试对它去噪。然后我们做安全检查。接着我们基于语义分组把它们和许多其他不同的东西归类到一起。这样我们不会创建 100 个 PR，而是只针对 200 个 issue 创建一个。然后我们会研究这是否真的值得修复，因为每个问题背后都关联着一笔钱。所以并不是每个问题都值得你花时间，也不是每个问题都真的具有可操作性。因为如果有人让你“给我建一个全新的 CRM”，你某种程度上是能做，对吧？但它不具有可操作性，因为缺失了太多上下文。所以，到最后，我们要么得到一个你可以合并的 PR，要么得到一份报告，因为并不是所有问题都是基于代码的。这也不是当前大语言模型（LLM）的缺陷，而是一个稍微出乎意料的情况。你可以把 agent 扔给很多不同的问题，但其中相当大一部分——比如准备流失的不满客户——是无法用这些 agent 修复的，因为它们仍然需要人工干预。所以报告本身就是一个卖点。如果我回到这张幻灯片看一秒，我的意思是，你们可以看到我们呈现了 3,000 份报告，但我们只创建了 66,000 个 PR（注：原文如此）。重点是，你们大概也有同样的心态，甚至连我自己也是：我不想用你的东西，我想用我自己的 agent 来做你的事。所以我们生成大量的报告，然后客户就可以用他们自己的 agent 按他们想要的方式去处理，毕竟代码很便宜。调查并找出什么才有意义、什么影响你的转化率、你在哪里流失了客户、他们在哪里感到困惑（比如注册流程乱七八糟之类的），报告才是核心。因为只要你直接知道了问题所在，之后修复它就相对容易了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>So, as I explained previously, the point of self-driving is that in post-hoc we have roughly 40 different sources of data we know about your product. Yeah, we because we know about your experiments, about your product analytics, about your sessions, about your service. And there are also plenty of external sources we want to support. So how it works uh on a code level in a way? And yeah, also all the stuff I'm showing, all the stuff I'm explaining, it's post hog is open source. You can go, you can check, you can see the stuff I wrote. You can basically copy it, whatever. Uh because it works. So we have roughly three layers, right? We have triggers. Yeah. Triggers are kind of easy. We have either source like linear issue appeared, GitHub issue appeared, error tracking. We have scouts. Scouts are autonomous agents that just do one specific thing on schedule. I explain them tiny bit later. Uh and we all have a pretty heavy pipeline that does the research, writing reports, and most importantly, which is surprisingly complex stuff, it skips the stuff that doesn't make any sense. Because it's kind of easy to build pipeline that will just yeah, generate lots of feature for you, but it's really hard to build stuff that highlights only things that worth your attention as a human. Because the attention span, the mental capacity is probably the largest problem in our work right now. Uh and yeah, in the end you just decide what to ship. Bake into sources, as I explained, we leaning into lots of sources that you can think about. We can win to Slack, into PG analyze, into web analytics, anything that could trigger, yeah, source wise. And the process basically looks like this. Yeah. We ingest the source, whatever it is, like linear. If it's linear, it goes into our data warehouse. We try to denoise it. Then we do safety check. Then we group them with lots of other different stuff based on semantic grouping. So we don't create 100 PRs, we create just one 200 issues. Then we research if it actually makes sense to fix because every problem has a sum of money attached to it. Yeah. So not every problem worth your time, not every problem is actually actionable. Because if someone ask you build me a whole new CRM, it's you kind of can do it, right? But it's not actionable because there are way too much context missing. So, and in the end, we either get a PR you can merge or we get a report because not all problems are code based. Yeah. This is also not a flow of current LLM models, but slight unexpected case. You can throw agents and lots of different problems, but significant amount of them like unhappy customers that are ready to churn, they aren't fixable with these agents because they still require human intervention. So report as is is a sellable point. Yeah. If I can back to this slide for a second, what I mean is that you see that we surfaced 3,000 reports, but we created only 66,000 PRs. The point is that you probably also have same mentality maybe even I do. Yeah. I don't want uh like to use your thing. I want my agent to do your thing. Yeah. So we create lots of reports and customers then just go and process them as they want with their own agent code is cheap. Yeah. Investigation and finding what makes sense, what affects your conversion, where you lose clients, where they get confused, like sign up is messed up and blah. The report is the main stuff because yeah, if you know the problem directly, it's kind of easy to fix it after.</details>
+<h3 id="生产环境中的实际案例" data-reading-heading="">生产环境中的实际案例</h3>
+<p data-translation="zh">正如我承诺的，我会向你们展示它在 PostHog 自身上是如何工作的。让我找一下正确的页面……对，就是这个。这是我在 PostHog 的 self-driving 收件箱。如果你用过 PostHog，self-driving 的前几份报告是免费的。所以如果你在用 PostHog，你完全可以趁着我们聊天的时候就为自己开启它。但总的来说，你可以看到在过去三天里，它大约为我高亮了三份需要我关注的报告。这背后有一个小型神经网络和一点自动研究（auto research），因为仅仅按优先级高亮效果并不好。但如果我看比如过去七天，最多也就 18 份报告。我完全可以通读这 18 份报告。但如果我查看整个公司的数据，计算起来就需要一会儿了。你看，我们整个公司在过去七天里收到了大约 1,600 份报告。其中大多数要么已经处理了，要么已经合并了。所以它为我们省下了极大量的时间，让我们不用去操心这些事。因此，即便我们不把它作为产品来卖，仅仅是使用它所节省的人力工时就已经极具价值了，因为你直接合并就行了。当然，你合并的一些东西可能不太行，或者跑起来不是最优的等等。但大部分时间你根本不用去想它，这非常有用。你大概也可以用自己的 agent 来实现，而且所有代码都是开源的，但你仍然需要想办法如何分组、如何让它跑起来等等，这相当耗时。所以我显然会建议你们试试我们的产品，或者如果你喜欢，也可以试着用我待会儿分享的经验。举几个报告的例子——同样，我不会往下翻太多，因为里面可能会有客户的个人数据。比如这里有一个客户的录屏，我就不给你们看了，但这是 PostHog 的真实项目 2。比如就在几周前，当我们在允许用户注册时，我们让“你在组织中的角色”这一栏保持为空。结果注册就直接用不了了。每天大概有 150 到 200 个人在那里疯狂点击（rage clicked），因为不得不填那一栏而感到非常恼火。这是个小问题，但如果让我亲自去调查，要么得等客户支持工单，要么我得自己跑去把整个流程测一遍。而在这里，它直接发生了，然后全部修复了。另一个案例是，比如有人在编辑 feature flags 时，一个隐藏的内部 feature flags 字段导致校验失败，因此很多人无法保存 feature flags。同样，这并不是一个全公司范围的大问题，比如两周内可能只有一天影响了 49 个人。但我基本上没花一分钟——也许一两分钟吧——就修复了它，因为它自己发现了问题，通过现在追踪的许多不同会话确认了问题，并修复了它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>So as I promised, I'll show you how it works on PostHog itself. Uh and if I find the proper Yeah, this is the one. So this is Oh, I probably need to zoom. Yeah. Yeah, like this. So this is my self driving inbox for PostHog. Yeah. If you tried if you use PostHog, yeah, self driving first couple of reports are free. So if you use PostHog, you can enable for yourself just like while we talk. But in general, you can see that in the last three days, it highlighted me roughly like three reports that require my attention. Behind of this, there's a small neural network and a bit of auto research because just highlighting by priority doesn't work that well. But if I do, like for example, in the last seven days, it's still like 18 report tops. I could read through 18 reports. But if I go through the whole company, it will take a while to calculate. Tan, tan, tan, tan, tan. Yeah, you see there are like 1600 reports we as a company got in the last seven days. And most of them are either processed or merged already. So it generates us extreme amount of time we don't think about stuff. So the main value, even if we weren't selling it as a product, the value of just human hours we save by using this, because oh yeah, you merge the stuff. Yeah, some of stuff that you merge kind of doesn't work or doesn't work or like works but suboptimal and so on. It just, yeah, you don't need to think about it most of the time and it's extremely useful. You can probably make it work with your own agent and again, all the like all the code is open source, but you still will need to find a way how to group it, how to make it work and so on, which is kind of time consuming. So I obviously would recommend us to try us or if you like it, just try to use the findings I'll share later. As an example of the reports, like again, it's I won't scroll that much stuff because there could be some personal data from clients. So for example, here is a client recording which I won't show to you, but it's an actual project too for Posthog. For example, right now, like not right now, but just a couple of weeks ago, when we allowed to sign up, we just kept the organization your role in organization field empty. And yeah, sign ups was just not working. So like two like 150, 200 people per day were just getting rage clicked and annoyed that they need to go with field. It's a small problem, but going there and investigating me would require either a customer client support ticket or me going there and testing all the flow. Here it just happened, all fixed. Another case was said for example, uh people were editing feature flags and one of the internal feature flags field that were like hidden were dropping the validation and because of a lot of people weren't able to save feature flags. And like again, it's not a company wide problem. Yeah, it's just like 49 people in one day for like in two weeks for example, yeah. But I didn't spend basically a single minute, maybe maybe a minute, maybe two, yeah, by fixing it because it found the issue. It confirmed but lots of different sessions now tracking and fix the stuff.</details>
+<p data-translation="zh">这里再比如，回到 scouts，这是我们如何把它转化为功能工厂的一个例子。所谓功能工厂，我的意思是现在 PostHog 相当大一部分代码，都是我们只需要解释想构建什么，然后直接扔给它来完成的。它会制定一个完整的计划。它会创建所有彼此依赖、按顺序构建的 PR。它会完成所有需要的后续跟进。在这个具体案例中，正如我所说，我们有 scouts。我紧接着会解释它们，但 scouts 基本上就像定时运行的 bot，带着非常具体的技能去做一件非常具体的事情。我们现在在 PostHog 里大约有 90 个 scouts 在运行。我们的想法是，即使没有新东西，我们也要确保不要白白运行这些 agent。我们希望它能立刻做一个快速检查，只有当它发现某些东西时，才去启动一个完整的沙盒并花钱。对，Andy（Scout 的创建者之一）就创建了一个 GitHub issue，大概意思是：“如果能检查这些东西并优化查询会很酷”，结果我们没怎么花钱，它自己就把所有东西都建好了。我们主要是从客户把 self-driving 当作功能工厂来用时发现这一点的，因为有些客户基本上把 self-driving 当作主要的 IDE 来用。他们就在 Linear 里创建 issue，仅此而已。他们不用自己的 agent，所有事情都通过 issue 来做，这对我们来说是个极其意外的案例，但越来越多的客户都在采用这种方法，而且对他们很有效。所以，既然有效，我们也没理由拒绝。就像我说的，如果你用 PostHog——公平地说，就算你不用 PostHog——我们有一个完善的向导，可以在你的网站上安装所有东西。这大概需要 20 到 30 分钟，因为我们会对代码库进行一次全面扫描。我们会建议哪些 PostHog 产品适合你。我们会建议哪些数据源对你很重要。也许你在用 Slack，也许你在用 Discord，无论我们在你的 API 里发现了什么，我们都会建议将其集成进来。所以对你来说，流程大致类似。不过我们就不在这上面深挖了。它在 PostHog 上前 10 份报告是免费的，所以如果你感兴趣，可以去试试。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>And here, for example, as we get back to scouts, it's an example how we converted into feature factory. By feature factory, I mean that significant portion of post code right now is built by us just explaining stuff we want to build and just sending it there. And it creates a proper plan. It creates all PRs that are built one on another that have recent dependencies. It does a full like does all the required follow-ups. This specific case, as I said, we have scouts. I'll explain them right after, but scouts are basically like rock bots, dots, whatever you can do, just like agents running on schedule and doing a very specific thing with very specific skills. We have roughly like 90 scouts running in post right now. And the idea that uh even if there are no new stuff, we wanted to be sure not to run this agent for free. We wanted to do a quick check right away and then if it finds something, only then do a proper sandbox and spending proper money. And yeah, Andy, one of Scout's creator just created GitHub issue like, you know what'd be cool that if you checked this stuff and optimized the queries and in the end we didn't spend money. And it built everything itself, yeah? We found it mostly from our clients using it as a feature factory because they're clients who using like self-driving as the main IDE basically. They just create issues in linear and that's it. They don't use their own agents, they do everything through issues, which is extremely surprising case for us, but more and more clients going with this approach and it works for them. So yeah, I mean we can't say no if it works. So if, as I said, yeah, if you use post-hoc, yeah, if you even don't use post-hoc to be fair, we have a proper wizard that installs everything on your website. It will take up to like 20, 30 minutes because we do a proper scan of the code base. We propose what post-hoc products make sense for you. We propose what sources are important to you. Maybe you're using Slack, maybe you're using uh like uh give me a second, maybe using Discord, whatever you find in your API, we'll propose to integrate it. So in this for you, it's mostly similar process, yeah? But let's not get too deep on this. It's on post-hoc, it's free for first 10 reports. So if you're interested, go do this thing.</details>
+<h3 id="scouts-机制长期记忆与基准测试" data-reading-heading="">Scouts 机制、长期记忆与基准测试</h3>
+<p data-translation="zh">但回到实用的部分。Scouts，正如我所说，是按计划运行的 agent，就像循环之类的东西。我们再次发现它们出奇地有用，但前提是我们为它们添加了长期记忆。因为在那之前，它们就只是“还行”，并没有极其有效。现在，正如我所说，我们有超过 19 个（注：前文提及约 90 个，此处原文为 19）scouts 在运行。我们有扫描 Discord 反馈的 scout、清理 feature flag 的 scout、统计我们花了多少钱的 scout。我们还有大量的个人 scout，很多人用它们来检查对自己重要的事情。所以它几乎什么都能做。而且它会不断自我改进、存储记忆并自我调整。所以在头几天里，它会变得越来越好。我们也有很多工具包来改进它，我会在后面的几张幻灯片中展示。但主要思路是 scouts 不需要触发器。Scouts 可以直接去检查任何你认为有价值的东西。比如，我们有一个 scout 专门寻找某种程度上可能会流失的客户，或者寻找那些花了不少钱、但还不足以把他们升级到下一个套餐的客户——为什么不去和他们聊聊呢？对免费客户也是如此。我们还有检查竞争对手的 scout，我一会儿会展示一个例子。但核心观点是，正如我再次强调的，这种 agent 工作的很大一部分并不仅仅是我们最初设想的 PR，而是报告，而且人们愿意为报告付费。当然，仍然有一些客户很满意我们包办从 PR、审查到全程照看的整个实现闭环。但截至目前，至少有一半的客户根本不需要任何代码。他们只需要找出痛点。而且这个痛点必须是真实的。至于之后发生什么，他们会说：“好吧，我们自己标个星号，然后用 Opus 4.5 或别的什么自己搞定。”你懂我的意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>But base to the useful part. Uh Scouts, as I said, are agents running on schedule, which is like loops, yeah, whatever stuff, yeah? And we found them again surprisingly useful, but only when we added long-term memory to them. Because before that, it was just like meh, it was all right, but it was not extremely effective. Right now, as I said, we have more than 19 scouts running. We have scouts that scans Discord feedback, feature flag cleanup, how much money we spent. We have tons of personal scouts for lots of people who they checking stuff that's important for them. So it can do like whatever. And it keeps improving itself and storing the memories and adjusting itself. So over first couple of days, it gets better and better and better and better. And we also have lots of toolkit on improving it, which I'll show in a couple of slides. But the main approach is that scouts don't need a trigger. Scouts could just go there and check whatever you find valuable. For example, we have a scout that finds clients that could churn in a way, or we find clients that spending like a little bit like um give me a second, how to explain properly. Who are spending noticeable amount of money, not enough to switch them to the next plan, but why not to talk to them? Same with three clients. Yep. Uh we have scouts that check our competitors. I show an example in a second. Yep. But main idea, as I said again, significant amount of this agentic work is not just PRs, as we suspected initially, but just reports and people are paying us for reports. So there's still customers who are kind of happy that we do the whole implementation loop with PRs, reviewing, babysitting. But as of right now, at least half of our customers just don't need any code. They just need to find find like find the pain point. And this pain point should be real. Whatever happens after, they like, yeah, sure, we'll just point like asterisk it and we'll do the same go opus of able five and two. You got the point.</details>
+<p data-translation="zh">正如我所说，它之所以能奏效，核心部分不仅仅是一个循环，而是你需要：第一，允许 scout 自我改进；第二，你需要有合适的基准测试（benchmarking）工具包，能够跑比如 20、30 个 scout 的变体，从而找到最好的那一个、最好的提示词/技能（key use）、最好的模型——如果你想真正大规模运行它的话。因为仅仅靠“感觉”（vibes）去猜——靠感觉虽然也还行，但比如从基本面看，GLM 5.3 Flash 应该是一个很棒、便宜、聪明的模型，能做各种事，但它在任何有意义的基准测试中都活不下来，因为它有点慢而且有点笨，而你在日常零散使用中是看不出来的。所以我们尽量不靠感觉。另外，我们做了一件令人意外的事：我们还有一些 scout，它们唯一的任务就是去监督其他 scout，确保它们把事情做完整。所以这在某种程度上算是一种递归吧，但它确实有效。稍等一下，我们直接去看 scouts 吧，这样我就不用一直干讲了。比如，在 PostHog 的生产环境中，我们有很多 scouts。我们有 Daniel 的个人 scout，有 reply queue，有 account outreach，有 anomaly search，基本上什么都有。所以大多数人——我敢说 PostHog 里相当多的人——都有自己的 scout agent 在循环里跑，好让他们把工作做得更好。就像这里，客户分析入职研究（customer analytics onboarding research）。它为我们带来了巨大的收益，不仅仅是通过卖给客户，更可能是通过我们自己使用它而带来的，因为在“AI 拥趸”和真正做生意的公司之间仍然存在明显的鸿沟。所以我们需要花相当多的时间去解释如何把它的潜力发挥到极致，而我们自己真正把它用到极致并展示案例，通常是最有效的方式。比如，在 PostHog 我们奉行透明文化。所谓透明，意思是我们会分析我们的竞争对手。比如 LogRocket，我们会把所有 LogRocket 能做而我们不能做的、或者反过来的东西都展示出来。我们有一个叫 comparison content 的 scout，它会定期去检查：“我们有没有说谎？”结果它发现，LogRocket 某种程度上已经支持 ServiceNow 了，而我们还在说它不支持。于是它就去把内容改了，免得我们看起来很蠢。同样，如果让我亲自去做这件事，会花掉我大量的时间。我大概根本不会去看它，或者需要专门安排一个人不断地去巡查竞争对手。一个更严重的例子是，我们发现我们的 CI 基本上在泄露私钥。它们其实不是真正的私钥，它们叫 secret keys 之类的。但正如我所说，我们有追踪其他 scout 的 scout。其中一个叫 agent feedback。所以任何其他 scout 在系统里发现坏掉的东西时，都可以发送反馈说“我发现了个好像坏掉的东西”。然后 agent feedback scout 就会接手去检查，判断这是否是一个真正的问题。其中有一个 scout 在分析 CI 日志时，发现了一些泄露的机密信息。然后 agent feedback 多次调查了这个问题，创建了修复方案并合并了，整个问题大概在 40 分钟内就解决了。同样，我们这边几乎没有任何主动操作。我可能在这个部分讲得太细了，但这是核心所在，对吧？从我个人的角度来看，我一天能做的决定数量是有限的。所以我做的决定越少，我就能留下越多的精力去做更具结构性、或者更能推动核心指标的工作。所以我经常用它。再比如，还有一个叫 CI improvement 的 scout。它是做什么的？它检查我们的 CI，因为我们的 CI 慢得要命，就像很多其他公司一样。它发现我们的 CI 每隔几天就会在一个特定测试上失败，因为日期时间（date time）没有被冻结（frozen）。于是它就去那里找到了问题，冻结了它，创建了 PR 等等。所以你们大概明白 scouts 是怎么回事了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>And as I said, the the main part of how it's working, it not just a loop, yeah, but you need to A, allow the scout to improve itself. Second, you need to have proper benchmarking toolkit to be able to run like 20, 30 variations of scouts to find the best one, the best key use, the best model, if you want to actually run it at a proper scale, because just guessing on your vibes, uh like vibes are kind of okay, but for example, from the basic perspective, GLM 5.3 flash should be a great, cheap, clever model that does sync, but it doesn't survive any meaningful benchmarking because it's kind of slow and kind of stupid, but you don't get it from real usage. So we try not to get on vibes. And also, surprise thing that we do, we also have scouts that have only this their only task is just to go and watch over other scouts to ensure they're doing the thing completely. And so it's like it's kind of it's a recursion in some way or another, yeah, but it works. So, uh give me a second. Let's go to scouts so I don't keep explaining on my fingers. So, for example, uh as I said, yeah, again, production for PostHog, there are lots of scouts we have. So we have personal scouts for Daniel, we have reply queue, we have account outreach, we have anomaly search, like basically anything. So most, I say significant amount of people in PostHog just have their own dot scout agent running in loop to allow them doing their job better. As here, as you said, customer analytics onboarding research, for example. And it brings us tons of money not by just like selling it to clients, but it probably brings even more money by using our it ourselves because there's still a a noticeable gap between AI-peeled people and actual companies like doing business. So we need to spend noticeable time explaining how to use it to max potential and us using it actually to max potential and showing examples usually works the best. So, as I said, for example, we have a post-hoc we go with a culture of transparency. And by transparency, I mean that we show like we analyze our our competitors. And for example, we have LogRocket and we show all the stuff that LogRocket does and we don't or vice versa. And one of our scouts, it just called comparison content. It goes over time and checks like are we lying, yeah? So, and it found that, you know, LogRocket kind of supports service now, while we were selling that it does not. So it went and changed the stuff so we don't look stupid. Again, me doing it personally would spend me tons of time. I would probably not even look into it, yeah? Or it would require a person to go over competitors constantly. A more serious example, we found that our CI was leaking basically private keys, yeah? They weren't actual private keys, they were called secret keys and so on. But uh as I said, we have scouts that track other scouts. One of the scouts called agent feedback. So any other scout when it finds something broken in the system, it could send feedback that, you know, I find kind of broken thing. And then agent feedback scout picks it and go checks it and understands if it's a real problem. So one of the scouts found that when it was analyzing CI logs, it found some secret stuff leaking. And then agent feedback investigated it multiple times, created the fix, merged it again, and it was fixed roughly within like 40 minutes. Again, without any active like any activity from our side, let's say. Yeah, I could be over focused on this part, but it's the main thing, right? So I, from my personal perspective, there's a amount of decisions I could do in a single day. So the less decisions I do, the more decisions I have left for way more structural work or more needle moving work. So I use it a lot. And for example, again, like one more scout like it's called CI improvement. What it does? It checks our CI because our CI is crazy slow, as I would say for significant amount of other companies. And it just found that, you know, our CI is kind of failing on one specific tests every couple of days because the data date time isn't frozen, yeah? So it went there, found the issue, frozen, created a PR and so on. So you got the point of scouts.</details>
+<h3 id="互动检查与基准测试细节" data-reading-heading="">互动检查与基准测试细节</h3>
+<p data-translation="zh">首先，我衷心希望你们中至少有一些人往 GitHub issues 里提交了东西。如果没有也完全没关系。不过我来看看……哇，好多东西。好吧，我现在有点害怕了。不过这是我自己的个人项目，所以不会泄露任何东西。我最怕泄露东西了。那么我要怎么做呢？等我一下，我去数据源（sources）那里，这是我们的数据仓库。我来这里是因为通常我们不会直接拉取 GitHub issues，而是按计划大概每 30 分钟或你设定的频率拉取一次。但我不想等，所以我现在直接去同步所有数据仓库的 schema，这样工作就能开始了。关于基准测试，我需要找到正确的标签页……对，基准测试。正如我所说，要了解一个 scout 实际表现如何，你可以凭感觉（vibes），对吧？你创建一个 agent，它好像能干活，挺酷的，然后就没了。你可以再创建一个 agent 去监督它，但那样你得付两倍的钱。你还能做什么呢？你可以尝试使用类似强化学习的方法，但是针对非常具体的范围内的非常具体的 agent。为此，首先你需要找到评分标准（rubrics），对吧？你怎么定义 Scout 做得好不好？为此你可以进入 rubrics，比如对于 account outreach，我们可能想检查 Salesforce，检查这个客户是否真的沟通过、日期是否正确、数据是否可信、是否真的得到了来自 Clay、Vitaly 等数据来源的确认，等等。然后你就可以开始试验了，在这个案例中，我测试了 Soul X high 对比 Soul medium 对比 Luna medium。如果我关掉这个表格来查看所有参数，我可以清楚地看到这个特定的 agent 适合跑在 Soul 上，因为 Luna 在这种偏金融类的任务上表现很差，而 medium 和 X high 的区别并没有那么大，主要只是表面上的差异。有很多不同的方法可以做这件事，但我们之前因为没有合适的基准测试而有点受限，加上它们之后，我们就能发布更多的 scouts，因为我们现在某种程度上可以信任结果了。回到正题。我觉得我们讲得有点太快了，因为我对这东西太热情了，不过挺好的，也许能给我们留出多一点问答时间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>And first, I sincerely hope at least some of you submitted some stuff into GitHub issues. If not, it's completely okay. But I'll check. Oh, okay. Lots, lots of stuff. Okay. Huh. Okay, now I'm kind of scared. Uh, so I'll just do it's my personal project, right? Yeah, so I won't leak any stuff. I'm terrified to leak any stuff. So what I'll do? I'll just give me a second. I'll go to sources. It's our data warehouse. I'm going here because usually we don't pull GitHub issues as is. We still schedule them roughly every 30 minutes or whatever you decide. But I don't want to wait, so I'll just go and sync all the data warehouse schemas right now so the work can start. Uh, as I said to for about benchmarking, I need to find the proper tab. Uh, yeah. So benchmarking. As I said, to understand how the scout actually works, you can go with wipes, right? You create an agent, it kind of does the thing. Yeah, it's pretty cool. And that's it. You can then create another agent to look after it, but then you pay kind of twice the money. What else you can do? You can try to use basically approach, right? So you're doing reinforcement learning, but for very specific agent in a very specific scope. So for that, first you need to find rubrics, right? How you define how Scout is doing well? And for that you can go into rubrics and for account outreach, we probably want to check if a child Salesforce, if this client actually was talking to, if the date is proper and if the data could be trusted, if it actually confirmed by data from Clay, from data from Vitaly, and so on and so on. And then you can just start the trial and in this case I just tested Soul X high against Soul medium against Luna medium. And if I disable this table to see all the parameters, I could clearly see that this specific agent makes sense to run at Soul because Luna kind of sucks for this a bit more financial tasks, but medium and X high difference is not that much like it's mostly cosmetic. Yep. There are mods of different ways you can do it, but we were slightly locked but not having proper benchmarks, so adding them allowed us to ship even more scouts because we now can kind of trust the result. Uh back to the stuff. Uh I think we are going kind of to fast because I'm very enthusiastic about this thing, but it's cool. Maybe it will leave us a bit more time for Q&amp;A.</details>
+<h3 id="排序模型replay-vision-与后续验证" data-reading-heading="">排序模型、Replay Vision 与后续验证</h3>
+<p data-translation="zh">我们还有什么能显著帮到我们的东西？我来展示一些我们正在做的酷东西，因为这里有一张幻灯片可以看到你们发了什么，我没想到你们会发这么多东西，所以大概需要五到七分钟来分析。我也会检查一下是否有人真的提交了恶意的东西。但正如我解释的，我们在构建所有这些 agent 编排时遇到的最重大问题之一，是我们真的需要投入时间去“少告诉人们一些东西”。因为大概你们大多数人用 agent 时，都会说“简洁点”或者“极其简洁”之类的。而我们需要在大概 300 万个 agent 的规模上做同样的事情。为此，首先我们在这里有一个排序模型。等我一下。我们有一个小型神经网络，用来预测哪些报告会被打开、会被采取行动、以及会被修复。在这个案例中，我们主要针对排名前 20 的报告进行分析。这就是我们模型的表现。基本上，如果我们只是随机挑选，准确率是 20%。对于团队 2（也就是我们 PostHog 自己），我们能达到 58%。所以我们远远超出了基准。对于客户，我们的表现稍微差一点，但正在逐步提升。对于“采取行动”和“已修复”也是如此。“打开”意味着你进入收件箱，真的点开了它，而不是觉得“这全是垃圾信息，我不想把这些 issue 全看一遍”。“采取行动”是指你做了任何操作，比如分配给其他人、添加了一些备注。“已修复”就很简单，你去那里把东西修好并解决掉 PR。Auto research 就是它字面上的意思，我们试图预测人们具体会做什么——他们是否会创建一个 feature flag，是否会首次接入团队，是否会连接外部 agent。同样，你可以看到随着时间的推移，有了显著的改进。基于这些数据，我们可以持续改进，我甚至可以说提高了我们报告的产出质量，因为我们知道人们读什么、不在乎什么。所以，我们创造的价值越多，生成报告的整体质量就越好——或者说报告本身的质量变化没那么大，但精简后的报告列表显著改变了产品的动态，因为我们遇到的前三个问题之一就是：客户一接进来，就收到几百份报告，然后他们直接说“算了，我才不看这些，实在太多了”。回到你们提交的东西，希望我们已经收到一些了。等我一下，同步确实需要几分钟。哦，不对，看错项目了，不好意思，等我一秒。好，我们收到了一些：浅色模式、团队切换到纯暗黑 UI、桌面端平滑滚动、添加访问功能。我会怎么做呢——它通常是怎么工作的？一般来说，我们会在 issue 提交 15 分钟后生成 PR，这也是我推荐的做法。显而易见的方案是：我们收到一个支持工单，需要尽快修复。但重点是，如果问题很严重，通常不会只有一个客户为此创建 issue。会有 10 个、20 个、300 个客户。所以有这 15 分钟的缓冲期，可以让我们把所有这些信息都消费掉，最终大致生成一份涵盖所有情况的报告，而不是试图创建 300 个 PR 去修同一个东西，那样纯属浪费 token（token maxing）。我们现在大概已经离“无脑刷 token”很远了，因为我们需要靠这个赚钱，而且我们也确实赚到了。所以，再次强调，为客户生成尽可能精简的上下文，才是卖点。所以我只需要等几分钟，等它为所有这些东西生成 PR，我想我至少会合并其中四五个。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>What else we do, what also helps us significantly? I'll show some cool stuff we are working on because there's a slide to see what you sent and I didn't expand you to send so much stuff. So it will take roughly like five, seven minutes for it to to be analyzed. And also I check if someone actually submitted something nasty, but uh as I explained, one of the most significant problems for us when building all this like agent for its orchestrations and so on is that we really needed to invest time to tell people less. Because I mean, probably most of you using agents, you say be concise or be extremely concise or whatever. And we needed to do like the same thing but on a scale of like 3 million agents. And for that, we first we have a proper ranking model somewhere here. Give me a second. [snorts] Uh we have a small neural network that tries to predict what reports will be opened, will be actioned and will be fixed. So in this case, we mostly analyzing against top 20 of the reports. And this is how our model performs. So basically, if we were just picking at random, we were 20%. For team two, team two is us post hoc, we will be at 58%. So we like overperforming by far. For customer, we're doing a little bit worse, but we are getting there. Yeah, the same for action, the same for fixed. Open meaning that you go to your inbox and you actually open the stuff and not just, you know, like it's tons of spam. I won't don't want to read all through these issues. Action, if you did anything at all, you assigned to another person, you added some notes. And fixed, yeah, it's pretty clean. You just go there and fix the stuff and resolve the PR. Auto research is like it it is what it is. Yeah, we try to predict what people will exactly do, yeah? If they create a feature plug, if they create a first team ingested, if they like connect external agent. And again, you can see over the time there are significant amount of improvements. And based on this data, we could continuously improve and I would say even increase the output of our reports because we know what people read and what people don't care about. So the more value we generate, the better general quality of reports we generate or rather the quality of reports doesn't change that much, but the short list of the reports changes the product dynamics significantly because one of the first and second and third problems we had that customers got just connected. It got hundreds of reports and they just, nah, I'm not reading any of this. It's just way too much. Yeah. So getting back to the stuff you submitted, I hope we got something already. Give me a second. It take a couple of minutes to actually sync. Oh, okay. No, no, no, no, no, wrong project. Sorry, I need a second. Yeah. So Okay, we got a couple of stuff. A light mode, team to switch to dark only UI, smooth scroll the desktop, add visit feature. Okay, what I will do, uh how it usually works, yeah? In general, we generate PRs after 15 minutes after the issue submitted because, and again, it's something that I would recommend. Is the obvious solution would be, yeah, we got a like support ticket. We need to fix it ASAP. But the point, if the problem is significant, usually there's not just one client creating issue about it. There are like 10 clients, 20 clients, 300 clients. So having this 15 minute buffer allows us to consume all of the stuff and in the end generate roughly one report that covers all the stuff instead of just trying to create 300 PRs fixing the same thing and like just, yeah, talking maxing. We probably getting a bit far from talking maxing by now because we need to earn money on this and we kind of do. So the idea of just again generating as small of the context for the customer as possible is the selling point. So I'll just wait a couple of minutes till it actually generates pair of all of this stuff and I think I'll merge at least like like four or five of them.</details>
+<p data-translation="zh">回到其他对这一切很有帮助的重要功能：replay vision。Replay vision 我之前给你们看过几个例子，它能理解是什么让用户感到沮丧。而且我们是市场上唯一一家被允许在经过你确认后、使用会话回放（session replay）视频来训练模型的大型公司，这给了我们完全不公平的优势。这一点确实值得讨论，但我认为我们很好地处理了所获得的数据。总体思路是，正如我所解释的，我们有录屏，对吧？然后你作为客户，想了解你的用户在哪里卡住了。你想知道他们是否对 UI 感到困惑，是否按钮点不动，或者弹窗关闭时挡住了重要文本——那些不会触发报错的东西。同样，它生成了数量惊人的报告。仅来自 replay vision 的报告我们就收到了大约 67,000 份。从表面上看，这很简单。有一个视觉编码器模型，它试图获取录屏，找出不符合常规用户旅程的地方。它将其高亮显示，与所有其他信息分组，而当它与客户支持、错误追踪以及任何其他来源（比如 scouts）结合时，它就会生成最适合合并的报告，因为你不仅发现了问题所在，还能通过用户行为来确认它。如果我点到这里，等我一下，大概在这里。比如，这就是 replay vision，我们正在为 PostHog 自己使用它，这是项目 2。我们有大量的扫描器（scanners）。Scanners 基本上就是你告诉 agent：每次你发现一个会话里用户做了 X 或者没做 X，就告诉我。我们有很多这样的扫描器。它们极其便宜。我们什么都用它，而且它们的结果随后也会回到 self-driving 中。比如，我们有一个 inbox session summarizer（收件箱会话总结器）。我们会分析所有进入 self-driving 收件箱的人的会话，然后把它喂给收件箱，于是收件箱基本上能自己发现关于自身的问题并修复自己。而且它在这方面相当成功。例如，我们注意到当你收到团队邀请时，你无法注册，因为每次你输入密码时，我们都没有向你显示任何问题——实际上，如果你的密码太短，你只有在点击实际的注册按钮时才会收到通知，只有到那时你才能看到问题，然后你才需要回去修改。这同样不是什么疯狂的大问题，但对相当多的用户来说是个痛点，因为这基本上是他们对 PostHog 的第一次体验，对吧？你到了那里，填了表，表单提交不了，你不知道为什么，你得再点一次才能发现问题。Replay vision 通过扫描大量包含各种情况的会话，发现了另一个这样的问题，并且基本上自己改进了 self-driving 收件箱。第三个对我们来说真正重要的部分——让这一切真正“跑通”的部分——是我们无法有意义地猜测我们的解决方案是否足够好，因为它们终究还是 agent，对吧？它们有点像赌场。所以思路是，我们可以启动 agent，把最强能力的模型全力扔给它，然后希望它能修好问题。也许它确实修好了，但这并不能保证我们最初做的所有研究真的覆盖了所有基础。那可能只是一个转移注意力的假象（red herring），真正的原因可能深藏在底下。所以，在某种程度上完成闭环的关键点在于，现在每次我们合并东西时——我会在我这里打开的任何报告上展示给你们——我们都有后续检查（follow up checks）。在这个具体案例中，这已经很过时了，是很久以前合并的，但思路是我们知道测试不应该再失败了。而检查测试是否真的停止失败是非常便宜的。你只需要去那里，调用一次 CI，就很酷了。到最后，如果它真的修好了，你就不用再管这份报告了。如果没有，那你就需要回去重试，或者可能它造成了更坏的结果等等。总体思路和之前一样：我们希望用户花尽量少的时间在所有这些调试工作上，让他们去做别的事情。从另一个角度看，这也是第二个阻碍点，因为没有它，我们还是经常猜错很多东西。而且因为我们处理的是来自 10,000 个组织的、极其不同的海量代码库，我们无法保证同一个模型在 Django、Rust、Laravel 或其他任何框架上都表现得极其出色。我们无法控制这一部分。所以，获得真正稳定体验的唯一有意义的方法，就是加上这些后续检查。而且，它们确实有效。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Back to other important stuff we do that of helps with all of this, it's replay vision. Uh replay vision is I showed you a couple examples that it understands what gets user frustrated, yeah? And we are the only large company on the market that is allowed to use session replay videos when you confirm it for model training, which give us complete unfair advantage. It's fair to discuss and I think we deal in pretty well with the data we got. So the general idea is that I mean, as I explained, we have a recording, right? And then you as a client, you want to understand where your users get stuck. You want to understand if they're getting confused with UI, if they like the button is not clickable or pop up close like hide the important text, something that doesn't generate an error. And again, it's surprising amount it generates surprising amount of reports. So like we got 76 70 67k reports just from replay vision. And like on the surface, it's pretty simple. There's a visual encoder model that tries to get the recording and find the stuff that doesn't suit the regular user journey. It highlights it, it groups it with all the different stuff and when when combined with customer support, when combined with error tracking, when combined with any other source like scouts, for example, it generates the best mergeable reports because you don't just find what the problem, but you also can confirm it by user behavior. And if I go somewhere, give me a second, somewhere here. So for example, uh this is replay vision, yeah, we are using it for posthog itself. It's project two. We have tons of scanners. Scanners are basically you tell the agent that every time you find a session where a user did X or didn't do X, just tell me, yeah? We have lots of them. They are extremely cheap. We use it for everything and they also goes then back into self-driving. Uh we have, for example, inbox session summarizer. So we analyze all the sessions of people going into self-driving inbox and then we consume it into inbox and then basically inbox finds the problem about itself and fixes itself. And it's pretty successful at that. So, for example, we notice that when you get a team invite, you can't sign up because every time you write the password, we didn't show you any problem that actually, like if your password is too short, you get this notification only when you click on the actual sign up button and only then you see the problem and then you need to go and fix it, which is not again a crazy problem, but it was a pain point for noticeable amount of users because it's basically their first experience with Posthog, right? You get there, you fill the form, the form doesn't submit, you don't know why, you need to click again and only then you find the stuff, yeah? Replay vision by scanning lots of different sessions with all the stuff, found another this problem and improves like basically self-driving inbox by itself. Uh and the third part that was really important for us in general to make it all kind of click is that we can't meaningfully guess if our solution was good enough or not because it's still agents, right? They are like kind of a casino. So the idea is that we could start the agent, we could throw so like astral like fable at it at maximum capacity and then hope it fix the problem. And maybe it did, but it doesn't guarantees that the all the research we did initially actually covered all the bases. It could be a red herring, so the real reason could be somewhere deep underneath. So the main closing the part was the clicking in a way point that because right now every time we merge something, yeah, and I'll show you on any like reports I have here opened. Uh we have follow up checks, yeah? So in this specific case, it's like pretty outdated. We are merged quite a while ago, but the idea is that we know that the tests should not be failing, yeah? And checking that the text that actually stopped failing is extremely cheap. You just go there, you do one call to CI and it's pretty cool. And in the end, if it's actually fixed, you just forget about this report. If it didn't, like then you need to go and try to reiterate or maybe it claimed the worst results and so on. The general idea, as previously, we want users to spend as less time on all this debugging stuff and just allow them to do something else. And yeah, that was second blocking point from other perspective because without it, we were still not guessing lots of stuff right. And because we're working with significant amounts of extremely different code bases from 10,000 organizations, we can't guarantee that the same model works extremely well against Django, against Trust, against some like Laravel or like whatever, yeah? We can't control this part. So the only meaningful way to achieve properly stable experience was to add these follow ups. And yeah, I mean, they just work, yeah?</details>
+<h3 id="现场-pr-合并与核心经验总结" data-reading-heading="">现场 PR 合并与核心经验总结</h3>
+<p data-translation="zh">那我稍微停顿一下。另外，这毕竟算是个工作坊，对吧？虽然我还是讲得很多，但我希望迟早能合并一些东西，而且你们已经提交了比我预期多得多的 issue。但如果你们中间有什么问题，大概也可以随时问。我会处理好的。现在，我先再同步多一点数据源，因为我估计还会有一些 issue 进来。等我一下。如果我真的特别积极，我大概会直接开始生成 PR 了。好，我已经有两个 PR 准备好了。第一个，有人要求添加一个跳舞的袋熊（Wombat）CSS 动画。今天没有动画可不行，对吧？我当然做了 fork，所以万一我搞砸了什么，我大概可以回滚到之前的版本，但我足够信任你们。所以应该没问题。还有添加一个力量训练（strength）活动标签页。我不太确定这个，因为你打算怎么给力量训练匹配节奏呢？啊，我的意思是，让我们看看它能怎么实现吧。我也批准并合并这一个。等所有这些东西发布后，我们更新一下网站，希望能看到点好东西。另外，我大概需要做一下恶意内容检查。我在某个地方有一个 agent。我还是会对 agent 说谢谢，这大概会让 Claude 和 OpenAI 更烦一点，但我不在乎。那么，检查一下过去大概 30 分钟的记录。我也停掉了 500 的订阅，所以我失去了极速访问权限，所以这会花点时间。现在，在所有这些东西合并完成之前，我们还剩下什么时间？严格来说，因为我本来打算很快讲完这些，我们还有充足的时间，所以主要用来更详细地解释一些东西，并希望能合并你们的一些 PR。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>So I'll do a quick pause. Also, like it's kind of a workshop, right? So kind of because I still talk a lot, but I hope I'll merge some stuff sooner or later and you already generated way more issues than I expected. But if you have some questions in the middle, you probably can ask them. Yeah, I'll manage. Uh for now, I'll just sink a bit more sources because I would expect there be some issues coming. Pam pam pam pam pam. Give me a second. And also a blazer. Um let's roll out. If I get really enthusiastic, I'll just probably start generating PRs right away. Okay. So, I got two PRs ready already. So, the first one, someone asked to add a dancing bomb but CSS animation. Uh pam pam pam. Glyph is no animation today. I mean, why not? Uh You just like I obviously did a fork, yeah? So, in case I probably mess up something, I could probably revert to a previous version, but I trust you enough. So, it should be good. And add a strength activity tab. I'm not sure about that because like how would you pick a rhythm for strength activity like? Ah. I mean, let's see how it could work. Yeah. And I'll just approve this one and merge it also. And then we update the website when all this stuff releases and I hope it's something good. Also, I probably need to do a nasty check. I have an agent somewhere. And I still say thank you to agents, which probably annoys Claude and OpenAI a bit more, but I don't care enough. So, check last whatever 30 minutes. Uh I also stopped paying 500 subscription, so I lost my access to ultra fast. So, it will take a while. Uh pam pam pam. For now, uh what we have left until all this stuff merged? Technically, because I was going to solve the stuff pretty fast, we have plenty time, so mostly spend of it on explaining more stuff in detail and hopefully merging some of your PRs.</details>
+<p data-translation="zh">我们留在这里的这张幻灯片，正如我所说，从实践和赚钱的角度来看，所有这一切的主要发现是：没有基准测试你走不了多远，因为在目前这个规模下，“感觉”是不管用的——等一下，我不该爆粗口，不不不，这要发到 YouTube 上的，我得用文明用语——我想我们每个月大概消耗接近两万亿到两万五千亿个 token。所以在这个规模上，哪怕你选对了模型带来 5% 的提升，也是一大笔钱。所以，哪怕很无聊，也要立刻推动基准测试和实验。第二，正如我到现在为止说过很多次的，让你的 agent 发送更少的数据，向客户展示更少、减少对他们的打扰——某种程度上这就是主要卖点。好吧，这是第二重要的卖点。第一卖点是报告必须有意义，但在此之后，报告应该有意义且篇幅相当有限，这样人类才能真正去读它。因为如果你把他们淹没了，他们就只会让自己的 agent 去找我们的 agent 发现了什么，这就开启了一个不太好的用户交互循环。虽然也能用，但最好还是让它对用户的心智容量保持简单。第三，你无法仅仅靠往上面砸 agent 来解决的问题非常有限——如果一个 agent 修不好，那就用 13 个、20 个，随便多少个来修。所以在 PostHog 的规模上，我几乎可以说任何问题都能修，因为到目前为止我们大概跑了三四百万次 agent 运行，大概三百万到三百五十万次吧。并没有多少问题是“哦不，LLM 还做不到”。我觉得 LLM 在 Opus 4.8（注：原文如此）的时候就已经到了那个水平了。现在只是更好了一点，你需要的护栏少了很多，但它依然有效。而且，没有记忆，这一切某种程度上都毫无意义，因为那样你就会花太多钱去重复同样的错误。从金钱角度看，这完全不合理。所以从赚钱的角度来看，记忆是你能在这整件事上真正赚到钱的最强有力部分之一。而且，显然你仍然是驾驶员，因为我们不会帮你合并任何东西。我们只是发现问题、高亮问题。我们可以把它变成绿色的“准备合并”状态，但我们不会替你合并任何东西。我们曾有过一个令人意外的案例：基本上我们内部也有一套代码审查系统，因为我们现在在 PostHog 每个月生成多达 10,000 个 PR，所以我们需要大量不同的代码审查。我们最近弃用了 Greptile 和 CodeRabbit，因为我们用自己的内部方案。事情是这样的：一个 scout 发现了问题。收件箱创建了 PR。我们这边的一个代码审查员审查了所有内容并给出了修复方法，另一个就直接批准（stomp）了它，因为我们有一个叫 stomp hog 的 agent，专门用来批准足够简单的 PR——前提是创建 PR 的人在代码库的这一部分有良好的历史记录。所以到最后，我们得到了一个真正的“自动驾驶”PR，在没有任何人类干预的情况下被创建并合并了。这其实挺好的，但我们在提示词层面和沙盒限制层面阻止了这种做法，因为第一，这有点吓人；第二，这肯定没法卖给客户，因为我们虽然能某种程度上预测它对 PostHog 代码库的影响，但把它卖给客户就像是 2030 年的事了。也许以后会吧，但不是在这几个月里。回到这一点，除了发现问题等等，它还能帮助你自由合并，而且如果出了什么问题，它比你更快发现。回到 Beat Wombat 和我刚才勇敢合并的东西。我们合并了什么？我们合并了一个力量训练活动和跳舞的袋熊动画，对吧？所以我去 Beat Wombat，能看到什么吗？好的，我看到“力量训练”了，对吧？“推动你达到合适节奏的音乐。举重歌单。”好吧，确实有点道理。但袋熊动画在哪里？哦，在这里。你看有人决定让它跳起来。我还挺喜欢的，我放大一下。虽然不多，但我觉得它增添了一点趣味。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>The slide that we left here, as I said, main findings from all of this from practical perspective and earning money perspective is that you can't go very far without benchmarks because wipes don't work on a scale of uh right now we spent roughly Give me a second. Um oh, I don't I should not swear. No, no, no, it goes on YouTube. I need to be uh I need to use a proper language. Uh I think we spent close to two and two and a half trillion tokens per month. So on this scale, even like 5% improvement if you pick the right model is a significant amount of money. So, yeah, pushing for a while benchmarks and experiments right away, even if it's boring. Uh second, as I said, tons of time by now, sending less data from your agents, showing less annoying customer less that's the main selling point kind of. Okay, it's the second main point. First selling point that the report should make sense, but after that, the report should make sense and and and be pretty limited so a human being could actually read them because if you overflow, they just ask their agents to find what our agents found and it starts like a loop of uh not the best user interaction, but I mean, still would work, but preferably keep it simple for user um mental capacity. Third, there's extremely limited amount you can't amount of problems you can't spend by just throwing agents at it if it won't be fixed with one, it will be fixed with 13, 20, whatever. So any problem and on post-hoc scale, I would significantly say like any problem because we have case for like like three, four million agentic runs by now, probably like three, three and a half maybe, yeah. And there were not a lot of problems that, oh no, like LLMs are not there. I think LLMs were that like Opus 4.8. Right now it's just a little bit better. You need way less guardrails, but it still works. And yeah, without memory, it all kind of doesn't make any sense because then you just spend way too much money on repeating the same errors. So and you just, yeah, it's monetary, it doesn't make any sense. So memory money wise is one of the strongest parts how you can actually earn money on all this stuff. Uh and yeah, obviously you're still the driver because you we don't merge any stuff. We just find stuff, we highlight stuff. We could make it green as ready to merge as possible, but we don't merge anything for you. We had a surprising case uh where the one agent, like basically we also have internal system of code reviews because we generate up to 10,000 PRs per month by now in Posthog, so we need lots of different code reviews. We dropped Grabtile and CodeRabbit recently because we use our internal solution. And the idea is that we had basically a scout found a problem. The inbox created a PR. One of the uh code review viewers from our side reviewed all the stuff and how to fixed it, and another one just stomped it because we have a stomp hog that an agent for approving simple enough PRs where the person who created the PR has a good history with this part of the codebase. So in the end, we got a proper self-driving PR where that was created without any human interaction. And it was kind of good, but we stopped it on the prompt level and on the sandbox restrictions level because A, it's kind of scary. Second, surely can sell it to clients because we can kind of predict the effect on post code base, but selling it to clients like it's 2030, yeah? Maybe we will, but not in a couple of months. And yeah, getting back to this point, except finding the problems and so on, it also, yeah, helps you to merge freely and if something messes up, it finds it faster than you do. Getting back to Beat Wombat and the stuff I merged so bravely. [sighs] Uh, we merged what? We merged a strength activity and dancing Wombat animation, right? So if I go to Beat Wombat, will I see something? Okay, I got strength, right? Music that pushes you to the right pace. Lifting playlist. Okay, yeah, I mean it kind of makes sense. But where is the Wombat anime? Oh, here it is. You see someone decided to make it jumpy. And I mean I kind of like it, yeah? I'll zoom it, yeah? So it's not like a lot, right? But I think it adds a little bit of taste.</details>
+<h3 id="问答环节" data-reading-heading="">问答环节</h3>
+<p data-translation="zh">那么回到其他提交的东西，有没有什么值得合并的？好吧，它还在同步。我大概得自己打开它然后直接启动 PR，因为我们没有那么多时间了。好吧，公平地说，我们还有 14 分钟。所以我再花三分钟看看这个，然后如果你们有任何问题，我们大概需要进入问答环节，我希望你们有。如果没有，我就再花几分钟合并这些东西，因为我挺喜欢前两个的。哦不，抱歉，它还在同步。令人惊讶的是，没有人提交任何恶意的东西。哦，它通过了我们的安全拦截，但在通过的东西里面，我觉得没有什么恶意的。有浅色模式、户外步行活动、平滑滚动、首次访问功能导览。好吧，没有别的了。我有点惊讶竟然没有人试图窃取我客户的信用卡账户之类的。不过随你们便吧。好，在深入看报告之前还剩 13 分钟。我能帮到你们什么吗？对，对，对，我大概听清了大部分问题。如果可以的话，我一个个回答。PostHog 基准测试。我用我大概三周前——我想是上周——写的一篇文章来回答你。对于代码审查，主要思路是你需要定义什么是正确的东西。所以你有很多不同的模型。我能放大一下吗？第一种方法，极其简单：你有一个 PR，你用你脑子里能想到的一切、用你的头脑、用很多其他审查 agent 去审查它，然后你发现这个特定的 PR 里有 11 个 bug，没有别的了。然后你就不断调整你特定的模型和特定的技能，以确保你能找出最多的 bug。这非常笨，因为你显然会过拟合。但在最初的迭代中它出奇地好用，因为即使在这一层，它也胜过了市面上你能花钱买到的大多数商业代码审查 agent。但如果你想更深入一点，我们做的就是直接拿了 PostHog 发生过的 33 起事故。我们拿到了导致这些事故的 PR，也拿到了修复这些事故的 PR。所以总体指标是：如果我们用默认的基础方案去审查它们，通过使用我们的代码方案，这些事故中有多少本可以被阻止？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>So if you get back to other stuff that was submitted, is there anything worth merging? Okay, it's still sinking. So I'll probably give me a second, need to open it myself and just start PRs because we don't have that much time. Okay, to be fair, we got 14 minutes. So I'll spend another three minutes in looking at this and then we have like, okay, we probably need to do Q&amp;A if you have any questions, and I hope you do. If not, I'll just spend another couple of minutes merging the stuff because I liked the first two. Oh, no, sorry, sorry, sorry, sorry, sorry. Uh, it still sinks. No, no one submitted anything nasty, surprisingly. Oh, it passed our security blocks, but out of stuff that got through, I don't think there's anything. There's light mode, there's outdoor walk activity, there is smooth scroll. First visit feature tour. Okay, okay, okay. And there is nothing. Okay. I'm kind of surprised that no one tried to steal my like customers credit card accounts or whatever. But I mean, you do you. Okay. So, 13 minutes left until I get into deep into reports. Could I be of any help to you? Yeah. Yeah. Yeah. Yeah. Yeah. Yeah. Okay. Could I could I Yeah, yeah, yeah, it's probably I heard most of the question. I'll answer them one by one if it's possible. Post-talk benchmarks. I answer you with an article that I wrote like three like I think last week. So, for code reviews, right? The main idea is that you need just to define what's the right thing. So you have lots of different models. Uh, could I could I zoom it? Uh, yeah. So, the approach number one, extremely easy one. You have one PR and you review it with everything you have in your mind, with your head, with lots of other review agents, and you found that in this specific PR, there is 11 bugs and there's nothing else. Yeah? Then you just keep tweaking your specific model with your specific skills to ensure that you find the most. It's extremely stupid because you can overfit, obviously. But on it's surprisingly good for first initial iterations because even on this layer, it outperforms most of the commercial code review agents you can buy with money. But if you want to go like a bit deeper, what we did, we just took 33 incidents that happened in post-hoc. We got PRs that caused these incidents, and we got the PRs that fixed these incidents. So the general metric is that if we review them with our base solutions on defaults, how many of these incidents would be prevented by using our code solution?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，那我们来聊聊你还在写代码的场景。它还没有部署。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Okay, so let's talk about the scenario where you are still building the code. It's not deployed yet.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我不知道为什么突然听不太清你说话了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I I I stopped I started hearing you worse for some reason.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>现在听得清吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; is it Do you hear okay now?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>听清了，听清了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah, yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>那么我们来聊聊你还在写代码并在推进过程中进行审查的场景。它还不是一个已部署的产品，对吧？然后当你开始让你的模型“嘿，你能审查一下写好的代码吗？”，也许就 50 行代码。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; So let's talk about the scenario where you are still building the code and reviewing it as you move along. It's not a deployed product yet, right? And then when you start asking your models to, hey, can you review the code that's built? Maybe 50 lines of code.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>当你第一次让它审查时，它会给你一堆评论。然后当你再让它“嘿，好吧，你能做一个全面的独立审查吗？”，你又会得到另一套不同的评论。而且它会一直以不同的方式去修改它。所以当你们在经历构建这个自动化 PR 流程的旅程时，你们遇到了什么样的挑战，才得以达到一个“哦，我愿意信任模型来完成我 99%（或者 90%）的工作”的境界？你们经历了什么样的挑战？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; When you ask it to review the first time, it's going to give you a bunch of comments. And then when you ask it to like, hey, okay, can you do a holistic independent review, you get a different set of comments. And it'll keep fixing it in a different way. So as you are going through this journey of building this automated PR process, right? What kind of challenges were you encountering in order to be able to reach a place where, oh, I'm going to trust the model to do 99% of my job, right? Or 90% of my job. What kind of challenges you guys went through?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yes.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>以及你们自己是怎么解决的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; And how did you solve that for yourself?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>等我一秒。我尽量不泄露任何个人数据，因为这也是 PostHog 内部的东西。我不确定你们能不能看清，我是说，没法再放大了，对吧？我们的思路是，我们大约只保留不到 10% 的 LLM 找出的所谓 bug。因为首先，我们有一整套完全隔离的 agent，对吧？我们有 agent 在隔离的沙盒里审查这个特定的模型、审查这个特定的 PR，而且它只做审查。然后有第二层做验证，如果你在第一层用了 OpenAI，我们在第二层就用 Anthropic。同样，它们也是在隔离状态下审查这些东西。然后我们还有同样隔离的实现层。所以对我们有效的一条逻辑是：模型不能审查自己写的代码；模型不能验证自己审查出的发现；模型不能基于自己验证过的发现去写代码。这确实有点贵，但在我们的具体案例中，我想我们已经用这套方案合并了超过 15,000 个 PR，而且我们没有发生过任何严重事故。所以，我觉得它还挺有效的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Give me a second. I'll try not to leak any personal data because it's also internal post-hoc. So I'm not sure if you can see, I mean, you can't zoom anymore, yeah? The idea is that we roughly keep less than 10% of findings that LLM found as bugs. Because first, because we have completely set of isolated agents, right? We have agents reviewing this specific model, reviewing this specific PR in isolated sandbox, and it does only reviews. Then there's a second layer that does validation, and if you use like OpenAI there, we use Anthropic there. And again, they are reviewing the stuff in isolation. And then we have the implementation layer that is also isolated. So the logic that worked for us is that the model can't review the code it it has written. The model can't validate the findings it it reviewed, and the model can't write based on the findings it validated. So it's kind of expensive, but in our specific case, I think we merged more than 15,000 PRs already with this solution, and we didn't have any serious accidents. So yeah, I think it's working kind of.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>哦，谢谢。再追问一个问题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Oh, thank you. One more follow-up.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>请说。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yep.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你们又是如何确保自己为模型提供了“刚刚好”的上下文去审查那段代码的呢？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; How do you also ensure that you are providing just enough context to the model to review as piece of code?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们大概还有八分钟，所以我尽量简短回答。我们并没有，对吧？思路就是我们直接把它发给客户，我们追踪 PR 被合并的百分比，追踪打开率。如果数字好看，那我们就猜对了。如果不好看，那我们就需要调整。我们做一轮用户访谈，然后再调整，如此循环。所以没有什么银弹，只有指标。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; We have like eight minutes left, so I'll try to answer shortly. Uh, we don't, right? So the idea is that we just send it to clients, right? We track them a percentage of PRs merged, we track the percentage opening. If the numbers are good, yeah, we guessed it. If not, then we need to adjust. We do a round of user interviews, we adjust again, and so on. So there is no like silver bullet. It just, yeah, only metrics.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>提问。你们是如何在不同 agent 之间管理持久记忆（durable memory）的？它是一个核心共享服务，还是根据 agent 的类型（比如 scouts 对比 coding agents）而有所不同？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Question. How are you managing durable memory across the agent? Is it a core shared service or is it different depending on the types of agents, scouts versus coding agents versus?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们在模型上用了很多长生命周期的沙盒，而且基本上就是 Markdown 文件。所以对于小型的 scouts，它就是一个 Markdown 文件。对于大型的 scouts，它就像我们的合作方 LLM wiki。但总的来说，就是大量的 Markdown 文件。仅此而已。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; We use lots of sandboxes on model, yeah, that are long living, yeah, and it's just markdown files, basically. So it's for small scouts, it's just once like markdown file. For larger scouts, it's like our partner LLM wiki, yeah. But in general, just lots of markdown files. Yeah, that's it.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>在证据（evidence）页面上，你们有一个 bug 页面吗？你们有一个附带视频的证据。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Uh On the evidence uh page, do you have a bug page? You have a evidence with video attached.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>哦，对，等我一下。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Oh, yeah. Give me a second. Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我只是好奇这个视频是从哪儿来的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I I just wonder where this video comes from.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们有会话回放（session replay），对吧？所以我们会录制人们访问网站的视频。然后我们把它们传给视觉编码器，找出值得关注的内容并加以分析，然后我们只保留那些 agent 真正发现了值得用户关注的问题的视频。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Uh we have session replay, right? So we record videos of people visiting the website. Then we pass them through vision encoder to find ones that are worth attention and analyze them, yeah? And then we keep the ones where the agent actually finds something worth worth user attention.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以这实际上是一个真实的用户会话。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; So it's actually a real user session.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，我是说，这里有一些……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah. I mean, here some like</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我之前还在想是不是一个 agent 跑到网站上去试图复现的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I was wondering if it's an agent going to the website trying to replicate.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>不不不，全都是真实的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; No, no, no, no, it's all real, yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Okay.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以这是我第一次看到这个项目，而且在我们刚才聊天的这段时间里，我开始试着把它加到我自己的项目里。我看到它创建了很多技能（skills）和集成，实际上还修改了一些文件。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; So it it's my first time like seeing the project and I I started kind of adding it to my own project during the time we had the conversation. I see creating a lot of uh skills and uh integration actually modifying some of the files.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>这倒没什么，你知道，我觉得你需要这些来做追踪。但与此同时，它一直在向我请求比如……能够连接到 AWS 资源之类的权限。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; And that's fine, you know, I I think you need that for tracking. [clears throat] But at the same time, uh it's been asking me for like um you know, to to be able to connect to AWS resources and things.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>这到底是怎么发生的？比如，你们是从哪里获取数据的？你们真的集成了 AWS 服务去抓取 S3 指标或者 Lambda 函数吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; How how is that actually happening? Like um is it like where are you getting the data from? You actually integrate with the AWS service in order to get grab the S3 metrics or um lambda functions or</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，等我一秒。对于我们自己的内部服务，我们确实是这样做的。所以我们的内部 scouts 拥有多得多的数据，但你说到 AWS 的时候我有点困惑了。我的意思是，我们存储的大量数据都是通过我们的数据仓库进行的。所以其中大部分确实来自 AWS。因此如果我想查你最新的 GitHub issues，我不会去 GitHub，我会去 AWS。但在你的具体情况下，我不确定我们的 agent 是否有能力直接跑去检查你的东西，因为我们没有任何访问权限，对吧？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah, give me a second. We certainly do for our internal services. So our internal scouts have way more data, but I think I'm getting confused when you say AWS, right? What I mean is that significant of data we store, we do through our data warehouse. So most of it come from AWS. So if I want to check for your last GitHub issues, I won't go to GitHub. I'll go to AWS. But in your specific case, I don't not sure our agents are capable of just going and just, yeah, checking your stuff because we don't have any access to it, right?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，这其实正是我最初的问题，因为我看到它理解了我在与这些服务交互，然后它就一直说“连接、连接、连接”。所以我想知道这种连接到底意味着什么，或者它究竟做了什么？它只是拉取一些指标吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Right. That was my actually initial question because I saw it understood that I'm interacting with the services and it was like, you know, connect, connect, connect. Uh so it's like how what does this connection actually mean or what does it do? It just pull some metrics or</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对对对。我是说，要回答这个问题，我需要具体得多的数据。当你安装它时，它可以连接很多东西，比如 PG Analyze，就像你转换外部数据库处理器那样，但要真正操作你的 AWS 配置，我觉得它大概不应该做任何这类事。所以如果它真的这么做了，如果你能私信我什么的，我会很感激，我很乐意去查一下。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah, yeah, yeah. I mean, I think I to answer this question, I need way more specific data. So I'm just yeah, I kind of Like when you install it, it could connect lots of stuff like PG analyze, like you convert uh external database processors, but to exactly work with your AWS configuration, yeah, I think it probably shouldn't do any of it. So if it actually does, yeah, I would appreciate if you can DM me whatever. I'm happy to look into it.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>还有其他问题吗？举手就行。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Any other questions? Just raise your hand.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，看来我们结束了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Okay. Looks like we done.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>这边还有一个。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; We got one right here.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>太好了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yay.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你想再接一个问题吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Uh do you want to take one more?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>啊，好啊，当然。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Ah, yeah, sure.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我只是在你的列表里没看到我的 PR。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I just didn't see my PR on your list. Um</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你具体提交了什么？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Uh what's what exactly did you submit?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我让 agent 在我访问你的网站时进入调试模式（debug mode）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I [clears throat] I asked for the agent to go into debug mode when I um on your your website.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们来查一下。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Uh let's check it.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>当我放一首特别的歌的时候。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Um when I on a special song.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; So</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你能说大声一点吗，麻烦了？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Could you could you tell a bit louder, please?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好，我只是不想一上来就问“嘿，把你所有凭证都给我”。我想慢慢来，先要求……所以那个反馈是最上面的那条。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah, I just didn't want to ask, hey, give me all your credentials. I wanted to start slowly asking for um so the feedback was the top one.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>但是它没有被你的……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Um but um it didn't get caught in your</details>
+<!-- chunk 2/2 -->
+<blockquote data-translation="zh">
+<blockquote>
+<p>它没被捕获到，是的。所以</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>It didn't get caught, yeah. So</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>倒也不是特别</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Wasn't particularly</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>就我的具体情况而言，主要原因可能是因为我是一个预算非常有限的小项目，所以它只是做了批处理。是的，所以会花更长一点时间。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>From my specific case, since the main reason is probably because I'm a small project on a very small budget, so it just batched. Yeah, so it will take a bit longer.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。它只是不在那个……呃</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay. It's just not in the uh</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，对，不是 project two。我大概每月也就 100 美元左右，所以我……我们可能只是对来自 GitHub 的一些东西做了限流，这样我就不会在周一一下子把所有东西都挤爆。所以是的，这是我的问题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, yeah, it's not project two. I have like $100 per month stuff, so I like we probably just rate limit some stuff that comes from GitHub, so I don't burst everything on Monday. So yeah, it's on me.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。看起来我们结束了。是的。感谢所有的反馈和 issue。我可能会合并其中的大部分。不管是谁想出了那个动态袋熊（animated Wombat），是的，赞一个。我非常喜欢。是的。还有，谢谢大家来听这场演讲。希望对你们有用。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay. So looks like we're done. Yeah. Appreciate for all the feedback and issues. I'll probably merge most of them. Whoever came up with the animated Wombat, yeah, kudos. I liked it a lot. Yeah. And yeah, thank you for coming to the talk. Hope it was useful to you.</p>
+</blockquote>
+</blockquote>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=PostHog" class="entity-link company-link">PostHog</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Self-Driving" class="entity-link product-link">Self-Driving</a>, <a href="/search/?q=Replay Vision" class="entity-link product-link">Replay Vision</a>, <a href="/search/?q=Beat Wombat" class="entity-link product-link">Beat Wombat</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

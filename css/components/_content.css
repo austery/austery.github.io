@@ -1,0 +1,39 @@
+.main-content { grid-column: 1; grid-row: 1; min-width: 0; font-size: 1.1875rem; line-height: 1.98; }
+.main-content h1 { font-size: 2rem; line-height: 1.35; margin: 0 0 24px; border: 0; }
+.main-content h2 { font-size: 1.4375rem; line-height: 1.5; margin: 64px 0 20px; border: 0; }
+.main-content h3 { font-size: 1.1875rem; line-height: 1.6; margin: 40px 0 20px; color: var(--theme-accent-hover); }
+.main-content p { margin: 0 0 28px; }
+.article-header { margin-bottom: 48px; }
+.article-kicker { font: 600 .8125rem/1.5 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--theme-text-tertiary); }
+.article-outline { margin-top: 32px; font-size: .875rem; }
+.article-outline ol { margin: 12px 0; padding-left: 24px; }
+.article-outline li { margin: 4px 0; }
+.reader-tools { margin-top: 96px; padding: 24px 0; border-top: 1px solid var(--theme-border-subtle); font-size: .8125rem; line-height: 1.7; }
+.reader-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.reader-actions button { border: 0; padding: 8px 0; color: var(--theme-accent); background: none; }
+/* The build marks the languages; reading-mode.js sets data-mode on the body. */
+.reading-mode { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.reading-mode[hidden] { display: none; }
+/* Without a chapter column the buttons themselves stay within reach while reading. */
+.report-container:not(:has(.sidebar-toc)) .reading-mode { position: sticky; top: var(--site-header-offset, 0px); z-index: 20; padding: 4px 0; background: var(--theme-surface-page); }
+.report-container:not(:has(.sidebar-toc)):has(.reading-mode) .article-body :is(h2,h3) { scroll-margin-top: calc(var(--site-header-offset, 0px) + 5rem); }
+.reading-mode button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--theme-border-strong); border-radius: 4px; background: transparent; color: var(--theme-text-secondary); font-size: .875rem; }
+.reading-mode button[aria-pressed="true"] { border-color: var(--theme-accent); background: var(--theme-accent-tint); color: var(--theme-accent-hover); }
+[data-mode="zh"] > [data-reading="paired"],
+[data-mode="en"] > [data-translation="zh"],
+:is([data-mode="both"], [data-mode="en"]) > [data-reading] > summary { display: none; }
+:is([data-mode="both"], [data-mode="en"]) > [data-reading] { margin: 0 0 28px; padding: 0; border: 0; background: none; }
+:is([data-mode="both"], [data-mode="en"]) > [data-reading] > :last-child { margin-bottom: 0; }
+[data-mode="both"] > [data-reading] { margin-bottom: 40px; }
+[data-mode="both"] > [data-translation]:has(+ [data-reading]) { margin-bottom: 12px; }
+[data-mode="both"] > [data-reading] { color: var(--theme-text-secondary); font-size: .9375em; line-height: 1.7; }
+[data-mode="en"] > [data-reading] { line-height: 1.75; }
+@media (max-width: 992px) { .main-content { padding-top: 32px; } }
+@media (max-width: 768px) {
+  .reading-mode { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .reading-mode button { padding: 8px 0; font-size: .8125rem; }
+  .main-content { font-size: 1.125rem; line-height: 2; }
+  .main-content h1 { font-size: 1.625rem; }
+  .main-content h2 { font-size: 1.25rem; }
+  .main-content p { margin-bottom: 26px; }
+}

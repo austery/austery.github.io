@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微软 Jacob Kaplan-Moss 谈企业级 AI 产品构建：从社交原语迁移到非确定性系统治理</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">微软 Jacob Kaplan-Moss 谈企业级 AI 产品构建：从社交原语迁移到非确定性系统治理</span>
+      <span data-pagefind-meta="speaker" style="display:none;">How I AI</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>How I AI</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-23</span>
+    
+
+    <header class="article-header">
+      
+      <h1>微软 Jacob Kaplan-Moss 谈企业级 AI 产品构建：从社交原语迁移到非确定性系统治理</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/enterprise-ai/">enterprise-ai</a>
+      
+        <a class="tag-link" href="/tags/product-design/">product-design</a>
+      
+        <a class="tag-link" href="/tags/user-experience/">user-experience</a>
+      
+        <span class="tag-pill tag-pill--no-page">semantic-search</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Jacob Kaplan-Moss 分享构建企业级 AI 产品的经验，指出社交产品的协作原语可迁移至职场，但需应对系统的非确定性。微软通过建立评估体系、针对特定租户优化，并引入 Work IQ 实现语义理解，以解决 AI 扩散难题。同时，产品设计强调克制拟人化，避免过度娱乐化，聚焦财务、健康等实际生产力场景。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/how-i-ai/">How I AI</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=uXWFncEexBQ" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-23T00:00:00.000Z">2026-12-23</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%89%93%E9%80%A0%E4%BC%81%E4%B8%9A%E7%BA%A7-ai-%E4%BD%93%E9%AA%8C%E7%9A%84%E8%BF%81%E7%A7%BB%E6%8A%80%E8%83%BD%E4%B8%8E%E6%96%B0%E6%8C%91%E6%88%98">打造企业级 AI 体验的迁移技能与新挑战</a></li><li class="outline-h3"><a href="#%E6%89%A9%E6%95%A3%E9%9A%BE%E9%A2%98%E6%A8%A1%E5%9E%8B%E4%BA%A7%E5%93%81%E5%BD%A2%E6%80%81%E4%B8%8E%E8%B6%85%E4%BA%BA%E7%B1%BB%E4%B8%8A%E4%B8%8B%E6%96%87">扩散难题：模型、产品形态与“超人类上下文”</a></li><li class="outline-h3"><a href="#%E6%94%B9%E5%8F%98%E5%83%B5%E5%8C%96%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF%E4%B8%8E%E5%AE%89%E5%85%A8%E7%9A%84%E4%BA%91%E7%AB%AF%E4%BB%A3%E7%A0%81%E7%8E%AF%E5%A2%83">改变僵化的工作习惯与安全的云端代码环境</a></li><li class="outline-h3"><a href="#%E6%99%BA%E8%83%BD%E4%BD%93%E5%BD%A2%E8%B1%A1%E4%B8%AA%E6%80%A7%E4%B8%8E%E6%8B%9F%E4%BA%BA%E5%8C%96%E5%88%86%E5%AF%B8">智能体形象、个性与拟人化分寸</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">我觉得，长时间运行的智能体既令人惊叹，又同样让人害怕。我记得今年一月我在家里第一次装上 AutoGPT 的时候。我早些时候还跟人提过这件事。它修好了我家所有的安防摄像头，还把时间戳都同步好了。那是唯一出了问题的地方。我当时能找到正确的时间点。但它是在没有我用户名和密码的情况下做到的。所以我其实根本不知道它是怎么做到的。那一刻太不可思议了，因为一方面我觉得，天哪，这东西太强大了，简直不可思议。但另一方面，戴上我的 Microsoft 帽子去想，我觉得要把这东西带到工作场合去是不可能的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You know, long running agents are equally amazing and scary, I think. Uh I remember when I like first set up AutoGPT uh at home back in January. Uh I was mentioning this to someone earlier. Like it it fixed all my security cameras in my house and like synced my timestamps. That's only went wrong. I could like find the right point. But it did that like without my username and password. And so I don't actually know how it did that. Uh and and this moment was incredible cuz like on one hand I was like, oh my gosh, this thing is like so powerful. This is incredible. But on the other hand, you know, putting on my Microsoft hat, I was like, it's going to be impossible to take this thing to work.</p>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>本期节目由 Exa 赞助播出，这是一款专为 AI 智能体打造的网页搜索引擎。现在智能体搜索网页的频率已经超过了人类，但它们搜索网页的方式却仍然依赖为人类设计的过时搜索方法。Exa 正在从零开始构建一个搜索引擎，让智能体能够更高效地搜索全球数据。Cursor、Cognition、HubSpot 和 Revolve 等公司的智能体都信任并使用 Exa 来驱动它们的网页搜索，在将搜索任务交给 Exa 后，最多可节省 95% 的 token 成本。你还可以将 Exa 的 MCP 直接接入 Claude 或 ChatGPT，以获得更精准、更省 token 的结果。在 exa.ai/howiai 注册即可获得 50 美元的免费 API 额度。网址是 exa.ai/howiai。Jacob，谢谢你今天抽空。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>This episode is brought to you by Exa, [music] the web search engine built for AI agents. Agents now search the web more than humans do, but the way they search across the web relies on antiquated [music] search methods designed for humans. Exa is building a search engine from the ground up that enables agents to search across the [music] world's data much more efficiently. Agents at companies like Cursor, Cognition, HubSpot, and Revolve trust Exa to power their agents web search, saving up to 95% [music] in token costs when offloading their search tasks to Exa. You can also plug Exa's MCP [music] directly into Claude or ChatGPT for sharper and more token efficient results. Get $50 in free API credits when you sign up [music] at exa.ai/howiai. That's exa.ai/howiai. Jacob, thanks for the time today.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>谢谢你来。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Thanks for coming.</p>
+</blockquote>
+</blockquote>
+</details>
+<h3 id="打造企业级-ai-体验的迁移技能与新挑战" data-reading-heading="">打造企业级 AI 体验的迁移技能与新挑战</h3>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你非常忙，在开机前我们刚聊到，你我其实都是做东西的人，也许没那么——我是说，作为一个有影响力的人很难这么说——也许没那么喜欢站在镜头前。所以我很感谢你抽出时间。我们来聊聊，作为一名产品人，当你为企业办公构建这些新形态、这些新的原语和概念时，我反思到，构建 AI 驱动的产品和协作型 AI 产品，跟我以前作为产品人、产品负责人构建过的东西完全不同。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>You are really busy and we were just talking about before the cameras got rolling, we were just talking about how you and I are really builders and maybe not so much, I mean, it's hard to say this as an influencer, but maybe not not so much in front of the camera folks. So I appreciate you taking some time. Well, let's talk about being a product person when you're building these new form factors for enterprise work, these new like primitives and concepts. It you know, it's not I what what I reflect on is building powered products and collaborative AI products is just nothing like what I've built before as a product person, a product leader.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以你觉得哪些技能可以迁移到设计真正出色的企业级 AI 体验中？又有哪些是新的东西，是你和团队作为产品团队不得不去学习和培养的？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>And so what skills do you think are transferable into designing really great enterprise AI experiences? And what are some like novel new things that you and the team have had to learn and develop as product team?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。我想到了大概两件事。我以前有一段背景是做移动端和社交的，当时社交正火，大概 2014 年左右我在 Snap 待过一段时间。非常有意思的是，社交里的很多核心原语都必须适配到工作场所，但协作的基本规律却惊人地相似。比如我们非常在意不要把点赞公开，或者其他那些会改变动态、微妙动态、社交压力、社交认同以及这些东西运作方式的细节。其实在项目和工作空间的例子里，很多这类考量也体现出来了。我觉得很多人可能直接就把你所有的聊天记录共享给所有人了。但我们知道那其实不是人们的本意，而且那可能会带来风险，让聊天不再是一个你可以和 AI 随性折腾、自由迭代的安全空间。所以以一种非常有意思的方式，我们在社交产品里死磕过的很多原则，其实非常适用于工作场所的协作。而第二种挑战则真正根植于系统的非确定性。类似地，社交系统某种程度上也是非确定性的，因为里面是一群人在互动。所以你做的一切本质上都是在做生态系统设计，然后你得去监控和理解生态系统的健康状况，以及怎么让它变得更好。这很相似，只不过这些模型是这个生态系统里一个非常活跃的参与者。所以我们一直在非常非常努力地推进的一件事是——如果我倒回七八个月前，我们在核心 copilot 上还有很多工作要做。那时候它的质量和性能还没有达到我会称之为“伟大产品”的水平。我们之所以能取得这么多进展，是靠一级一级往上爬：首先是确定衡量质量最根本的方式，真正建立起一套——说“通用”有点太简单化了——但就是一套基础性的评估体系，从性能角度和回复质量角度去理解服务质量。然后往上爬的第一步是做到按租户（per tenant）维度。所以我们做了很多工作去理解 Walmart 以及他们的具体用例。他们在某些依赖特定模型的能力上用得特别多，而那些原本不是我们最优先投入的。好，那我们必须马上升级那部分。于是我们从广泛的改进走向了针对特定租户的改进。而你今天看到的，我们刚才聊到的一些新插件功能，就是我们从租户层面、客户层面，进一步走向了这些客户内部的职能层面。就是说，</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah. I'd say probably like two things come to mind. I spent a little bit of my background uh working kind of like mobile and social back when that was the thing I was at Snap for a while in like 2014 kind of era. Um and what's really interesting is a lot of the core primitives of social have to be adapted to the workplace, but the fundamentals of collaboration are like remarkably similar. The same ways that, you know, we care deeply about like not making likes public or like these things that like change the dynamics, subtle dynamics and social pressure and social proof and like the way these things work. A lot of that actually even came through even in the the projects and workspace example. Like I think many people probably would have just like shared all your chats to everyone. Um we know that that's not really what people intend and that that actually might run the risk of turning chat into less of a safe space for you to just be kind of messy with AI and like iterate on something freely. And so in a very interesting way, a lot of like the same principles that we kind of obsessed over in social are actually like super applicable to like collaboration in the workplace. But then the second kind of challenge is really rooted in the non-determinism of the systems. And in a similar way, social systems are kind of non-deterministic because it's all a bunch of people interacting. And so everything you do is like ecosystem design essentially and then you have to kind of like monitor and understand like health of the ecosystem and like how to make it better. Um it's similar, but these models are a very active player in that ecosystem. And so a thing that we've like really, really pushed hard to do, you know, if I rewind seven months ago, eight months ago, we had a lot of work to do on core copilot. Um it was not really in a place back then where the quality and the performance were at a place where I would say it was like a great product. The way we've been able to make so much progress is climbing this ladder of: first, like, what the really fundamental ways that we're going to measure our quality and actually build this kind of like generic is kind of too simplistic, but like this foundational set of evals and understanding for the quality of the service but from a performance standpoint and from like a response quality. And then climbing that ladder has been like first into like the per tenant basis. So we then did a lot of work in like left to understand Walmart and like to understand like their specific use cases. They over index in like these kinds of features that are reliant on this kind of model. That wasn't something that we super prioritized. Okay, we have to upgrade that immediately. And so we went from kind of broad based improvements to tenant specific improvements. And what you see today, uh we talked about some of the new plugin stuff that we're doing. Um that's us going from like the tenant level and the customer level to now like the function level inside of those customers. That's, you know,</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>无论好坏，Microsoft 就是做办公的公司。所以我们的工作是交付真正出色的、覆盖方方面面的财务能力。这是一个转变，因为它不再只是关于改进 copilot 或改进聊天本身。更多的是我们用什么方式提供正确的上下文、正确的连接器，然后用正确的评估指标去衡量所有这些东西，从而在你公司的这个职能上做到卓越。到那时，它才从一个总体上还好用的工具，变成一个对你公司里的财务、销售或 HR 来说特别棒的工具。所以我们算是一步步从那里爬出来的。我会说我们绝对得从基础和基本面做起，直到现在我们才算真正赢得了去创新、往前推进、重新回到我们应该代表的工作本身，以及去做一些很酷的新形态的资格。我觉得你得先把家里收拾妥当。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Microsoft is like the work company for better or for worse. And so it's our job to deliver like what it means to have like an amazing set of like finance capabilities across everything. And that's a shift because it's less about just improving copilot or just improving chat. It's more what are the ways that we're going to provide the right context, the right connectors and then measure all those things with the right evals to become excellent in this function in your company. And that's when it goes from being kind of this just generally good tool to something that is like specifically awesome for like a finance or a sales or an HR person inside your company. And so we kind of had to like climb our way up out of that. I would say that we like definitely to start from like foundations and fundamentals and we've only now actually really earned the right to start to innovate, push forward, like lean back into like the work that we should represent and then also do some cool new new form factors. I think you have to get the house in order first.</p>
+</blockquote>
+</blockquote>
+</details>
+<h3 id="扩散难题模型产品形态与超人类上下文" data-reading-heading="">扩散难题：模型、产品形态与“超人类上下文”</h3>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你刚才说的社交上下文在产品里的适用性，我很喜欢其中一点，我也认为增长（growth）的概念同样适用于企业对 AI 的采纳。我跟很多大型企业聊过，也跟各家实验室聊过，他们问我的第一个问题是：这些模型超级聪明，为什么这么多人没有把它们用在它们显然很擅长的事情上？我觉得，我做软件工程产品出身，我会觉得我们已经稍微过了这个阶段。但其他很大一部分知识工作还没到那里。我很好奇，从产品角度和增长角度，你们怎么去推动工作流和用例的可发现性，怎么推动那种“啊哈时刻”——从“面对这个空白聊天窗口或工作区右上角的小智能体”，到“我知道该怎么改变我的工作方式了”。这和我过去十年做的事情非常不一样。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>So one of the things that I love about what you said about the applicability of some of these social context in the product is I also think there's applicability of growth concepts in enterprise adoption of AI. And I talk to so many large enterprises, I talk to the labs and the number one question they ask me is like, these models are super intelligent. Why are so many people not using them for things that they will obviously be good at. I think, you know, coming from the software engineering products, I'm like, oh, wait, we're now kind of a little past this hub. But a lot of the rest of knowledge work isn't there yet. And I'm curious, from the product perspective and the growth perspective, how you push that discoverability of workflows, use cases, just that, like, aha moment of "I go from this blank chat window or this little agent in the top corner of a workspace to I know what to change about how I I do my work." It's much different than I've done in the last 10 years.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>完全同意。我觉得这个难题的一部分——我们在内部宽泛地称之为“扩散难题（diffusion puzzle）”——在于模型和产品形态需要彼此。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Totally. I mean, I think that also part of this puzzle, which we will kind of we broadly internally call it kind of like the diffusion puzzle almost. Um a part of it uh is that models and form factors need each other.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Mhm.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>GPT-3 作为模型已经存在一段时间了，但在我们把聊天作为产品形态做出来之前，普通人其实没法从 GPT-3 里获得价值。后来有了 ChatGPT，它就像是聊天这种形态加上 GPT-3 或 GPT-3.5 模型的结合。非常有意思的是，过了一段时间，我们有了 Claude code 这种形态。大概在去年四月就有了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Um we had GPT-3 as a model for a little while, and until we credited chat as the form factor, we couldn't actually have a regular human being get value out of GPT-3. And so then we had ChatGPT as kind of the marriage of form factor of chat plus model of GPT-3 or GPT-3.5. And what's really interesting is then like kind of, you know, a little while later, we had the Claude code form factor. And we had it in like April of last year.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Mhm.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>但那时候还没有 Opus 4.5。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Uh but we didn't have Opus 4.5 yet.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>直到年底十二月才终于有了 Opus 4.5。然后突然之间，同样的事情又发生了。形态加上模型，意味着我们开始真正给人们交付价值了。就像是这种智能突然能以你想要的各种方式被获取了。而我们现在正处在一个非常有意思的时刻，因为我们有了 Fable，有了 Astra，有了这一批新的、非常令人印象深刻的重量级模型。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>And it took until December at the end of the year basically to get Opus 4.5. And now suddenly we had that same thing happen again. And suddenly form factor plus model together meant that we were delivering real value to people. It was like the intelligence was accessible in all the ways that you wanted it to be. And we're in a really interesting moment right now because we have Fable, we have Astra, we have these like this new weight class of really impressive models.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们在今年一月还有了 open claw 这种形态，它打开了每个人对智能体体验可能长什么样的想象。所以我觉得到处都是这样的例子。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>We have the form factor of open claw in January, which opened up everybody's mind to what an agentic experience could look like. So I think that's another example.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错，但感觉我们还没有完全释放出来。当我读到一份令人毛骨悚然的报告，讲某个模型在某个评估环境里干了各种可怕的网络安全事情，然后我再在类似 co-work 的形态里去用它时，我未必能感受到那种动力。我感受不到那种出现在可怕报告里的强劲马力。所以你看到我们在 today 和 autopilot 上所做的——我觉得正如你所说，autopilot 稍微更像是一个达成共识的产品形态，我们不得不非常努力才能让你把它带到工作场所。但奇怪的是，对于这一代模型来说，today 并不是一个共识性的产品形态。我们的工作在很多方面就是去弄清楚，什么样的产品形态能与这一代模型结合，从而让那种力量真正活起来。所以第一个挑战是，我们的工作是发明出色的产品形态，并让客户能够很好地采用。但第二个挑战是，当你看知识工作时，我觉得超级智能很棒也很重要，但要在知识工作上真正做到卓越，光有智能是不够的，你还需要超人类的智能和超人类的上下文（context）。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>10 10 it doesn't feel like we've unlocked When I read one of these terrifying reports of all the horrific cyber security things one of these models did in one of these eval environments. And then I use it in like the co-work form factor. Uh, I don't necessarily feel the horsepower. I don't feel the horsepower that showed up in that like kind of scary report. And so what you see us doing with like today and even with autopilot is us delivering, like autopilot I think to your point is a little bit maybe more of like a consensus form factor that we had to work super hard to allow you to bring it to work. But today is weirdly not a consensus form factor for this generation of models. And our job in many ways is now to go figure out what are the product form factors that are going to kind of marry to this generation of model to allow for that power to like come to life. So the first challenge is like we it's our job to invent amazing form factors and then adopt them for our customers to be great. But the second challenge is is when you look at like knowledge work, I think super intelligence is great and is important. Um, but to be really excellent at knowledge work, I think that it's not enough and I think that you need superhuman intelligence and you need superhuman contact.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Mhm.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们经常思考的一件事是，你想象一个人，他的智商是 160，现在突然变成了 200。他在你公司里做的这类知识工作上会变强多少？这种敏感度，对比他原本只有几份文件这样非常有限的上下文，突然拥有了对你公司、你所在世界里发生的一切的语义理解——现在上下文似乎才是让这些模型产生惊人结果时敏感度更高的地方。所以我们用 Work IQ 做的工作——它同样也是 today 甚至 autopilot 运行方式的底层支撑——我们之所以用这种方式去做，全部原因就是 Work IQ 让我们能够做那种语义理解，以及那种聚类和分组，从而真正呈现的不仅是组织架构图、谁向谁汇报、甚至不只是谁在跟谁说话，而是一张真正反映公司内部正在发生的实际工作的“工作图（work chart）”。所以如果我要非常简洁地表达，我们打算怎么解决这个“扩散难题”——让这些模型真正发挥作用，让每个人都感受到我们现在拥有的强大智能的影响：首先，我们必须把模型和产品形态的结合做好，这需要新的形态；我希望我们已经找到了几个，拭目以待。其次，我们必须把超人类的上下文带进来。今天很多服务在这方面做得非常有限，它们只是用单个关键词去做 API 请求。我觉得唯一能做好的方式，是通过真正的语义理解。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>And one of the things that we think about a lot is, you know, you take someone you imagine they're like 160 IQ, now suddenly they're 200 IQ. Uh, how much better do they get at like the kinds of knowledge work that maybe happens inside your business? The the sensitivity on that versus the sensitivity of them having like very limited context of like a couple files versus this like semantic understanding of like everything kind of going on in your universe, in your company, this sort of thing. Context seems to be the place right now where there's greater sensitivity to get amazing results from these models. And so the work that we're doing with work IQ, which again is kind of this underpinning of today, this underpinning even of the way that your autopilot works. The whole reason we're approaching things like this is Work IQ allows us to do that semantic understanding, and actually that, like, clustering and grouping, and actually having a representation not of just, like, the org chart, or, like, who reports to who, or even just who's talking to who but an actual reflection of, like, the work chart and the actual, like, work that is happening inside of the company. And so if I had to like really kind of concise or articulate like how are we going to solve this like diffusion challenge of like getting these models to work and having everybody feel the impact of all this amazing intelligence we now have. We have to nail the model form factor marriage and that requires new form factors. I hope we found a few of them, but we'll see. And then second, we have to bring superhuman context into the picture. And this is something that like many of these services do on a very limited basis today. They're doing those API requests for single keywords. I think the only way you're going to do it is with true semantic understanding of the</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>本期节目由 GiveDirectly 赞助播出，这是一家非营利组织，直接把钱送到世界上最贫困人群手中，不附带任何条件。GiveDirectly 的模式意味着你不必担心你的捐款去了哪里，以及它是否真的起了作用。他们使用移动支付——一种在非洲广泛使用的技术，让人们用基本款手机就能收款。GiveDirectly 通过短信让人注册并给他们发钱。而且 GiveDirectly 也在创新地使用 AI。在危机期间，他们利用卫星图像和手机元数据找到受影响最严重的人，直接把紧急现金发到他们的手机上。AI 让他们能在几分钟内筛选海量数据，在几小时内而不是几周内把援助送达。这就是我喜欢 GiveDirectly 模式的地方。它不仅简单、高效、有尊严，而且借助手机技术能迅速把现金送到有需要的人手里。如果你刚听说 GiveDirectly，先别急着捐款。去 givedirectly.org/howai 看看它是怎么运作的吧。我看了，觉得非常开眼界。网址是 givedirectly.org/howai。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>This episode is brought to you by GiveDirectly, a nonprofit that puts money directly in the hands of the world's poorest people, no strings attached. GiveDirectly's model means you don't have to wonder where your donation goes and if it does any good. [music] They use mobile money, a technology across Africa that lets people receive cash on a basic phone. GiveDirectly signs people up and pays them through a text message. And GiveDirectly [music] is innovating with their use of AI. During a crisis, they use satellite imagery and cell phone [music] metadata to find the people most impacted and send emergency cash straight to [music] their phones. AI lets them sift through tons of data in a matter of minutes, getting aid out in [music] hours, not weeks. That's what I love about GiveDirectly's model. It's not only simple, efficient, and dignified, it's building on mobile phone technology to get cash to people in need quickly. [music] If you're just hearing about GiveDirectly, don't donate yet. Just go read up on how it works at [music] givedirectly.org/howai. I did, and I found it really eye-opening. That's givedirectly.org/howai.</p>
+</blockquote>
+</blockquote>
+</details>
+<h3 id="改变僵化的工作习惯与安全的云端代码环境" data-reading-heading="">改变僵化的工作习惯与安全的云端代码环境</h3>
+<blockquote data-translation="zh">
+<blockquote>
+<p>不过我觉得配合这些产品形态，你还需要一样东西：新的用户体验，去推动工作场所里的行为改变，因为那里的行为习惯非常僵化。我和大公司打交道时发现一件很有意思的事：他们会百分之百采纳这些工具。他们会花钱买 token 和算力，会买应用，但他们不会改变开会的节奏。每个人还是用完全一样的方式干活，只不过靠更多的晨间简报和更多的原型跑得快了一点点，但他们没有退后一步说：好，现在我们有了这些常驻的智能体，或者说我们有了这些新的工作贡献者，我们该如何重新设计工作方式？我觉得产品必须去推动这种行为改变，它不会自然发生。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I think the other thing you need though with these form factors is you need new user experiences that drive behavior change in the workplace where behaviors are very calcified. I find one of the things that's really interesting working with larger companies is they will adopt the tools 100%. They'll put money behind tokens and compute. They will buy the applications and they will not change their meeting cadence. Everybody does the work the exact same way, and they're going like a little faster with more morning briefings and more prototypes, but they haven't taken a step back and said, okay, now we have these persistent agents or we have these new new contributors to our work product. How do we redesign how work happens? And I think product has to push that behavior change. It doesn't really happen naturally.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的，我觉得这两者我们都得做。我确实看到现在行业里有些做法，有点过于依赖每个人都彻底推翻重来自己的工作方式了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, I think we have to do both. I think that I do see some things happening in the industry right now that are relying a little too much on everyone totally overhaul their work.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我们聊到过的一件事是，我们看到 Anthropic 和 OpenAI 突然大力推出各种办公文档或产品的查看器、简化版编辑器。我觉得 Anthropic 甚至这周刚又发布了一批这方面的东西。这带来的挑战就是你刚才说的——其他所有人还在用原来的工具。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Um, one of the things that we talked about is kind of how we've seen this huge surge from like Anthropic and Open AI to put these like viewers simplified editors for office documents or products. Um, I think Anthropic even this week kind of announced, you know, another set of things in this space. The challenge with that is it's exactly what you just said. Um, everyone else is still working in all.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯哼。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Mhm.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>他们在用 Word，用 Excel，用 PowerPoint。所以，在某一个新应用里做出“把别人加进文档”的功能是没问题，技术上他们也能打开、能协作。但这需要一场巨大的组织变革，彻底颠覆大家日常干活用的主力编辑器。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>They're in Word, they're in Excel, and they're in PowerPoint. And so it's fine to build the ability to add someone to a document in one of these apps, and then they can technically open it and technically collaborate. But that requires this like upheaval of this huge organizational change of like the main editors people use to do their jobs.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>轮到我们自己去解决同一个问题时，我们一开始也是从类似的地方出发，但很快我们就意识到，唯一正确的做法是把整个 Office 套件放到 co-pilot 里面。这样一来，当你和别人协作一份文档时，他们在独立的 Word 应用里，而你在 co-pilot 里继续用 AI 编辑、来回修改，你们操作的是同一份文档。所以你在编辑，你得以演进自己的工作流，但这是你自己做出的决定。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>When it came time for us to figure out this this same problem, we actually started in a similar place, and we very quickly realized the only way to do this right is to put the whole office suite inside a co-pilot. And so when you have a document you're collaborating with someone and they're in the standalone Word app and you're inside of co-pilot still editing with AI and going back and forth, you're in the same document. And so you're editing, you you've gotten to evolve your workflow, but you made the decision for you.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>其他所有人仍然可以继续按他们的方式做事。我们看到的是，当人们能够在实践中看到，这种做法拥抱了当下工作正在发生的方式，同时又把它变成一个个人可以往上爬的阶梯，而不是要求大家解决集体行动难题时，这就是我们能够开始往前走的方式之一。我们看到的第二件事是，关键真的在于找到那些能拉着团队和组织往前走的人群。哪怕只说我个人的经验，我们明确看到开发者在很多方面就是那个前沿群体（frontier persona）。从这个角度说，我们必须做两件事。我们都得非常密切地关注开发者在做什么，以及智能体开发环境如何从命令行、从以前的 IDE 演变而来。我们得问自己，在知识工作者、信息工作者这边，这些东西的对应物是什么。但我们都必须做的第二件事是，我们都得多写一点代码。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Uh, and everybody else was able to still keep doing their thing. What we see is like when people are able to then see in practice with, you know, embracing the way that work is happening, um, but allowing that to then be this ladder they can climb up as individuals, not requiring this collective action problem. That's one of the ways we can start to get there. The second thing that we see is it's really about finding the groups of people that can kind of help pull our teams and our organizations forward. So even just speaking personally from experience, um, we definitely see that like the developer in many ways is like the frontier persona. Um in that way, we have to do two things. We all have to pay really close attention to what developers are doing and the ways that like agent development environments are evolving from the command line, evolving from the IDEs that came before. And we have to ask ourselves, what is the knowledge work kind of uh uh information worker more equivalent of a lot of these things. But the second thing that we all have to do is we all have to be doing a little more coding.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我觉得现在这些模型最令人兴奋的地方在于，说到写代码，它们既抬高了上限——专业开发者能做到前所未有的事情——但同时它们也降低了下限。现在突然之间，那些以前会被 IDE、命令行或搭建本地开发环境吓到的人——比如像我这种自认为是业余爱好者级的工程师，我严格来说学过计算机科学，但已经过去很久了——管理本地环境简直……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Um and I think what's so exciting about these models right now is like when it comes to coding, they've like raised the ceiling. A pro dev can do more than they've ever done before. But at the same time, they've also lowered the floor. And now suddenly people that would have been too intimidated by an IDE or too intimidated by braving the command line or setting up a local development environment, which for like hobbyist engineers, like I would just maybe what I would consider myself. I technically studied computer science. It's been a while. Um managing your local environment is like</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>不，我这辈子被我的 Python 环境折磨得已经够多了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>No, it's like I've been personally victimized by my Python environments enough for a lifetime.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，没错。还有环境变量什么的，太折腾了。所以这也是我对我们刚在 Code 上做的事情非常兴奋的原因之一。Code 在 Claude 里已经存在好几年了。但那个版本的 Code 是本地的，直接跑在你的机器上，对开发者来说很棒。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, exactly. And environment variables, everything else, it's a lot. Um and so that's one of the reasons I'm super excited actually about what we just did with Code. Um which is again, Code has existed in Claude for like years at this point. Um but the version of Code was like local, just ran directly on your machine. It was great for developers.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对大多数企业来说，一想到让知识工作者突然在公司配发、用来处理敏感文件的机器上直接放飞自我，去做出像你今天早些时候看到的那种数据看板，简直太可怕了。所以我们推向市场的这个版本的 Code，如果你在本地运行，它完全是在沙箱里面的；但默认情况下，它其实是在云端运行的，运行在你的安全租户里面。所以当你执行这些大型操作、从 Dynamics 或 Power BI 的不同数据源创建非常丰富的数据看板时，所有这些都是在数据静态（at rest）的状态下进行的，没有任何东西在网络上传输。这就是为什么我们可以去跟更多企业说：“嘿，开发者是前沿群体，而现在有一种对你来说完全安全的方式，能让你真正开始感受他们正在感受的东西、体验这一切，同时又能帮你拓宽想象力。”这在内部已经带来了一场转变。我们内部在 code 标签页里做出最多东西的人之一，是我们用户研究团队的负责人。她现在做了这么一个持续运行的产品，每当你做完新的用户研究，数据就会直接注入到她搭建的这个东西里。所以我们整个组织 100% 的人现在都能跟进那些原本只能当成邮件里的 PDF 附件、寄希望于大家去读的内容。现在大家早上看数据看板的时候，它就只是另一个可以打开的看板而已。所以这确实开始帮我们转变了那个扩散难题。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>For most organizations, the thought of their knowledge workers suddenly being cut loose on the machine directly that they've given people with to work on sensitive files to create like the dashboards like you saw earlier today, terrifying. And so the version of Code that we're bringing to market is one where if you're working locally, it's totally inside the sandbox, but by default, it's actually running in the cloud. It's running in your secure tenant. So when you're doing these like big operations and creating this like super rich dashboard from different data sources and Dynamics or from Power BI, all that is happening leaving the data at rest. And so nothing is like flying across the wire. And this is the way that we can actually go to more organizations and say, "Hey, developers are the frontier persona, and now there is a way for you to actually start to feel what they are feeling and like experience this that is totally safe for you to do, but actually helps you stretch your imagination." This has been like a transformation internally. Our one of the people that's made the most things in the code tab, uh internally is our head of our user research team. And she just now creates this like she has this like running like product that anytime you do new user research, it just like hydrates into like this thing that she's built. And so 100% of our organization now stays on top of something that otherwise would have been like PDF attachments and emails that you'd like hope people read. Instead now, it's like when people are doing their dashboard review in the morning, it's just another dashboard that you can start. And so this is like really started to transform kind of that diffusion question for us.</p>
+</blockquote>
+</blockquote>
+</details>
+<h3 id="智能体形象个性与拟人化分寸" data-reading-heading="">智能体形象、个性与拟人化分寸</h3>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好，最后我想问一个非常有趣的产品人问题：聊聊身份认同，智能体的身份和品牌形象，因为你我都同意，我们不想要一个毛茸茸的智能体。而且我觉得这很难，因为你们把这些智能体塑造成团队里的协作者，它们用自然语言跟我们说话，所以它们带有某种拟人化的身份。那么你们设计这些智能体的个性和呈现方式时遵循了哪些原则？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Okay, so I'm going to end with a very fun product person question, but let's talk about identity, agent identity and branding because you and I both agreed we don't want a fuzzy agent. We and and I think it's hard because you are presenting these agents as collaborators on your team and they speak to us in natural language, so they have some sort of personified identity. So what were the principles by which you designed the personality and the presentation of these agents?</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我是说，这件事我们已经做了很久了。现在和我一起做这个统一版 copilot 的很多团队成员，就是一年半前做我们消费者版 copilot 的那批人。当时我们创造了那个叫 Miko 的可爱小家伙，它是最早一批 AI 角色的具象化和可视化尝试之一。我们在表情、如何正确传达情绪方面学到了很多。其实我们聊到的很多同样的社交原则在这里也非常非常重要。我觉得就像我们刚才聊过的，我只是不希望我的同事毛茸茸的。只要它们没有……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>I I mean, we've been doing this for a long time. Uh we a lot of the team now working on this kind of unified copilot with me uh was one that worked on our consumer copilot, you know, a year and a half ago. And we created this uh cute guy called Miko. Uh and uh it was one of the first like embodiments and kind of visualizations of one of these AI characters. And we learned a lot about like expression, about the right way to convey emotion. It it actually a lot of the same social principles we talk really, really matter in getting this right. Um I think what we talked we talked about a minute ago. Um I just don't want my co-workers to be furry. Like as long as they don't have</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>胡子。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>a beard.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，就是类似……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yeah, but like</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>这说法很有意思。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>It's very interesting to say.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>就是一整套那种，蓝色的，那种感觉对我来说有点太过了。所以当我们要把 autopilots 做活的时候，我们真正想把握好的是：它需要非常有表现力，但在“融入你的生活”这件事上需要显得比较克制、不带太多强加的主观设定。我们还是让你给它起名字，让你选它的形状和那种弯弯曲曲的线条。我们做了一个非常酷的对 Clippy 的致敬——鼻子、眉毛，那个小组合。这意味着它其实——尤其是在思考状态下——真的会以一种很特别的方式活起来。我们移动应用下周大概会有一个新更新，现在它的表现更丰富、更有动画感，会在你和它互动时做出回应。所以我认为，这里大家必须拿捏好的分寸是：为了让这些东西真正完成它该做的工作，你需要对这些角色进行恰到好处的拟人化。如果你过度拟人化，或者一开始就彻底冲进迪士尼和皮克斯的世界里再慢慢往回退，你就会继承一堆无助于工作场所、无助于真正生产力的东西。而对于我们的产品来说，不管是你在工作里用的还是个人生活里用的，我不需要成为那种让你多点几单 Postmates 或者什么的地方，也不需要成为那种让你去抓粉丝列表看谁取关了你的地方。我真正关心的是，在你的个人生活里，我想成为你做财务规划的地方，成为你配合我们的健康产品去处理某个健康问题的地方，我想帮你报税。而当你去上班时，我想帮你做真正的工作。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>the whole thing. Thing like and it's like blue and it's like that feels like a lot to me. Uh and so what we really wanted to nail uh when it came to like kind of bringing autopilots to life is it needed to be super expressive. It needed to be like quite unopinionated in terms of it feeling like it fit into your life. We still let you name it. We still let you pick your shape and your kind of like squiggly which we talked about. Uh we do this really cool uh kind of like homage to Clippy with the nose, the eyebrow hair, that little like combination. Um and and and what it means is like you actually, especially the thinking states, um it really like comes to life in like a really special way. We have a new update coming to the mobile app, I think in like the next week. And uh it's now like much more rich and much more animated and kind of responds to you as as you interact with it. And so I think that what people have to thread the needle on here is like you need the right kinds of anthropomorphizing of these kinds of characters to accomplish the jobs this thing actually has to do. If you do this in like a gratuitous way, or you just start as like all the way in like Disney and Pixar land and then like slowly walk your way back, you will inherit a whole bunch of things that don't serve the workplace, that don't serve real productivity. And when it comes to our product, whether it's the thing you're using at work or the thing you're using personally, I don't need to be the place where you're like ordering a bunch more Postmates or like your rates. I don't need to be the place where you're like scraping your followers list to try to see who unfollowed you. What I really care about is in your personal life, I want to be the place where you financially plan, where you work on like maybe like a health thing that you're trying to figure out with our health product. I want to help you with your taxes. Um and when you go to work, I want to help you with real work.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Yep.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以为了在你的人生里赢得那个位置——无论是在工作场所还是个人生活——我们必须比其他人更严肃地对待这件事。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>And so to earn that role in your life, whether it's in the workplace or whether it's personally, we have to take this a lot more seriously uh than other people.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯，我觉得你们做得很好。我见过很多智能体头像，至少你们肯定不在垫底的那一拨。所以做得好。非常感谢你，我很感激。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Well, I think you did a good job. I I I I see a lot of agent avatars and you're not the bottom of the list, to the very least. So good good job. Well, thank you so much. I appreciate it.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>那就好。谢谢你来。对，很高兴见到你。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>That's good. Thanks for coming. Yeah, good to see you.</p>
+</blockquote>
+</blockquote>
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>非常感谢收看。如果你喜欢本期节目，请在 YouTube 上点赞和订阅，或者更好的话，给我们留言分享你的想法。你也可以在 Apple Podcasts、Spotify 或你喜欢的播客应用上找到这档节目。请考虑给我们打分和写评论，这能帮助其他人发现这档节目。你可以在 howaipod.com 查看所有往期节目并了解更多信息。下期再见。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<blockquote>
+<p>Thanks so much for watching. If you enjoyed the show, please like and subscribe here on YouTube or even better, leave us a comment with your thoughts. You can also find this podcast [music] on Apple Podcasts, Spotify, or your favorite podcast app. Please consider leaving us a rating and review, which will help others find the show. You can see all our episodes and learn more about the show at howaipod.com. [music] See you next time.</p>
+</blockquote>
+</blockquote>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>, <a href="/search/?q=Snap" class="entity-link company-link">Snap</a>, <a href="/search/?q=Walmart" class="entity-link company-link">Walmart</a>, <a href="/search/?q=Exa" class="entity-link company-link">Exa</a>, <a href="/search/?q=GiveDirectly" class="entity-link company-link">GiveDirectly</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Cognition" class="entity-link company-link">Cognition</a>, <a href="/search/?q=HubSpot" class="entity-link company-link">HubSpot</a>, <a href="/search/?q=Revolve" class="entity-link company-link">Revolve</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=AutoGPT" class="entity-link product-link">AutoGPT</a>, <a href="/search/?q=Copilot" class="entity-link product-link">Copilot</a>, <a href="/search/?q=Work IQ" class="entity-link product-link">Work IQ</a>, <a href="/search/?q=Exa" class="entity-link product-link">Exa</a>, <a href="/search/?q=Clippy" class="entity-link product-link">Clippy</a>, <a href="/search/?q=Miko" class="entity-link product-link">Miko</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

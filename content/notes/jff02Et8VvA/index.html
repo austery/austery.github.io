@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>从单人到多人协作的 AI 工厂：并发、冲突与智能体事故</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">从单人到多人协作的 AI 工厂：并发、冲突与智能体事故</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-14</span>
+    
+
+    <header class="article-header">
+      
+      <h1>从单人到多人协作的 AI 工厂：并发、冲突与智能体事故</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/devops/">devops</a>
+      
+        <span class="tag-pill tag-pill--no-page">concurrency</span>
+      
+        <a class="tag-link" href="/tags/ci-cd/">ci-cd</a>
+      
+        <a class="tag-link" href="/tags/collaboration/">collaboration</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">演讲探讨了 AI 开发从单人模式向多人协作工厂的演进，指出并发成为新常态。主要挑战包括合并冲突、智能体地盘争夺、CI 瓶颈及智能体事故。应对策略涉及工作拆分、上下文冻结、反馈周期优化及决策账本记录，同时分析了 DevOps 巨头与 AI 公司在该领域的竞争态势。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=jff02Et8VvA" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-14T00:00:00.000Z">2026-12-14</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E4%BB%8E%E5%8D%95%E4%BA%BA%E5%88%B0%E5%A4%9A%E4%BA%BA%E5%8D%8F%E4%BD%9C%E7%9A%84-ai-%E5%B7%A5%E5%8E%82">从单人到多人协作的 AI 工厂</a></li><li class="outline-h2"><a href="#%E5%B9%B6%E5%8F%91%E6%88%90%E4%B8%BA%E6%96%B0%E5%B8%B8%E6%80%81%E5%86%B2%E7%AA%81%E7%93%B6%E9%A2%88%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E4%BA%8B%E6%95%85">并发成为新常态：冲突、瓶颈与智能体事故</a></li><li class="outline-h2"><a href="#%E6%8B%86%E5%88%86%E5%B7%A5%E4%BD%9C%E4%B8%8E%E5%86%BB%E7%BB%93%E4%B8%8A%E4%B8%8B%E6%96%87">拆分工作与冻结上下文</a></li><li class="outline-h2"><a href="#%E5%B9%B6%E5%8F%91%E7%AD%96%E7%95%A5%E6%84%8F%E5%9B%BE%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%96%B0%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E5%B1%82">并发策略、意图验证与新基础设施层</a></li><li class="outline-h2"><a href="#%E4%BA%BA%E7%B1%BB%E5%8D%8F%E4%BD%9C%E5%8F%8D%E9%A6%88%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%86%B3%E7%AD%96%E8%B4%A6%E6%9C%AC">人类协作、反馈循环与决策账本</a></li><li class="outline-h2"><a href="#%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86%E4%B8%8E%E5%AE%A1%E6%9F%A5%E7%93%B6%E9%A2%88">风险管理与审查瓶颈</a></li><li class="outline-h2"><a href="#%E5%9B%A2%E9%98%9F%E6%B2%9F%E9%80%9A%E4%B8%8E%E5%B7%A5%E5%8E%82%E5%B7%A5%E7%A8%8B%E5%B8%88">团队沟通与“工厂工程师”</a></li><li class="outline-h2"><a href="#%E7%8E%B0%E5%9C%BA%E9%97%AE%E7%AD%94">现场问答</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><h2 id="从单人到多人协作的-ai-工厂" data-reading-heading="">从单人到多人协作的 AI 工厂</h2>
+<p data-translation="zh">你看，大语言模型（LLM）对你的情况一清二楚，对吧？你根本逃不掉。嗯，既然我们提到了 DevOps 的历史，我们谈论的是“工厂”（factories），而在整个 AI 热潮之前，这就是工厂：持续交付、CI 系统。我想，我们公司里都有这些东西。如果你们没有，那倒挺奇怪的，不过对你们的用例来说也许没问题。我们通常有这样一个工单（ticket），你作为人类接下工单，然后一切向前推进，合并到 main 分支，顺利上线部署，对吧？当人们谈论工厂时，我经常听到他们把工厂说成是一个“单人工厂”（solo factory）。那是运行在他们笔记本电脑上的工厂。在代码真正进入 CI 之前，他们有多个智能体（agents）之类的在工作。对吧？所以这并不是我今天要讲的内容，不过它也很酷，对吧？我不是说你们那不叫工厂，我想说的是一种实际上把两者结合起来的工厂。我很喜欢 John Cutler 的这个定义，他说，有一种单人模式（single player），你和你的智能体在工厂里单打独斗，这很酷。然后还有你与公司里的其他人分享你的技能（skills）、上下文（contexts）、MCP 之类的东西。那有点像一个“共享工厂”（shared factory），你在复用其他人也在那儿使用的组件。而“多人模式”（multiplayer）是指你有一条流水线，每个人都在向它提出需求。可能是销售团队、市场团队，也可能是工程团队。这大概就是我要讲的，对吧？也就是这种多人协作的层面。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>You see the the LLMs know everything about you, right? Like you cannot escape that. Um Well, given that we mention uh the history of DevOps, um we're talking about factories and before the whole AI craze, this was the factory. Continuous delivery, CI systems. I guess, you know, we're all having this in our company. If you don't, that's weird, but you know, that might be okay for your use case. Um and we kind of have this, you know, ticket, you as a human take the ticket and it all progresses, merge to main, roll happy, deploy, right? When people talk about factories quite often, I hear people talking about the factory as a solo factory. It's the factory working on their laptop. They have multiple agents and so on before it actually goes to CI. Right? So that is not what I'm going to talk about, but it's also very cool, right? Like I'm not saying you are not a factory, but what I'm saying is a factory that blends both actually together. So I like this definition by John Cutler who says, um there's kind of the single player piece where you and your agents play solo with the factory, which is all cool. Then there's you sharing your skills, your contexts, you know, your MCPs and stuff with other folks in your company. That's kind of like a shared factory. You're reusing pieces that all other people are having there. The multiplayer is you have a pipeline and everybody's asking things about this. So it could be sales, could be marketing, could be engineering. That's kind of what I'm talking about, right? So kind of that multiplayer level.</details>
+<h2 id="并发成为新常态冲突瓶颈与智能体事故" data-reading-heading="">并发成为新常态：冲突、瓶颈与智能体事故</h2>
+<p data-translation="zh">这次分享分为两部分。第一部分是技术层面：你所有的智能体都在试图猛攻 main 分支，对吧？这确实在发生。另一部分是工单系统：每个人都在那同一个看板上提交工单。所以这种张力就是我们要描述的现状。这不是你一个人的事，而是整个企业、整个组织像一个工厂一样协同工作。首先是“单一 main 分支”。如果你在非单人环境下开启工厂，很快你就会得到比以往多得多的 PR。在单人模式下你可能已经稍微习惯了一点，但如果全面开启，就会产生一种乘数效应，这很酷。但现在你会发现，因为合并冲突而绊倒的情况多得多，因为我的智能体看不到你的智能体在看什么，而我们又都在往同一个地方推。更有意思的是，还会出现“智能体地盘争夺战”（agent turf wars）。你要求的功能和我要求的功能不一样，智能体们正试图调和到底发生了什么。这些情况你在本地机器上可能看不到，因为本地只有你一个决策者。而在多人场景下，有多个决策者在决定需要做什么，这就可能会产生冲突。另一个有趣的方面是，还记得我们让所有东西都通过的那条流水线吗？它成了新的瓶颈。我的 PR 通过了，其他所有人都得变基（rebase），我只能干等着它完成。CI 变得极其缓慢且昂贵，这是人们开启工厂时最容易低估的一点：你不仅在为工厂本身付费，还在为更多的测试、更频繁的运行付费。你的额度（credits）在这块会飙升。而且我说的不仅仅是功能请求这种好玩的事。现在突然间，你还会遇到我称之为“智能体事故”（agent incidents）的情况。这是一种新型的工单，比如“智能体干了这件事，嘿，人类，你怎么办？你得解决这个，我不知道”。然后，如果你运行工厂一段时间了，工厂本身也需要维护。我们内部就遇到过这种情况：嘿，有五个关于工厂本身的工厂工单被提交了，这归谁管？所以问题就这样越积越多。因此，我想做的重新定义是：这种并发（concurrency）实际上就是新常态。你会看到它以人们工作中的各种新方式冒出来。这次分享不会给你一个现成的标准答案，但我试图概述大家正在尝试什么、正在经历什么。也许下次大会我可以多做一些这类东西的演示，但目前我的思考大概就在这里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>The talk split in two pieces. is the technical part. All your agents are trying to hammer main, right? Which is happen. And the other piece is the ticket system. Everybody's filing tickets in that one board. So the tension that is the description. It's not your solo. It's like the whole thing in an enterprise, in an org of working together on like a factory. So one main. If you turn on the factory in a not solo setting, you get, you know, pretty fast way more PRs than you're used to. You in your solo, you're already used to that a little bit, but you know, if you turn that on, there's a multiplier effect that goes on. It's pretty cool. But now you see there's way more tripping over merge conflicts happening because, you know, my agent doesn't see what your agent is seeing and we're kind of all going to this together. If you have even more fun, there's the agent turf wars. You asked the feature which was different than my feature and the agents are trying to reconcile what that happened. Things you might not see on your local machine because you're the decider. In this case, there are multiple people deciding what needs to be done and that might have conflicts. The other fun aspect, remember that pipeline that we put everything through? That is the new bottleneck. My PR goes through. All the others have to rebase, twiddling my thumbs, waiting until that happens. The CI becomes immensely slow and expensive, which people most underestimate when they turn on factory that you're not only paying for the factory, you're also paying for more testing, more frequent things. Your credits go up in that piece. And I'm not just talking about feature request, which would be the fun thing. Now all of a sudden you have what I call agent incidents. So it's a new kind of breed of tickets that's coming in like the agent did this. Hey, you know, what do you do, human? You have to solve this. I don't know. And then if you're running the factory for a while, the factory itself has maintenance. So we had it internally is like, hey, we have five factory tickets being filed about the factory. Who owns this? So it's just building and building up. So the reframing that I want to do is what is kind of that concurrency is actually the new normal. And you would see that creeping up in newer ways that people are working with. This is not a talk that will give you a canned solution, but I'm trying to give that overview of what people are trying, what people are experiencing. Maybe next, you know, conference I can be doing more demos of kind of those things, but this is kind of where I'm at.</details>
+<h2 id="拆分工作与冻结上下文" data-reading-heading="">拆分工作与冻结上下文</h2>
+<p data-translation="zh">想象一下你在你的敏捷团队里，产品负责人把所有工单都放到了看板上。你们开站会或计划会，然后说：我来负责这个工单，你来负责那个工单。你会有个理由，比如他懂后端，那个人懂另一块，这中间是有分工的。现在把这放到智能体上想想，如果你有不同的目录，比如计费（billing）、认证（authentication），这里面有专业领域之分，你可以为智能体划出一小块分工，比如你在这个区域工作，那在这个区域就不会冲突。如果再往技术底层走，它们可以到更细的粒度。前面说的目录、图谱，人类还能理解。但大家现在尝试的是按文件来切分：智能体，你负责这个文件，你负责那个文件，这样我们就不太会互相踩脚。我们甚至可以更细粒度，按函数分：你不许碰这个函数，你去那儿。甚至一路细到像是在规定哪次按键归谁。有好几种方案都在试图用这种方式解决这个问题。我不是说其中某一种就是最佳策略，但这就像是在试图解决工作的拆分问题，以避免后续出现冲突。所以这几乎是在规划阶段我们就在做的事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Imagine you're on your Agile team before your product owner set all the tickets in the board. You had your standup or planning meeting and say, I'm going to take care of this ticket. You're going to take care of that ticket. You had a reason I'm like, you know, he knows backend. That person knows kind of that. Like there is like a separation that's going on. Now when you think about that with agents, if you have directories, let's say billing, authentication, there's like expertise and domains that you can carve a little bit of that split for agents like, you know, you work in this area, then it's not going to conflict in this area. If you take that even more technical, they can go lower level. This, you know, this previous piece, a human can reason about a directory, a graph. But if you go what people are trying is they're carving it up by file. You own this file, you own that file, agent. We're kind of not not putting in each other thing. We get even more granular, a function. You don't touch this function. You go there. And all the way up, like we're like saying which keystroke kind of goes on. There's a, you know, multiple pieces are trying to solve this in, you know, that way. I'm not saying this any old one is the best strategy, but it's kind of like trying to solve the splitting of the work to avoid kind of issues of conflicts later down the street. So this is almost at planning phase that we're doing this.</details>
+<p data-translation="zh">现在假设我们已经拆分好了工作。接下来智能体需要说：我要去做那项工作了，对吧？因为有一排智能体在队列里等着，它们会说：我认领这个任务，我声明一下，这些是我要修改的文件和东西，这是我的所有权。然后它就开始干活了。所有这些信息都会写在工单的某个地方，用来说明正在发生什么。但当智能体开始干活时，还有另一个有趣的事实：我们一直专注于在一台机器上、也许是在一个 worktree 里拆分工作，但还有更多东西需要拆分。我们是否应该“冻结”智能体的世界呢？对吧？我们是否应该说：你的测试数据是有版本控制且隔离的，你的上下文就是此刻世界的这个视图。因为如果每个人都在改动东西，而智能体正在干活，我们就会失去控制——突然间我们的测试开始变了，智能体在半路上看到了变化的东西。所以现在开始出现一些工具，几乎就像把整个环境都 fork 出来一样：内存、磁盘、API、系统、版本，都围绕着它隔离。这能让它保持受控，不会有太多东西在变，这其实很像你做测试时的典型做法：你实际上是冻结了世界，然后才能做测试，接着再做相反的操作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Now imagine we've split the work. The next thing the agent needs to say, I'm going to do that work, right? Because there's a queue of agents waiting and they say, I claim this task and I'm just going to say, hey, these are the files, the things that I'm touching. This is my ownership. And then it kicks off. All of this is kind of writing somewhere in a ticket that like gives information about what is going on. But when the agent kicks off, there's another fun fact. We've all been focusing on doing splitting the work in a machine, maybe in a work tree. But there's more things to split. Should we freeze the world of the agent, right? Should we kind of say, your test data is versioned and split. Your context is this view on the world right now. Because if everybody's changing things, what the agent is doing, we're losing control of, you know, our test all of a sudden start changing. The agent is seeing things mid route. So you have start having tools that are almost like forking the whole thing. Memory, disk, APIs, systems, versions, and going around that. That keeps it contained, so there's not too much changing, which is a typical thing when you're testing, you're actually freezing the world and then you can do the test and then you kind of do the opposite.</details>
+<h2 id="并发策略意图验证与新基础设施层" data-reading-heading="">并发策略、意图验证与新基础设施层</h2>
+<p data-translation="zh">现在想象一下，智能体拆分了工作等等，但你知道，智能体并不总是听话的。这里有几种策略。如果你把这种并发看作并发编程，你可以等待一个锁（lock）：只有一个锁，另一个就在那儿等着执行之类的。我也可以傻傻地直接重试，比如“我要再试一次”，然后它就重新做一遍。但我们可以变得更聪明，我想今天有个分享提到了：如果智能体开始重新协商最初工单的范围呢？因为它们在探索，在了解代码库是做什么的，在了解当前会话中什么才合理，然后它们会去更新工单。这正是你作为开发者会做的事。我们事先也不知道这几块之间会有冲突，现在智能体也在尝试做类似的事。现在假设智能体做完了，你还是会遇到 Git 冲突。所以现在工作完成了，不是在工作过程中，我们同样可能有需要解决的冲突。我可以直接说“重做”，这有点像变基（rebase）继续往下走。我也可以看得更符合逻辑一些：我按函数合并，这样说得通；甚至更进一步，嘿，我看到这个要来了，我的 PR 已经要合入了，我要把你重定向，把你引开。所以，也有专门应对这些冲突的策略。还有件很有趣的事。很多人关注的是：这个 PR 的代码有效吗？它是否做到了我在工单里要求它做的事？我举个例子。我有一个计费系统，里面有个 <code>total</code> 函数用来计算总额。如果我说不要用美元计算总额，而是用美分（dollar cents）来算。对吧？它完成了所有工作，也能跑通所有测试，一个有效的 PR 合入了。与此同时，还记得我们没有冻结上下文吗，有另一个智能体接到指令：“请用 <code>total</code> 函数帮我建一个发票页面”。当时它并不知道 <code>total</code> 会改成用美分计算。于是突然之间，即使你在那个 PR 上的测试完美通过，发票页面显示的也全成了美分。所以大家现在在做的，不仅是看合并的代码是否经过验证、是否有效、是否通过测试，还要看“合并的意图”是否依然有效。对吧？这是一种看待 PR、代码审查和合并的新方式，很有意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Now, imagine the agents, you know, split the work and so on, but there you know, the agents are not always listening. There is a few things of strategies. If you think about like this concurrency as concurrent programming, you could wait on a lock. There's one lock and then the other is kind of like executing and so on. I could just retry and be stupid, like you know, I'm going to try and it does it again. But we can get smarter and I think there was a talk today about what if agents start renegotiating the scope of what the initial ticket was? Because they're finding out, they're learning what the codebase does, they're learning what makes sense in their session, and they're like updating the ticket. This is what you do as a developer. Well, we didn't know ahead of time this was having a conflict of these pieces as well. Now the agents are trying to do the similar thing. Now, imagine the agents is done, you would still have Git conflicts right now. So, now the work is done, it's not during the work, we can have a similar conflict that we need to solve. I could just say redo, that's like a little bit like a rebase and going on. I can see more logical, I'm going to merge by function and that like makes sense and all the way up to hey, I see this is coming, I'm already landing my PRs, I'm going to redirect you to kind of steer this away. So, there's like strategies to deal with those conflicts as well. There's a fun thing. A lot of people are focusing on is this PR valid code? Does it Did it do what actually I was meant to do on the ticket? Let me give you an example. I have a billing system and it has a function total to calculate the total. If that total I'd say don't calculate the total in dollars, but in dollar cents. Right? It does all the work and can do all the testing. Valid PR landed. At the same time, remember what we didn't freeze the context and so on, there is another agent who says like please build me an invoice page using the total function. Now, at that time it didn't knew there was going to be a change to dollar cents. So, the invoice is still all of a sudden showing dollar cents even though your tests would have passed perfectly on that one PR. So, what people are doing now is they're actually seeing whether the merges are not only verified and valid code and they pass the tests, but whether the intent of the merging is still valid as well. Right? So, it's an interesting new way of kind of looking at PRs and reviews and kind of like merging pieces in.</details>
+<p data-translation="zh">接下来就是合并队列（merge trains）登场了。我刚才已经跟你们讲过变基之类的事。我发现一个概念叫“推测性合并队列”（speculative merge queue）。系统不再只是说“这个构建对这个 PR 没问题，那个构建对那个 PR 没问题”，而是已经在尝试测试多个 PR 的组合，这样它就能提前知道这些改动合入时能否通过，从而只有特定的团队需要去做变基。因为变基成本很高，它得把整个环境重新拉起来跑一遍。所以我现在在业界看到的是，正在出现一个新的基础设施层（infra layer）——你可能没从这个角度看过，但确实有一个新的基础设施层。Git 正在围绕并发被重新构想。嗯，还有什么？当然是源代码控制（也就是 Git）、Pull Request 改变了我们的思考方式。嗯，所有的规划看板也在为智能体重新思考自己。所以这就是一种新的基础设施，一种他们正在重塑的基础设施层，好让智能体在这个领域里能好好地协同工作。所以我希望这能让你对并发以及这个正在兴起的领域有一点感觉，它和你单人工厂里做的事很像，但现在我们必须有策略来应对多个用户和多个智能体——它们按设计并不是一起运行的，但它们必须以一种良好的方式进行协作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Now, the merge trains come in. I told you already about kind of rebasing and doing this stuff. There's a concept that I found which is called like speculative merge queue. So, instead of just saying this kind of build was okay for this PR, this build was okay for that PR, the system is already trying to test combinations of the PRs so that it knows ahead of time that those pieces when they land they can true, and so only a specific team needs needs to do the rebasing. And the rebasing is costly because it has to spin up the whole kind of thing again. So what I'm seeing in the industry is that there is a new infra layer, and you might not see it that way, but there's a new infra layer. Git is being reimagined on concurrency. Um what what else? The source control, of course, that Git, the pull requests changes how we think about that. Um the all the planning boards are rethinking themselves for agents. So this is just new infrastructure, new way of infra layer that they're reinventing to have agents play well together in that field. So I get you you hope that gives you a little bit of a sense of like the concurrency and the field that is emerging, which is similar to what is doing on your solo factory, but now we have to have strategies of kind of multiple users and agents that are not running, you know, by design together, but they have to collaborate in a good way.</details>
+<h2 id="人类协作反馈循环与决策账本" data-reading-heading="">人类协作、反馈循环与决策账本</h2>
+<p data-translation="zh">第二部分是需要协作的人类。在我们的工厂里，我们从“我独自开发”切换到了“我们在 Slack 上提需求”。我们邀请智能体加入进来。这个想法并不新鲜，有点像 Devin，但你会看到这种协作：多个人、多个智能体在同一个房间里。它们做的事几乎就像你们的规划站会。它们在理解你们有什么样的需求，有人插话补充，智能体给你一些反馈，然后这些内容就开始落到工单里。这就是为什么工单系统也必须被重新构想。就像你本地的编码智能体在规划前会问你问题一样，现在聊天室里的这些智能体也会开始提问——但不仅仅是问你，而是问聊天室里的任何人，以便把这些部分也完善起来。所以你看，当你把这些放到一个多人工厂里时，我们在本地拥有的所有技术都需要被复用。以前产品团队有个问题：客户跟他们说“嘿，我想要这个功能”。过去发生的是：“嘿，工程团队，你们有时间帮我做吗？”“哦，放到看板上吧，放到待办列表（backlog）里吧。”这就是以前的回答，产能一直是个问题。而我们现在看到的是——不，抱歉，中间过渡阶段是有了编码智能体后，产品负责人说：我直接自己 vibe code 出来得了，你们没产能，我来干。这带来的冲突是：但那不是工程级的代码啊，我们没法合并，现在我们得全部推倒重来。如果你使用同一个按照工程实践搭建的工厂——也就是工程师想要的那种方式——突然间这就变成了一条顺畅的流水线。你仍然可以在预览分支（preview branches）之类的地方做 vibe coding，但你同时也在立刻按照工程标准来做这件事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Second piece is the humans that need to collaborate. So in our factory, we switch from I'm solo developing to we're just asking it on Slack. The agents we ask you to join in. The idea is not new. That's kind of Devin and but you see kind of this collaboration, multiple people, multiple agents in the room. What they're doing is almost like your planning stand-up. They're understanding what kind of requirements you have. You Somebody chimes in. The agents give you some feedback, and kind of that is starting to land in the ticket. That's why those ticketing system has to re be reimagined as well. Similar to your coding agents who ask you questions before planning, those agents now in the chat will start asking questions, but not just to you, to whoever was in the chat to kind of improve those pieces as well. So you see all the techniques that we have locally need to be reused when you put that on in this in a multiplayer factory. Product used to have the problem, they had a customer ask them, hey, I want this feature. In the past, what happened was, hey engineering, do you have time for me? Oh, just put it on the board, put it on the backlog. You know, that was kind of the answer. Um but the capacity there was a problem. What we see right now is, no, sorry, the intermediate state was with the coding agents, the product opens uh product owner said, I'm just going to vibe code it myself. You don't have capacity, I'll do it. The tension was, but that's not engineering grade. Like we can't merge it. Now we have to redo everything to do that. If you use the same factory which is set up for engineering practices, the way engineer wants this, all of a sudden this becomes one one flow. So you're passing you can still do the vibe coding like on preview branches and all that stuff, but you're immediately doing it accordingly to the engineering standards as well.</details>
+<p data-translation="zh">现在有这样一种倾向：有些人不介意在聊天工具里问要做什么，然后发一个工单出去让它跑；有些人则觉得这样太慢了。有时候你并不知道自己想要什么。更快的迭代方式也许是在你的编码智能体里直接做，而不是发个工单然后干等智能体回来处理。所以我们面临着快反馈周期和慢反馈周期的选择。如果不需要异步运行，你无所谓；但如果你在快速迭代，你就想要速度。其实，如果智能体是在“岸上”（on shore，即另一端），而不是你在本地，情况也是一样的。我看到一个例子，有人说如果智能体需要你的帮助，它不会只在 Slack 上问“嘿，我需要澄清一下”，而是会直接为你打开一个完全预配置好的编码 IDE，让你直接跳进去。就像结对编程一样。等你解释清楚了，关掉它，你就回到了正常模式。所以这介于“我需要本地智能体用 IDE 或 CLI 做点什么”和“工厂在后台运行”之间。这是一种你开始看到的有趣动态。和提问类似，我们其实不想要开放式问题，我们想要选项。你在本地的编码智能体里也见过：你想怎么做？A、B、C，还是其他？给出建议比问“你想怎么做”容易多了，因为后者就像一片毫无头绪的旷野，很难在上面发表意见。在那个多人游戏里，智能体也应该这么做。你可能会把所有这些经验教训记录在某个地方，比如存进你的 markdown 文件或技能（skills）里。但在这个场景下，它需要更加全局化。所以每一个决策——这也是为什么很多这类工具开始引入账本（ledger）——都需要记录。有人说“哦，我们就把它和工单存一起吧”，但我觉得这方式不对。它不是为此设计的，工单系统只是用来管工单的，不是用来搜索这些决策的，但也许某种新的混合基础设施或方案能做到。这样它就能知道谁做了什么、做出了什么决定。这有点像你的 git commit 和日志，但也同时记录了工单上的决策和相关片段。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>Now there is this tendency of some people are okay with going on chat and asking what to do and it sends off a ticket and goes off. Some people feel it is kind of slow. Sometimes you don't know what you want. Like faster iteration is maybe in your coding agent instead of having the ticket, wait for the agent to come back to do something. So it's like fast feedback cycles and slow feedback cycles that we're having. But if it's not running asynchronously, you don't care, But if you're iterating, you want the speed. Now, the same happens actually if the agent is on shore, on the other side, not you being on shore, but the agent being on shore. So, uh I found an example of somebody said, if the agent needs your help, it's not just going to ask on Slack, hey, I need clarification. It would just open up a fully pre-configured coding IDE for you to jump in. It's like pair programming. And when you have explained this well, you close it off and you're back to the normal mode. So, it's somewhere in between that I need my local agent to do something with an IDE or my CLI versus the factory is doing. So, kind of that is an interesting dynamic that you start seeing. Similar to asking questions, we don't actually want questions. We want options. You know, you see that in again in the coding agents locally. What do you want to do? A, B, or C, or other. It's just so much easier to have suggestions than it's like, what do you want to do? That's like an open field. Like it's it's really hard to comment on that open field and the agents should do the same uh in that multiplayer game. Now, you might record all those lessons maybe in whatever, you know, store in your markdown files in your skills and so on. In this case, it needs to be more global. So, every decision, and that's why a lot of these tools start having a ledger. Some say, oh, we're just going to store it with a ticket, but it feels like the wrong way to me. Like it's not set up. It's just for tickets. It's not for searching the tickets, but maybe some kind of new hybrid for infrastructure or solution will get there. And so it knows who did what, what decision was made. So, it's a little bit like your git commit and the log there, but also on the decisions on the ticket and pieces there as well.</details>
+<h2 id="风险管理与审查瓶颈" data-reading-heading="">风险管理与审查瓶颈</h2>
+<p data-translation="zh">另一件事是，当每个人都给你发来这些改动时——这在任何地方都适用——只做小改动。这是敏捷的做法：只做一个小改动，或者如果你做了一个大改动，把它拆成小块展示给我，这样我审查起来更容易。你真正想要的是让人们把时间花在审查（review）上。我们都知道，对吧？每场分享都会告诉你瓶颈在于审查。当人们跟我说“我不再看代码了，我觉得这样很棒”时，我会问一个问题：最坏的情况会发生什么？“嗯，我的博客挂了。”好吧，那完全不同于“我把银行搞垮了”或者“这让我损失了几百万”。我们太执着于通过提供更好的上下文、搭建测试框架（harness）和改进各种东西来降低出错的可能性。除此之外，你应该做的是理解风险。对吧？如果你知道风险很低，比如更新文档页面，这和修改认证（authentication）模块完全是两个量级。这很容易判断，因为一个改的是 <code>docs</code> 文件夹，另一个改的是 <code>authentication</code> 文件夹。所以你会记住文件结构和代码所有者（code owners）。理解我们正在重新发明领域驱动设计（DDD）的哪一部分也很有帮助，不过这都挺酷的。现在有不同的层级。我可以决定直接上生产环境。我们也学过其他方式，比如金丝雀发布（canary release）：让我们慢慢发布，看看会发生什么。对吧？我们可以回滚，这很好。如果风险很高，它仍然需要你。所以当人们谈论“黑灯工厂”（dark factory）时，他们的目标往往是让智能体全自动地把代码推上生产环境。这对你的业务来说可能是自杀行为。我希望你们明白这是一个分层的概念，有些部分可以接受不同的风险等级。作为开发者，有时候你很难理解这对你的业务意味着什么风险，你不知道会发生什么，所以你可能需要和业务方沟通。这里有一块是降低风险——抱歉，是通过更好的编码和测试框架来降低出错的概率；还有一块是计算风险；第三块是当真的出错时，影响有多大？我们能不能很容易地回滚？这是非常标准的 CI/CD 实践，但我们也可以思考一下：如果我的架构能轻松恢复数据，或者我的架构能轻松把某个用户的状态改回去，那就是设计，它能帮我度过难关。这就是我想给你们展示的关于风险和验证的图景。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>The other thing is that when everybody's sending you these things, and this is universally, you know, true, just make smaller changes. It's the agile thing. Just make a smaller change, or if you did a big change, present it to me in smaller chunks so I can do easier reviews. So what you really want is you want to have people spend their time on review. And we know that, right? Every talk will tell you the bottleneck is review. And when I people kind of tell that to me, like I don't look at the code anymore, I say it's great. And then I ask the question, what is the worst thing that can happen? Well, my blog is down. Okay, you know. That's totally different than I took down the bank or it cost me a couple of million. So we're so obsessed by improving the likelihood of it going wrong by providing better context, by having a harness and improving all the things. What you should do additionally is understand the risk. Right? If you know the risk is low, let's say update the documentation page is a completely order of difference than your authentication. It is very easy to know because one is in the folder docs being touched, and the other one is in the folder authentication. So you kind of remember the file structure and the code owners. Also it's very beneficial to understand which piece of this we're reinventing DDD, but it's all cool. Now there's different layers. So I could say go to production. There's other ways we learned, a canary release. Let's slowly release and see what happens. Right? We can roll back, which is good. If it's high, it still needs you. So when people talk about the dark factory, they very much have the goal fully automated by kind of agents going production. That could be suicide for your business. I think I want you to understand that it's a layered thing. Some pieces are okay with a different risk level. Now understanding the risk for your business is probably hard sometimes for you as a developer. You don't know what's going to happen. So you might have to have a conversation. Now there's this piece of reducing the risk, uh sorry, reducing the likelihood with better coding and harnesses. There's the calculating the risk, and then the third piece is when it goes wrong, what is the kind of impact? Can we kind of roll back very easily or not? So this is very standard CICD practice, but we can also think about like, hey, if my architecture can easily recover the data or if my architecture could easily change it back to a certain state for a user, that's design and that helps me going through. So that's the picture that I want to have you on risk and validating there.</details>
+<h2 id="团队沟通与工厂工程师" data-reading-heading="">团队沟通与“工厂工程师”</h2>
+<p data-translation="zh">我在 Tessel 远程工作，我通常会遇到这样一个问题：工程团队坐在伦敦舒舒服服的办公室里讨论各种事情，而我只能问：“嘿，你们在干嘛？”运气好的话，我能在 Slack 或 Notion 上收到一条消息，看到进度。当我们开启工厂时，每个人都觉得自己脱节了，因为变化太快，没人能跟得上。所以我开始看到更多的摘要信息：今天工厂做了这些。这不仅对工程团队跟进进度很有用，我们也对其他团队做了同样的事。好的，工程团队，我们构建了这些功能，技术细节巴拉巴拉；销售团队，这是现在可用的新功能；支持团队，这是你们需要了解的新文档。所以你看，你的工厂还可以帮助解决过去极难协调的沟通问题。也许你的智能体需要你的关注，但我们真正想要的是用技能、上下文和测试框架来处理常规事务，而由人类来处理异常情况。这就是你做设计的方向。你在本地也是这么做的，但在多人模式下非常相似。现在你作为开发者有两个选择：要么成为那个写所有工单、在 Slack 上告诉它我想要什么功能的人——我知道很多程序员并不想干这个，因为他们说我想做技术工作，对吧？当然我们也可以在规格说明里提供技术细节，不只是功能需求。但我看到的是，这种动态也在改变，工厂本身的维护几乎就像一个平台团队（platform team），不是管云的，而是管编码的。他们维护上下文中的冲突，确保编码智能体保持更新。所以“工厂工程师”既设计工厂，也维护工厂。这对你来说可能是一个可以转入的有趣新职位。你知道，在你建好自己的工厂之后，你会想：好吧，我不仅能为自己做，还能为整个公司做。所以我希望这能让你对动态如何变化、产品如何变化以及人们如何寻找解决方案有所启发：代码上的并发，决策上的并发。现在有趣的是，不再只是人类在 Slack 上发号施令然后智能体去运行工厂，而是我把决策委托给我的智能体，由它去和工厂里的其他智能体对话并替我完成。所以我的建议是：系好安全带。我们还没到那一步，前面还有很有趣的时光，祝大家一切顺利。那么……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>I work from remote for Tessel and I usually have the problem like engineering sits in London and they're all cozy in their offices and talking about the stuff and I was like, hey, what are you doing? If I'm lucky, I get like a message on Slack or a Notion and I can see it. When we turned on the factory, everybody felt out of the loop because there's so much changing. Nobody could keep up. So I started seeing more uh kind of summaries. Today the factory did this and this is not only useful for engineering to keep up. We did the same thing. Okay, engineering, we build these features, technical, blah blah blah. Sales, this is the new features that are available. Support, here is your new documentation that you need to kind of understand. So you see, your factory can also help that communication piece uh that was really hard to coordinate in the past. So maybe your agents will need your attention, but what we really want is we want skills and context and harnesses for the routine and people dealing with the exception. So that's kind of where you design for. You're doing that locally, but in the multiplayer it's very similar. Now you as a developer have two choices. I'm going to be the person who writes all the tickets and kind of goes on Slack and tells it all about uh the functionality that I want. And I know a lot of coders did not sign up for that because they said like I want to do the technical work, right? And and yes, we can provide technical pieces as well, you know, in the specifications. It's not only kind of features, but what I saw is the dynamic also changes that the maintenance of the factory itself is almost like a platform team. Not for cloud, but for coding. They maintain conflicts in your context. They make sure the coding agents are updated. So the factory engineer is designing the factory and maintaining the factory as well. So that might be a fun new job for you to roll into. You know, after you kind of build your own factory, you're like, okay, I can have do this not only for myself, but for the whole company. So I hope hope this give you some insights of how the dynamic is changing, the products are changing, people are trying to find solutions, concurrency on the code, concurrency on making decisions by the by the Now the fun thing is, now it's not just humans on Slack and then the agent doing the factory, I'm delegating my decisions to my agent who talks to the other agents of the factory and does it for me. So my advice is brace yourself. We're not there yet. Uh we're fun times ahead and uh you know, I hope you're doing it well. So</details>
+<h2 id="现场问答" data-reading-heading="">现场问答</h2>
+<blockquote data-translation="zh">
+<blockquote>
+<p>在我看来，我们似乎漏掉了一整类问题。就拿你的例子来说，销售人员从客户那里收到一个需求，说“嘿，加上这个功能不是挺酷的吗？”我们漏掉了“我们到底应不应该加这个功能”这整个风险问题？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; So it seems to me that we missed a whole class of problems. So I'll take your example. The sales guy gets a record from a customer saying, hey, would it be cool to add that feature? We missed the whole risk thing of should we add that feature?</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的，这是个好问题。对，对。所以产品经理的角色越来越需要说“不”，但对此也有另一种更具前瞻性的思考。目前，我们把一个版本推上生产环境，我们经常会对那些不具普遍性、或者只针对单个客户的一次性功能说“不”。但如果工厂能够为不同客户维护不同版本的一次性功能呢？再进一步，反过来看：我的客户也有一个工厂，我们有一个产品，他们可以在我们的产品之上构建他们的个性化功能。这就像不是我们在内部做 vibe coding，而是你的客户在你的产品之上做 vibe coding。是的，那些一次性功能、小部件，他们不喜欢这里的 logo、不需要这些功能，等等产品能做的事。但你说“不”是对的，而另一方面，这可能也开启了我们对其他部分说“是”的新能力。我想感谢大家的聆听。我还可以回答几个问题。你们当然可以试用我们的工厂。如果你们想要幻灯片作为参考，直接私信我就行。我只给提供反馈的人发幻灯片，好坏都行，我不在乎，但你必须发反馈，不能只说“把幻灯片给我”。我也在通过在网上调研，把大家工作的这些不同方式都记录下来。我把这些整理在一个叫 concurrent.cd 的网站上。所以也欢迎大家去那里研究一下。现在我来回答问题。请讲。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah, that's a good question. Yeah, yeah. Yeah, so the the the the the role of the project manager is more and more saying no, but there is kind of another futuristic thinking about this. Right now, we put one version in production and we often say no to features that are not universal or one-offs for customers. But what if the factory could maintain the one-offs in different versions for customers? Taking this to another level and doing this on the flip side, my customer has a factory. We have a product. They can build on top of our product their personalization. So this is like not vibe coding internally, but your customer's vibe coding on top of your product. So yeah, you know, the one-offs, the pieces, they don't like the logo here, then don't need these features, you know, all the things the product do. But you're right saying no, and on the other hand, there's probably new capabilities that open up for saying yes to other pieces as well. So I want to say thank you for listening in. I take a few more questions. Uh you can of course try our factory. If you want to have the slides for reference, uh just send me a DM. I I only send you the slides if you give feedback, good or bad. I don't care but and you need to send feedback and not just like give me the slides. I'm also trying to document all these kind of different ways that people are working by researching the internet. I'm putting this together on a site called concurrent.cd. Uh so you're happy to kind of research there as well. So I'll take questions now. Sure.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>谢谢你的演讲，非常精彩。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Thank you for the presentation. That was fantastic.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>谢谢。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Thank you.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我的问题是，你们团队目前正在攻克的一两个挑战或难题是什么？我很好奇你们目前工作中最前沿的部分是什么。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Question is what is what is your team currently grappling with in terms of like maybe one or two of the challenges or problems that you're trying to resolve and and just curious like what's kind of the leading edge on what you're working on.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。嗯，我们需要在应对“失控的智能体”（runaway agents）方面做得更好。我们接下来要关注的，不仅仅是“这个功能能不能跑通”之类的问题，而是“它是否是在成本约束内运行的”。这是我们目前正在攻克的一点。就像给一个功能设定预算。这有点像刚才的问题，“我们应不应该做这个”，也就是我们愿意往里面投入多少精力和成本。另一块可能是工厂本身更多的维护自动化。你知道，上下文会过时，技能、编码规范也会失效。虽然你可以在每次提交（commit）的层面上查看并检查，但有时候你需要更宏观的维护循环，比如每周或每晚，对代码执行一些在提交层面无法完成的维护任务；你必须更全面地去观察。这样说清楚吗？好。请讲。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah. So the um we're needing to do a better job at the runaway agents. Um probably uh we're next thing at is not just like the is the feature working and so on but is it like wording within the cost constraints. So that that is one that we're currently working on. Like we it's my like giving a budget on a feature. It's similar to your question like should we build this? Like how much effort and cost do we we want to put in there? Um the other piece is probably more maintenance automation from the factory itself. Uh you know context goes stale, um skills, uh the coding standards go away. So, while you could look at that on a maybe on a commit level and check it there, sometimes you need to do the maintenance loop more let, let's say like every week or every night, you kind of do maintenance tasks on your code that you couldn't do, you know, on the commit level; but you have to watch more holistically. Does that make sense? Cool. Sure.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯，不知道你有没有听说过 GitHub……他们最近推出了一个叫 Ace 的项目。我想是今年早些时候发布的最新项目。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Um I don't know if you heard about GitHub. Uh they recently launched a project called Ace. It's two I think earlier this latest.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>非常让我想起……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Very much remind me um</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>当然，是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Sure. Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>……你刚才讲的内容。所以我其实想问你的是，你认为关键的区别在哪里？而且更广泛地说，你认为这个多人工厂平台最终会更多地被 GitHub 这样的现有巨头吸收……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; just talked about. So actually my question to you is you know what what is like where do you think key differences are? Um and also more broadly do you see eventually this multiplayer factory um platform will be more absorbed into the existing players like GitHub, like</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>……Perforce 或者其他现有平台，还是你认为它本身有足够的理由成为一家独立的新公司，因为其中存在一些细微的差异？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Perforce or you know other existing platform or do you think justifies itself to become a new company because of the some of the nuances</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。嗯，当人们问我 DevOps 的未来时，我说我得先知道开发（dev）是怎么演变的，才能告诉你那会发生什么。这意味着我得稍微先离开一下我的 DevOps 伙伴们，说“嘿，等一下，等一下”。我现在看到的是，所有那些玩家都在重返这个领域，比如 GitHub、CircleCI。所有这些玩家都在说：嘿，我们能跑沙盒（sandboxes），我们能跑编排器（orchestrators），我们在 Kubernetes 上干这行很多年了。所以那个领域正在重返这场游戏。还有 AI 公司会说：嗯，我们也可以进入 CI 这场游戏。然后中间还有一些拥有利基优势的公司，他们暂时拥有别人没有的独特东西，也许能卖得出去，但也可能会被别人收购。从某种意义上说，模仿东西很容易，同时也很难。所以这种张力很难预测，谁会赢下这场游戏。不过我过去在 AI 产品（不是 AI 编程）领域见过，当他们不得不做更多偏运维侧的事情时，通常就开始卖不动了，他们并不总是具备那种完美的能力。不，当然，Anthropic、OpenAI 等等，他们知道如何大规模运作，所以我说的不是他们。他们当然可以在这个星球上做任何他们想做的事。就这样，好。请讲。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah. So um when people ask me the future of DevOps, I said like I can only tell you what that happens when I know how dev is evolving first. Now that meant that I had to leave a little bit my DevOps buddies by saying like hey you know let hold on hold on. What I see now is all those players are getting back into the field like the GitHubs, the CircleCI's. All those players are hey we can run sandboxes, we can run like orchestrators. We've done this for years on Kubernetes and all that stuff. So that field is getting back in that game. There's the AI companies that say like well we can get into that CI game. So and then there's the middle ones that have the kind of niche like you you know for a while the unique thing that nobody else has that might be able to sell but maybe get will get bought by others. Like copying things is so easy in a way and also so hard. Um so that that tension is hard to predict like who will win kind of that game. Um but I I've seen in the past not in AI coding but in AI product when they had to do more of kind of the operational side, they usually started having they couldn't sell it. They didn't always have kind of the perfect No. No, of course, you know, Anthropic and OpenAI and so on, they know how to do things at scale. So I'm not talking about them. They could do anything they want in on the planet, of course. So but yeah. Cool. Sure.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯，我有个挺有意思的想法。我们以前用过一个叫 Subversion 的版本控制工具，不知道你还记不记得。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Um one interesting thought I have um we used to have this um version control called Subversion. I don't know if you remember it.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>哦，我用过的比那还要早得多呢。不过是的，是的。[笑声]</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Oh, I go way more back than that. But yeah, yeah. [laughter]</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>我……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; I</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>……我差点觉得如果你仔细想想，很多这类问题在 Subversion 里反而更简单。比如你说的队列里的变基。在 Subversion 里，你根本不用做那个，它只是一个简单的冲突解决。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; almost think a lot of this problem is easier in Subversion if you think about it. Like your rebase in queue. Like in Subversion, you don't have to do that. It's just a simple conflict resolution.</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。但经常出现的情况是——我说过，好的，并发编程，对吧？那里有很多有趣的东西。Kubernetes，那里有很多我们可以学习的东西。还有流程方面的东西，我们在某种程度上都在重新发明轮子。所以你说得对，这并不是什么全新的东西，几乎从来都不是。但关键在于你如何应用它，以及如何以那种方式把它包装起来。我们时间大概到了，还是没有？好，太好了。非常感谢大家，演讲结束后你们可以找我交流。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>&gt;&gt; Yeah. But so what's quite often is and I say like okay, concurrency programming, right? There's some interesting there. Kubernetes, there's like learn things we can learn there. There's like process things and we're all kind of reinventing the wheel in a certain way. Uh so you're correct. Like it's not like new new. Hardly ever is. But it's like how do you apply it and how do you kind of package this up in that way. We're probably at time or no? Okay, cool. Thank you very much. You can find me after the talk.</details></div>
+    
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

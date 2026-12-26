@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>构建首个 Kiro Crew 应用：智能体软件工厂与看板视图实践</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">构建首个 Kiro Crew 应用：智能体软件工厂与看板视图实践</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-16</span>
+    
+
+    <header class="article-header">
+      
+      <h1>构建首个 Kiro Crew 应用：智能体软件工厂与看板视图实践</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/workflow-automation/">workflow-automation</a>
+      
+        <span class="tag-pill tag-pill--no-page">issue-management</span>
+      
+        <span class="tag-pill tag-pill--no-page">ui-design</span>
+      
+        <a class="tag-link" href="/tags/open-source/">open-source</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文介绍了如何构建基于 Kiro Crew 的第一个应用，旨在解决聊天界面在处理大量 GitHub Issue 时的上下文丢失问题。通过演示“待办工厂”应用，展示了利用看板视图对 Issue 进行分流、复现、修复和审查的自动化工作流，并强调了自定义 UI 在保持上下文和并行处理中的优势。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=5jxA7FRxFso" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-16T00:00:00.000Z">2026-12-16</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>5 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E5%BC%80%E5%9C%BA%E4%BB%8B%E7%BB%8D%E4%B8%8E-kiro-crew-%E6%A6%82%E8%BF%B0">开场介绍与 Kiro Crew 概述</a></li><li class="outline-h2"><a href="#%E5%AE%9E%E9%AA%8C%E5%87%86%E5%A4%87%E7%99%BB%E5%BD%95%E8%B4%A6%E5%8F%B7%E5%85%91%E6%8D%A2%E9%A2%9D%E5%BA%A6%E4%B8%8E%E5%85%8B%E9%9A%86%E4%BB%93%E5%BA%93">实验准备：登录账号、兑换额度与克隆仓库</a></li><li class="outline-h2"><a href="#%E5%AE%89%E8%A3%85%E5%B7%A5%E4%BD%9C%E5%9D%8A%E5%BA%94%E7%94%A8%E4%B8%8E%E5%AE%9E%E9%AA%8C%E6%B5%81%E7%A8%8B%E6%BC%94%E7%A4%BA">安装工作坊应用与实验流程演示</a></li><li class="outline-h2"><a href="#%E9%80%90%E6%AD%A5%E6%9E%84%E5%BB%BA%E5%88%86%E6%B5%81%E5%A4%8D%E7%8E%B0%E4%B8%8E%E5%AE%A1%E6%9F%A5%E6%99%BA%E8%83%BD%E4%BD%93">逐步构建：分流、复现与审查智能体</a></li><li class="outline-h2"><a href="#%E6%80%BB%E7%BB%93%E6%89%A9%E5%B1%95%E4%B8%8E%E9%BB%91%E5%AE%A2%E6%9D%BE%E4%BF%A1%E6%81%AF">总结、扩展与黑客松信息</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><h2 id="开场介绍与-kiro-crew-概述" data-reading-heading="">开场介绍与 Kiro Crew 概述</h2>
+<p data-translation="zh">[音乐] 各位好，欢迎大家。今天的主题是如何构建你的第一个 Kiro Crew 应用。如果你还没有下载 Kiro Crew，幻灯片上提示大家可以用我们这里超赞的 Wi-Fi 先行下载。这个 1 GB 的文件可能需要一点时间下载，所以我们先从这里开始。与此同时，我先介绍一下我自己和旁边的 Dan。我是 Arun，负责 AWS Kiro 的客户成功团队，这位是和我同队的 Dan。我们将简要介绍什么是 Kiro 以及什么是 Kiro Crew。我们会花大约 5 分钟安装和登录，然后用 40 分钟来做实验。这张幻灯片让我非常兴奋——我们就是用 Kiro Crew 来制作这套幻灯片的。所以现在展示的这套幻灯片其实是一个正在运行的 HTML 文件，这就是 Crew 最棒的地方。简单回顾一下，我是 AWS 客户成功团队的一员，专注于 Kiro，Dan 也是我团队的成员。今天我们要讲如何构建你的第一个 Kiro Crew 应用。学完后，你将能够构建一个智能体软件工厂，把不断涌入的 GitHub issue 分流并转化为经过完整审查、可直接上线生产环境的修复方案。今天的议程——这是我最喜欢的一张幻灯片——我希望能只讲 10 分钟，然后我们花大约 40 分钟完成不同的实验，最后留出问答时间。不过在正式开始之前，什么是 Kiro Crew？有人听说过 Kiro Crew 吗？有人听说过 Kiro 吗？你不算。[笑声] 好的，很棒。Kiro Crew 基本上就是把你所有的 AI 智能体集中在一个地方。对话会话、智能体、记忆、技能、定时器和审批，所有这些都打包进了一个单独的应用中。我们在今年 8 月将 Kiro Crew 作为开源产品发布，目前在 GitHub 上大约有 5,000 颗星。这是一个我们在 Amazon 内部启动的项目。有意思的是，当时一群 Amazon 工程师决定基于我们的终端智能体 Kiro CLI 来构建 Kiro Crew 运行框架。他们找到我们，我们当时就觉得：好，别再浪费时间了，干脆把它也作为面向外部的产品发布吧。现在的问题是，如今几乎每一个智能体的用户界面或图形界面都长这样：左边是你所有的会话列表，旁边是一个聊天窗口。但我们需要问自己一个问题：聊天真的是所有工作的最佳界面吗？你们可以看到这些例子，比如如果你正在分流几百个 issue，而智能体一直在后台处理，你就得不停地去问智能体任务到底做完了没有，对吧？所以我们的洞察是，聊天并不总是适合所有类型工作的最佳界面。如果你有一长串任务清单，那么列表视图很合适；如果你有一堆排队的工单，队列视图很合适；如果你的任务有不同的阶段，看板视图很合适；如果你需要一个界面来展示一系列步骤，那么流水线视图也很合适。因此，每种工作都需要它自己的界面，而在 Kiro Crew 中，这种界面就被称为“应用”（app）。所以我好像漏了一页……对，这就是已经运行在 Kiro Crew 上的应用。我们内置了一些开箱即用的应用，比如聊天应用、任务运行器，而你们今天要构建的是高亮显示的这一个。我不确定能不能点击它，因为我这里没看到选项。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+[music] All right, folks. Um welcome everybody. Um this is going to be a session on build your first Kiro Crew app. If you haven't downloaded Kiro Crew already, um there's a note on the slide that says go ahead and download it with the amazing Wi-Fi that we have here. Uh one gig file might take a longer time to download. So, um let's just go ahead and um get started with that. Um in the interim, I'm going to start with an introduction to my uh myself and uh Dan with me. Um so I'm Arun. Uh I lead the customer success uh team for Kiro at AWS and I'm joined by Dan. Um who's also uh on my team. Um and we'll talk about um a quick intro to what Kiro is and what Kiro Crew is. Um we'll spend about 5 minutes to install and sign in. Um 40 minutes to do the lab. Uh this is the slide that got me pretty excited. We used Kiro Crew to build this slide deck. So it's an HTML file that's running through this deck right now. This is the best part about crew. Just recapping, uh I am a part of the customer success team at um um AWS focused on Kiro. Dan's on my team. Uh we're going to talk about um how to build your first Kiro Crew app. You're going to walk away building an uh agentic software factory that triages um GitHub issues as they come in uh into full-blown uh reviewed fixes that can go into production. Um so today's agenda, this is the best slide that I loved. I'm going to be speaking only for 10 minutes, um hopefully. Um and then we're going to spend about 40 minutes working through different labs. Um and we'll wrap it up with like Q&amp;A. Um But before we go in, what is Kiro Crew? Has anybody heard of Kiro Crew? Has anybody heard of Kiro? You don't count. [laughter] right, cool. Um Kiro crew is basically um all of your AI agents in one place. Um so chat sessions, agents, memory, skills, um timers and approvals, everything um is bundled into one single app. Um we launched Kiro crew um as an open source product um in August of this year. Um it has about 5K stars um on GitHub. Um and this was a project that we started internally within Amazon. Um cool story is that a bunch of Amazon engineers decided to uh build the Kiro crew harness on top of Kiro CLI, which is our terminal based agent. They came to us and we were like, okay, let's not waste any more time. Let's just release this as an external uh facing product as well. Um so the problem today, right, like every agent uh user interface or GUI um looks like this. It's a list of all the sessions that you have um and a chat window. Um but we need to question ourselves, is chat the right interface for all the work? Um you can see the examples there, right? Like, you know, if you're triaging hundreds of issues um and the agents are constantly working on it, uh you have to constantly probe the agent to go back and ask if the job was done yet or not. Right? Um so the insight is that like, you know, chat is not always the best interface for all types of work. Um if you've got a laundry list of tasks, um then the list view um works well. If you've got tasks of, you know, um tickets in a queue, a queue works well. Um if you've got different stages of tasks, then a board works well. Um and if you need an interface to um have like a series of steps, um a pipeline kind of um view works well as well. Um so each kind of works needs its own interface and in Kiro crew, that interface is called as an app. So um I think I missed Yeah. Apps that already run on Kiro Crew. Um so we have a few apps that um we provide out of the box. Um we've got a chat app, um a task runner. Um the one that you're going to be building today um is going to be the uh one that's highlighted. Um not sure if I can click on that because I don't see the option here. Um
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，用鼠标点。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah, with the mouse.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好了，就是这个。这就是“待办工厂”（backlog factory）。你会看到看板视图体验，所有这些都内置在 Kiro Crew 里面。你会看到不同的 issue 处于看板的分流（triage）区域，然后你会看到所有 issue 在不同阶段之间流转，直到进入“准备合并”（ready to merge），以及任何需要你关注的状态。好，那么什么是 Kiro Crew 应用呢？在此之前，我们先聊聊什么是智能体插件（agent plugin）。大家都听说过插件吧？知道插件是做什么的吗？对，很好。它其实就是把技能（skills）和 MCP 服务器组合打包成智能体的插件。而“应用”是一种超越插件概念的打包机制。它是一个智能体插件，同时还可以有定时任务（cron jobs）来触发不同任务；它有记忆；然后智能体或应用会去调用运行框架（harness）的 API；此外你还有一个 UI 包，最终用来渲染你自己的应用。打个比方，如果你把 Kiro Crew 看作你的操作系统，那么你 Mac 上的各种应用程序就相当于 Kiro Crew 的应用，而应用商店就是你用来发现和查看 Kiro Crew 中有哪些应用的地方。我们自己的代码库每天遇到的问题是，每天大约会收到 195 个 issue，任何个人或团队成员都不可能跟得上这种体量的 issue。所以我们自己动手构建了自己的软件工厂。它的工作方式是：接收一个 issue，根据它是 bug 还是功能请求，让它经历生命周期中的不同阶段。如果是 bug，我们就会去复现这个问题，然后为它创建修复方案，接着合并 PR。如果是功能请求，它会走传统的分流流程，比如评估这个功能是否需要尽快排入优先级。分流机制包括：这是不是我们需要聚焦的正确问题？“五个为什么”（five Y's）是什么？以及在承诺任何功能请求之前需要遵循哪些原则。我们自己的代码库就在运行这套机制。我们有一系列标签，你们可以去我们的 Kiro Crew GitHub 仓库实时查看，确认我幻灯片上说的没有半点不实。它会流经不同的阶段和不同的标签。一旦一个 issue 进来，它就会进入“需要分流”（needs triage）状态；如果需要人工介入，就会转给人处理；如果不需要，Crew 就会自主地去处理这个 issue。好了，接下来我交给 Dan，由他来介绍我们本场会议要重点构建的自定义 Crew 应用。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; There we go. This is the backlog factory. Um you know, you'll have the board view experience. Again, all of this is built in within Kiro Crew. Um you'll see different issues that'll be in the triage section of the board. Um and then you'll see all of the issues move between uh different stages um and ready to merge and um whatever needs your attention. Okay. Um so what is a Kiro Crew app? Um before that, like, you know, let's talk about like what agent plugin is. Um has everyone heard about like what a plugin is? Know what a plugin does? Yep, perfect. So it's just a combination of uh skills and MCP servers um uh packaged um as plugins for agents. Uh but the app is uh a bundling mechanism that goes beyond the concept of a plugin. Um it is an agent plugin um which also has like, you know, you could have cron jobs to invoke uh different tasks. Um it has memory. Um and then the agent um or the app will go ahead and call the harness API. Um and then you have an UI bundle which eventually gets to rendering your own app. Um so an analogy is um if you're thinking about, you know, your operating system, um Kiro Crew is basically your operating system. Um the apps on your Mac is the Kiro Crew app equivalent. Um an app store is basically, you know, how you discover um figure out what apps uh are there as a part of Kiro crew. Um Our Our problem that we have with our own repo every day is we get about 195 issues every day, and it's uh impossible for any human or any team member to keep up um with these type of issues. Um so the job that we did was to build our own software factory. Um and what it does is like it takes an issue and it goes through different stages of um life cycle depending on whether it's a bug or or a feature request. If it is a bug, then, you know, we go ahead and reproduce the issue um and then a fix is created for it and then, you know, um the PR is merged. If it is a feature request, um it follows through the traditional triaging process um about like whether this feature is um something that needs to be prioritized ASAP. Um the triage mechanism involves like, you know, is this the right problem that we need to be focused on? Um what are the five Y's and and what are the principles that we need to apply before we commit um anything to the feature request as well. And our own repo runs this. Um we have like a series of labels. You can um go to um our Kiro crew GitHub repository. You can uh take a real-time view just to confirm that I'm not saying anything that's inaccurate in the slide. Uh but it flows through different stages and different labels. Um as soon as an issue lands, you know, it gets into the needs triage. Um and if if a human is needed, it gets into it. If not, crew goes ahead and autonomously works on that issue. All right? I'll hand it over to Dan um to talk about the custom crew app that we're going to focus in this session.
+</details>
+<h2 id="实验准备登录账号兑换额度与克隆仓库" data-reading-heading="">实验准备：登录账号、兑换额度与克隆仓库</h2>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，谢谢 Arun。那么在这场会议中，我们要做的就是构建一个 Crew 应用。希望大家已经成功下载并安装了 Crew。这个应用背后的想法是构建一个“待办工厂”（backlog factory），这和我们为自己系统构建的思路是一样的：我们有一个示例应用，里面有一堆模拟 GitHub 样貌的 issue，而这个应用会帮助我们通过待办工厂把 issue 推进到正确的状态——无论是需要归类为 bug、功能请求，还是可能需要某些验证、需要你作为维护者来确认，或者是 Crew 自己就能帮你解决并推进完成的事情。那么第一步是，这里应该有一个链接，我不知道为什么这里没显示出来。如果你访问这个 URL——我待会也打开一下——我们需要登录一个 Kiro 账号。如果你已经有 Kiro 账号了，现在就可以直接打开 Kiro Crew 并用现有账号登录。如果没有，你可以注册一个免费账号。我建议使用 Google 登录或 GitHub 登录，看你习惯哪种方式，这样就能开始使用了。如果你已经完成了这一步，或者遇到任何问题，随时告诉我，我待会可以过去帮你看看。完成登录之后，你还可以扫描这个二维码。我们会为大家提供额度（credits）来完成这个实验，因为我们会用到 Kiro，这会消耗 token，所以我们希望确保大家有充足的额度顺利做完实验。具体操作方式是：你在 Kiro 桌面应用里登录的是哪个账号，在手机上的 Kiro 网页版也登录同一个账号。在那个电子表格里，找一个最左边一列还没有被认领（claimed redemption）的兑换码，先认领它——你可以输入“yes”或者任何能表明你已经认领了的字样，然后在同一行的末尾有一个兑换码的 URL。点开它会跳转到 Kiro 网页端，登录账号就能拿到这些额度。再次提醒，如果你已有账号可以直接用，也可以新建一个。关键在于，你用哪个账号兑换了额度，就要用哪个账号登录 Kiro Crew，这样才能使用我们今天提供的额度。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; All right, thanks, Sarandeep. Um so yeah, so for this session, what we'll be doing is building a crew app. Um so hopefully everybody has been able to download and install crew. Um so the idea behind this is to build a backlog factory. So the same idea that we've built for our systems is where we have a sample app um that has a bunch of issues uh that are kind of marked similar to how GitHub would look like and how that uh app helps us goes through that back backlog factory to get the issue to the right state, whether it's uh needs to be categorized as a bug, a feature request, or maybe it needs some verification, it needs some confirmation from you as the maintainer or if it's something that you know, crew itself can actually just resolve for you and drive to completion. So, the very first step is we will um should there should be a link. I don't know why it's not showing up here. So, if you go to this uh URL um and I'll maybe I'll just get there to it. Um we'll sign in into a Kiro account. Um so if you already have a Kiro account, you can just, you know, open up Kiro crew right now and then um sign in with your existing account. If you don't, you can sign up for a free account. Uh I recommend using uh like Google sign in or GitHub if that as your preferred method and that should give you access to um get going. So, if you've already kind of done that step, um if if you're having any issues there, just let me know and I can come take help you out here in a little bit. And then once you've done that, um you can also scan this QR code. Um we're going to provide you all with uh credits to uh get be able to get through this lab uh because you will be we will be using Kiro and it will consume tokens. So, we want to make sure that you have uh ample amount to actually get through uh the lab. Um the way it will work is whatever account that you're going to log into into the Kiro desktop app, you can do the same on Kiro uh web on your mobile phone. In that uh spreadsheet, uh just find one of the QR codes, one of the codes in there that uh doesn't have any claimed redemption on the very left uh of the uh the column and then just uh first claim it. You can just type yes or however you want to just refer you've claimed it and then at the end of that same row, uh there is a URL for redeeming the the code. So, that will take you to the Quro uh web portal. Just log in and then you'll get those credits there. Again, if you have an existing account, you can use that. You can also create a new one. The key thing is whichever account you redeem those credits with is what you'll sign into Quro Crew with. I mean, in order to utilize the uh the credits that we're providing today.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>不用说，每个人只用一行，认领一个额度就行了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; And needless to say, uh just use one row uh and uh claim one uh one credit.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yep.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Cool.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>再问一下怎么认领？直接选中就行吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; How do you claim again? You just select it?
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，如果你往左滑到……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah, if you scroll to the uh
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>最左边，第一列应该写着 redemption（认领状态）。你可以填上 yes，这样别人就不会和你冲突选到同一行了。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; To the very left, the first column should say redemption. Um you can just say yes. So that way nobody else like, you know, conflicts with with that row.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，然后最右边还有一个 URL。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah, and then there's a URL in the far right as well.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>还有一点需要注意，当你登录并通过 URL 兑换额度后，界面上可能仍然显示已使用 0/50 额度，而不会直接显示那 1,000 额度。它隐藏在界面上另一个叫做“奖励额度”（bonus credits）的区域里。所以如果你纳闷那 1,000 额度去哪了，它就在那个区域的下面。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Uh one other thing to note is that um when you log in and you redeem the credits through the URL, um the UI will still say zero out of 50 credits used and it won't show the thousand credits. It's it's hidden through a through a different section on the UI called as bonus credits. So in case you're wondering where did the thousand credits go, it's just like right below that section.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错，很好。当你把这些都设置好、准备开始时，这里有一个代码仓库，我们今天要操作的所有源码和内容都托管在这里。一个简单的方法是直接在 Google 搜索 Kiro Labs，第一个 GitHub 链接应该就是。在这个组织下面，有一个叫 sample-kiro-crew-app-workshop 的仓库。或者你也可以直接输入我屏幕上展示的完整 URL。找到之后，把这个仓库克隆到你电脑上你喜欢的文件夹里，然后我们就在那个位置开展工作。我们会用到两个应用：一个是用来引导大家完成本次工作坊的应用，另一个是我们在工作坊过程中实际要构建的第二个应用。大家做到这一步后，如果还有问题就告诉我，我给你们几分钟时间来操作。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yep. Cool. Um so once you get all that set up um and you're ready to get going, um there is a repo. Uh this is the where all the source where everything that we'll be working through today is hosted. Um an easy way to do this, if you just Google search Quro Labs, um it should be the very first GitHub link. And then within that repo, there should be a uh within that organization, there should be a repo called uh sample Quro Crew app workshop. Or you can just uh type in this whole URL that I have on the screen. Um so once you do that, um just uh clone that repo into your own specific folder that you prefer uh on your machine. And then we'll work from from that location. We'll go through uh there's a there's an app that we're going to use to actually go through the workshop and then the secondary app that we'll actually be building um throughout the workshop. So once you've of gotten to this step, just uh just let me know if you're still having issues. I'll give you all a few minutes to do that.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，那 Kiro 应用放在哪里？不好意思，在 Kiro 开发者设置账号里，我该把这个 key 填在哪里？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; All right. So where do we put the Kiro app? Sorry. Kiro dev settings account. Where do I put the this key here?
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>嗯，这里应该有一个关联的兑换 URL。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah, so there should be a redemption URL um that's tied to this.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，明白。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Okay, guys.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>所以你需要点击那个链接。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; So you'll have to click on that.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Okay.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你可以用手机完成这一步，只要你用同一个账号登录，它就会……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Um you can finish it from the phone and once you log in through the same account, it should be
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Okay.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>更新过来了。好的，有人已经安装好 Kiro Crew 了吗？都准备好了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; updated. All right. Has anyone installed Kiro Crew already? You good to go?
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Okay.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>还在下载吗？请举手示意一下。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Still downloading? Raise of hands.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>还在下载，我们等一下。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Still downloading. We'll give it a second.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，提醒一下，兑换额度并不需要先装好 Kiro Crew 应用，你可以同步进行。Kiro Crew 应用是用来登录并运行本次工作坊步骤的，而你登录时用的账号就是你刚才兑换额度时登录的那个账号。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah. Just a reminder that like for the redemption of the credits, you don't need to have Kiro Crew app installed. You can start that in parallel. Um the Kiro Crew app is required for you to log in and run through the steps of this workshop. And the login that you'll be using is the same account that you would have logged in when you redeemed the credits.
+</details>
+<h2 id="安装工作坊应用与实验流程演示" data-reading-heading="">安装工作坊应用与实验流程演示</h2>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的。如果你已经在电脑上克隆了仓库，那么下一步就是把这个工作坊应用添加到 Kiro Crew 中。打开 Kiro Crew，你会在左侧面板看到一个“发现”（discover）选项，就像第一步图示的那样。点击后会打开 Kiro Crew 自带的内置应用商店。因为我们这个应用并不是 Kiro Crew 默认自带的，所以需要手动添加。你找到你克隆应用的路径，在末尾加上 <code>/workshop</code>。然后那里有一个数据库图标，点击它输入这个路径，就能把应用添加到注册表或商店中。添加之后，你就可以在库（library）里找到它，点击安装（install）。这时会弹出一个窗口让你确认信任（trust）这个应用。信任之后，你就可以启用（enable）它了。这个应用的名字叫做 <code>backlog factory workshop</code>。不好意思，你说什么？就是不管你把工作坊克隆到了哪里，拿那个路径并在末尾加上 <code>/workshop</code>，然后把它填到那个数据库图标里。让我看看能不能直接从这里投屏我的 Kiro Crew，那样可能更直观。好，看左侧这里，你会看到这个小小的“发现”图标。点击它，然后在右上角有那个数据库图标。点击它，就可以选择“从路径安装”（install from path）。把你克隆仓库的路径粘贴到这里，然后在后面加上 <code>/workshop</code>，点击安装。安装好之后，你就会在应用列表里看到它。有人有问题吗？你应该能在列表里看到一个应用，直接点击安装就行。点击安装后，它会跳转到类似这样的详情页——不是这个，这是最终成品的页面——详情页长这样。然后确保它是启用状态。它很可能会提示你信任该应用。完成这些操作、使它处于启用状态后，它就会出现在左侧导航栏这里，名字叫 <code>backlog factory workshop</code>。点击它，基本就可以开始操作了。对，我可以简单介绍一下。其他一些应用只是其他版本或想法，用来扩展你除了纯聊天之外的体验。默认情况下，大多数 AI 智能体（比如 Kiro Crew）都是聊天形态的。而对于其中一些应用，比如……其实我想重点讲讲这个应用本身，它会把界面变成你想要的体验形式，并进行定制。比如在这个工作坊里，这就是工作坊本身的步骤。一旦你装好应用，就会看到非常相似的界面。然后你可以按步骤往下走——我这里显示已完成，因为我已经走完过这个工作坊了——只要点击“打开引导对话”（open guide chat），它就会带你走完实际构建应用的流程。我们最终构建出来的应用会像这样。所以这个应用本身，它的 UI 是由你自己定义的。因为这个应用是我们工作坊的一部分，它已经预先设定好了，是我们直接定义好的。但在工作坊快结束时有一个步骤，如果你想的话，可以自己扩展这个 UI，添加功能或者重新调整。不过整个 UI 基本上就是 React 或者 JavaScript 加 HTML，后端可以用 Python 或者 JavaScript。所以……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; All right. So if you've already cloned the repo on your machine, so the next step is to now add the the workshop app into Kiro Crew. Um so open up Kiro Crew and you will see a on the left panel a discover uh option. So as it shows at uh step number one there. Um and then what that will open up the the kind of built-in um store for the apps that are shipped with Kiro Crew. So since this app is not shipped with Kiro Crew, we'll need to add it. And so the the location that you cloned your app into, you take that path and then add slash workshop to the end. And then there's a database icon where you will that you will use to enter that path to add the app to the registry or to the store. And then once you do that, you will be able to find it in the library and then um you will click on install. You'll get a pop up that asks you to trust um the app. And then once you trust it, you can enable the app. Um and the name of the app will be backlog factory workshop. Sorry? So wherever you uh cloned the the workshop, um it's it's it's wherever you clone the workshop, uh take that path and then add a slash workshop at the end. And then you will take that uh and add it to the database. Let me see if I can just share my Kira crew from here. Might be even better. Yeah, so So on the left side here, you'll see this little discover icon. Click on that and then on the top right, there's that database icon. Click that and then you can install from path. So that path where you where you cloned the the repo to, paste that there and then just add slash workshop to it and then click install. And then once you install it, you'll see it on the list um of apps. Anybody have a question? But you should see an app on this list you can just click on uh install. And then once you click install, it will take you to a a page uh similar to not that, that's the final. Page that looks like uh the details page that looks like this. And then just make sure it's enabled. Um it'll it'll likely ask you to trust the app. Once you do that and once you get to this state where it's enabled uh for you, it will show up on the left uh nav bar here as backlog factory workshop. And once you click on it, um you essentially get to go. Yeah, I can briefly go about it. Um so some of the other apps are just, you know, other, you know, versions or uh ideas that, you know, didn't make, you know, where way to expand your experience with just the chat. So by default, you know, AI, uh most of AI agents like Kiro Crew will be a chat. So for some of these, um for example, um you know, with really I I kind of want to focus on the the this app itself. It will take the UI of um you know, what what what the experience you want to be and kind of customize this. For example, in this workshop, um this is the steps for the workshop itself. So once you get the app installed, you'll see something very similar. Um and then you can go through the steps. Um it's completed for me since I've already gone through this workshop um and just kind of click on the um open guide chat and it'll go through the process of actually building the app. So the final app we build will look like this. So um the app itself, uh you know, you define the UI yourself. Because the app is part of our workshop, it's already opinionated. We just defined it. But there is a step towards the end of the workshop where you if you want to, you can extend that UI yourself. You can add functionality. You can kind of rework it. Um but it's all um the UI is just React or JavaScript and HTML for the most part. Um and then with with a backend that, you know, could be in Python or um JavaScript. So
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>而且它是 Crew 生成的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; And it is crew generated.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>对，是 Crew 生成的。这些全都是……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; It's crew generated, yeah. All this was generated with
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>这些全都是用 Kiro 生成的……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; All this was generated
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>用 Kiro Crew 生成的，对，全是通过对话生成的。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; by Kiroku, like Yeah, it was all conversational.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>没错。好了，如果你已经到了这一步，可以打开 <code>backlog factory workshop</code> 应用。点开后，你会看到一个非常相似的界面，只不过上面还没有勾选任何复选框。你可能已经有几个默认勾上了。如果你已经登录了，就可以把那一项勾掉。这个路径应该已经预填好了，不过请确认一下它和刚才我分享的那个仓库你实际克隆的位置是否一致。然后你就可以开始一步步往下做了。大家做这些步骤的时候，我会在场内走动看看大家的进度。一共有三个实验。第一步只是确认你的环境配置，很快就能过；接下来有三个实验，第一个实验是搭建待办工厂的核心部分，实验二和实验三则是在此基础上扩展功能。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yep. All right. So if you've already gotten to this place, you can open up the backlog factory workshop app. Um click that, you'll see uh something very similar but without all the checkboxes. Uh you might already have some of these checkboxed. So go ahead and just um you know, uh if you've already signed in, you can check that off. Um this should already be pre-filled, um but if just confirm it's the same location as where you've actually cloned uh the repo that I shared. And then you can start working through uh these steps. And as you work through these steps, I can come around and just see how people are going. So there are three labs. Um so the the first step is a is just to confirm your setup. Um it's pretty quick, but there are three labs. Um the first lab is kind of setting up the the the the core of the backlog factory. Uh and then the the two lab two and lab three extend that functionality.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>同时，我们先来演示运行一下这些步骤，让大家对整个过程有个直观感受，之后你们也可以自己动手体验。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; So in the meantime, what we'll do is like we'll go ahead and run the steps so that like everybody gets a feel of like how this is done. And then you can play around with it as well.
+</details>
+<h2 id="逐步构建分流复现与审查智能体" data-reading-heading="">逐步构建：分流、复现与审查智能体</h2>
+<blockquote data-translation="zh">
+<blockquote>
+<p>好的，如果你做到了第三步，基本上你会看到这个带有紫色图标的 <code>backlog factory</code> 应用。里面有一份 issue 列表，这些 issue 是从真实的 GitHub 仓库模拟出来的。在初始状态下，这个列表是空的，你会看到一个“立即运行”（run now）的按钮，点击它就会运行几个智能体和任务，最终生成这个列表。这个列表会把它们分组，比如“需要分流”（need triage）、“处于修复或审查阶段”（in the fix or review stage）。更重要的是“需要你发表意见”（needs your opinion）这一栏。在我的列表里，这一栏大约有 21 个。我可以查看其中每一个 issue，然后选择“搁置”（park）或“忽略”（omit），还有其他几个选项，比如我大体同意这是协议问题还是其他什么情况；也有拒绝（reject）的选项。比如这一条，我是同意还是拒绝这个 issue？我可以标记它们。比如我点拒绝、点同意，再点搁置——我这里只是随便点几个。然后我重新运行它，它就会回去重新分析这个列表，并相应地缩减列表内容。现在我来演示一下第四步是什么样的。我点击“打开引导对话”（open guide chat），这会启动一个新的会话，里面已经预置了来自工作坊的提示词步骤。这些指令也就是你在构建自己的应用时，需要输入给 Crew、输入给 Kiro 的指令。所以这只是一个关于下一步应该做什么的示例提示词。在这一步中，我们期望的最终结果是，我们应该能看到带有真实命令和输出的 bug。底层的工具叫做 <code>jot</code>——如果你们还没看到那里的话——它是一个命令行工具。所以我们希望看到的一点是，bug 也能附带实际运行的真实命令和输出作为示例，这样你才能决定是允许还是拒绝它。当然，这完全可以是你自己想要的任何实现方式。所以这同样只是一个示例提示词，但根据你自己要构建的应用，这就是你给 Kiro 的提示词，最终目标是做出我们自己的应用，用来分流我们的 issue 待办列表。我回到会话这边，它正在运行。这里它问了我几个问题，并告诉我它接下来要做什么：它会删除一些文件，然后运行 Kiro Crew CLI 命令。这就是 Arun 早先在幻灯片里提到的，应用也可以与 Kiro 运行框架（harness）集成，会话本身也能与 Kiro 运行框架集成。所以它实际上会帮我卸载旧应用，并用新配置重新安装。我选“是”，就这样执行，然后它就会继续帮我构建。一旦这一步完成，回到我们正在构建的应用里，我应该就能看到 bug 对应的示例命令了。我们让它跑完。还在运行中。好了，现在这一步完成了。我们现在有了两个智能体：一个是 <code>backlog factory</code> 智能体，现在又多了一个 <code>reproducer</code>（复现器），它会帮我们处理想要在 bug 里看到的命令行输出。我们回到库（library）里看看，它还在这里，应该没问题。现在看看我们让它做的改动：我们看到这里 <code>reproducer</code> 已经附带了命令行以及失败的输出。我们在最初的版本里是没有这个的。现在我们为 <code>backlog factory</code> 应用添加了一个智能体，它能够复现问题并向我们展示这个 bug 实际运行时的示例输出。所以大家在做工作坊做到这一步时，就可以把第四步标记为完成了。接下来我们进入第五步。第五步会添加一个 <code>reviewer</code>（审查者）智能体，它会循环运行。我们来打开或启动这一步，让它跑起来。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; All right. So um if you make it to step three, essentially what you'll see is this uh backlog factory app uh with the purple icon. And uh it will have a list of issues that uh you know, that are kind of mocked from uh what would be a legitimate uh GitHub uh repo. And so it will group um in in the initial state, this will be blank. And so you'll see this run now tab that you would click on, and that would run uh a few agents and a few jobs to end up with this list. And so this list um you know, it it groups them by, you know, what might need triage, uh what's in the fix or review stage. And the more important one is uh the one that needs, you know, your opinion. So in my list here, I have about 21 of them. And so I can look at each of these uh issues um and then either choose to uh you know, park it or omit it. Um a few other options for where I sort of agree um that, you know, whether it's a protocol or there's something else going on. Um there's also some options for rejecting, right? So, uh this one is uh you know, do I agree or reject with this issue? Um I can mark them. So, for example, if I hit reject, if I hit agree, um and then I park uh I'm just kind of randomly doing this. And then once I re-run this, um it would go back and re-analyze this list and it would reduce them um accordingly. So, I'll go ahead and kind of demonstrate how step four would look like now. So, I'll click on open guide chat and this will start the a new session where it'll have the pre-prompted um uh steps from from the workshop itself. And this is these are the same instructions you would feed into crew um into Kiro in order to build your own app. Um so, this is just an example example prompt of what the next step should be. And from this step, what we're expecting the final outcome to be is that um we should see, you know, bugs with real commands and output. The the the underlying tool uh called jot, in case you haven't gotten there yet, um is a CLI tool. So, one of the things that we want to see is uh bugs um also have the actual real command and output um as an example. That way you can make your decision to allow or or reject it. Um again, this could be your own, you know, whatever implementation you want. So, again, this is just an example prompt. Um but based on what you're building for your own app, that would be the prompt that you give Kiro. Uh with the end goal being our own app that we can now use to triage our backlog of of issues. So, I'll go back to the session. It's going to go through. So, here it's asking me a few questions um and let me know what it will do. Uh it will remove some files and then run the Kiro crew CLI command. So, this is this one of the slides where uh Arundip mentioned earlier, the apps can also integrate with the Kira harness. The the session also integrates with the Kira harness. So, it will actually go in and, you know, uh uninstall the app for me and reinstall it with um whatever new configuration. So, I'll go ahead and I'll say yes. Um I'll do it like that and then it will continue building that for me. So, once this step is done, back in the app that we're building, I should see um example commands with uh for the bugs. So, I'll let that run through. So, we're still going. All right. So, now um lab the that step is completed. So, we now have two agents. Um so, we have the backlog factory um agent and now we have the reproducer uh which will help us uh with the CLI commands that we want to see for bugs. So, here we should if we go back to the library, um it's still showing here, so I think we're fine. So, now the changes that we we asked for it to do, so we see here the reproducer has the CLI commands um and the output that's failing. Um so, we didn't have this with the initial version that we had. So, we've had we now we have now added an agent to the um backlog factory app that reproduces and shows us an example output of um what the bug what the bug is doing. Um so, as you are working through this workshop with this stage, you can now mark step four as complete. And then we'll move on to step five. So, now step five is uh going to add the reviewer agent um which will run on a loop. So, go ahead and open that or start up that step. Let it run through.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>有人做完第三步了吗？</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Has anyone finished step three?
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>第一步还在思考中。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Step one's still thinking.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>第一步还在思考中。是啊，这边的 Wi-Fi 和网络不太给力。不过好消息是，你们之后还可以继续做这个实验。所以你现在应该有两个应用了：一个是 <code>backlog factory</code> 应用，另一个是工作坊引导应用 <code>backlog factory workshop</code>。需要点信任的就是那个工作坊应用，对吧，你应该已经点过了。好的，第五步完成了。我这里直接点“是”。同样，在我们构建这个应用的过程中，它会清楚地展示将要执行的操作。我点“是”。你们在做工作坊步骤时也会有非常相似的体验。我们让它运行完。好了，现在完成了，我回到库（library）里，在禁用（disabled）区域下面——嗯，看看这次是不是没有禁用它？好像还在对吧？我觉得它……</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Step one's still thinking. Yeah. It'll be the Wi-Fi. The Wi-Fi and internet weren't help us. At least the good news you can still continue this after. Um so the app, so there's the you should have these two apps now. You should have the backlog factory app and then the the workshop backlog factory workshop app. So that's the one the workshop is the one that has the trust. I think you did, right? All right, step five is done. So I'll go ahead and just say yes. Um again, it it shows me exactly what it's going to do as we're building this app. So I'll go ahead and say yes. You should have a very similar experience as you go through the workshop steps. Um so we'll let that run. All right, now that it's done, um I'll come back into the library and then under the disable section, uh well, let's see. Did it not disable it this time? Let's see. Still here, right? I think it
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>需要等一会儿。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; takes a minute now.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>你说是吧，好。我刷新一下，稳妥起见。对，现在启用 <code>backlog factory</code>。然后我们点进去。对于第五步，预期结果是我们在“准备合并”（ready to merge）这一栏里会看到一些卡片，并且能看到智能体根据该 issue 是 bug 还是功能请求而提出的代码修改 diff。所以我们回到这里，进入“准备合并”——目前这里还是 0。如果我运行一次分流，而在你们做工作坊的过程中，你可能会选择允许、批准或继续处理某些 issue——我在这里找一个点“同意”，然后让它运行。现在一旦这个智能体运行完成，审查（review）标签页里就应该会有代码变更的 diff 了。对，在它运行的过程中，你们可能会在我的屏幕上注意到，它也在调用子智能体（sub agents）。当我在应用里点击“立即运行”时——在我选中了“需要你处理”（needs you）那一栏里的选项之后——这会在 Crew 里启动一个会话，Crew 会读取那一栏的数据和我选择的选项，调用 <code>backlog factory</code> 智能体，而它又会调用作为应用一部分的一些子智能体。其中一个是 <code>fixer</code>（修复器）智能体。正如你们在这里看到的，它正在排队（queued）。我现在内存有点紧张，所以它先排着队，等资源释放出来。一旦有空闲资源，它就会继续处理。你也可以直接停止所有子进程，让它在主线程里运行。不过一旦运行完成，在我们一直在构建的这个应用里的“准备合并”栏中，就会出现已经准备好合并的 issue 卡片，它会给出 diff，你只需要做最后的批准，然后就可以直接在这里合并了。最酷的地方在于，你完全不需要离开 Crew，不需要去打开 GitHub，也不需要去别处查看任何东西。所有操作都自洽地包含在这个应用视图里，因为你可以针对那个特定的工作或任务来定制 UI。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; You said cup. Okay. Yep. Um, okay, let me refresh. Just to be safe.
+&gt;&gt; Yep.
+&gt;&gt; Now enable the backlog factory. Then now we come in here. Um So for step five, uh the outcome was that we'll see um some cards in the ready to merge uh pile and then you'll see the diffs of what the agent is proposing uh to to do as depending on what that issue is, whether it's a bug or feature request. So if you come back here, we go to the ready to merge, which currently has zero right now. Um if I did, you know, run a triage and um as you work through the workshop, some of the issues that you selected might be to allow or prove or proceed. Um and I can find one here and say agree. And then just let it run. And then now the uh agent, once this is complete, the um the review tab should have what the what the diff of the code changes are. Yeah, so as it's running through, um one thing you might notice on my screen there is that it's also invoking um sub agents. So when I clicked on in the app itself, when I clicked on run now, once I selected my options uh in this uh needs needs you pile. Um this uh starts a session in crew and that crew takes that data from that pile and what options I selected, uh invokes the backlog, uses a backlog factory agent, and that also invokes some sub agents that were part of the app. So uh one of them is the the fixer agent. As you can see here, it's queued. Um right now my memory is a little tight, so it's uh just kind of queued until until that frees up. Um but once it frees up, when it's free, it'll it will just continue processing. You can also just uh stop all sub sub process and just ask it to just run it in the main main thread as well. But once this is completed, um we'll see now in this ready to merge pile of the app that we've been building, uh or at least that you would build through this uh workshop. Um it will have cards for the issues that are ready to merge. It will give a diff um and you know, for you to just, you know, do a final approval of and then go ahead and get it merged from here. Um and the the cool thing about this is, you know, you never had to leave Crew. You didn't have to go open up GitHub, you didn't have to go uh look at anything. It was all kind of self-contained within this app view since you were able to customize uh the UI to to that specific uh job or tasks.
+</details>
+<h2 id="总结扩展与黑客松信息" data-reading-heading="">总结、扩展与黑客松信息</h2>
+<p data-translation="zh">好的，因为我们的时间也快到了，这个工作坊的最后两步是邀请大家自己动手，把它改造成你自己的自定义应用。你可以添加新的泳道（lanes），或者微调现有的某些功能，还可以把它分享出去。你在 Crew 里开发的任何应用都可以分享，只需把它推送到 GitHub 上，并提供一个清单文件（manifest）——Crew 可以帮你生成，当然你也可以自己配置——然后就能分享给其他用户了。这是你可以尝试的额外步骤。总结一下，我们今天其实用到了两个应用：主应用是用来引导我们完成本次工作坊的，而我们真正从头构建出来的最终应用就是这个视图。正如我刚才说的，如果你更喜欢列表视图，或者更喜欢泳道视图——这看起来有点像泳道，但可能更像看板——无论你想要什么样的视图，或者想添加更多功能、更多集成，都可以按需调整这个应用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+All right, since we're also kind of winding down on time here, um the last two steps in this workshop um kind of invite you to, you know, go through and remix this into your own sort of um custom app. Um you can add lanes, you can maybe tweak something that's already existing. Um and you can also share it. So any app that you develop in Crew can be shared, um, and you can just share it by pushing it to to GitHub um, and then giving it there's a manifest that uh Crew can write for you, but you know, you can also configure it yourself and then just share that with with other users. So that's an extra step that you can take here. So in in summary, uh I know we kind of worked with two apps today. Uh the main app was the one that we used for this uh workshop. The final app um that we were building from scratch really um is this this view. Uh as again, as I said, you can, you know, tweak this if you prefer more of a list view, you prefer more of like uh lanes. Um this is kind of like lanes, but it's more like Kanban maybe. Uh whatever view that you wanted to have, if you wanted to add more functionality, more integrations, um you can go ahead and uh tweak the app as needed.
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>是的，与其写一份文字指南教大家怎么构建这个应用，我们觉得不如直接做一个应用来引导大家完成工作坊。所以这就是你们看到的两个不同的应用。好的，我们构建的这个待办工厂（backlog factory），再次强调，它在一个看板中追踪每一个 issue。我们基于一个叫 <code>jot</code> 的示例命令行应用，模拟了大约 100 个 issue。它首先分三步进行分流，重新梳理问题，以确认：这是一个 bug 吗？是一个功能请求吗？是需要你发表意见的事情，还是我们可以直接开始构建这个 bug 修复或功能请求？[抽鼻子声] 接着，我们构建的这个工厂会梳理这 100 个 issue——数量可以是任意的，不一定非得是 100 个，可以更少，也可以多得多，具体取决于那个代码库的情况。这只是展示如何构建应用的一个例子。每张卡片上都有一个原因说明。所以这个看板上的卡片本质上就是我们追踪的所有 issue，每张卡片都包含关于该 issue 的更多详细信息，无论是 bug、功能请求还是其他细节。在复现（reproducer）步骤中，卡片会展示出问题的具体命令行以及示例输出；而在“准备合并”那一栏的卡片，我们还有 diff 视图。正如我前面提到的，助手和所有子智能体都是并行工作的。所以当主智能体处理任何处于“待复现”状态的卡片或 issue 时，它们也是并行运行的，我们不需要等待每个 issue 逐一被审查。对，最终状态之一是，你会在“修复与审查”（fixer review）步骤中得到大约 12 个 bug。在我展示的那个例子里，每一个被归类为 bug 的卡片都关联了一条真实的命令以及对应的输出，以便做进一步的验证和可视化展示。而且，修复（fixer）和审查（reviewer）会在循环中运行，直到达到绿灯状态。所以一旦你把一个 issue 或卡片标记为待审查，当你点击“同意”时，这两个子智能体——修复器和审查器——就会循环运行，直到达到我们想要的状态，以便合并修复该 bug 或添加该功能的代码变更。同样，智能体永远不会替我们直接合并任何东西，本质上还是由我们在最终审查后手动合并。不过你也可以扩展它，比如当满足某些检查或条件时，让它为你自动合并。另外，如果想把这个应用更进一步，你可以把它变成你自己的工具，添加一些新泳道或新规则。比如一个常见的做法是添加一个类似“good first issue”的标签，用它来分流；或者你可以根据自己的任何想法来扩展这个应用。[抽鼻子声] 回到最初的问题：什么是 Crew 应用，为什么需要 Crew 应用？因为聊天本质上只是你和智能体之间来回交换的文本，有时候这对于我们要做的事情来说是不够的。就我们今天的例子而言，我们本来也可以用聊天来完成，但上下文很可能会丢失——随着对话越来越长，早期的 issue 或卡片可能会在上下文中丢失。但通过我们为自己需求定制的这个视图，我们能够停留在自己的运行框架内，而不必丢失上下文。同样，它可以是一个任务列表、一个工单队列、一个分阶段的看板，或者像我们今天这样的一条流水线。你也可以分享它：把它克隆到文件夹，推到 GitHub 仓库里（如果你觉得合适的话），随着你不断构建更多应用，欢迎分享给你的所有同事。好的，谢谢大家！源码依然在那个仓库里，会一直留在那里。所以如果你想继续做这个实验，或者分享给其他人，那个示例应用都会一直在。如果你是第一次使用 Kiro Crew，想了解更多，它同样是开源的，去 <code>kiro.dev</code> 仓库下的 Kiro Crew 就能找到所有源码，也可以从 <code>kiro.dev</code> 网站安装并开始使用。我们还有专门针对应用的文档，文档中有一个章节专门介绍我们今天讲到的这些应用。另外，我还想顺便宣传一下，我们目前正在举办一场黑客松，这是我们第二年举办这个名为“Kiro Win”的黑客松。我们在万圣节前的 10 月 3 日在 Kiro 上启动了它。它有非常丰厚的奖金，现金奖池高达 10 万，我想头奖最高可以拿到 3 万。所以如果你有兴趣参加 Kiro Win 黑客松，请扫描那个二维码。活动从现在一直持续到 re:Invent 大会那周，大概是 12 月 4 日左右。比赛有不同的类别，如果你是学生或者初创公司成员，也有专门的赛道；或者如果你专门使用 Kiro Crew（也就是我们今天体验的），也有专门的赛道，同样有很棒的特别奖品。所以我想把这个消息告诉大家。另外，如果大家对我们今天的工作坊有任何反馈，也可以扫描二维码，花几分钟给我们提点建议。我想有些人还想扫一下 Kiro 黑客松的码，那我再切回那张图。好了，谢谢大家！</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Yeah, so more than a written guide of like how to build this app, we figured it'd be best that we create an app to guide you through the workshop. So that's the two different apps that you see. All right. So the backlog factory that we built, um again, tracks every issue in one board. Um we had about a 100 issues uh that we mocked uh based on the sample CLI app that we uh called jot that uh we were working off of. It uh it first triages in three steps. It kind of reframes the problem to make sure is it a bug? Is it a feature request? Is it something that needs your opinion? Um or can we go ahead and just start building this uh uh bug or feature request? [snorts] Uh so the the the factory that we built, it then goes and sorts out through 100 issues. This could be, you know, any number. It doesn't have to be 100. It could be fewer. It could be many, many more uh based on what that repo looks like. Again, it's just an example of how you can build build an app. And then each of the the cards had a reason. So it was a board that had uh cards that uh were uh essentially every all the issues that we were tracking. And so each of those cards had more details about that issue, whether it's a bug, feature request, some more details in in the reproducer uh step. We had cards that kind of showed which of the CLI commands uh had a problem and an example output. And then we also had like a diff view for the cards that are in the ready to merge pile. And so as I kind of mentioned earlier, the helpers um and all some of the sub agents were all working in parallel. So as the main sort of uh agent was working through any any of the cards or issues uh that were part of the, you know, ready to be reproduced, uh also ran in uh parallel. So we didn't have to wait for each issue to to be reviewed one at a time. Yeah, so one of the end states again um is you'd had you you you would have had about 12 bugs in the fixer review step. And then each of them uh in that example that I showed did have a real command tied to it and what the output was that was classified as a bug just to, you know, just for additional uh verification and uh visibility. And again, the fix and review ran right in a loop until uh it ran got to a green state. So once you marked an issue or a card to be reviewed, when you clicked on agree, uh the two sub agents, the fixer and the reviewer ran in a loop until we got to the end state that we wanted in order to merge the the code change that we that would fix that bug or add that feature. And again, we we we the agent never merged anything for us. We we would essentially merge it uh after our final review. But you can also again, you can extend this to where if it meets certain checks or certain conditions and just have it, you know, automatically merge it for you as well. Um again, the the other to take this app a bit further, uh you can make it yours. Uh you can add some new lanes or some new rules. For example, a a common one might be like a good first issue to kind of like have it triaged um with that sort of label or you can come up with any idea that you have um in order to, you know, extend extend the app. [snorts] So back to the kind of original question of, you know, what is a crew app and why is a crew app uh you know, important or needed? Um it's because, you know, chats, again, it's just text that you exchange back and forth with the agent and sometimes that's not enough for what we're trying to do. So in our case here, you know, we could have done this with a chat, but the, you know, context could have been lost. You know, it's, you know, as as the, you know, chat grew, the, you know, older issues or older cards, you know, might have gotten lost in context. But with this, you know, customized view that we built to what we wanted, we were able to, you know, stay within, you know, our harness and um not have to, you know, lose context for for us. And again, it could be a task list, it could be, you know, a ticket queue, um stages for board, and in our case, uh a pipeline. Again, you can share this, clone it to a folder, push it up on GitHub repo if you see fit, um as you kind of keep building apps, you you're welcome to share them with all of your colleagues. All right? Thank you all. Um so the source source code is uh still up on that repo. It will stay up there. So if you if you want to kind of continue working on this uh lab or share it with others, uh that that uh sample app will remain there. Uh you can learn more about Kura Crew. This is your first time using Kura Crew. Um again, it's open source. So if you go to the kura.dev uh repo/kuracrew, um you'll find all the source code there, um and you'll be able to also install it and start using it from the kura.dev website. Uh we also have docs um specifically for apps. We have a section in our docs that covers the apps that we were talking about today. Um and also, uh I guess also wanted to to plug uh we do have a hackathon going on right now. Uh this is our second year doing this hackathon uh calling the Kura Win. Uh we launch it on Kura right before Halloween on October 3rd. Um it has some pretty cool prizes up to 100k uh cash prize. I think the top winner can get up to, I want to say 30k. Um so if you're interested in participating in the hackathon for Kura Win, uh go ahead and scan that QR code. Um it's open from now until around Reinvent week or December 4th, let me say. Um there's different categories as well and also tracks if you're a student um or you know, part of a startup, um or you know, if you're specifically using Kura Crew, which we just kind of went through today, uh there's special tracks for that. Um and again, some pretty cool special prizes there. So I just wanted to let everyone know about that. And also, if you have any feedback for our workshop today, you can also scan the QR code um as well and give us uh just take a few minutes and just give us some feedback. Um I think some people also wanted to get the Kura hackathon, so I'll go back to that. All right. Thank you all. Um
+</details>
+<blockquote data-translation="zh">
+<blockquote>
+<p>谢谢各位，感谢大家的到来。</p>
+</blockquote>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+&gt;&gt; Thanks, folks. Thanks for coming.
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=AWS" class="entity-link company-link">AWS</a>, <a href="/search/?q=Amazon" class="entity-link company-link">Amazon</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Kiro Crew" class="entity-link product-link">Kiro Crew</a>, <a href="/search/?q=Kiro CLI" class="entity-link product-link">Kiro CLI</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
