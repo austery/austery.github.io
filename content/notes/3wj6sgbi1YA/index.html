@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airbyte 工程师分享构建 Agent MCP 与 CLI 的经验</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Airbyte 工程师分享构建 Agent MCP 与 CLI 的经验</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-09</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Airbyte 工程师分享构建 Agent MCP 与 CLI 的经验</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/mcp/">mcp</a>
+      
+        <span class="tag-pill tag-pill--no-page">cli</span>
+      
+        <a class="tag-link" href="/tags/agent/">agent</a>
+      
+        <span class="tag-pill tag-pill--no-page">oauth</span>
+      
+        <span class="tag-pill tag-pill--no-page">data-integration</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Airbyte 软件工程师 Pedro 介绍其构建的 MCP 和 CLI 接口，用于连接 AI Agent 与数据平台。文章对比了两者在用户体验、认证机制（OAuth）及设计约束上的权衡，并分享了减少工具数量、JSON 交互及 Skill 分发等实践经验。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=3wj6sgbi1YA" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-09T00:00:00.000Z">2026-10-09</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>3 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#mcp-%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AE%9E%E8%B7%B5%E7%BB%8F%E9%AA%8C">MCP 接口与实践经验</a></li><li class="outline-h3"><a href="#%E4%B8%BA-agent-%E8%AE%BE%E8%AE%A1-cli">为 agent 设计 CLI</a></li><li class="outline-h3"><a href="#cli-%E4%B8%8E-mcp-%E7%9A%84%E6%9D%83%E8%A1%A1">CLI 与 MCP 的权衡</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">大家好。我叫 Pedro，是 Airbyte 的软件工程师。今天我们要聊聊我们是怎么构建自己的 Agent MCP 和 CLI 的。在深入细节之前，我想先介绍一下我们在 Airbyte 做的事情，以及这些东西是怎么融入我们产品的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Hello, everybody. My name is Pedro. I am software engineer at Airbyte, and today we're going to be talking about how we built our Agent MCP and our CLI. And before we go into the nitty gritty of all of that, I wanted to give a bit of context on what we do at Airbyte and how all of this kind of fits into our product.</p>
+</details>
+<p data-translation="zh">Airbyte 已经成立有一段时间了。我们最初是做数据迁移的开源标准，把你可能用到的所有 SaaS 工具——比如 Zendesk、Stripe、GitHub 等等——连接到你的数据分析管道里。现在，我们把同样的专业能力进一步演化，成为你 AI agent 的数据与操作层。我们的做法是提供一个 Airbyte agents 产品，里面有我们称之为 context store 的组件。它会连接前面提到的所有这些工具，位于你的 agent 和工具之间，为你的所有数据提供一个针对搜索优化的索引，让你的 agent 能更高效地查询。这样一来，你就能把这些工具里的所有记录、联系人之类的信息收集起来，通过我们的 context store 轻松地关联在一起。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, Airbyte's been around for a while. We started as the open source standard for data movement, connecting all of your SaaS tools that you might be using, like Zendesk, Stripe, GitHub, etc., to your data analytics pipelines. And now we're using that same expertise and have evolved to being the data and action layer for your AI agents. And we do that by offering a or Airbyte agents product that has what we call the context store, which connects to all of those tools that that I mentioned before and sits in between your agents to provide a search optimized index of all of your data that is able to be more efficiently queried by your agents. So you're able to gather information about all of these records and and and contacts and stuff that you might have in these all all these tools and join them together in an easy way through our context store.</p>
+</details>
+<p data-translation="zh">我们的目标是让数据在任何地方都可用、可操作。因此我们提供了几种不同的接口来访问这个 context store。一种是 SDK，如果你在构建自己的 agent 和工具，用它会更方便。一种是 UI，也就是通过我们的 Web 应用快速使用。还有一种就是我们今天这场分享的重点：MCP 和 CLI，它们能让你轻松地在 ChatGPT 和 Claude 这类现有 agent 中使用这些能力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so our goal is that we want to make data available and actionable everywhere. And so we have a couple different interfaces by which you can access this context store. One is our SDK, which is more usable if you are building your own agents and your tools. Our UI, which is just a quick way that you can use it through our web app. And then what we're going to be focusing on in this talk, which is our MCP and our CLI, which is a way to easily make that available within existing agents like ChatGPT and Claude.</p>
+</details>
+<p data-translation="zh">那我们通过这些接口具体暴露了哪些能力呢？主要有三件事。第一，管理我们产品的所有核心资源，包括组织、工作区和连接器。所有这些接口都应该能让你与它们交互。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, what exactly are we exposing through these interfaces? Three main things. One is the ability to manage all of the the core resources of our product, our organizations, workspaces, and connectors. And so all these interfaces should let you interact with that.</p>
+</details>
+<p data-translation="zh">第二，也是非常重要的一点，是能够对前面提到的第三方服务进行身份验证，而且要以安全的方式进行，不能把凭据暴露给 AI agent。第三，查询与操作。我们要暴露跨 context store 搜索的能力，也要能对所有这些系统进行读写和执行操作。我们希望所有接口都能覆盖这三项能力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Second, super important is be able to authenticate those third party services that I mentioned about earlier and do so in a way that's secure and doesn't expose your credentials to to the AI agents. And third, ask and act. So, we want to expose the ability to search across the context store, be able to read and write, take action on all those systems. And so we want all of our interfaces to be able to span across these three capabilities.</p>
+</details>
+<p data-translation="zh">在结构上，我们把 MCP 和 CLI 设计成接入平台的轻量、统一的接口，而不是对平台的重新实现。所以这些接口的表层大部分只是负责展示：接收一条命令，调用平台，然后以某种方式格式化结果；底层的一切都建立在我们共享的平台和 API 之上。而且我们部署非常频繁，平台每天的变化超过 10 次。我们希望这些接口能随时保持同步，所以其中一个很重要的部分，就是把 OpenAPI 规范作为如何连接我们 API 的唯一事实来源，这些接口很大一部分都是基于这些规范构建的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, the MCP and the CLI, the way the way that we've structured things is that they are thin, unified interfaces into our platform, not reimplementations of the platform. So, most of the surface layer of these interfaces are presentational, where you take a command and you call the platform and format the results in some way, and everything kind of sits on top of our shared platform and APIs. And because we want to we deploy a lot, you know, our platform changes like over 10 times a day. We want to keep these things up to date as we go, and so a big part of this as well is open open API specs as a source of truth for how to connect to to our APIs, and a lot of those interfaces are built on top of those specs.</p>
+</details>
+<h3 id="mcp-接口与实践经验" data-reading-heading="">MCP 接口与实践经验</h3>
+<p data-translation="zh">好，下面我们来看这些接口。先从 MCP 开始。MCP 对于非技术用户非常友好。在我们的场景里，它非常适合那些只想轻松把数据直接接入 ChatGPT 或 Claude 的用户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so let's go into these interfaces. Let's starts with let's start with the the MCP. And so MCPs are really great for users that might not be technical. And in our case, it's great for those users that just want to plug their data straight into ChatGPT or Claude in an easy way.</p>
+</details>
+<p data-translation="zh">而且很棒的一点是，它们打包得非常好，安装起来非常简单。比如这是我们在 ChatGPT 应用商店——也就是他们的官方商店——上的条目；我们也向 Anthropic 的商店提交了申请，目前还在审核中。如果现场有 Anthropic 的朋友愿意帮我们批一下就更好了。不过就算不在这些应用商店里，对终端用户来说安装也相当简单：只要提供托管的 MCP URL，就能很快连上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the cool thing is they're they're very nicely packaged. They're very easy to install. For example, here's our listing on the ChatGPT app listing, the official store that they have, and we also have a application for the the Anthropic one, which we're still pending on. If there's anybody from Anthropic out there that wants to approve us, but even if you're not on these marketplaces, they are pretty trivial to install for an end user. You just give it the hosted MCP URL, and you're able to connect pretty quickly.</p>
+</details>
+<p data-translation="zh">我们来看一个例子。这是我们的 MCP 实际运行的画面。在这里，我问它：“我有哪些可用的连接器？”然后它就开始执行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so let's look at an example. This is our MCP in action. Here, I'm asking, you know, which connectors do I have available? And it goes through.</p>
+</details>
+<p data-translation="zh">它返回说我这个工作区里配置了四个连接器。接着我可以针对我的数据提问，比如：“显示五位有 Zendesk 支持工单的付费客户。”它现在就会遍历我们所有的连接器，在 context store 里搜索我问的这些信息，然后把 Zendesk 和 Stripe 的数据结合起来，给我一个答案。好了，结果出来了：它交叉比对了 Zendesk 和 Stripe，返回了五位有未关闭支持工单的客户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Hey, I have four connectors set up in this workspace, and then I can ask it some questions about my data, like show five paying customers with Zendesk support tickets. And so this right now is looking through all the connectors that we have, searching the context store for that information that I that I asked it about, and then combining that information across Zendesk and Stripe so that it can come up with an answer for me. Okay, and there we go. So it cross referenced Zendesk and Stripe, and then came back with you know five of those people that have open support tickets. Cool.</p>
+</details>
+<p data-translation="zh">下面聊聊我们在构建这个 MCP 过程中学到的一些经验，如果你在做类似的事情，可能也值得留意。第一点，经过反复试错，我们决定尽量减少工具的数量。对于拉取数据的连接器执行部分，我们只暴露——或者说真正处理的——两个主要工具：一个是 describe connector，用来获取如何查询这些信息的 schema；另一个是 execute，用来读、写和删除记录。如果走另一个极端，因为我们连接了那么多不同的连接器，每个连接器又有不同的实体和不同的操作，我们本来可以为每个操作都暴露一个 MCP 工具；但我们发现，保持接口精简，采用渐进式发现（progressive discovery）来展示连接器拥有的所有能力，并且严格限制塞进工具描述里的上下文数量，真的非常有助于提升 MCP server 的性能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's go into kind of some lessons learned while building this MCP and things that you might want to keep in mind if you're doing something similar. So one thing that we decided to do after trial and error is to keep the tool count small. So we for the execution part of the connector where you're pulling that data, we only expose or really deal with two main tools. One is to describe the connector to get the schema of how do you query that information, and two is execute that's able to read, write, and delete records. The opposite end of the spectrum here would be since we connect to so many different connectors and each of these has different entities and different actions you can take, we could have exposed you know an MCP tool for each one of these, but instead what we found is really keeping it narrow, using progressive discovery of all of the capabilities that the connector has available, and really limiting the amount of context that you shove into the those tool descriptions really helps with the the performance of the of the the MCP server.</p>
+</details>
+<p data-translation="zh">第二点，OAuth 才是正道。这里指的是如何对 MCP server 本身进行身份验证。这是 Anthropic 上的一个例子：你点击连接按钮，就会启动我们的 OAuth 流程。这样你就可以登录 Airbyte，授权相关权限，然后所有已经关联的连接器就都配置好了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Two OAuth is the way. So this this refers to how you authenticate the MCP server itself. So this is an example for like Anthropic. You click a button to connect, and that spins up our OAuth flow. So you can sign into Airbyte, accept the the privileges, and then you're all set up with all the connectors that you've linked up.</p>
+</details>
+<p data-translation="zh">从技术上讲，你也可以在 MCP 里使用其他认证机制，但如果你用 bearer token 之类的，会非常难受，因为这套规范非常偏重 OAuth，而且所有客户端——至少是主流客户端——都倾向于把 OAuth 当作安装连接器的更好体验。比如在 Anthropic 的自定义连接器注册界面里，他们根本没有给你填 bearer token 之类东西的地方，全部默认走 OAuth。所以这一点非常重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And technically, you can use other authentication mechanisms through MCP, but you're really going to have a hard time if you do like bearer author or anything like that because the spec is really heavy on OAuth, and all of the clients, the the main ones at least, are really leaning towards the the OAuth as a better UX for installing that connector. So that's an example for the the Anthropic custom connector registration, where they have no no way of you to put like a bearer token or anything. It's just all defaulting to to OAuth. So that is is very important.</p>
+</details>
+<p data-translation="zh">而且，用户其实期望在这些 MCP server 上拥有长期会话。不像 Web 应用，重新登录几次用户可能也能接受；用户使用 MCP 更像是用手机应用，不想去考虑身份验证的事，希望想用的时候就能用。所以在实现 OAuth 时还有个点要注意，就是维护离线长会话，这些会话要和 Web 应用分开存储，并拥有自己独立的生命周期。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And two, users actually expect to have long lived sessions through these MCP servers, unlike a web app where you might be okay with having to sign in again a couple times. Users expect to use MCPs more like a mobile app where they don't really have to think about authenticating. It's just available whenever they want to use it, and so that has its own little you know things to keep in mind as you're implementing OAuth is keeping offline long sessions that are stored separately from the web app and have its own set of of life cycles. Cool.</p>
+</details>
+<p data-translation="zh">不过，elicitation 并不是正道。我来解释一下什么是 elicitation。我前面提到，MCP server 很大一部分工作是你需要能连接你的工具，需要能以安全的方式提供凭据。为了做到这一点，基本上当你问“我怎么连接 HubSpot？”时，我们会生成一个链接，你点开后会弹出这个小组件，你可以在里面选择要连接哪些实体，然后跳转到 HubSpot 去走完那个 OAuth 流程。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Elicitation though is not the way. So I'll get into what elicitation is, but a big part of the MCP server that I mentioned is you need to be able to connect your tools. You need to be able to give credentials in a way that's safe. And to do that, basically when you ask, you know, how do I connect to to HubSpot, we generate a link that you go to, which you can pops up this widget, and you're able to select, you know, which entities you want to connect and redirect to to HubSpot to go through the that OAuth flow.</p>
+</details>
+<p data-translation="zh">从技术上讲，MCP 规范里确实有一种能弹出这类 URL 并处理输入的机制，叫做 elicitation，它是一种向用户请求信息的方式。很长一段时间里，它只有 form mode elicitation，不适合用来传 API 凭据这类敏感数据；但最近出现了 URL mode elicitation，和我们做的事情非常像。问题在于不同 MCP 客户端的支持情况。使用 MCP 时一个很大的共性就是：虽然有规范，但各个客户端实际支持的特性差异相当大。这是 Claude 桌面端的一个例子，它直接告诉我：“我不支持 URL mode elicitation，做不了。”所以我们不得不退回去用我们自己的做法，而不在这种场景下依赖规范。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, technically, MCP has something in the spec that allows you to surface those kinds of URLs and and process those inputs called elicitation. It's a way that you can request information from the user. For the longest time, it was only form mode elicitation, which is not applicable for sensitive sensitive data like credentials for an API, but more recently, this URL mode elicitation became a thing that is very similar to what we're doing, but the problem is support across the MCP clients. So that's a big theme when working with MCP is that even though there is a spec, the features that is are supported across the clients kind of vary quite a bit. So this is an example from Claude desktop where you know it just is telling me, hey, I don't support URL mode elicitation. I can't do that, and so we have to go back to doing our own thing and not using the spec for that for that kind of thing.</p>
+</details>
+<h3 id="为-agent-设计-cli" data-reading-heading="">为 agent 设计 CLI</h3>
+<p data-translation="zh">好，接下来聊聊 CLI。如果说 MCP 对非技术用户很友好，那 CLI 就是面向更技术化用户的对应物，在某些方面也可以说是更强大的工具，我们一会儿会展开讲。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, let's talk about the CLI a bit. So if MCPs are easy for these non technical users, CLIs are kind of the more technical counterpart. Might call it the kind of more powerful in some ways that we'll get into.</p>
+</details>
+<p data-translation="zh">这是刚才那个同样的例子，但这次用的是 CLI。我们问：“我有哪些可用的连接器？”这次它会先加载一个向它介绍 CLI 的 skill，然后直接用 CLI 去查询。拿到连接器列表后，我们再问：“显示五位有 Zendesk 支持工单的付费客户。”和上次一样，这次它用 CLI 查询 context store，聚合数据，最后返回结果。好了，还是那五位客户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And this is the the same example we saw earlier, but this time with the the MCP or sorry with the CLI, where we're asking, you know, which connectors do I have available? It's this time loading a skill that tells it about the CLI, and then you know using the CLI itself to query things. We got back the connectors, then we asked, you know, show five paying customers that have Zendesk support tickets. Same as last time. It's able to this time use the CLI to query that, query the context store, aggregate that data, and then eventually it should come back with a result. Now, okay, so there's those same five five users.</p>
+</details>
+<p data-translation="zh">在 CLI 的设计方面，我觉得一个很重要的点是要想着 agent 去设计。你在做 CLI 时，一些原本对人类用户很有帮助的东西，对 agent 来说反而可能是障碍，我们马上会详细说到。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So on the design side for CLIs, I think one important thing to keep in mind is to design those CLIs with agents in mind. Some of the things that might be helpful for users when you're making a CLI are going to be like blockers for agents, and we'll get into that a little bit more.</p>
+</details>
+<p data-translation="zh">我们做的第一个设计决定是：输入 JSON，输出 JSON。对人类来说，用一堆 flag 来操作 CLI 很方便；但在构造更复杂的查询输入时，agent 非常擅长处理 JSON，它们能更直接、更少靠猜地构造输入，而不是去拼各种 flag。在输出端，JSON 也更容易处理较长的响应，还能利用 CLI 的一个核心优势——Unix 系统的管道，你可以把输出重定向给其他程序。比如你可以用 jq 从输出里筛选特定内容并裁剪。所以 JSON 真的释放了很多这样的能力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The first design decision here that we made was take JSON in and return JSON out. So for humans, it's very nice to specify a bunch of flags to work with CLIs, but when it comes to these more complicated inputs that you have to build to to make these queries, and agents are really good at working with JSON, they're able to construct this in a much more direct and less of a guessy way than using those flags. And so on the output, JSON also makes it easy to deal with longer responses, be able to leverage one of the key capabilities of CLIs, which is hey, you have these this Unix system with pipes that you can redirect the output to different programs. So you can use jq, for example, to select certain certain things from the output and trim that. And so JSON really unlocks a lot of that capability.</p>
+</details>
+<p data-translation="zh">第二点，一致性非常关键。对于你暴露的所有资源，agent 怎么去执行某个操作，应该是不言自明的。如果你把 CLI 的结构设计成“名词 + 动词”——比如这个例子里的 connectors list、connectors create——那在实现 workspace 的 CLI 命令时，也要确保遵循同样的格式，比如我们就有 workspace list。非常关键的一点是，让 agent 不需要读一堆文档就能轻松知道正确的用法。这里还有个有趣的发现：如果你看到 agent 反复犯同一个错误，多次调用同一个错误命令，不妨考虑把那个用法直接变成你的契约。要让 agent 非常容易“碰”到正确的使用方式，因为如果 agent 总是犯同样的错，通常意味着你的 CLI 契约里有些地方还不够直观。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Two consistency is very much key here. So it should be dead obvious for agents to know how to do something across all of the resources that you're exposing. If you have structured your CLI in a way that it's it's structured where there's a noun and then a verb, for this example, you know connectors list connectors create, make sure that when you're implementing a workspace CLI commands, they also follow that same format. So workspace list is another one that that we have, and so it's very critical that agents know the right way to do things, and it's easy for them to know the right way to do things without having to read a bunch of documentation. And another interesting fact here is you know if you see agents making the same mistake over and over, calling the wrong command a bunch of times, consider making that your contract. Make it dead simple for agents to stumble across the the right way to to use things because that usually means that something is not quite as obvious as it should be in your in your CLI contract if agents keep making the same kind of mistakes.</p>
+</details>
+<p data-translation="zh">第三点，随 CLI 工具一起分发 skills。做 CLI 的时候 skill 是必不可少的，不然就算你装了 CLI，agent 怎么知道这个 CLI 的存在呢？它对发现你有哪些可用工具有很大帮助，也能帮助 agent 高效地使用工具。我们提供了一个会被自动唤起的 skill，它带有一段描述，只要你问任何关于连接器的问题，它就会被触发，知道去调用那个 CLI。而且 skill 的结构怎么组织，也是需要仔细思考的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Three skills are skills shipped with the CLI tool. So skills are a must when you're doing CLIs because how else if you have a CLI installed is an agent going to know that that CLI even exists in the first place? So it helps a lot with discovery of your tools that are available, and they also help with using that tool effectively. So we have a skill that gets surfaced. It has a a description that is able to come up whenever you ask anything about connectors. It knows to bring up that CLI and invoke it, and then the way that you structure the skill is also something to think through.</p>
+</details>
+<p data-translation="zh">你不能往 skill 里塞太多东西，免得把上下文拖垮。skill 可以拆分成引用文件：你可以有一个主 skill，指向 skill 目录里的其他文件，在那些文件里展开介绍各个命令。这能大大减少加载进来的上下文数量，并充分利用这些 agent 的渐进式发现能力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You know, you don't want to put too much into the skill that you're going to bog down the context. Skills have this ability to be separated out into references where you can have a main skill that points to other files in a in a skill directory that can expand information about the the different commands, and that really helps cut down the the amount of context that you're loading in and leverages the progressive discovery ability of of these agents. Cool.</p>
+</details>
+<p data-translation="zh">再说一个 OAuth 方面的有趣情况。OAuth 在 MCP 那边很有意思，在 CLI 这边也有另一番特点：当 CLI 是由 agent 调用时，我们不能假设现场一定有人类可以和那些交互式提示进行交互。它不能停在那里等你往 CLI 里输入内容。你必须通过 flag 来暴露选项；如果是凭据，就通过环境变量和配置文件来暴露，这样配置可以在带外（out of band）提前完成，调用 CLI 时就不用等待交互。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then another interesting fact for OAuth side, OAuth was interesting on the MCP side. It is interesting in other ways for CLIs because we can't assume that a human is going to be present to able to interact with those prompts when CLIs are being invoked by agents. It can't sit there and wait for you to type a prompt into the CLI. You have to expose things either through flags or in the case of credentials, environment variables, and config files, so that things can be set up out of band and you don't have to wait for that whenever you're invoking the CLI.</p>
+</details>
+<p data-translation="zh">而且我觉得除了 OAuth 之外，这也是个普遍问题。很多为人类构建的 CLI，你敲一条命令它就会停在那里等你回答提示，这种工具 agent 是没法正常使用的，它们会直接卡在那里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I would say aside from OAuth, that's a general thing. A lot of CLIs that are built for humans, you type a command and it'll wait there, ask you for prompts, and that is not you know able to be used properly by these agents. They'll just kind of get get stuck there. Cool.</p>
+</details>
+<h3 id="cli-与-mcp-的权衡" data-reading-heading="">CLI 与 MCP 的权衡</h3>
+<p data-translation="zh">那么 CLI 和 MCP 到底哪个更好？其实它们各有权衡。在 MCP 这边，规范在各个平台上的实现并不统一，而且各个提供方还会在规范之外加很多自己的限制。比如 Claude 对 server 和工具调用描述有 2 KB 的限制；对工具的运行时长也有限制，所以通过 MCP 去做更长时间运行的流程会比较困难。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So CLIs and MCPs, which one is better? Well, they both have kind of their own trade offs. You know, with the MCP, the spec is not uniformly implemented across the board. There's a bunch of limits that these providers decide to implement aside from the spec as well. Example, like Claude has a two kilobyte limit on server and tool call descriptions. There's a limit of how long the tools can run, so it's harder to do more long running processes through MCP.</p>
+</details>
+<p data-translation="zh">他们还引入了其他一些限制。再看 CLI 这边，MCP 有一些很棒的优势——比如你可以有一个托管的 MCP server，它永远是最新的；但 CLI 就没这么省心了，你得更多地考虑版本管理，要让所有安装包都跟上这些新特性会更难。而且虽然 MCP 那边的限制确实让人受限，但在 CLI 这边，工具和 CLI 调用上没有任何这类限制，也可能导致事情出错后不断陷入死循环，让 agent 一直空转。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And you know, there's there's other kind of kind of limits that they've introduced there, and then on the CLI, the cool things about MCP, like you know, you can have a hosted MCP server that just is always updated. That's not quite the case with the CLI. You have to think more about versioning. It's harder to keep packages up to date with all these new features, and there's no while the limits can be well limiting on the MCP side, not having any of those on the CLI across the tools across the the calls of the CLI can make things go wrong and continually go through loops that you know make the agents spin.</p>
+</details>
+<p data-translation="zh">所以我真的觉得两者各有适用场景。MCP 非常适合非技术用户，适合快速做原型、生成一次性报告，甚至能利用 MCP 生态让不同的东西互相通信。而 CLI 更适合技术用户、运行时间更长的任务、输出可能非常长的情况，以及你需要利用 Unix 和管道特性的场景——比如把输出重定向到文件，或者对输出做 tail、head。这些正是 CLI 真正大放异彩的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so, really, I think both have their place. I think MCPs are great for those non technical users, be able to quickly prototype things, build one off reports, and even leverage that MCP ecosystem to have things talk to each other. And then the CLI is better for those more technical users, more longer running tasks, maybe outputs that are super long, and you need to leverage those features that Unix and the pipes give you, where you can redirect output to a file, you can do a tail, do a head on that output. That's where really the the CLI starts to to shine.</p>
+</details>
+<p data-translation="zh">好了，我今天要讲的基本上就这些。我们在那边有 Airbyte 的展位，欢迎来看看，也欢迎加入我们。谢谢大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, that is basically all that I had. We have a booth over there at Airbyte that you should check out and come work with us. Thanks.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Pedro" class="entity-link person-link">Pedro</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Airbyte" class="entity-link company-link">Airbyte</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=ChatGPT" class="entity-link company-link">ChatGPT</a>, <a href="/search/?q=Claude" class="entity-link company-link">Claude</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=context store" class="entity-link product-link">context store</a>, <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>, <a href="/search/?q=CLI" class="entity-link product-link">CLI</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

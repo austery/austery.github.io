@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>软件正确性与供应链安全：对话 Sean Allen</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">软件正确性与供应链安全：对话 Sean Allen</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-10</span>
+    
+
+    <header class="article-header">
+      
+      <h1>软件正确性与供应链安全：对话 Sean Allen</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">software-correctness</span>
+      
+        <span class="tag-pill tag-pill--no-page">type-systems</span>
+      
+        <a class="tag-link" href="/tags/distributed-systems/">distributed-systems</a>
+      
+        <span class="tag-pill tag-pill--no-page">testing-strategies</span>
+      
+        <a class="tag-link" href="/tags/supply-chain-security/">supply-chain-security</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文是对软件工程师 Sean Allen 的深度访谈，核心探讨在 AI 生成代码日益普及的背景下，如何回归软件工程的根本——软件正确性（Software Correctness）。Sean 主张通过强类型系统（如 ML 家族语言）和“使非法状态不可表示”的设计原则，在编译阶段捕获错误，而非依赖后期的测试。他反对将质量视为开发流程末端的“关卡”，提倡从设计初期就构建验证机制，并介绍了通过定义“工作负载”（如 Bank Test）来验证分布式系统一致性的方法。此外，文章还讨论了技术债务的重新评估以及供应链安全的挑战。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/software-correctness" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-10T00:00:00.000Z">2026-11-10</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#1-%E8%BD%AF%E4%BB%B6%E6%AD%A3%E7%A1%AE%E6%80%A7%E4%B8%8E%E4%B8%BA%E6%AD%A3%E7%A1%AE%E6%80%A7%E8%80%8C%E8%AE%BE%E8%AE%A1%E7%9A%84%E8%AF%AD%E8%A8%801-software-correctness--languages-built-for-correctness">1. 软件正确性与为正确性而设计的语言（1. Software correctness &amp; languages built for correctness）</a></li><li class="outline-h2"><a href="#2-%E8%BF%98%E6%9C%89%E4%BA%BA%E5%9C%A8%E4%B9%8E%E6%B5%8B%E8%AF%95%E5%90%972-does-anybody-care-about-testing">2. 还有人在乎测试吗？（2. Does anybody care about testing?）</a></li><li class="outline-h2"><a href="#3-%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD%E4%B8%8E%E6%AD%A3%E7%A1%AE%E6%80%A73-workloads-and-correctness">3. 工作负载与正确性（3. Workloads and correctness）</a></li><li class="outline-h2"><a href="#4-%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E6%98%AF%E4%B8%8D%E6%98%AF%E4%B8%80%E9%81%93%E5%85%B3%E5%8D%A14-is-quality-not-a-gate-or-not">4. 质量到底是不是一道“关卡”？（4. Is quality not a “gate” or not?）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">一场关于使用 AI 进行开发时最大挑战的深度对话——同时尽量一次也不提“AI”这个词。为什么？为了挖掘那些一如既往重要的基本功</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A deep conversation on the biggest challenges of developing with AI – while trying not to mention the phrase “AI” once. Why? To dig up the fundamentals that are as important as ever</p>
+</details>
+<p data-translation="zh">在开始之前，我想分享一个令人兴奋的消息：<a href="https://www.pragmaticsummit.com/">The Pragmatic Summit</a> 即将回归！这是一场为期一天的活动，将于 2 月 10 日在旧金山举行，距离首届峰会刚好差不多一年。我将担任主持人，首批几位演讲嘉宾已经确认。有些面孔对常读文章和听播客的朋友来说可能会很熟悉！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Before we start, I’d like to share some exciting news: <a href="https://www.pragmaticsummit.com/">The Pragmatic Summit</a> is returning! It’s a one-day event on 10 February in San Francisco, almost exactly one year after the first Summit. I’ll be hosting and the first few speakers are confirmed. Some faces may be familiar to regular readers and listeners!</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!tfR_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F95e78534-cbf9-4298-80a3-7337c4615ab9_1456x1334.png"><img src="https://substackcdn.com/image/fetch/$s_!tfR_!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F95e78534-cbf9-4298-80a3-7337c4615ab9_1456x1334.png" alt=""></a></p>
+<p data-translation="zh">The Pragmatic Summit 首批演讲嘉宾已确认，后续还将公布更多！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>First speakers confirmed for The Pragmatic Summit, with more to come!</p>
+</details>
+<p data-translation="zh">我对这次峰会的目标，是把它打造成结识志同道合的工程负责人、工程师以及充满好奇心和干劲的人的最佳活动。去年的反馈表明，正是参会者本身以及高质量的思辨讨论，让这场活动脱颖而出。这次我们和筹备团队也打算延续这一点，包括安排圆桌讨论的空间，以及让演讲嘉宾在演讲后留下来与大家交流。The Pragmatic Engineer 团队也会到场。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>My goal with the Summit is to make it the single best event for connecting with like-minded engineering leaders and engineers, and curious, driven people. Feedback from last year was that it was the attendees and the quality of debate that made it a standout event. We aim to deliver the same this time with the organizing team, including space for roundtable discussions, and talking with speakers who can stay around after their talk. The Pragmatic Engineer team shall be there too.</p>
+</details>
+<p data-translation="zh"><a href="https://www.pragmaticsummit.com/">报名现已开放</a>：本次峰会面向资深及以上工程师和工程负责人，他们正在塑造现代工程团队构建软件、交付产品以及为应对极具挑战的需求曲线而进行规模化扩展的方式。门票价格为 1,000 美元。你可以查看<a href="https://www.pragmaticsummit.com/2026">去年的演讲</a>，或者观看一段<a href="https://www.youtube.com/watch?v=wtsWgqi5iwA">一分钟的视频回顾。</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.pragmaticsummit.com/">Applications are open</a>: this summit is for senior+ engineers and engineering leaders who are shaping how modern engineering teams build software, ship products, and scale up to meet challenging demand curves. Tickets are priced at $1,000. You can check out <a href="https://www.pragmaticsummit.com/2026">last year’s talks</a>, or watch a <a href="https://www.youtube.com/watch?v=wtsWgqi5iwA">one-minute video summary.</a></p>
+</details>
+<p data-translation="zh">今年的峰会得以举办，要感谢 <a href="https://workos.com/">WorkOS</a> 的朋友们，他们协助组织了这次活动，并且是独家赞助商。谢谢你们！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This year’s Summit is made possible by friends at <a href="https://workos.com/">WorkOS</a>, which is helping organize the event and is the exclusive sponsor. Thank you!</p>
+</details>
+<p data-translation="zh">希望能在现场见到你们中的许多人！现在，进入今天的文章。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I hope to see many of you there! Now, onto today’s article.</p>
+</details>
+<p data-translation="zh"><a href="https://www.seantallen.com/">Sean Allen</a> 是一位软件工程师，在构建大型分布式系统、流处理和机密计算方面拥有深厚的专业知识。他是专为并发设计的编程语言 <a href="https://www.ponylang.io/">Pony</a> 的核心贡献者。Sean 是 Antithesis 的杰出工程师。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.seantallen.com/">Sean Allen</a> is a software engineer with deep expertise in building large distributed systems, stream processing, and confidential computing. He is a core contributor to the programming language <a href="https://www.ponylang.io/">Pony</a>, which is designed for concurrency. Sean is a distinguished engineer at Antithesis.</p>
+</details>
+<p data-translation="zh">我很想和 Sean 聊聊，因为他在微软做过机密计算的工作，在 Pony 语言方面投入了大量精力，而且他对软件正确性充满热情——这也是他在 Antithesis 的全职工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I was keen to talk with Sean due to his work on confidential computing at Microsoft, as well as his extensive work on the Pony language, and his passion for software correctness, which he works on fulltime at Antithesis.</p>
+</details>
+<p data-translation="zh">在这场对话中，我们给自己定了一个挑战：在讨论现代软件工程时，一次也不使用“AI”这个词。继续读下去，看看这在 2026 年是否可能……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For this conversation, we set ourselves the challenge of discussing modern software engineering without using the phrase “AI” a single time. Read on to see if it’s possible in 2026…</p>
+</details>
+<p data-translation="zh">在本文中，我的问题以粗体显示，Sean 的话以常规字体显示。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In this article, the questions are posed by me in bold font, with Sean’s words in normal font.</p>
+</details>
+<p>今天我们涵盖的内容：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Today we cover:</p>
+</details>
+<p data-translation="zh">软件正确性与为正确性而设计的语言。为什么围绕强类型系统构建的 Meta Language（ML）家族语言，能在编译期比 Algorithmic Language（ALGOL）家族语言捕获更多错误。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Software correctness &amp; languages built for correctness. Why languages in the Meta Language (ML) family that are built around strong type systems catch more errors during compilation time than those in the Algorithmic Language (ALGOL) family.</p>
+</details>
+<p data-translation="zh">还有人在乎测试吗？对于一个对正确性充满热情的人来说，Sean 竟然出人意料地反对测试。他认为手动测试是确保正确性的最差方式，因为你应该在测试之前，就让语言本身禁止表达非法状态。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Does anybody care about testing? For someone passionate about correctness, Sean is surprisingly anti-testing. He argues that manual testing is the worst way to ensure correctness because you want illegal states to be prohibited from being expressed in a language – even before testing.</p>
+</details>
+<p data-translation="zh">工作负载与正确性。比单元测试等方法更稳健的一种测试方式，是定义可以在测试期间反复执行的“工作负载”。一个常见的工作负载例子是“银行测试”（The Bank Test），用来对数据库的隔离保证进行压力测试。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Workloads &amp; correctness. A more robust way of testing stuff than things like unit tests, is to define “workloads” that can be executed numerous times during a test. A common workload example is The Bank Test to stress test database isolation guarantees.</p>
+</details>
+<p data-translation="zh">质量是一道“关卡”吗？我们很容易把质量检查想象成把劣质代码挡在门外的紧闭关卡。Sean 对此表示反对；他说从一开始就考虑质量非常重要，并且要使用能对正确性提供反馈的验证技术来进行构建。比起在开发流程后期加上 CI/CD 质量“关卡”，他更倾向于这种做法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Is quality a “gate” or not? It’s tempting to think of quality checks as closed gates that keep out poor quality. Sean pushes back against this; he says it’s important to consider quality from the very start, and to build with validation techniques that provide feedback on correctness. He prefers this to adding CI/CD quality “gates” late in the development process.</p>
+</details>
+<p data-translation="zh">技术债只有在你必须偿还时才会带来痛苦。别再害怕技术债了，因为很多时候你根本不需要偿还它！Sean 说，当一个系统变得流行并在重写时，技术债被直接丢弃是很常见的事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Tech debt only hurts if you have to pay it back. Stop being afraid of tech debt because you often don’t need to pay it back at all! Sean says it’s common that tech debt is disregarded during rewrites when a system has become popular.</p>
+</details>
+<p data-translation="zh">供应链安全没有好的解决办法。供应链攻击——即某个软件包被攻击者劫持，恶意代码在机器或服务上执行——非常难以防御，因为像 E 这样拥有真正强大防御能力的语言并不流行，而流行的语言又默认生态系统是值得信任的。Sean 说，这没有单一或简单的解决办法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>No good fix for supply chain security. Supply chain attacks – when a package gets hijacked by an attacker and malicious code is executed on a machine or service – are very hard to defend against because languages with truly robust defenses, like ‘E’, are unpopular, while popular languages assume a trustworthy ecosystem. There’s no single or simple fix, says Sean.</p>
+</details>
+<p data-translation="zh">垃圾回收很慢——但其实不必如此。总结了为什么垃圾回收对运行时性能是毁灭性的，以及 Sean 如何在 Pony 语言中构建了一种性能可预测的方法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Garbage collection is slow – but doesn’t have to be. A summary of why garbage collection is devastating for runtime performance, and how Sean built a predictably performant approach in the Pony language.</p>
+</details>
+<p data-translation="zh">欲速则不达。一条反直觉的建议：前期多花时间进行设计并让所有人达成一致，之后你就会推进得非常快！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Go slow to go fast. Counter-intuitive advice: spend more time designing upfront and aligning everyone, and then you’ll move fast!</p>
+</details>
+<p data-translation="zh">你也可以<a href="https://youtu.be/OrXKvOjR-vI">在 YouTube 上</a>观看这段对话：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You can also watch this conversation <a href="https://youtu.be/OrXKvOjR-vI">on YouTube</a>:</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=OrXKvOjR-vI">https://www.youtube.com/watch?v=OrXKvOjR-vI</a></p>
+<p data-translation="zh">一个有趣的细节：Sean 和我发现我们的第一份全职雇主居然同名。我们职业生涯开始时都在一家叫“Sense/Net”的公司工作，尽管它们是位于不同国家的两家完全独立的企业。两家的创始人肯定都是奠基性赛博朋克小说——William Gibson 的《神经漫游者》（Neuromancer）的粉丝，因为“Sense/Net”这个名字正是<a href="https://williamgibson.fandom.com/wiki/Sense/Net">源于此书</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An amusing detail: Sean and I discovered we share in common a first fulltime employer. We both worked at a company called ‘Sense/Net’ at the start of our careers, although they were totally separate businesses in different countries. The founders of each must’ve been fans of the foundational cyberpunk novel, ‘Neuromancer’ by William Gibson, where the ‘Sense/Net’ name <a href="https://williamgibson.fandom.com/wiki/Sense/Net">comes from</a>.</p>
+</details>
+<p data-translation="zh">注：Antithesis 是本播客的赞助商，但本次深度访谈并未受其赞助。我只是最近一直在思考软件正确性的问题，因为在 AI agent 产出比以往更多代码的背景下，被发布到生产环境中的 bug 机会也比以往更多了。我想向一位在这个领域经验丰富的工程师多请教一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Note: Antithesis is a podcast sponsor, but this deepdive is not sponsored by them. I’ve just been thinking a lot more about software correctness in the context of AI agents producing more code than ever, thereby creating opportunities for more bugs to ship to prod than ever. I wanted to learn more about this from an engineer with extensive experience in this area.</p>
+</details>
+<h2 id="1-软件正确性与为正确性而设计的语言1-software-correctness--languages-built-for-correctness" data-reading-heading="">1. 软件正确性与为正确性而设计的语言（1. Software correctness &amp; languages built for correctness）</h2>
+<p data-translation="zh">Gergely：你如何定义“软件正确性”？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Gergely: How do you define ‘software correctness’?</p>
+</details>
+<p data-translation="zh">Sean：“归根结底，就是我的程序是否按我的预期运行。我倾向于用‘不变量’（invariants）来讨论这件事，这是一个更偏形式化规约的术语。不变量是指我的软件会按预期行事的一种保证。但问题在于：在很多情况下，人们一开始并不知道自己期望软件做什么！他们知道软件什么时候坏了，但未必知道软件正常运行意味着什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “It’s down to whether my program does what I expect. I tend to talk about things in terms of ‘invariants,’ which is a more formal specification term. An invariant is a guarantee that my software does what’s expected of it. But here’s the problem: in lots of cases, people don’t know what they expect their software to do upfront! They know when it’s not working, but they don’t necessarily know what it means for it to be working.</p>
+</details>
+<p data-translation="zh">‘正确’的软件能完成它的业务目标，并且不会在凌晨两点因为故障把任何人吵醒。对我来说，这就足够正确了。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>‘Correct’ software does its business purpose and doesn’t wake anybody up at 2 a.m. with an outage. That is correct enough for me.”</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!3Sb7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcb1de4c0-edfc-42d8-ac7f-056d5397eb71_2048x1263.png"><img src="https://substackcdn.com/image/fetch/$s_!3Sb7!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcb1de4c0-edfc-42d8-ac7f-056d5397eb71_2048x1263.png" alt=""></a></p>
+<p data-translation="zh">Sean Allen（右）讨论软件正确性</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean Allen (right) discusses software correctness</p>
+</details>
+<p data-translation="zh">你个人对“优美代码”的定义也与此呼应。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Your personal definition of ‘beautiful code’ mirrors this.</p>
+</details>
+<p data-translation="zh">Sean：“我之前参加 <a href="https://corecursive.com/">CoRecursive 播客</a>时，聊到了 Ruby 中的优美代码。我其实不太明白大家说‘优美代码’时到底是什么意思。最后我想出了自己的定义：优美代码能实现它被编写的目的，并且不会在凌晨两点把任何人吵醒。这就是我眼中的优美代码！”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “I was on the <a href="https://corecursive.com/">CoRecursive podcast</a> when the subject of beautiful code in Ruby came up. I didn’t really know what people meant when they said ‘beautiful code’. Eventually, I came up with my own definition: beautiful code serves the purpose for which it was written and does not wake anyone up at 2 a.m.. That’s beautiful code to me!”</p>
+</details>
+<p data-translation="zh">在职业生涯早期，你用过 Ada 语言编程。那教会了你什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Early in your career, you programmed in the Ada language. What did that teach?</p>
+</details>
+<p data-translation="zh">Sean：“我刚学编程的时候，决定选一门语言并专注投入一段时间。最后我选定了 Ada 和 C。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “When I was learning to program, I decided to pick a language and dedicate myself to it for a while. I ended up settling on Ada and C.</p>
+</details>
+<p data-translation="zh">Ada 在很大程度上是由美国国防部的需求推动的：一门规约非常严谨、不允许你写出不正确程序的语言。NASA 和美国国防部就是这种语言的目标用户。Ada 今天依然存在，而且 Ada 公司的推销词是：‘怎么，你喜欢 Rust？那你想不想拥有更强的正确性保证？’</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ada was driven in a lot of ways by what the US defense department wanted: a language which is very deeply specified and will not let you write incorrect programs. NASA and the US Defense Department were the types who this language was aimed at. Ada still exists today, and the pitch that Ada companies make is ‘so, you like Rust, how would you like more correctness guarantees?’</p>
+</details>
+<p data-translation="zh">我的一大遗憾是，当时因为对编程了解不多，我在 Ada 里怎么也编译不过程序。真是太令人沮丧了！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>One of my great regrets is I could not get programs to compile in Ada because I didn’t know much about programming back then. It was so frustrating!</p>
+</details>
+<p data-translation="zh">与此同时，我的 C 程序倒是可以编译通过，但它们一直在段错误（segfault）！多年来，我培养出了一种在 C 里写代码的直觉，让我的程序不会段错误崩溃。我总结了一大堆正确编写并发 C 和 C++ 的规则。尽管我变得非常严谨，但人终究会犯错，我还是把事情搞砸过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Meanwhile, I could get C programs to compile, but they were segfaulting all the time! Over the years, I developed an intuition for how to do things in C so that my programs would not segfault and die. I had all these rules for writing concurrent C and C++ correctly. And even though I became really rigorous, I’m human and screwed up stuff.</p>
+</details>
+<p data-translation="zh">在正确性方面，C 几乎什么也没给我。它就像一把我指着自己脚面、一次又一次扣动扳机的大枪。回想起来，我明白了当年我的 Ada 程序之所以编译不过，是因为它们从根本上就是内存不安全的。所以 Ada 拒绝编译，因为程序运行起来迟早会出现内存损坏、崩溃或数据竞争。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>C gave me almost nothing in terms of correctness. It was just a big gun that I pointed at my own foot and shot it off with, over and over again. Looking back, I understand the reason my Ada programs wouldn’t compile was that they were fundamentally memory-unsafe. And so, Ada refused to compile, given the program would have ended up with memory corruption, a crash, or a data race.”</p>
+</details>
+<p data-translation="zh">那 ML 家族的语言呢，比如 OCaml？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What about languages in the ML family, like OCaml?</p>
+</details>
+<p data-translation="zh">Sean：“说到编程语言，有几个不同的家族：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “When it comes to programming languages, there’s a few families:</p>
+</details>
+<p data-translation="zh">ALGOL 家族：命令式编程的基础。这些是带有局部变量的块结构语言。像 Python、Perl、Ruby、C 和 C++ 都属于这里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>ALGOL family: the foundation for imperative programming. These are block-structured languages with local variables. Languages like Python, Perl, Ruby, C, and C++ all belong here.</p>
+</details>
+<p data-translation="zh">ML 家族：ML 语言围绕强类型系统构建。Standard ML、OCaml 和 F# 都属于这个家族。一个有趣的事实：Rust 是当今受 ML 影响最深、最著名的语言。Rust 的和类型（sum types）和模式匹配（pattern matching）都来自 ML。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>ML family: ML languages are built around strong type systems. Standard ML, OCaml, and F# belong in this family. Fun fact: Rust is the most famous ML-influenced language today. Rust’s sum types and pattern matching come from ML.</p>
+</details>
+<p data-translation="zh">和类型的意思是‘这个值可能是这些东西中的一个’，有点像 Java 里的枚举。你把它和模式匹配结合起来，再加上穷举匹配（exhaustive matching）。假设我有一个和类型，它可能是五种不同的东西。我不用 if 语句，而是通过模式匹配来判断它是哪一种。例如，下面是用 Rust 表达的一个和类型：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A sum type says ‘this value could be one of these things’, a bit like enumerations in Java. You combine that with pattern matching, and then with exhaustive matching. Say I have a sum type, which could be five different things. Instead of an if statement, I pattern match for which one it is. For example, here’s a sum type expressed in Rust:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!LcH0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F05c75bec-c599-4f4e-88ba-7874d66a728e_1290x896.png"><img src="https://substackcdn.com/image/fetch/$s_!LcH0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F05c75bec-c599-4f4e-88ba-7874d66a728e_1290x896.png" alt=""></a></p>
+<p data-translation="zh">Rust 中的和类型</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A sum type in Rust</p>
+</details>
+<p data-translation="zh">和类型最棒的地方在于：假设你修改了一个和类型，把五种值类型改成了六种。你刚改完，只要配合了穷举匹配，编译器就会告诉你代码库里每一个没有处理这第六种类型的地方！换句话说，穷举匹配把每一个‘忘了处理新情况’的 bug 都变成了一个编译错误。使用这样的语言，体验简直美妙极了。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here’s the neat thing about a sum type: say you make a change to a sum type by going from five value types to six. As soon as you do it, the compiler will tell you every single place in your codebase where you’re not handling that sixth type, when combined with exhaustive matching! In other words, exhaustive matching turns every “forgot to handle the new case” bug into a compilation error. It is a gloriously wonderful experience to work with such a language.”</p>
+</details>
+<h2 id="2-还有人在乎测试吗2-does-anybody-care-about-testing" data-reading-heading="">2. 还有人在乎测试吗？（2. Does anybody care about testing?）</h2>
+<p data-translation="zh">你曾<a href="https://www.seantallen.com/posts/how-do-i-know-its-working/">写道</a>：“没人在乎测试。我不看重测试。”作为一个确实关心正确性的人，从你嘴里听到这话挺奇怪的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You’ve <a href="https://www.seantallen.com/posts/how-do-i-know-its-working/">written</a> “no one cares about testing. I don’t value tests,” but it’s odd to hear this from you as someone who does care about correctness.</p>
+</details>
+<p data-translation="zh">Sean：“我这么写，是因为大家把 Antithesis 当成一家测试公司，而我并不这么看。我觉得它是一家软件验证和正确性公司——这两者非常不同。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “I wrote that because people think of Antithesis as a testing company, and I don’t think of it that way. I think of it as a software verification and correctness company – which is very different.</p>
+</details>
+<p data-translation="zh">对于那些你没有更好办法去验证的东西，测试是你用来验证它们是否正常工作的手段。最糟糕的测试类型是手动测试。你可以把它自动化，在自动化测试上越做越复杂，但你仍然是在开发的后期阶段做这件事。你应该在走到测试这一步之前，尽可能多地完成工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Tests are things that you do to verify that things are working, for things you have no better way to verify. The worst type of testing is manual testing. You can automate it, and get more and more sophisticated with automated tests, but you are still doing something at the late stage of development. You should do as much as possible before you get to testing.</p>
+</details>
+<p data-translation="zh">使用 ML 语言时，你通常可以在类型系统里表示出有哪些状态，以及允许进行哪些状态转换。一旦把这些定义好，你就能确保程序永远不会转换到你意料之外的状态。能做到这一点意义重大！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>With ML languages, you can usually represent within the type system what the states are, and what the allowable transitions are. Once you have these in place, you can make sure that things can never transition to a state you don’t expect. Being able to do so is huge!</p>
+</details>
+<p data-translation="zh">在实践中，当你试图弄清楚自己的系统是否正常工作时，你并不会从头到尾去思考整个系统的所有细节。你只需要思考那些类型系统不允许你表达的东西。这就是‘让非法状态无法表示’背后的理念。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In practice, when you’re trying to work out whether your system works, you’re not thinking about the entire thing all the way down. You’re only thinking about the stuff your type system will not allow you to express. This is the idea behind “make illegal states unrepresentable.”</p>
+</details>
+<p data-translation="zh">我来唱个反调：在测试驱动开发（TDD）中，你是先写测试的，所以那不就是在前期做测试吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Playing devil’s advocate, you write the tests first in test-driven development (TDD), so that’s doing testing upfront, isn’t it?</p>
+</details>
+<p data-translation="zh">Sean：“我很喜欢 TDD。我认为它是编写优秀 API 的最佳机制之一，因为你在主动审视自己将如何与这个东西交互。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “I love TDD. I think it’s one of the best mechanisms for writing great APIs because you’re actively looking at how you’ll work with the thing.</p>
+</details>
+<p data-translation="zh">此外，TDD 社区很喜欢 kata（小型编程练习）。其中一种是结对完成的：一个人写测试，另一个人写能让测试通过的实现。写实现的人应该做最简单的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Also, the TDD community loves katas (little programming exercises). One of these is done in pairs: one person writes the test, and another writes the implementation which makes the test pass. The person writing the implementation is supposed to do the simplest possible thing.</p>
+</details>
+<p data-translation="zh">当大家和我一起做这些 kata 时，他们很快发现我把‘只写最少的代码来通过测试’理解得非常字面。我会直接把答案硬编码进实现里，好让他们的示例测试通过。比如，如果唯一的测试是‘2 + 2 等于几？’，我就会直接硬编码返回‘4’。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When people did these katas with me, they quickly discovered that I took writing the least amount possible to pass very literally. I would hard-code answers into the implementation to make their example-based tests pass. For example, if the only test is ‘what’s 2 + 2?’, I would just return a hardcoded ‘four’.</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!G8jS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F70f88b92-b0e3-4ee1-8964-189a33e3af9e_2048x1312.png"><img src="https://substackcdn.com/image/fetch/$s_!G8jS!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F70f88b92-b0e3-4ee1-8964-189a33e3af9e_2048x1312.png" alt=""></a></p>
+<p data-translation="zh">Sean 谈 TDD 生态对“kata”的热爱</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean on the TDD ecosystem being in love with “katas”</p>
+</details>
+<p data-translation="zh">通过 TDD kata，你很快就会接触到基于属性的测试（property-based testing）。因为 kata 只有当写测试的人对实现满意时才会结束，所以想要‘击败’像我这么死抠字眼的人，唯一的方法就是开始随机化输入。一旦你随机化输入，你就进入了基于属性的测试领域，因为你在生成输入，以覆盖比你在示例里能想到的更广阔的空间。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You get to property-based testing with TDD katas pretty quickly. The kata isn’t supposed to end until the person writing the tests is happy with the implementation, so the only way to ‘beat’ somebody who’s as literal as I was, is to start randomizing the inputs. The moment you randomize inputs, you’re in the land of property-based testing because you’re generating inputs to cover more space than you’d come up with in examples.”</p>
+</details>
+<p data-translation="zh">老实说，如果当时是我负责写测试，我可能会觉得你有点欠揍！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>To be brutally honest, if I was writing the tests, I might think you were being a bit of a jerk!</p>
+</details>
+<p data-translation="zh">Sean：“再加点脏话，那就是大家经常对我说的话！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “Make that a bit more profane, and that is what people said to me on a regular basis!</p>
+</details>
+<p data-translation="zh">在一家所有工程师都做这个练习的公司里，跟我结对的人出来时都会说，他们是唯一一组没完成的。但他们也会说：‘我觉得我现在更会写测试了。’</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>At one place where all the engineers did this exercise, whoever was paired with me would come out saying they were the only one who didn’t finish. But they’d also say, ‘I think I’m going to be much better at writing tests now.’</p>
+</details>
+<p data-translation="zh">我们在 kata 中测试的很多东西，如果有一个更强的编译器，根本就不需要去测。很多年来，我都喜欢动态语言；Smalltalk 至今仍然是我最喜欢的语言之一，我也写过大量 Ruby、Perl 和 Python。我曾告诉自己不需要编译器的帮助。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An awful lot of what was being tested with our katas were things you wouldn’t have to test with a stronger compiler. For years, I loved dynamic languages; Smalltalk is still one of my favorite languages, and I wrote a lot of Ruby, Perl, and Python. And I told myself I didn’t need the compiler’s help.</p>
+</details>
+<p data-translation="zh">后来我意识到，我以前之所以能在没有编译器太多帮助的情况下应付过来，是因为我主要做小系统，可以把所有东西都装在脑子里。当我开始在更大的公司、和更多人一起做更大的系统时，我就开始看重诸如‘删掉一个类，然后编译器能告诉我每一个因此出错的地方’这样的能力了。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Eventually, I realized I could get by without much compiler help because I mostly worked on small systems, and I could hold everything in my head. When I started working on bigger systems at bigger companies with more people, I started to value things like being able to delete a class and have the compiler tell me every single place that breaks.”</p>
+</details>
+<h2 id="3-工作负载与正确性3-workloads-and-correctness" data-reading-heading="">3. 工作负载与正确性（3. Workloads and correctness）</h2>
+<p data-translation="zh">你之前说过，很多人的测试策略里没有“工作负载”（workloads）。什么是工作负载？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You’ve previously said that many people don’t have ‘workloads’ in their testing strategy. What are workloads?</p>
+</details>
+<p data-translation="zh">Sean：“大多数人对基于属性的测试举的例子都很简单：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “Most people’s examples of property-based testing are simple:</p>
+</details>
+<p data-translation="zh">反转一个列表</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Reverse a list</p>
+</details>
+<p data-translation="zh">→ 然后再反转一次</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>→ then reverse it again</p>
+</details>
+<p data-translation="zh">→ 确认你得到了和最初一样的列表。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>→ confirm you have the same list you started with.</p>
+</details>
+<p data-translation="zh">然而，如果你想把基于属性的测试应用到分布式系统或数据库上，那么工作负载就是以下两者的结合：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>However, if you want to apply property-based testing to a distributed system or database, then the workload is a combination of:</p>
+</details>
+<p data-translation="zh">输入：由你创建，用于驱动你的代码</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inputs: created by you to drive your code</p>
+</details>
+<p data-translation="zh">验证：任何你用来验证系统是否正常工作的手段</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Validation: whatever you use to validate that the thing is working</p>
+</details>
+<p data-translation="zh">举个例子，假设有一个只有三个操作的键值存储。工作负载就是以下两者的结合：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For example, let’s take a key-value store with three operations. The workload is the combination of:</p>
+</details>
+<p data-translation="zh">输入：GET、PUT 和 DELETE 操作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inputs: the GET, PUT, and DELETE operations</p>
+</details>
+<p data-translation="zh">验证：决定有多少个键、键的范围是什么，以及键和它们的值可以有多大</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Validation: deciding how many keys there are, what the range of keys is, and how big the key and their values can be</p>
+</details>
+<p data-translation="zh">在阅读关于基于属性的测试的内容时，很容易让人觉得随机性会替你完成测试。比如，假设你在 GET、PUT 和 DELETE 操作中随机选一个。这样做并不会触发你代码里很多有趣的地方，因为在执行一次 PUT 之后，你很可能很快就会执行一次 DELETE。连续执行 10,000 次 PUT——从而把存储推到需要交换到磁盘、触发垃圾回收或重新分片的区域——的概率微乎其微。把这一切都交给运气，就像喝醉了酒走路一样：人们根本走不了离起点多远。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When reading about property-based testing, it’s easy to think that randomness is going to do the testing for you. For example, say you pick one of GET, PUT, and DELETE operations at random. By doing so, you won’t trigger many interesting places in your code because after a PUT, you’ll probably do a DELETE nearby. The odds of doing 10,000 PUTs in a row – pushing into areas where your store needs to swap to disk, garbage collect, or reshard – are tiny. Leaving all of this to chance is like walking when drunk: people don’t get very far from where they start.”</p>
+</details>
+<p data-translation="zh">有什么具体的工作负载可以帮助测试吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What’s a specific workload that can help with testing?</p>
+</details>
+<p data-translation="zh">Sean：“有一个工作负载常被用来测试 ACID 数据库中的隔离保证，而这是你在数据库中最想要保证的唯一最重要的事情。它叫做‘银行测试’（Bank Test）：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “There’s one workload commonly used for testing isolation guarantees in ACID databases, and it’s the single most important thing you want to guarantee in a database. It’s called the ‘Bank Test’:</p>
+</details>
+<p>我们来看这个设置：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Let’s take this setup:</p>
+</details>
+<p data-translation="zh">系统里共有 10,000 美元</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There’s $10,000 in the system</p>
+</details>
+<p data-translation="zh">你把这 10,000 美元分到 10 个账户里，每个账户 1,000 美元。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You split this $10,000 between 10 accounts. Each account has $1,000.</p>
+</details>
+<p data-translation="zh">工作负载会在一个事务内把钱从一个账户转到另一个账户</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The workload transfers money from one account to another inside a transaction</p>
+</details>
+<p data-translation="zh">在运行这个账户间转账的工作负载时，你还有另一个组件不断查询系统里的总金额。如果隔离保证成立，它唯一应该看到的值就是 10,000。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>While running the workload which does transfers between accounts, you have another component constantly querying the total amount of money in the system. If the isolation guarantees hold, the only value it should ever see is 10,000.</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!35VR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F72670f25-84ef-4810-885f-5fe56b0c5f9f_1132x1672.png"><img src="https://substackcdn.com/image/fetch/$s_!35VR!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F72670f25-84ef-4810-885f-5fe56b0c5f9f_1132x1672.png" alt=""></a></p>
+<p data-translation="zh">银行测试：转账在不断发生，但检查器始终应该看到系统里的总金额不变</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Bank Test: transfers happen, but the checker should always see the same amount in the system</p>
+</details>
+<p data-translation="zh">如果你的数据库足够好，你永远不应该看到奇怪的故障。但如果我们谈论的是一个分布式数据库，并且你把它放在一个会注入故障的环境中——比如节点之间的网络故障，或者直接杀掉节点——那么各种有趣的 bug 就会开始冒出来。Kyle Kingsbury 通过他在分布式系统安全研究领域的 <a href="https://jepsen.io/">Jepsen</a> 工作让这种方法出了名；这和我们在 Antithesis 做的事情是一脉相承的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If your database is good, you should never see weird failures. But if we’re talking about a distributed database and you run it in an environment where you introduce faults – like network ones between nodes or killing nodes – then all sorts of interesting bugs start popping out. Kyle Kingsbury made this famous with his <a href="https://jepsen.io/">Jepsen</a> work on distributed systems safety research; it’s in the same vein as what we do at Antithesis.</p>
+</details>
+<p data-translation="zh">一个简单的工作负载会检验一个核心不变量：在这个例子里，不变量就是‘我永远不应该看到另一个正在进行的事务内部操作所产生的影响。’</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A simple workload exercises a core invariant: in this case, the invariant is ‘I should never see the effects of an operation that is happening inside of another transaction.’</p>
+</details>
+<p data-translation="zh">所以，用工作负载的话，你只需要设定规则，然后让事情自行运转？而且在这个银行测试里，我们从不指定每次转多少钱或什么时候转，只是描述转账是如何发生的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, with a workload, you set the rules and let things work themselves out? And with this Bank Test, we never specify how much money to transfer or when: it just describes how transfers happen?</p>
+</details>
+<p data-translation="zh">Sean：“没错。对于已经存在了一段时间、并且经过严格测试的软件来说，像银行测试这样的东西不应该测出任何 bug。但一旦你让它经受 Jepsen 或 Antithesis 式的考验，bug 就会疯狂冒出来。这也是生产环境中一直在发生的那种情况，软件工程师 <a href="https://surfingcomplexity.blog/">Lorin Hochstein</a> 在他的<a href="https://surfingcomplexity.blog/">故障复盘</a>中写得非常精彩。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “Exactly. For software that’s been around for a while and has gone through rigorous testing, no bugs should pop out of something like the bank test. But bugs start popping out like crazy once you subject it to a Jepsen or Antithesis-type experience. That’s also the type of experience that happens all the time in production environments, which software engineer <a href="https://surfingcomplexity.blog/">Lorin Hochstein</a> does an incredible job of writing up in his <a href="https://surfingcomplexity.blog/">incident breakdowns</a>.”</p>
+</details>
+<h2 id="4-质量到底是不是一道关卡4-is-quality-not-a-gate-or-not" data-reading-heading="">4. 质量到底是不是一道“关卡”？（4. Is quality not a “gate” or not?）</h2>
+<p data-translation="zh">你认为质量不是一道关卡。“关卡”这个概念建立在一种信念之上，即质量是你通过把坏东西挡在门外来维持的——但好团队并不是靠这样保持优秀的。你是什么意思？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You believe quality is not a gate. The “gate” concept rests on a belief that quality is something you hold by keeping out the bad – but this isn’t how good teams stay good. What do you mean?</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!9XeZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F84b332d6-abb2-4b9c-9fcf-20477a88abb0_2048x1440.png"><img src="https://substackcdn.com/image/fetch/$s_!9XeZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F84b332d6-abb2-4b9c-9fcf-20477a88abb0_2048x1440.png" alt=""></a></p>
+<p data-translation="zh">我向 Sean 询问“关卡”这个概念</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Me asking Sean about the “gate” concept</p>
+</details>
+<p data-translation="zh">Sean：“这就是我更喜欢谈论正确性而不是测试的一个重要原因。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sean: “This is a big reason why I prefer talking about correctness rather than testing.</p>
+</details>
+<p data-translation="zh">本文仅供付费订阅者阅读</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This post is for paid subscribers</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Sean Allen" class="entity-link person-link">Sean Allen</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Antithesis" class="entity-link company-link">Antithesis</a>, <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>, <a href="/search/?q=Sense/Net" class="entity-link company-link">Sense/Net</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Pony" class="entity-link product-link">Pony</a>, <a href="/search/?q=Ada" class="entity-link product-link">Ada</a>, <a href="/search/?q=Rust" class="entity-link product-link">Rust</a>, <a href="/search/?q=OCaml" class="entity-link product-link">OCaml</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

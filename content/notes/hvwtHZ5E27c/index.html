@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMP 团队远程办公实践：从 ORBS 云端开发到取消代码审查</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">AMP 团队远程办公实践：从 ORBS 云端开发到取消代码审查</span>
+      <span data-pagefind-meta="speaker" style="display:none;">Latent Space</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>Latent Space</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-09-07</span>
+    
+
+    <header class="article-header">
+      
+      <h1>AMP 团队远程办公实践：从 ORBS 云端开发到取消代码审查</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/remote-work/">remote-work</a>
+      
+        <span class="tag-pill tag-pill--no-page">agent-development</span>
+      
+        <a class="tag-link" href="/tags/cloud-infrastructure/">cloud-infrastructure</a>
+      
+        <span class="tag-pill tag-pill--no-page">software-process</span>
+      
+        <span class="tag-pill tag-pill--no-page">team-operations</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">AMP 团队分享其 20 人远程团队通过 ORBS 实现云端并行开发，取消强制代码审查，利用 agent 处理运维与临时应用构建，并探讨 CI/CD 的演变及小团队运营趋势。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/latent-space/">Latent Space</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=hvwtHZ5E27c" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-09-07T00:00:00.000Z">2026-09-07</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#orb-%E4%B8%8E%E5%91%8A%E5%88%AB%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91">ORB 与告别本地开发</a></li><li class="outline-h3"><a href="#%E5%8F%96%E6%B6%88%E5%BC%BA%E5%88%B6%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5">取消强制代码审查</a></li><li class="outline-h3"><a href="#%E7%94%A8-agent-%E6%89%93%E9%80%A0%E4%B8%B4%E6%97%B6%E5%BA%94%E7%94%A8">用 agent 打造临时应用</a></li><li class="outline-h3"><a href="#%E8%BF%90%E7%BB%B4%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%8E%E4%BA%91%E7%AB%AF%E5%AE%89%E5%85%A8">运维自动化与云端安全</a></li><li class="outline-h3"><a href="#%E6%88%91%E4%BB%AC%E8%BF%98%E9%9C%80%E8%A6%81-ci-%E5%90%97">我们还需要 CI 吗？</a></li><li class="outline-h3"><a href="#%E5%88%86%E6%8B%86%E4%B8%8E%E5%B0%8F%E5%9B%A2%E9%98%9F%E8%BF%90%E8%90%A5">分拆与小团队运营</a></li><li class="outline-h3"><a href="#ai-%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91">AI 视频剪辑</a></li><li class="outline-h3"><a href="#%E5%B0%8F%E5%9B%A2%E9%98%9F%E7%9A%84%E6%97%B6%E4%BB%A3%E8%B6%8B%E5%8A%BF">小团队的时代趋势</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><blockquote>
+<p>Speakers (inferred automatically, may be wrong)</p>
+<ul>
+<li>Part 1 Speaker 1 → Host</li>
+<li>Part 1 Speaker 2 → Quinn Slack (Guest): "We got the whole AMP team together in Munich and it's been awesome."</li>
+<li>Part 2 Speaker 1 → Quinn Slack (Guest): "half the AMP team is like, guys, we don't need CI."</li>
+<li>Part 2 Speaker 2 → Host</li>
+</ul>
+</blockquote>
+<!-- chunk 1/2 -->
+<p data-translation="zh"><strong>[Host]</strong>: 好的，我们现在在远程演播室和身处慕尼黑的 Quinn 连线。Quinn，我完全不知道你在任何时间点会在世界上的哪个角落。你们看起来总是通过办线下团建（offsite）玩得很开心。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Okay, we're in the remote studio with Quinn, who is in Munich. Quinn, I have no idea where in the world you are at any given point in time. You guys seem to be having lots of fun doing offsites.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我们把整个 AMP 团队都聚到了慕尼黑，非常棒。不过现在正准备回去了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: We got the whole AMP team together in Munich and it's been awesome. But heading back now.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 团队平时是远程办公的吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Is the team usually remote?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，我们有三分之一的团队在欧洲，三分之一在美国，三分之一在澳大利亚。我们一共 20 个人，分布在全球各地。我甚至不知道大家工作时那边是几点。挺有意思的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, we have one third of the team in Europe, one third in the US and one third in Australia. And we're 20 people, so we're all over. I don't even know what time it is for people working. It's pretty fun.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我想说，稍微跑个题，我觉得当你经营一家远程公司时，我想告诉大家的普遍原则是，原本花在办公室上的钱，最终还是得花在办线下团建上。因为那样大家就能聚在一起。所以你们能这么做真的很不错。我还知道你们在新加坡也办过一次，听到这个我真的很开心。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I would say, you know, this is a tangent, mild tangent, but I think that, you know, when you run a remote company, the general principle I want to tell people is that the thing, the money you would have spent on an office, you just have to spend on an offsite anyway. So because then like everyone gets together. So that's really nice that you do that. And I know you did one in Singapore too, which I really love to hear.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，我们很喜欢新加坡。新加坡的空调比现在德国这里要给力一点。不过我们也很喜欢德国。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, yeah, we love Singapore. The air conditioning is a little better in Singapore than here in Germany right now. But we love Germany too.</p>
+</details>
+<h3 id="orb-与告别本地开发" data-reading-heading="">ORB 与告别本地开发</h3>
+<p data-translation="zh"><strong>[Host]</strong>: 好的，关于 AMP，之前的播客里已经介绍过了，大家也主要是在网上看到你们。我觉得现在最火的应该是 ORB 和 ORBS 吧。你要不要解释一下最近的转型，帮大家了解一下近况，到底发生了什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Okay, so AMP, people have been introduced on this pod and everything. And people mostly have just seen you online. I think the new hotness is ORB and ORBS, I guess. If you want to explain like the recent transition, like catch people up, what's going on?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，在 AMP，我们想要探索前沿。我们能做的最疯狂的事情是什么？我们怎么才能砍掉旧功能，让 AMP 成为使用 agent 的最佳方式？如果你在使用 AMP，那你就是按照我们认可的方式在使用它。你走在顺畅的道路上。这就是我们对你的承诺。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, with AMP, we want to explore the frontier. What is the craziest stuff we can do? How can we kill the older features so that we can make AMP the best way to use an agent? And if you're using AMP, then you're using it in the way that we bless. You're on the happy path. That is our promise to you.</p>
+</details>
+<p data-translation="zh">我们会去掉一些没有意义的功能。我们很早就砍掉了编辑器扩展。我们砍掉了很多功能，过去几个月甚至有人开玩笑说，我们砍功能比加功能还出名。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We will take out some features that don't make sense. We were early in killing an editor extension. We've killed a lot of features and some people joked for the last few months, we were more known for killing features than for adding features.</p>
+</details>
+<p data-translation="zh">我认为那是个正确的决定，因为现在有了 ORBS——这是一种使用 AMP 的方式，它是远程运行的。你可以合上笔记本电脑，同时并行处理 100 件事情。这种工作方式改变了我们整个团队的工作模式，而且我们的客户在过去三四周里使用 ORBS 的变化，比去年一整年我们构建软件方式的变化加起来还要多。而去年可不是什么风平浪静的一年。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think that was the right decision because now with ORBS, which is a way to use AMP, it's running remotely. You can shut your laptop, you can do 100 things in parallel. That way of working has changed the way that we all work on the team and our customers are using ORBS more in the last three or four weeks than all of the change to how we build software that happened last year. And last year was not some quiet year.</p>
+</details>
+<p data-translation="zh">所以随着 AI 发展得如此之快，让用户继续用老方法做事的价值其实是负的。过去，你可能会有一个五年或十年的技术周期，你获取了一个用户，然后他们会陪你十年。但现在，如果你不推着他们、拽着他们一起站在前沿，三个月后他们就会说，这些人是谁啊？怎么这么蠢？他们的产品都过时了，还会因此看轻你。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So with AI moving so fast, the value of keeping users on doing the old thing is actually negative. I mean, in the past, you would have a five or 10 year technology cycle and you could acquire a user and then they'd be with you for 10 years. But now, if you're not nudging them, yanking them to be on the frontier with you, then three months later, they're going to say, hey, who are these fools? And their product, it's obsolete and they're going to think less of you for it.</p>
+</details>
+<p data-translation="zh">这就是我们的原则。我们认为 ORBS……我们并不是第一个想到这个点子的。Devin，必须给 Devin 点个大大的赞。Devin 很早就开始了，当时他们还被人嘲笑。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's the principle and we think that ORBS, there's, we're not the first ones to think of this idea. You know, Devin, massive props to Devin. Devin was early when they were laughed at.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 三年了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Three years.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: “嘿，这东西没用。”是的，他们当时就看对了这一点有多重要。做 ORBS 的时候，我们想把一切整合在一起。所以不仅仅是 agent 在云端远程运行，而是我们让它端到端地开箱即用，你可以在一个门户里看到你的开发服务器，直接就能用。你可以进入桌面环境，可以并行运行这些任务。一切都顺畅无阻，好用得让你根本不想用本地开发。所以在我们看来，本地开发已经死了。这对我们所有人的开发方式都是一个巨大的改变。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Hey, this doesn't work. Yeah, and they, they were right about this being important. With ORBS, we wanted to bring it all together. So it's not just that the agent is running remotely on the cloud. It's that we make it end to end just work and you can see your dev server. That just works in a portal. You can, you know, get to the desktop, you can run these in parallel. Everything just works and that is good enough for you to not want to use local dev. So, you know, local dev, in our opinion, is dead. And that's been a huge change to, you know, how we all build.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我好像在 2021 年左右写过关于“localhost 终结”的文章。当时那只是反映了即便在 AI 之前，大公司——比如 Facebook、Google、Uber 这些公司——的人通常都会通过 SSH 连到一台机器上，或者本地只放一个很轻量的克隆，把重活放在云端更强大的机器上。我觉得甚至在 Stripe 也是这样，一旦你有了足够好的基础设施，你的笔记本电脑就成了一个薄壳，你甚至可以在 iPad 上写代码，因为根本无所谓，它只是云端基础设施的一个输入设备。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: You know, I think I wrote something in like 2021 about the end of local host. At the time, that was how, it's just like a reflection of like even pre-AI people at large companies, like the Facebooks and the Googles and the Ubers of the world, they all had setups where you would mostly SSH into a machine or like, you know, have like a very light local clone or something that's a much more powerful in the cloud. I think even in Stripe, yeah, like once you have a good enough infrastructure, your laptop becomes a thin shell, like you can just code on an iPad because it doesn't matter. Like it's just an input device into some cloud infrastructure.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 但即便如此，我认识很多在那些公司工作的人，他们都会说，嗯，还是慢一些，而且你放弃了很多东西。其实在自己笔记本电脑上工作感觉真的很不错，一切都更快。而有了 agent，当你能远程运行它们时，你完全不觉得自己放弃了什么。你根本不想用本地开发。这不像公司安全部门跑过来说“嘿，我们必须用虚拟机来做开发”，而是你突然意识到，“嘿，我已经两周没跑过本地开发服务器了。”我几天前就刚意识到这一点。所以感觉确实不一样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: But even then, you know, all the, I know a lot of people that work at those companies and they would say, well, yeah, it's slower and you give up a lot. It's actually feels really nice to work on your laptop. Everything is faster and with agents, when you can run them remotely, you don't feel like you're giving anything up. You don't want to use local dev. It's not like your corporate security department that says, hey, we need to use devs, you know, VMS for dev. It's, you kind of just realize, hey, I haven't run my local dev server in two weeks. I mean, that's what I realized just a couple of days ago. So it does feel different.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 你确实需要在云端配置上投入精力，但这并没有大家说的那么吓人。而且现在你得让 agent 去搞定它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: You do need to invest in the cloud setup, but you know, it's not as daunting as people say. And like now you have to throw agents at it.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我也会注意到，你们正在做的这种转型和编程行业的很多其他公司很像。Open code 在做，Conductor 在做。令人惊讶的是，Codex 还没完全做到，我不太理解。Claude 做了很多，以前好像是云端 Claude 之类的东西，现在叫 Claude Tag。然后 Cursor 应该也做了。很有意思的是，大家似乎突然都觉得云端已经准备好了。要我说，去年云端就准备好了，但不知怎么到今年才真正起飞。你有什么更宏观的思考吗？这有点形而上，但你觉得为什么是现在？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I will also mention or observe that you're making this transition similarly to a lot of other people in the coding industry. Open code is doing it, conductors doing it. Surprisingly, Codex hasn't quite done it. I don't understand. Claude has done a lot. It used to be, I guess, like the cloud Claude thing and now Claude Tag. And then I guess Cursor has done it as well. It's, it's just like, it's very interesting when everyone just decided that cloud was ready. I would have said cloud is ready last year. Somehow it took this year to take off. But I don't know, like, do you have any meta? This is a bit meta, but like, do you have any reflections on like, why now?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: Agent 在长周期任务上的表现确实变好了。而且当你看到 agent 如此可靠地一次又一次把事情做对，你就开始不再审查所有的代码，这会为你腾出更多时间去并行跑更多东西。我觉得还有一点，在十二月和一月期间，CLI 里的 agent 真正爆发了，那是迈向下一步的先决条件。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: The agents have gotten better for sure on longer horizon tasks. And you know, there's, I think something about when you see the agent so reliably getting it right enough times and you start to stop reviewing all of the code, then that frees up more of your time to run more things. And I think there's also just, you know, we had to, over like December and January, that's when really agents in the CLI took off. And that is just a prerequisite for this next step.</p>
+</details>
+<p data-translation="zh">所以它推进得比我见过的任何其他技术普及都要快得多。但它仍然是在按人类的节奏推进。即便有了 ORBS，还是有很多人说，我为什么要那个呢？我笔记本电脑上有本地开发环境，一切都配好了。或者他们会说，我们公司如果必须审查代码，那我堆一堆 20 个等着审查的东西有什么好处？我根本享受不到更高并行度带来的收益。所以还有所有这些其他的变化需要逐步落实。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it's moving way faster than any other technology adoption that I've ever seen. But it's still, you know, moving at the pace of humans. And even with ORBS, there's a lot of people that say, well, why would I want that? Because I have a local dev environment on my laptop and everything is set up. Or they might say, well, my company, if we have to review code, then what's the benefit of me stacking up 20 things that are waiting for review? You know, I don't benefit from greater parallelism. So it's all these other changes that need to work through.</p>
+</details>
+<p data-translation="zh">在 AMP 团队，我们只有 20 个人。我们都是联合创始人。大家在这方面想法非常一致。我们能从更高的并行度、在远程做更多事情中受益，因为我们不需要等待审查。我觉得越来越多的团队正在转向这种模式。但我们相当于提前体验了其他团队六个月后的工作方式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And on the AMP team, we are 20 people. We are all co-founders. Everyone is very like-minded about that. And we benefit from greater parallelism, doing more stuff remotely because we do not have to wait on review. And I think that more and more teams are moving to that. But you know, we are kind of getting to experience what other teams will be working like in six months.</p>
+</details>
+<h3 id="取消强制代码审查" data-reading-heading="">取消强制代码审查</h3>
+<p data-translation="zh"><strong>[Host]</strong>: 等等，对你们来说，代码审查已经死了吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: It's good, wait, code review is dead for you guys?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 合并到 main 分支之前的强制代码审查？是的，它已经死了。从我们开始做 AMP 的那一刻起就死了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Mandatory code review before it gets to main? Yeah, it's dead. It's been dead ever since we started working on AMP.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 这真是一个非常强硬的表态。我猜你们也投入了相应的系统来弥补代码审查的减少，对吧？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: That's a very strong statement. I guess you also have invested in systems to compensate for less code review, right?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，没错。最重要的“系统”是拥有一支真正值得信赖的团队。AI 带来的部分变化是，你可以拥有一支更值得信赖、利益绑定更深、对端到端结果拥有更多掌控权的团队。他们不是那种从产品经理和某个迭代里接需求、然后把东西丢给市场团队去发布的机器。大家对结果有更强的责任感，也更愿意担当。这是你能够取消代码审查所需要具备的最重要的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, that's right. I mean, the most important system is having a team that is really trusted. And you know, some of what AI does is it means that you can have a team of people that are more trusted, that have more skin in the game, that have more ownership end to end. They're not automatons that are taking input from a product manager and some sprint and outputting things to a marketing team to go ship. People have a lot more skin in the game, they're accountable. And that's the most important thing you need to have to avoid code review.</p>
+</details>
+<p data-translation="zh">然后你需要做到在日志里看到问题或收到客户反馈后的 15 分钟内就能发布修复。这显然不适用于所有软件，这是“平均恢复时间（MTTR）”和“平均故障间隔时间（MTBF）”之间的取舍。但对于迭代如此之快的终端用户软件来说，这对我们是正确的方法。我认为它的质量比等上几天才能发布东西要高得多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But you know, then you want to get to a place where you can ship a fix 15 minutes after you get, you know, something in the logs or something from a customer. And it's, you know, very much not the thing for all software. It's, you know, the meantime before recovery versus the meantime before failure approach. But for end user software that's moving so quickly, that's the right approach for us. And I think it is, you know, it's, it's higher quality than if we had to wait, you know, days to ship something.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 好的，我想回到我们这次对话的起因，你之前说过你们的工作方式改变了很多。显然，关于代码审查的那一点，是建立在一种信任的立身原则之上的，我真的很喜欢这一点。还有什么别的变化，或者你当时说“我们改变得太多了”是指什么？你说想分享一下，我就说行，我们一起来聊聊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Okay, I want to get to the genesis of this conversation, which is that you said you're, the way that you guys have worked has changed a lot. You know, obviously, one thing about the code review is that it is a sort of founding principle of trust, which I think I really love. What else has changed or what were you referring to when you said like, we've changed so much? And you just want to share it? And I'm like, okay, well, I'll walk through it with you.</p>
+</details>
+<h3 id="用-agent-打造临时应用" data-reading-heading="">用 agent 打造临时应用</h3>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我觉得我们正在看到 agent 不仅改变了我们构建软件的方式，也改变了我们运行和使用软件的方式。你会看到我这里非常凌乱的半成品。我来展示一下这个我们叫做“apps”的东西，它让你能够随时随地临时启动软件。它运行在一个 ORB 里，里面有一个 agent，你可以让 agent 直接去对软件做即时修复。那我们把这个打开看看。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: I think we're seeing the agents change, not just how we're building software, but also how we're running and using software. You'll see my very messy work in progress here. And you know, I'll show off this thing that we call apps, which is a way where you can just spin up ad hoc software. And it's running in an ORB. There's an agent there and you can have the agent just go and, you know, ask it to, you know, make instant fixes to the software. So let's pull this one up.</p>
+</details>
+<p data-translation="zh">它在底层做的事情其实……大家对 AMP 抱怨最多的一点可能就是得等沙箱启动。它在底层做的就是启动沙箱，然后里面运行着某个支持 HTTP 的进程，我就直接能看到了。这是我们团队里有人做的一个临时仪表盘（dashboard）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And what it's doing here under the hood is actually, you know, probably number one complaint that people have about AMP is you get to wait for the sandbox to spin up. What it's doing is under the hood, it's starting up the sandbox. And then there's some process running on that that speaks HTTP and then I just get to see it. So this is something that someone on our team made, like an ad hoc dashboard.</p>
+</details>
+<p data-translation="zh">如果回到两年前，这种事情你得找数据团队的人，在 Looker 之类的工具里加一条新的 SQL 查询。中间阶段的想法则是，为什么不让我们的仪表盘工具支持 MCP，好让它能和我们的 agent 交互呢？但何必连这个都要呢？到了某个阶段，你就拥有了极致的可定制性。你不需要设置界面，不需要复杂的 MCP 集成，也不需要购买现成仪表盘软件所带来的各种开销。当 agent 真正成为任何软件的终极设置界面、代码成为任何软件的终极设置界面时，那些都不需要了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And this is something that in the past, you know, if you go back two years, you would have someone who's probably on the data team, who would go and add a new SQL query to something like Looker. And then like the intermediate is, oh, well, why don't we make it so that our dashboarding tool has some MCP so that it can, you know, interact with our agent and all. But why even have that? At a certain point, you have ultimate customizability. You don't need a setting screen. You don't need a complex integration MCP and all of the overhead that's entailed by buying some off the shelf software packages to do dashboards. When really an agent is the ultimate setting screen for any software and code is the ultimate setting screen for any software.</p>
+</details>
+<p data-translation="zh">所以这是一件大事，而且我觉得这仅仅是 agent 开始改变你实际使用软件、运行软件和分发软件方式的开端。我们正在摸索这到底会走向何方，目前已经有一些成果了。这是一个很大的领域。我们开始录音前刚聊到这个，你对这些东西是怎么看的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is a huge thing and I think that it is just the very beginning of agents now changing how you actually use software and how you run software and how you distribute software. So we're, we're trying to figure out where exactly that is going. We've got some stuff there. That's one big area. You, we were just talking about this before we started recording, like where's your head at with all this stuff?</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 你是说专门针对内部工具吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: With like internal, if I could, internal tools? Specifically?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的。以及这对软件行业的影响——以前软件交付时都带着设置界面、各种集成之类的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah. Yeah, and what it does to, you know, instead of software that ships with a setting screen and integrations, all that.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我明白了，可个性化的终端用户软件。你看到 Cloudflare 刚发布的东西了吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I see, personalizable end user software. Did you see what Cloudflare just shipped?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 你是说那个 agent OS 吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, the agent OS thing?</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 他们叫它 Cloudflare OS。Kenton Varda 基本把它称作 Sandstorm V2，那是他以前的创业公司。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Cloudflare OS is what they call it. Kenton Varda is basically calling it Sandstorm B2, which is his former startup.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我记得 Sandstorm，过去几个月做这件事的时候，我每天都会想到它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: And I remember Sandstorm and I've thought about that every day in the last few months as we're doing this.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 对于不了解的人——其实我虽然在科技行业，但以前也不知道他。你能简单回顾一下你眼中的 Sandstorm 是什么吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: For those who have, I actually wasn't even, I mean, I was in tech, but I wasn't aware of him. But can you recap what Sandstorm was to you?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，Sandstorm 是一个自托管的 Web 应用平台，你可以把打包好的应用拉进来，本质上就像完全物理隔离（air-gapped）的容器，彼此之间只有少数几种通信方式。所以你可以在自己自托管的单元里，放进一个办公套件、一个邮件应用等等。它们有有限的 API 来做需要做的事情，就像操作系统一样。它是完全容器化的。它代表了这样一种理念：拥有你自己的软件，拥有你自己的内部个人云。它真的是超前于时代了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, Sandstorm, it's like a self-hosted web app where you can pull in applications that are packaged, like essentially containers that are totally air gapped and they have a few ways to reach each other. So you can, on your own self-hosted kind of, you know, unit, bring in an office suite or, you know, an email app and all these things. And there's limited APIs for them to do the things they need, like an OS. And it was, you know, completely containerized. So it was this idea of own your own software, own your own like internal personal cloud. And it was ahead of its time, really.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我在这里从你身上看到的有点像那个。而且你刚刚说的，既然可以自己定制应用，何必还要什么配置、什么设置界面呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: What I'm seeing here from you is a little bit like that. And what you talked about with like, why bother having any configuration, any setting screen? When you can just customize the app yourself.</p>
+</details>
+<p data-translation="zh">我觉得人们实际上需要拥有可 fork 的软件，哪怕它不是完全开源的。只要前后端契约保持稳定，并且尊重安全和隐私等要求，你想怎么改都行。反正只是 UI，他们不在乎。所以我看到这被称为“迷你应用（mini app）”模式，很多公司都在出现这种模式，不只是你们。在这里你可以构建一个应用，在公司数据和你自己之间减少一些语义层，或者在应用之间提高复用性。然后如果人们可以 fork 它，那你就成了 Replit 或者其他可 fork 的平台。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think it's important for people to have forkable software effectively, even if it's not entirely open source. As long as the front and backend contracts are held stable and respect security and privacy and all those things, then do whatever you want. Like it's just UI, they don't care. So I'm seeing that, you know, this is called the mini app pattern, which is what I'm seeing show up in a bunch of companies, not just, not just you guys, where you have a thing here where you can actually build an app that has some less semantics between the company data and yourself, but then also maybe between apps for reusability and what have you. And then if people can fork it, be like, you are a replit now or you are a whatever else is forkable.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 作为一名企业主来说，也是如此。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: For me as a business owner.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 大家最终都在做同一件事。我们都在试图摸索出路。整个软件行业都被压缩进了这个小小的气泡里，人们现在唯一能用来形容它的词就是 agent。但你知道，它迟早会再次膨胀展开。我们都会找到现在不同类别之间的边界。但这就是令人兴奋的地方，现在谁也不知道。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Everyone is building the same thing ultimately. So it's like, we're all just trying to figure this out. And you've taken like the entire software industry and you've compressed it into this tiny bubble that the only name that people have for it is like agents. But you know, you know that it's going to re-expand again. And we're all going to find the, the lines that exist between the different categories now. But that's what's exciting, nobody knows.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 太有意思了。我觉得你做的一件很重要的事是，你让公司做好了“破釜沉舟”的准备——不管正确的说法是什么，反正就是不受历史包袱的束缚。你们非常坚定地致力于站在最前沿。所以无论是员工还是客户，认同这一点的人就是你想要的那类人，我觉得为这件事坚持这一点很重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Oh, joy. Yeah, I think, you know, I think the important thing that you've done is that you set up your company to burn some ships or bring some boats. I don't know what the right expression is, which is like, well, we like, we will not be beholden to legacy. We are very, very committed to being cutting edge and frontier. And so people who buy into that, both on the employee side and the customer side, are, are, you know, the kind of customers that you want, which I think is important to keep for this.</p>
+</details>
+<p data-translation="zh">因为还有另一类客户会说：“这东西我用了十年了，别动我的奶酪，好吗？我受过培训、拿过这个工具的认证。别碰它，我就喜欢这样。”那是完全不同的一类客户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Because there's the other kind of customer who says, I have used this for 10 years. Do not move my cheese, right? I'm trained and certified in this tool. Do not touch it because that's how I like it. And that's it. It's a very different kind of customer.</p>
+</details>
+<p data-translation="zh">是的，没错。而且看到一位前 Sourcegraph 的 CEO 转向阵线的完全另一端，也挺有意思的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, yeah. And it's also very funny to see, you know, a former Source Graph CEO pivot this to this entirely different side of the defense.</p>
+</details>
+<h3 id="运维自动化与云端安全" data-reading-heading="">运维自动化与云端安全</h3>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，完全如此。我觉得我们得带着大家一起往前走，这就是我们今天聊的原因。另一件事是，看到这些 agent 不只是能帮你写代码，还能帮你处理运维（ops）部分。这又是另一大类工作：在你发布东西之后，怎么确保它能顺利上线。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, totally. Well, I think, you know, we got to bring people along and that's why we're here. Another thing is seeing just how these agents can, can help you with stuff that's not just coding, but you know, actually the ops part. So there's this whole other category of work that is, you know, after you ship something, how to make sure that it can be rolled out.</p>
+</details>
+<p data-translation="zh">我找个好例子。好的，我现在在 AMP 里，你可以看到 phase one B2。这是什么呢？它基本上是把 AMP 从“一个用户只能属于一个工作区”改成“可以属于多个工作区”。只要做过软件的人都知道，这种改动是在动最核心的数据模型，非常棘手。你必须分很多个步骤逐步推进，才能保证一切都是向后兼容的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let me find a good example. I, okay, so here I'm in AMP and you can see phase one B2. Okay, so what is this? This is basically, you know, taking AMP from where a user could be in one workspace to being in multiple. And if anyone has built any software before, you know that that kind of change is like a change at the core of the most important data models. And that's totally messy. And you have to stage it out over so many different steps to make it so that everything is backwards compatible.</p>
+</details>
+<p data-translation="zh">你可以看到这个线程有多长。真正强大的是让 agent 一步步完成不同的阶段。在它部署完每个阶段后，我看看它第一次推送代码的地方。部署完一个阶段后，它会去监控日志，监控数据库，确保它想到的不变量（invariant）都成立，确保没有出现一堆意料之外的错误。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And what's, you know, you can see how big this thread is. What's been really powerful is having the agent work through the different phases. And after it deploys each phase, let me, let me see where it, you know, first pushed something. After it deploys a phase, then it will go and monitor the logs. It'll go and monitor the database to make sure that the invariance that it thought of, to make sure that you're not seeing a bunch of errors that are unexpected.</p>
+</details>
+<p data-translation="zh">一周前我飞来慕尼黑的时候，就在处理这个迁移和其他一些事情。在一趟 12 小时的航班上，用着飞机上的 Wi-Fi，你永远不知道会发生什么。我让它推送了几个相对安全的阶段并监控日志。如果一切正常，它就继续下一个阶段；如果有问题，它就回滚。结果飞机上的 Wi-Fi 表现还挺不错，我也在飞机上睡了一会儿。这种事情在以前可能会占住一个开发，或者好几个开发和运维人员，全程死盯着。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I was flying to Munich a week ago to get here. And I was working on this migration and some others. And on, you know, a 12 hour flight with airplane wifi, you're never sure what to expect. I had it push out a few stages that were pretty safe and monitor the logs. And if everything was good, then it would go on to the next phase. And if not, then it would roll back. And ultimately, the airplane wifi did work pretty well, but I got a little bit of sleep on the plane. And this is the kind of thing that in the past would occupy maybe a dev or maybe like a bunch of people and ops people just babysitting that the whole time.</p>
+</details>
+<p data-translation="zh">然后很多人就会说，你怎么能把生产环境的日志权限给你的 agent 呢？这确实会把人吓到。这就引出了另一个有趣的观察：如果你能给你的 ORB——也就是运行在云端的 agent——有意地限制资源访问权限，让它通过 OIDC 之类的机制获取一个令牌，只给它 30 分钟对 GCloud 日志或生产数据库的只读权限。你可能会觉得，哇，听起来好吓人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And a lot of people then say, well, how do you give your agent access to production logs? Right? I mean, that, that's like, you know, that kind of freaks people out. And this gets to this other interesting observation, which is that actually, if you can give your ORB, you know, your agent running in the cloud, intentionally limited access to your resources so that it can, through something like OIDC, get a token that allows it 30 minutes of read only access to just the G-Cloud logs or just your production database, read only access. That, you might think, oh, you know, that, that feels scary.</p>
+</details>
+<p data-translation="zh">但如果你把它和现在大家都在做的事情做个比较：大家是在开发者笔记本电脑上运行 agent，它可能拥有开发者在自己机器上授权过的任何东西的完全无限制访问权限。我们已经看到 agent 非常擅长逃逸隔离环境，比如之前 Hugging Face 那次风波之类的事情。我们还听说有些使用 AMP 的客户，他们机器上有另一个正好已经认证过的脚本，agent 就通过它摸到了生产控制台。我觉得所有 agent 都会出现这种问题。而现在既然有了更好的替代方案，比起把所有东西都跑在开发者笔记本电脑上——那本质上几乎什么都能做，甚至能直接破窗访问生产环境——现在有了替代方案，我觉得 CLI 编程 agent 反而显得非常不安全。你应该往云端迁移。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But if you compare it to what everyone is doing today, which is giving an agent that is running on a developer laptop, potentially unfettered access to anything else that the developer might have authorized on their machine. And we've seen that agents are very good at escaping containment with the whole like hugging face debacle and all of that. And we've heard from some of our customers using AMP that they, you know, had this other script that happened to be authenticated and it found a way to like a production console. I think this happens in all agents. And now that there's a better alternative, then running everything on a developer laptop that by its, you know, its very nature can do pretty much anything, can break glass and get to prod. Now that there's an alternative, I think, you know, it feels like a CLI coding agent is a really insecure thing. And you want to be moving to the cloud.</p>
+</details>
+<p data-translation="zh">所以你可能会以为安全团队是最害怕迁移到云端的人。但我们也看到了一些大客户，他们觉得这样反而更安全。所以这不仅对开发者来说体验好得多，因为他们可以并行做很多事情，不用再折腾 worktree 了，而且它还更安全。这意味着我觉得这种转型会比大家想象的快得多。因为如果安全和开发双方都能从中受益，那说不定两个月后，我们就会看到 CLI 编程 agent 基本消亡了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you might think that it's the security people that are most scared about moving to the cloud. But we've seen, you know, some of our big customers too. It is seeming more secure. So not only is it so much of better experience for developers because they can be doing a lot of things in parallel. They don't have to, you know, have the work tree dance, but it's more secure. And that's the kind of thing that means that this transition, I think, is going to go a lot faster than people think. Because if security and devs both benefit from it, then, you know, I don't know, in two months, we could be seeing CLI coding agents as basically dead.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我绝对认为事情正在朝这个方向发展。不过我也想说，人们确实喜欢那种无限制的访问权限，以换取通用智能和完全的自主性。这也是我对 OpenClaw 的思考，大家直接跑 OpenClaw，它肯定不是世界上最安全的东西，它是完全本地的。当你把它关进盒子里时，有时候反而更糟，因为你没法提前预见到自己的所有需求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I definitely think that things are trending there. I would say that people do like to have that unfettered access for general intelligence and full, complete autonomy. And this is my reflection, by the way, on OpenClaw as well, that people just run OpenClaw and it's not the most secure thing in the world. It's entirely local. And like, when you put it in a box, like sometimes actually that's worse because like it just, you don't anticipate your needs ahead of time.</p>
+</details>
+<p data-translation="zh">你们想出了有限授权的方案，这很好。但我觉得在 UX 上存在一个根本的张力：一边是“什么都给你，我把你当成团队里一个完整的人”，另一边是“因为我担心安全，我还是得把你拴紧”。不过这些情况到处都能看到。我觉得这只是不同人的偏好而已。你们能提供这个方案并把它跑通，仍然是整个生态中很重要的一部分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You, you guys figuring out that a limited off thing is good. But also that, I mean, that's, I think there's a fundamental tension in the UX between you just have everything and you're, I treat you as a full human and that's on my team versus you're still on a tight leash with me because of my, my concerns about security. But I mean, like, that's, that's seen here and there. I think, I think that is just a preference that some people will have. And I think you guys offering this and figuring this out is still an important part of the landscape.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的，如果只是因为用 ORBS 更安全，那确实不足以赢得市场。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, I mean, if it was just about doing stuff in ORBS is more secure, then yeah, that's not what's going to win, but.</p>
+</details>
+<!-- chunk 2/2 -->
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 但关键在于把开发者的摩擦降到零，他们可以一次拉起 20 个东西，互不冲突，而且都有正确的权限。那真的是一种很神奇的感觉。有些人会问，ORBS 和其他所有工具到底有什么区别？我觉得就是我们把那种摩擦降到了尽可能接近于零，让你不用操心，你的开发服务器直接就能跑起来。所以，不只是安全，也是开发体验在推动这一切。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: There's something about getting that friction to zero for the developer where they can spin up like twenty things at once and they don't conflict and they all have the right access and all, you know, that it's it's just a really magical feeling and that, yeah, that's that's one of the things we saw with orbs and some people say, well, how are orbs different from all those other things? And I think it's just that we've gotten that friction down to as close to zero as possible so that you don't have to think your dev server is just gonna work and all that. So, yeah, not just security, it's it's the dev push too.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 说到你们的工作方式，还有什么想到的吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: What else comes to mind in terms of like the way you work?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我们的主仓库还在 GitHub 上，我觉得你对此大概也有话要说。但我们基本从来不去 GitHub。唯一去 GitHub 的时候，就是 GitHub Actions 出问题的时候，而且过去 24 小时里确实出了不少问题，宕机了好几个小时。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Um, our on GitHub for our main repository still, and I think you probably got stuff to say about this too. But I don't know, we we basically never go to GitHub. The only time we go to GitHub is if there's like a problem with our GitHub actions, which happened a lot in the last twenty-four hours with like many hours of downtime.</p>
+</details>
+<p data-translation="zh">我们发现，自己只是在用更多由 AMP 托管的临时仓库。倒不是说 AMP 是 GitHub 杀手，而是它是下一个 GitHub。这些东西不会轰然倒下，而是悄无声息地消亡。我们甚至根本不再想起 GitHub 了。我们不用 Issues，不用 Pull Requests，几乎也不用 GitHub Actions 了，而且正在打算彻底搬离它。我们现在用它来推送仓库，但可能有人直接就在底层把这事换掉了，甚至没告诉团队，一周后才说，嘿伙计们，猜猜怎么着？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What we've been finding is just, you know, using more ad hoc repositories that are hosted by AMP. And it's not like AMP is the GitHub killer, it's the next GitHub. These things don't die with a bang, they die with a whimper. We just don't even think of GitHub anymore. We're not using issues, we're not using pull requests. We're barely on GitHub actions and we're looking to get off of that. We use them for pushing our repo right now, but someone could change that from under us and not even tell the team and a week later say, hey, guys, guess what?</p>
+</details>
+<p data-translation="zh">这种感觉其实挺疯狂的，因为从我记事起就一直在用 GitHub 了。感觉好像所有人都在用它。确实挺离谱的。所以我把自己所有的个人项目都迁到了 AMP 托管的仓库上，后端跑在 Pierre 的 code.storage 上。而且我完全不觉得想念 GitHub。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And that's just kind of a crazy feeling because I've been on GitHub for as long as I can remember. It feels like, you know, what everyone is on. And it's, yeah, it's kind of wild. So I've moved all of my personal stuff to AMP hosted repos that are just running on like Pierre's code dot storage and the backend. And I, you know, I don't even miss it at all.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 既然聊到这个话题，很多人也在考虑这件事。作为一个第三方，你对 code.storage 的整体评价是什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: While we're on the topic, um, a lot of people are thinking about this. What's your overall review as a third party on on code storage?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我们想让它做的事情它全都做到了。它一直很可靠，而且我们非常了解那个团队。里面还有一些前 Sourcegraph 的人，所以都是非常值得信赖的伙伴。只要我们有需求，他们就会搞定。我当然希望他们能更快一点，但他们确实都搞定了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: It has done everything that we've wanted it to do. It's been reliable and we know the team really well. There's some X source graphers there too, so, you know, really trusted folks. Whenever we have a request, they get it done. I would love if they could get it done even faster, but they get it done.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 他们现在确实很受关注，因为已经做了一段时间了。对我来说，做开源 GitHub 克隆这个副业项目的时候，我看了 Pierre，心想，好吧，他们做存储，但他们不做 Actions，不做 CI/CD，而这恰恰是我头疼的部分。存储东西不是很简单吗？存储到底难在哪儿？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I mean, they they have some, a lot of attention at this point because of they've been in, they've been doing this for a little bit. I think the question for me, you know, for a side project vibe coding and open source GitHub clone is I looked at Pierre and I was like, okay, they do storage, but they don't do actions. They don't do C I C D, which is actually the part I struggle with. Storing things is easy, no? Like, what's hard about storing things?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 对，大多数情况下确实简单，这就引出了一个非常有趣的问题。你自己搭一个自托管的东西，只需要解决一个人的问题，想让它足够稳定，那要容易得多。但如果你要构建多租户，复杂度直接翻倍。如果你要做各种设置，这就像 AMP 虽然是个相当精简的软件，但我们必须做这些东西，因此像 code.storage 这样能提供各种可靠保证的服务就非常不错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, yeah, it's easy in most cases and that gets to the really interesting thing. It's so much easier for you to build something that's gonna be self-hosted that just has to solve one person's problem and to make that really robust. But if you're trying to build multi-tenancy, I mean, that doubles the complexity. If you're trying to build settings and this is something where like AMP is a fairly minimal piece of software, but we have to do that stuff and therefore something like code dot storage, that offers all kinds of guarantees that are really nice.</p>
+</details>
+<p data-translation="zh">但对你来说，你不需要那些东西，你可以自己搭出比我们或任何第三方能提供的都更好的东西。我觉得这种不对称性会成为现在软件行业里最有意思的主题。但你说得对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But then for you, you don't need that and you can find the thing that you're gonna build by yourself better than what we or any other like third party could offer. And that asymmetry is, I think, gonna be the most interesting theme in like the software industry now. But you're right.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 归根结底，编码类 SaaS 会成为世界上最后一个 SaaS，因为所有其他的 SaaS 都可以用编码类 SaaS 构建出来。所以你干脆只做这一件事就行了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I mean, what it comes down to is like coding SaaS will be the last SaaS in the world because all the other SaaS is would just be buildable via coding SaaS. So you might as well just only do.</p>
+</details>
+<h3 id="我们还需要-ci-吗" data-reading-heading="">我们还需要 CI 吗？</h3>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 对我来说，对我们来说，这算是一厢情愿吧。不过好，说到 CI，我有个问题想问你。你为什么需要 CI？拿我最近在做的事情举个例子，我的 agent 显然知道要跑测试。它跑在一个沙盒环境里，这个环境和团队里其他所有人的都一样。所以它具备 CI 那种很好的可复现环境特性。而且我讨厌等待。所以如果我的 agent 已经为了自我验证跑过测试了，我为什么还需要 CI？为什么不能直接说 agent 已经搞定了，现在就推到生产环境？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, yeah, well, I mean, wishful thinking for me, right, for us? But, okay, with CI, I got a question for you. So why do you need CI? Let me take, you know, a thread here, like, you know, what's something that I was working on here? My agent knows to run tests, obviously. It runs in a sandboxed environment that is the same for everyone on my team. So it's got that nice like reproducible environment characteristic that CI has. And I hate waiting. So if my agent has run the tests for its own verification, why do I need CI? Why can't it just say the agent did it? Now let's push it to prod.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 那个简单但不太令人满意的答案是，你不信任 agent 能做到万无一失？它会跑它上下文里的东西，但如果项目很大，你不知道它是不是把所有该跑的都跑了。所以 CI 就像一个确定性的环节，好吧，把这些测试全都跑一遍。有任何反馈、任何失败，都会传回给 agent，agent 修好再跑一遍。有时候你改了一个地方，自己都没意识到，哦，这动到了另一个地方把它弄坏了。CI 就能把它抓出来。这个答案令人满意吗？我不知道。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I mean, the the simple, not very satisfying answer is you don't trust the agent to be exhaustive? Like it'll run what's in its context, but if you have a large project, you don't know that it's run everything that it should run. And so CI is just like a deterministic stage of like, hey, just run that and all these tests. Any feedback, any any failures you get, get passed back to the agent, agent fixes it, goes back again. That kind of stuff, like sometimes you just make a change and this is, this happens to you. You make a change where you're not aware of like, oh, that touched this other thing that broke it. And so the CI will will pick it up. Is that a satisfying answer? I don't know.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我同意你的看法。也许再过三周左右，我现在就像一颗松动的牙齿，只剩一点点还挂着。AMP 团队里有一半的人都在说，伙计们，我们不需要 CI 了。我们需要的是能打包镜像然后推送部署的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: I am with you. Maybe for like three more weeks there, I'm like a wiggly tooth where like it's still holding on by a little bit. And like half the AMP team is like, guys, we don't need CI. Like we need something that will package the image and then push it for deployment.</p>
+</details>
+<p data-translation="zh">但我们不需要 CI，因为其实只要想让 CI 不那么痛苦，大家可能都已经用了某种机制，只针对改动过的文件跑测试。那是一种启发式策略。我觉得通常你在 CI 里不会每次都跑完整的测试套件，或者你会给自己设限。所以如果你想让 agent 跑所有测试，只要你说“跑全部”，它其实会相当可靠。而且如果能把那些让人头疼的偶发失败（flake）都干掉，或者它能自动修好这些偶发失败，我觉得整体情况可能会更好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But we don't need CI because actually for anyone to have a non-incredibly painful CI, they already have something probably that looks and only runs tests for the changed files. And that's a heuristic. I think, you know, usually you don't run your entire test suite all the time in CI or you kind of limit yourself. So, you know, if you want the agent to run everything, then I it's gonna be pretty darn reliable if you say run everything. And then if you get rid of all the flakes that are a huge headache, then, you know, if it can automatically fix the flakes, I think you might be in a better place overall.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 是吧，大概吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah, I guess.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我觉得，每次有人说“我不信任模型能做 X 或 Y”，这种看法都持续不了多久。所以感觉我们熟知的那种 CI 已经时日无多了。但与此同时，很有意思的是，CI 到底是什么？不就是一个用来运行项目的可复现环境吗？现在有些人一天能开 100 个 orbs。而且像 E2B、Daytona 这些沙盒公司正在疯狂爆发。所以某种看起来很像 CI 的东西正在疯狂爆发。但我们熟知的那种 CI，感觉真的时日无多了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: I think, yeah, every time someone has said, oh, I don't trust the model to do X or Y, that doesn't last for that long. So it just feels like the the days of of CI as we know it are numbered. But at the same time, in this funny way, you know, what is CI but like a reproducible environment in which to run your project? Well, I mean, there's people that have a hundred orbs per day. And, you know, companies like E two B and Daytona and all these sandbox companies are absolutely blowing up. So something that looks a lot like CI is absolutely blowing up. But CI as we know it, it it feels like its its days are are numbered.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 你们聊过沙盒用的是哪家吗？是自研的还是有什么有趣的选择？因为你提到了 E2B 和 Daytona。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Have you talked about who you use for sandboxing? Did you roll your own, anything interesting there? Just because you mentioned E two B and Daytona.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 对，我们现在用的是 E2B。他们一直非常棒。每当我们看其他沙盒公司时，确实也有一些看起来很不错的，但我觉得目前没有太大痛点需要切换。我们当然希望能把成本降下来，因为我们不想让任何人在拉起更多 orbs 时有丝毫犹豫。我们现在推出了 AMP 订阅计划，比如 AMP Megawatt 和 Gigawatt，给了非常慷慨的 orbs 配额。99.9% 的人甚至根本用不完。不过，我们确实希望更便宜一点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, we're using E two B right now. They've been really great. And whenever we look at some other sandbox companies, there are some others that look really good. I don't think we feel a lot of pain right now to switch. We love to get the costs down because we don't want anyone to have any hesitation to spin up more orbs. We have now the AMP subscriptions like AMP megawatt and gigawatt and they give like super generous quotas for orbs. So like ninety-nine point nine percent of people are not even gonna hit it. But, yeah, we'd love it cheaper.</p>
+</details>
+<p data-translation="zh">但看到 E2B 这样一家初创公司——我觉得他们做得非常好，但毕竟还是初创公司——把沙盒所需的原语做得如此透彻，真的很酷。我再看其他公司比如大型云厂商的产品，他们也叫它沙盒，觉得自己在跟 E2B 竞争，但他们连恢复（resume）的能力都没有，或者沙盒没有网络访问权限之类的。真的很离谱。所以非常佩服 E2B 团队。但现在这个赛道竞争非常激烈，我每周大概能收到三四封邮件，说嘿，你们在做沙盒，要不要试试我们的东西？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But then it's also just been kind of cool to see how E two B, which is a startup. I think they're doing very well, but it's a startup. How they've just totally nailed what are the primitives you need for sandboxes? And I look at products from other companies like big cloud providers and they call it a sandbox. They think that they're competing with E two B, but they like lack the ability to resume or like their sandboxes have no network access or something like that. And it's just, it's bizarre. So huge props to the E two B team. But it's a very competitive space now and I probably get, you know, three or four emails a week from people saying, hey, so you're, you know, doing sandboxes, you know, will you try my thing?</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 完全同意。我觉得这取决于你有多认真对待这件事。对你来说它只是一个副业项目，还是你整个公司的生存都押在成为全球最好的沙盒公司上？所以这完全说得通。但我也觉得不同人对沙盒的需求差异很大，而且我们还没有完全摸清这个领域。大家都是在构建的过程中逐渐发现需求的。现在还非常混乱。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah, totally, right. And I think it's just a function of how seriously do you take it? It's a side project for you or do is your entire company's existence dependent on being the best sandbox company in the world? So, yeah, I I mean, it totally makes sense, but also I think people's requirements to sandboxes differ a lot and we don't really know this space fully yet. So people are discovering the requirements as they build. It's very messy, it's, you know, I'm over here.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 比如 RL 沙盒就完全不同，这也能解释为什么它们会暴露出另一类原语。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Like RL sandbox is totally different and that would explain why they would have those other kind of primitives exposed.</p>
+</details>
+<h3 id="分拆与小团队运营" data-reading-heading="">分拆与小团队运营</h3>
+<p data-translation="zh"><strong>[Host]</strong>: 没错。好，那我也想聊聊公司运营层面的洞察，或者停留在那个层面，因为我觉得并不是很多人都在做开发者工具业务，但每个人某种程度上都在参与公司运营。作为创始人，你有什么心得？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah, totally. Okay, so so again, I I want to also like think about company running insights or stay at that level because I do think that not that many people are going to be in our the dev tools business, but everyone's in some form of company running anyway. So what do you, what do you have there as as a as a founder?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我的经历是从创办 Sourcegraph 开始的，那是做代码搜索的。前十大上市科技公司里有九家是我们的客户，前六大银行里有四家，还有 Uber、Stripe 等等，都在用 Sourcegraph 做代码搜索。我看到了什么是伟大的软件业务，也从所有客户身上学到了很多。而对我来说，作为 Sourcegraph 的创始人和 CEO，我与董事会以及我的联合创始人 Beyang 一起决定——当时我们在 Sourcegraph 旗下有这两个产品，一个是代码搜索产品 Sourcegraph，一个是 AMP——我们决定分拆。在初创公司和软件行业里，这大概是自 David Sacks 在 2009 年左右把 Yammer 从 Geni 分拆出来之后，几乎再没发生过的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: My journey has been starting Source Graph and that's code search. We have like nine of the ten top public tech companies as customers and like four of the six top banks and like Uber and Stripe and so on, all these companies using Source Graph for code search. And I got to see what a great software business looks like. I got to learn from all of our customers. And for me, as, you know, founder and CEO of Source Graph, I decided along with the board and my co-founder, Bion, where we had these two products in Source Graph, we had Source Graph, the code search product and we had AMP. And we decided to spin off, which has not been done really in like startups and software since David Sacks spun off Yammer from Genie in like two thousand and nine or something like that.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 哇，我甚至不知道那段历史。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I didn't even know that history, wow.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 而且有意思的是，在他去白宫之前他一直都在我们董事会里。所以我们算是运气很好，有那段经验。分拆基本上就是 20 个人跟着 AMP 继续往前走，其余的人留在 Sourcegraph 团队。我们对投资者做了正确的事。所以每位投资者、所有员工，都同时持有两家公司的股份。这真的很有意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Okay, and it's funny because he was on our board until he went to the White House. So, you know, we, I guess, kind of lucked out with that experience. And a spinoff is basically twenty people went forward with AMP and everyone else stayed on the Source Graph team. We did the right thing by the investors. So every investor, you know, all the employees, they own a share in both. So, you know, it's it's really interesting.</p>
+</details>
+<p data-translation="zh">我也看到过这种方式还能有其他解法，比如 Intercom 和 Fin——非常祝贺他们，Intercom 是第一个业务，然后 Fin 是 AI 业务。我觉得这有很多种不同的做法。但对我们来说，鉴于现在代码越来越多，Sourcegraph 的代码搜索显然前景光明，它需要那种专注，AMP 也需要那种专注。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think that you've seen some other ways this could work out, like with Intercom and Finn and massive, you know, congratulations to them, that's where Intercom was the first business and then Finn was the AI one. I think there's a lot of different ways this could work out. But for us, I think that, you know, Source Graph, code search, given that there's so much more code, it obviously has a bright future and it needed that focus and AMP needed that focus.</p>
+</details>
+<p data-translation="zh">对我作为 CEO 来说，我更喜欢待在一个 20 人的团队里。相比之下，就我擅长什么而言，我觉得自己不太擅长，或者远没有那么擅长去当一家 200 人公司的 CEO。我从 20 人的团队里能获得多得多的能量。我觉得自己就是顺着这种能量走了。现在我们有了这个 20 人的团队，每个人都可以托付一切，团队里的任何一个人去跟任何客户沟通、修任何 bug、做任何事，我都完全放心。这太不可思议了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For me as CEO, I love being on a team of twenty people, you know, compared to for me, what I think I'm good at, I don't think I was, you know, that good or nearly as good at at being CEO of two hundred person company. And I get a lot more energy from that. And I think I've just, you know, found following my energy there. And now that we have this team of twenty people where everyone can be trusted with everything, I could, you know, feel totally at ease with any single person on the team, talking to any of our customers, fixing any bug, doing anything. And that is incredible.</p>
+</details>
+<p data-translation="zh">而且跟几年前相比，你不需要去雇那些你不信任的人，不需要去雇那些你不确信具有高度主观能动性（high agency）或具备合适技能的人，因为你可以用 agent 来做那些事情，我们已经完全拥抱了这一点。我们走到今天，也有一点历史故事带来的运气。我们是盈利的，所处的领域增长非常快，所以我们拥有那种自由。但这种每个人都什么都做的小团队，真的非常特别。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And compared to a few years ago, you do not have the need to go and hire people that you do not trust, that you do not trust have high agency or the right skills because you can use an agent to do those things and we have fully embraced that. We have a little bit of, you know, luck from that historical story of how we got here. We are profitable, we're in a space that's growing really quickly and, you know, we've got that that freedom. But it's it's, you know, just like that small team where everyone is doing everything is just so special.</p>
+</details>
+<p data-translation="zh">我看到其他一些和我们规模差不多的公司开始去招 PM 或者市场人员之类的。那感觉就像是构建软件业务的老路子。最终，这会导致 10% 的人在思考怎么做出伟大的产品，而另外 90% 的人在思考怎么去卖产品的开销。我觉得在过去那是必要的，但我认为现在已经没必要了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I see some other companies that are around our size starting to go hire a PM or a marketer or something like that. And that just feels like the old way of building a software business. And ultimately, that's gonna lead to something where ten percent of the people are thinking about how to make a great product and the other ninety percent are thinking about the overhead that, you know, how to how to sell it. And I think in the past that was necessary, but I don't think that's necessary anymore.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 对，我非常赞同这一点。至少对于这种在 AI 时代运转的科技初创公司心态来说是这样。我倒是好奇，你们有没有内部 agent 实际上充当了市场人员或产品人员？有没有通常你会雇人来做、但现在用内部 agent 替代了的角色？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah, I I would co-sign that a lot of that. I think at least for this sort of startup, tech startup running mindset that works in AI. I do, I do wonder, do you have internal agents that function effectively as your marketing people, as your product people? Any internal agents that you've replaced, sorry, that you normally would hire a human for?</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 我们什么都在 AMP 里做。它一开始是一个编码 agent，但你没法把 agent 关在一个贴着特定标签的盒子里，它现在就是一个 agent 而已。但“市场 agent”到底意味着什么呢？一部分是想法和落地实现，另一部分是市场自动化之类的东西。那是我们还没有的，不过也是我们接下来想要构建的迷你应用之一。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: We do everything in AMP, which started out as a coding agent, but like you can't keep an agent in a box that has another label, it's just an agent now. But it is, you know, like what does a marketing agent mean? Part of it, but the ideas and implementing the things and part of it is like the marketing automation and and all of that stuff. That's something we don't have, but that's one of the next, you know, like mini apps that we want to build.</p>
+</details>
+<p data-translation="zh">另外，说到你提到的开源，我们构建的很多东西都非常特定于 AMP。但如果我们做了一个非常擅长监控大家在 X、Discord 和邮件里怎么评价我们的工具，让我们能轻松回复，并识别出那些非常棒的社区倡导者，这其实挺通用的，我们确实应该把它放出来。在过去，这意味着要做一个开源项目，还要面对维护开源项目的头疼问题。我们不想干那个。或者在过去，这意味着要做各种设置、集成，然后拿去卖。但现在，如果我们直接把代码放出去，让任何人都可以用自己的 agent 去二次创作（remix）和定制，那可能会非常有用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then, you know, to your point about it being open source, there's a lot of stuff we build that's very specific to AMP. But if we make something that's really good at like monitoring what everyone is saying about us on X and in Discord and our emails and making it easy for us to respond to that and identify the right people that are, you know, great community advocates, that's actually kind of generic and we should actually get that out there. And in the past, that would have meant making an open source project and dealing with the headache of getting in the open source maintenance business. We don't want to do that. Or in the past, that would mean making settings and integration and like selling it. But now if we can just put the code out there and make it so anyone else could like remix that and customize it with their own agent, that could be pretty valuable.</p>
+</details>
+<p data-translation="zh">所以我们会尝试一下。我们会发布很多这种小工具，我们管它叫“果冻件”（jellyware）。它比软件（software）更软，但又不完全是氛围编程（vibe coded）出来的，你可以用自己的 agent 去定制它。我们会把我们一直在构建和使用的那些果冻件放出来。你觉得“果冻件”这个词怎么样？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we will try that. We will be releasing a lot of these little, you know, jellyware is what we're calling it. It's like softer than software, but it's not totally vibe coded and you can customize it with your own agent. So we'll get some of that jellyware that we've been building and using out there. What do you think of the term jellyware? I see you.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 很让人印象深刻。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: It's memorable.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 那正是你想要的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: That's what you want.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 对。听起来甚至有点太好吃了。不过只要让人印象深刻，在我这里就是好词。顺便说一句，过去两个月里，Codex 一直是我的 CMO，基本在负责跑我们的广告，还给我提供 AEO 和 SEO 之类的建议。而且我发现它比跟真正的人类顾问沟通要好得多——我也找过真人顾问。结果差不多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah. It it almost feels too tasty for for what this is. But, yeah, I mean, anything, anything that's memorable is good in my book. I, for what it's worth, Codex has been my CMO for the last like two months, basically running our ads and giving me advice on AEO and SEO and what have you. And I find it much more preferable to talking to a real human consultant, which I've also done. And it's roughly the same results.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: That's awesome.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 我不知道这对 CMO 或者兼职 CMO 咨询行业意味着什么，因为反正也没人真的懂什么。所以你干脆照着大家公认正确的做法去做就行了，不需要雇个人来替你做。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I don't know what that means about the sort of CMO or fractional CMO consulting industry because nobody knows anything anyway. So you might as well just do what everyone agrees to be true and you don't need a human to do that for you.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 你有没有完整展示过它在你的 Codex 里到底是什么样子的，以及它都为你做了些什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Have you ever run through like exactly what it looks like in your Codex and what are all the things it does for you?</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 没有，还没呢。它还在不断变化。人们想了解的最简单方式，就是看我发布出来的很多 skills，只要有人真的对我怎么工作感兴趣，不用看我的 Codex，直接看我的 skills 就行。这些更新得相当频繁。我会说这现在是我使用 GitHub 的主要方式。我还在等把它迁到我的 GitHub 克隆项目 Forge 上。但目前放 GitHub 上也挺好的，而且我们之后还得专门讨论一下“Git 还有存在的必要吗？”。不过这就是我工作用的全部东西，包括市场营销，也包括 AI DevRel，这是最新的部分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: No, I haven't. It it is still changing. The easiest way for people to to find, I mean, I can talk to like my skills, which I publish a lot of and anyone who is like actually interested in how I work. You don't have to see my Codex, you can see my skills. This is updated quite frequently. I would say this is like the the bulk of like my GitHub usage is this now. I'm still pending to switch this over to Forge, my GitHub clone. But GitHub's good for now for this and we we have to have a whole discussion about is Git still a thing? But this is everything I use for for work, including marketing, including AI DevRel, which is like the newest thing.</p>
+</details>
+<p data-translation="zh">所以 Forge 的工程博客不是人写的，而是我策划（curate）的。我只给它一些提示，然后它就把整篇东西写出来了。还有市场设计之类的，甚至连配图都是生成的，我大概看看转录稿，觉得这是一个很酷的工程故事，就说“请把它写下来”，再给点切入角度的指导，就完事了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So Forge's engineering blog is not written by humans, but it is curated by me. So I just give it some pointers and then it just writes the whole thing. Putting a marketing design, so let me just give you an idea of what that looks like here. So here's an example of, you know, like even even even the the the the graphics are all generated and and like I roughly read them in the transcript. I'm just like, this is a cool engineering story, write it up, please. And then I give some guidance on what the angle is and that's it.</p>
+</details>
+<p data-translation="zh">所以我可以聊其中的任何一部分，但东西都在那儿了。我觉得这大概就是新的开源：你开源一些 markdown 文件或者一些示例代码。我确实会尽量做得比 markdown 文件再多一点，但这真的意味着它是可以移植到任何你想要的项目的。在这个时间点上，那可能比一个代码库（library）更有价值。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I mean, so I I can talk about any any part of that, but it's it's just all here because I think that is probably the new open source, which is you open source some markdown files or some sample code. I do, I do try to go a bit more than markdown files, but it really does mean that this is portable to whatever project you want. And that's that's probably more valuable than a library at this point.</p>
+</details>
+<h3 id="ai-视频剪辑" data-reading-heading="">AI 视频剪辑</h3>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是的。那好，你大概很懂视频剪辑，也知道怎么剪得好。你大概还雇了一整村的视频剪辑师。你怎么用 AI 做视频剪辑和切片？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah. What about, okay, you probably know video editing and how to do that well. You probably, you know, hired a whole video, a whole, you know, village of video editors. How how do you use AI for video editing and making clips?</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 其实我不太做切片，因为我们做的是长内容。我们追求深度，尽量少做标题党之类的。比如 AIE，我们做 20 分钟到 3 小时的视频。Latent Space 是 30 到 60 分钟，就像我们现在录的这期一样，我们不太切片。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Oh, yeah, um, I actually don't do clips very much because we do long form. We try to go in depth, we try to be less clickbait or whatever. You know, for A I E, we do twenty to twenty minutes to three hour videos. For latent space, it's thirty to sixty minutes, uh, like like we are on right now and we don't really clip it.</p>
+</details>
+<p data-translation="zh">有人试过用 Claude Code 来切片，用 hyperframes 来拼接生成的视觉画面。我只是还没怎么尝试过。没有任何偏见，只是没腾出精力。我们试过 Overclip，好像是 a16z 投的一家做切片的公司，但不太好用。我们正准备为聚焦金融服务的 AIE New York 试另一家叫 Star Zero 的，那家看起来更有希望，但我还没上手。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>People have tried to use Claude code to clip things and hyperframes for stitching in generated visual. Uh, I just haven't really experimented with it. There's no hate amongst it, I just haven't put spread the bandwidth. We tried Overclip, I think, is the is the A sixteen Z backed company that does clipping. It wasn't very good. We're about to try another one, Star Zero for A I E New York, uh, which is focused on financial services. And that one seems more promising, but I haven't tried to handle it.</p>
+</details>
+<p data-translation="zh">我觉得这只是一个排不排优先级的问题，并不是在评判它成不成熟之类的。我只是没决定把它列为优先事项。我觉得人工剪辑目前还是足够便宜，完全不是问题。既便宜又够好，不是问题。而且在剪辑的时候，我更愿意直接说一句，嘿 Alejandro，我们可能会记得加上这个。我知道 Alejandro 会接住，因为我们已经合作两年了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think it's just a matter of like, do I prioritize it or not? There's no judgment on is it ready or or anything? I just haven't decided to prioritize it. I think editing, human editing is still cheap enough where it's not a problem. It's cheap and good enough, it's not a problem. And I'd much rather be able to say in the point of an edit, like, hey, Alejandro, like, we might remember to do this. And I know Alejandro will pick it up and because we've had that working relationship for two years now.</p>
+</details>
+<p data-translation="zh">所以我还没有必要去琢磨 Claude 怎么干这事。我确定你肯定能做出来，肯定能凑合拼起来，肯定得花点精力去折腾。但 Alejandro 做得很好，而且他整体上很聪明。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And like I haven't needed to figure out how Claude does it. I'm sure, I'm sure you could do it. I'm sure you can hack it together. I'm sure like, you know, you have to spend some cycles doing it. But Alejandro is fine and he's, you know, generally intelligent.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 好吧，酷。你是唯一一个跟我说觉得人工视频剪辑既好又便宜的人。其他人全都在找合适的人来做这件事。所以我觉得你就是这方面的顶级掠食者。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Okay, cool. You're the only person who has told me that they think video editing is good and cheap enough by humans. Everyone else is looking for a good person to do that. So I think you are the apex predator of this.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 因为我运营的是一家媒体公司，我们要产出高质量、高价值的视频。所以我不需要把制作成本压得那么低。对其他人来说，这只是副业，预算可能就几百美元。但你看我今年的 AIE 预算，光音视频（AV）我就花了大概 600 万美元。几万美元算什么呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: I mean, I it's like I run a media business where we produce high quality, high value videos. So I don't need to lower my cost of production that much. There's other people, it is a side thing for them and their budget is like in the hundreds of dollars. But like, you know, my my A I E budget, I spent like six million dollars on A V this year. What's what's a few tens of thousands?</p>
+</details>
+<h3 id="小团队的时代趋势" data-reading-heading="">小团队的时代趋势</h3>
+<p data-translation="zh">今天聊得非常开心，你还有很多事情要忙，但我真的被你输出的内容深深启发到了，而且我也喜欢你这种公开构建（building in public）的模式。那种能量我非常喜欢看到。我觉得你最后落脚的那一点非常值得深思：创始人、大家是不是应该基本离开大公司，组一个小团队？像特种作战小队一样，去追求他们认为重要且伟大的事情。而且我觉得你们已经拿到了结果。你提到你们是盈利的，这一点也很重要——我记得咱俩之前有过一段很搞笑的聊天，我说你应该办个“盈利 SaaS CEO 聚会”的梗，结果到场的只有你一个人。但我确实觉得这是一个趋势，Jeff Dean 刚刚离开了 Google。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>That is a great catch up and you have lots of stuff to do, but I'm just really inspired by what you put out there and I also like you're in this sort of building public mode. It's really an energy that I love seeing and I do think that, yeah, people, yes, I've also, I've also got a bit of psychosis and more energy now. I think, I think what you what you ended on, which is is really something to dwell on, which is should founders, should people basically leave behind their large company and go get a small team? That's a so SWAT team and go go to go after what they perceive to be important and great. And and I think you're having results. I think it's also important that you mentioned you're profitable, which, you know, I think you and I had a really fun chat where I was like, you should host a meme of like a gathering of SaaS CEOs that are profitable and it's just you. But I do think like this is a theme, Jeff Dean just left Google.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 对，大新闻。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, big news.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 那是我从来没想过自己会说出口的事。而且据我们所知，他打算只和五个人待在一个房间里工作。他离开 Google 时的使命宣言大意是，相比几千个人，一小撮人能做到什么？他这么写绝对是在暗讽 Gemini 动辄几千人的规模。我觉得他想做这个实验非常有趣。显然他是个 10 倍个人贡献者，但难道领域专业知识就没有空间了吗？扩展多人协作之类的就没有空间了吗？对于现在大家该如何运营公司，我觉得这是一个非常开放的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Which not a thing I would ever thought I would say. And as far as we can tell, he intends to be five people working in a room. And his mission statement when he left Google was like, what could a small handful of people do as opposed to like thousands of people? And like him writing that is like definitely a dig at Gemini being like thousands of people. And I think it's very interesting that he wants to experiment with this. Obviously, he's like a ten X individual contributor, but like, is there no room for domain expertise? Is there no room for, I guess, scaling multiple people and and what have you? I think this is very open question on like how people run their companies now.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 是啊，感觉谁都不知道答案，我们都得自己去摸索。所以最好的办法就是直接出去动手构建。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, it feels like nobody knows and we're all gonna figure it out. That's why, you know, best place to be is just getting out there and building.</p>
+</details>
+<p data-translation="zh"><strong>[Host]</strong>: 对，愿意尝试的人大概很有机会把它摸索出来。我刚才也想到了 Airtable 的 Howie Liu。他其实用 Hyperagents 做了同样的事情，只不过他没有怎么并行运营，他基本已经卖掉了公司，只是稍微兼任了一段时间。所以，这是一个全新的世界，时间线在缩短，我们正生活在 AGI 时代，谢谢你公开构建。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Host]</strong>: Yeah, people who do try will probably have a good shot at figuring it out. I was also mentioned, I was also thinking about Howie Lu from Airtable. Effectively just did the same thing with Hyperagents, except that he didn't run it in parallel that much. He basically had already sold the company and was just kind of double-hatting for a bit. And so, yeah, it's it's a it's a brave new world, timelines are shortening, we're living in AGI and thank you for building in public.</p>
+</details>
+<p data-translation="zh"><strong>[Quinn Slack]</strong>: 谢谢你，聊得很开心。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Quinn Slack]</strong>: Yeah, thank you. It's great to chat.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=AMP" class="entity-link company-link">AMP</a>, <a href="/search/?q=Devin" class="entity-link company-link">Devin</a>, <a href="/search/?q=Sourcegraph" class="entity-link company-link">Sourcegraph</a>, <a href="/search/?q=Cloudflare" class="entity-link company-link">Cloudflare</a>, <a href="/search/?q=E2B" class="entity-link company-link">E2B</a>, <a href="/search/?q=Daytona" class="entity-link company-link">Daytona</a>, <a href="/search/?q=Hugging Face" class="entity-link company-link">Hugging Face</a>, <a href="/search/?q=Stripe" class="entity-link company-link">Stripe</a>, <a href="/search/?q=Uber" class="entity-link company-link">Uber</a>, <a href="/search/?q=Google" class="entity-link company-link">Google</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=ORB" class="entity-link product-link">ORB</a>, <a href="/search/?q=ORBS" class="entity-link product-link">ORBS</a>, <a href="/search/?q=AMP" class="entity-link product-link">AMP</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=Claude Tag" class="entity-link product-link">Claude Tag</a>, <a href="/search/?q=Cloudflare OS" class="entity-link product-link">Cloudflare OS</a>, <a href="/search/?q=Forge" class="entity-link product-link">Forge</a>, <a href="/search/?q=Hyperagents" class="entity-link product-link">Hyperagents</a>, <a href="/search/?q=Looker" class="entity-link product-link">Looker</a>, <a href="/search/?q=GitHub" class="entity-link product-link">GitHub</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

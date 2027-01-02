@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>与 Angie Jones 聊构建 AI agent</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">与 Angie Jones 聊构建 AI agent</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-16</span>
+    
+
+    <header class="article-header">
+      
+      <h1>与 Angie Jones 聊构建 AI agent</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/mcp-protocol/">mcp-protocol</a>
+      
+        <a class="tag-link" href="/tags/software-engineering/">software-engineering</a>
+      
+        <span class="tag-pill tag-pill--no-page">ai-testing</span>
+      
+        <span class="tag-pill tag-pill--no-page">block-inc</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文介绍了 Agentic AI Foundation VP Angie Jones 关于构建 AI Agent 的经验与见解。她指出在 Block 公司，尽管 AI 采用率高达 95%，但初期因主要使用自动补全功能，开发速度并未提升；只有当工程师开始将任务委托给 Agent 时，生产力才显著提高。文章详细阐述了 Agent 的核心组件（循环、模型、工具、上下文与记忆）、MCP 协议的重要性以及测试与评估在确保 Agent 可靠性中的作用，并建议工程师从构建 Agent 开始以掌握这一新技能。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-16T00:00:00.000Z">2026-12-16</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>6 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E8%B5%9E%E5%8A%A9%E5%95%86brought-to-you-by">本期赞助商（Brought to You by）</a></li><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E5%86%85%E5%AE%B9in-this-episode">本期内容（In this episode）</a></li><li class="outline-h3"><a href="#%E4%B8%8E-angie-%E5%AF%B9%E8%AF%9D%E7%9A%84%E8%A6%81%E7%82%B9takeaways-from-the-conversation-with-angie">与 Angie 对话的要点（Takeaways from the conversation with Angie）</a></li><li class="outline-h3"><a href="#%E4%B8%8E%E6%9C%AC%E6%9C%9F%E7%9B%B8%E5%85%B3%E7%9A%84-the-pragmatic-engineer-%E6%B7%B1%E5%BA%A6%E6%96%87%E7%AB%A0the-pragmatic-engineer-deepdives-relevant-for-this-episode">与本期相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</a></li><li class="outline-h3"><a href="#%E6%97%B6%E9%97%B4%E6%88%B3timestamps">时间戳（Timestamps）</a></li><li class="outline-h3"><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99references">参考资料（References）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">Agentic AI Foundation 副总裁 Angie Jones 解释了为什么 Block 大约 95% 的 AI 采用率几乎没有提升交付速度，以及工程师如何构建、测试并保护自己的 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Agentic AI Foundation VP Angie Jones explains why roughly 95% AI adoption barely moved shipping speed at Block, and how engineers can build, test, and secure agents of their own.</p>
+</details>
+<p data-translation="zh">现在就在 <a href="https://youtu.be/ASQOSHacnS8">YouTube</a>、<a href="https://open.spotify.com/episode/2fG7LaDH87Cfhml2yTPmFj?si=ZF53QMsmS9q9zhjlt8d8Bw">Spotify</a> 和 <a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a> 上收听和观看。本期节目的文字实录见本页顶部，时间戳见本页底部。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Listen and watch now on <a href="https://youtu.be/ASQOSHacnS8">YouTube</a>, <a href="https://open.spotify.com/episode/2fG7LaDH87Cfhml2yTPmFj?si=ZF53QMsmS9q9zhjlt8d8Bw">Spotify</a> and <a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a>. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+</details>
+<h3 id="本期赞助商brought-to-you-by" data-reading-heading="">本期赞助商（Brought to You by）</h3>
+<p><img src="https://substackcdn.com/image/fetch/$s_!PDDS!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa3e14da4-b493-4b54-b18d-0b618a4a59f4_1600x140.png" alt=""></p>
+<p data-translation="zh">• <a href="https://turbopuffer.com/pragmatic">turbopuffer</a>——当你需要将搜索扩展 10 到 100 倍，或者手头有必须保持隔离的敏感数据时，就会用到这个搜索数据库。Anthropic、《纽约时报》、Harvey 和 Cognition 都在 tpuf 上运行关键的搜索工作负载。<a href="https://turbopuffer.com/pragmatic">立即了解</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://turbopuffer.com/pragmatic">turbopuffer</a> – the search database you turn to when you need to scale search by 10-100x, or when you have sensitive data that has to remain isolated. Anthropic, The New York Times, Harvey, and Cognition all run critical search workloads on tpuf. <a href="https://turbopuffer.com/pragmatic">Check it out</a></p>
+</details>
+<p data-translation="zh">• <a href="https://agentauth.com/">WorkOS Agent Auth</a>：agent 的前门。它处理 agent 连接到你应用的所有可能方式，并内置了控制和监控功能。<a href="https://agentauth.com/">申请抢先体验</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://agentauth.com/">WorkOS Agent Auth</a>: the front door for agents. It handles every possible way that agents connect to your app, with controls and monitoring included. <a href="https://agentauth.com/">Request early access</a></p>
+</details>
+<p data-translation="zh">• <a href="https://linear.app/pragmatic">Linear</a>——认识全新的 Linear：从第一条客户反馈到代码部署的全新软件交付方式。Linear 现已推出 Signals（了解客户需求）、Workbench（其云端 IDE）以及审查 agent——它们都能与你现有的 agent 和工具良好配合。立即体验并获赠 <a href="https://linear.app/pragmatic">六个月免费的 Business 计划</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://linear.app/pragmatic">Linear</a> – meet the new Linear: a new way to ship software from the first piece of customer feedback to deployed code. Linear now comes with Signals (understand what customers want) Workbench (their cloud IDE), and their review agent – which all works nicely with your existing agents and tools. Check it out and get <a href="https://linear.app/pragmatic">six months of Business for free</a>.</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!nK6D!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F94e2ee72-7ced-4315-8467-d670ab5d86bf_1234x716.png"><img src="https://substackcdn.com/image/fetch/$s_!nK6D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F94e2ee72-7ced-4315-8467-d670ab5d86bf_1234x716.png" alt=""></a></p>
+<p data-translation="zh">全新的 Linear 系统。<a href="https://linear.app/releases/2026">立即了解</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The new Linear system. <a href="https://linear.app/releases/2026">Check it out</a></p>
+</details>
+<h3 id="本期内容in-this-episode" data-reading-heading="">本期内容（In this episode）</h3>
+<p data-translation="zh">Block 几乎所有工程师都在使用 AI，但这并没有让发布到生产环境变得更快。这是为什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Almost all engineers at Block used AI – but it didn’t make shipping to production faster. How come?</p>
+</details>
+<p data-translation="zh">今天的嘉宾是 <a href="https://angiejones.tech/">Angie Jones</a>，她是 Agentic AI Foundation 的开发者体验副总裁，同时也是 Java Champion 和开源 AI agent <a href="https://goose-docs.ai/">Goose</a> 的维护者。在 Block，她负责 AI 教育，教工程师和非工程师如何使用 agent。她回顾了高采用率数字未能反映的问题，讲述了 Block 作为早期设计合作伙伴如何深刻影响了 MCP 协议，以及在更多团队开始将工作委托给 Slack 和 CI 中的 agent 后，生产力是如何提升的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Today’s guest is <a href="https://angiejones.tech/">Angie Jones</a>, VP of Developer Experience at the Agentic AI Foundation, who’s also a Java Champion, and a maintainer of <a href="https://goose-docs.ai/">Goose</a>, an open-source AI agent. At Block, she headed up AI education, teaching engineers and non-engineers how to use agents. She reflects on what high adoption numbers fail to capture, how Block heavily influenced the MCP protocol as an early design partner, and how productivity improved after more teams started delegating work to agents in Slack and CI.</p>
+</details>
+<p data-translation="zh">我们聊到了 Angie 对 agent 的心智模型：循环、模型、工具、上下文和记忆。我们探讨了何时使用 skills 而非 AGENTS.md，Goose 如何将单元测试与 evals 结合起来，以及 Block 安全团队对 Goose 进行“<a href="https://en.wikipedia.org/wiki/Red_team">红队演练</a>”时获得的有趣发现。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We talk about Angie’s mental model for agents: the loop, the model, tools, context, and memory. We get into when to use skills versus. AGENTS.md, how Goose combines unit tests with evals, and interesting learnings from Block’s security team “<a href="https://en.wikipedia.org/wiki/Red_team">red-teaming</a>” Goose.</p>
+</details>
+<p data-translation="zh">Angie 还回顾了自己和团队所有人一起在 Block 失业的那段经历，以及构建 AI agent 如何带来与写代码相似的心流状态。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Angie reflects on losing her job at Block along with everyone else on her team, and how building AI agents creates a similar flow state to that which she experiences during coding.</p>
+</details>
+<h3 id="与-angie-对话的要点takeaways-from-the-conversation-with-angie" data-reading-heading="">与 Angie 对话的要点（Takeaways from the conversation with Angie）</h3>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8">https://www.youtube.com/watch?v=ASQOSHacnS8</a></p>
+<p data-translation="zh">以下是与 Angie 对话中的 10 个有趣部分：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here are 10 interesting parts from this chat with Angie:</p>
+</details>
+<ol data-translation="zh">
+<li>Angie 在没有学过 Rust 的情况下，成为了 Rust 项目 <a href="https://github.com/aaif-goose">Goose</a> 的维护者。Angie 是 C++ 和 Java 专家，从未学过 Rust——但借助 AI agent，她能对代码库进行复杂的修改（<a href="https://github.com/aaif-goose/goose/commit/40246432dc6cc9a59a20d400c4f252bcd9d12bc1">比如这个</a>），依靠 agent 来保证语法正确。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol>
+<li>Angie became a maintainer of <a href="https://github.com/aaif-goose">Goose</a>, a Rust project, without learning Rust. Angie is a C++ and Java expert, and never learned Rust – but with AI agents, she can make complex changes (<a href="https://github.com/aaif-goose/goose/commit/40246432dc6cc9a59a20d400c4f252bcd9d12bc1">like this</a>) to the codebase, relying on the agent to get the syntax right.</li>
+</ol>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!WIP-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71a9f01a-a922-44da-aaf2-e73bc67becfc_940x632.png"><img src="https://substackcdn.com/image/fetch/$s_!WIP-!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71a9f01a-a922-44da-aaf2-e73bc67becfc_940x632.png" alt=""></a></p>
+<p data-translation="zh">按增删代码行数计算，Angie 是 Goose 的第 5 大贡献者。来源：<a href="https://github.com/aaif-goose/goose/graphs/contributors?from=2024-08-22T03%3A56%3A27.610Z&amp;to=2026-12-13T00%3A00%3A00.000Z">GitHub</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Angie is the #5 contributor to Goose by lines added and deleted. Source: <a href="https://github.com/aaif-goose/goose/graphs/contributors?from=2024-08-22T03%3A56%3A27.610Z&amp;to=2026-12-13T00%3A00%3A00.000Z">GitHub</a></p>
+</details>
+<ol start="2" data-translation="zh">
+<li>Angie 早在 2018 年就预言测试对 AI 至关重要。在 ChatGPT 出现前好几年，Angie 写了一篇博客文章《<a href="https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/">人工世界中的测试现实</a>》，指出 AI 应用比“确定性”应用需要多得多的测试。她当时谈的是基于 ML 的 AI 系统，但这同样适用于基于 LLM 的系统。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="2">
+<li>Angie predicted that testing would be crucial with AI back in 2018. Years before ChatGPT, Angie wrote the blog post ‘<a href="https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/">The Reality of Testing in an Artificial World</a>,’ which argues that AI applications require a lot more testing than “deterministic” applications. Angie was talking about ML-based AI systems at the time, but it applies to LLM-based systems.</li>
+</ol>
+</details>
+<ol start="3" data-translation="zh">
+<li>Goose 是有史以来第一个 MCP 客户端，由 Block 与 Anthropic 合作构建。在 Block，ML 工程师 Bradley Axen 在 AI 模型还不支持工具调用之前就构建了一个 AI agent。他为每个系统都写了定制集成，随后意识到需要某种协议会很有帮助。Block 联系了 Anthropic，对方回复说他们正在创建一个名为 MCP 的新协议，并且正好在寻找设计合作伙伴。双方展开了合作，Block 随后深刻影响了 MCP 协议的第一个版本！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="3">
+<li>Goose was the first-ever MCP client, and Block built it with Anthropic. At Block, ML engineer Bradley Axen built an AI agent before tool calling was available for AI models. He wrote one-off integrations for every system, and realized some kind of protocol would be helpful. Block reached out to Anthropic, which replied that it was creating a new protocol called MCP – and happened to be seeking a design partner. They teamed up and Block went on to heavily influence the first version of the MCP protocol!</li>
+</ol>
+</details>
+<ol start="4" data-translation="zh">
+<li>在 Block，约 3,500 名工程师中有 95% 在使用 AI，但开发速度却停滞不前。Angie 对此进行了调查，发现截至 2025 年底，工程师们主要用 AI 来做自动补全，于是她和团队设定了一个目标：让 agent 成为 sprint 团队的成员，并能够从看板上认领工单。当他们在让 AI agent 变得更自主方面开始取得进展时，工程生产力随即上升。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="4">
+<li>At Block, 95% of ~3,500 engineers used AI, but developer velocity stayed flat. Angie looked into it and found out that at the end of 2025 engineers used AI mostly for autocomplete, so she and her team set the goal of making agents members of sprint teams, and be able to pick up tickets from the board. When they started to make progress on AI agents being more autonomous, engineering productivity rose.</li>
+</ol>
+</details>
+<ol start="5" data-translation="zh">
+<li>Angie 的 AI 成熟度模型：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="5">
+<li>Angie’s AI maturity model:</li>
+</ol>
+</details>
+<p data-translation="zh">第 0 级：不使用</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 0: not using it</p>
+</details>
+<p data-translation="zh">第 1 级：自动补全</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 1: autocomplete</p>
+</details>
+<p data-translation="zh">第 2 级：对话式使用</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 2: conversational usage</p>
+</details>
+<p data-translation="zh">第 3 级：委托一个大任务中的一部分</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 3: delegating a piece of a bigger task</p>
+</details>
+<p data-translation="zh">第 4 级：委托整块工作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 4: delegating entire pieces of work</p>
+</details>
+<p data-translation="zh">第 5 级：agent 自己挑选工作并交付</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Level 5: the agent picks its own work and ships it</p>
+</details>
+<p data-translation="zh">值得将 Angie 的模型与 Steve Yegge 的 <a href="https://newsletter.pragmaticengineer.com/i/187563524/3-eight-levels-of-ai-adoption">AI 采用八个阶段</a> 进行比较。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It’s worth comparing Angie’s model to Steve Yegge’s <a href="https://newsletter.pragmaticengineer.com/i/187563524/3-eight-levels-of-ai-adoption">eight levels of AI adoption</a>.</p>
+</details>
+<ol start="6" data-translation="zh">
+<li>Angie 心智模型中的 agentic 原语：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="6">
+<li>Agentic primitives in Angie’s mental model:</li>
+</ol>
+</details>
+<p data-translation="zh">agent 循环：harness</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The agent loop: the harness</p>
+</details>
+<p data-translation="zh">模型：比如 Opus 或 GPT-Sol。它是无状态且非确定性的</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The model: the likes of Opus or GPT-Sol. It’s stateless and nondeterministic</p>
+</details>
+<p data-translation="zh">系统指令：传递给模型的设置指令</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>System instructions: setup instructions passed to the model</p>
+</details>
+<p data-translation="zh">工具：agent 可以访问以完成任务的 CLI 和 MCP</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Tools: CLIs and MCPs the agent can access to get things done</p>
+</details>
+<p data-translation="zh">上下文 + 记忆：传递给模型的额外信息，以及用于在上下文窗口装不下时存储和召回上下文的系统</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Context + memory: additional information passed to the model, and a system to store and recall context that does not fit into its context window</p>
+</details>
+<ol start="7" data-translation="zh">
+<li>Agentic AI Foundation（<a href="https://aaif.io/">AAIF</a>）是发展最快的开源基金会。AAIF 由 Anthropic、OpenAI 和 Block 创立，如今拥有超过 300 家成员公司，旗下有 10 个项目，包括 <a href="https://aaif.io/projects/model-context-protocol">MCP</a>、<a href="https://aaif.io/projects/opensandbox">OpenSandbox</a>、<a href="http://agents.md/">Agents.md</a> 和 <a href="https://aaif.io/projects/goose">Goose</a>。Angie 正在参与的一个令人兴奋的新项目属于 agentic 商业领域：Visa、Shopify 和 Stripe 每两周开一次会，共同推进面向行业的新 agentic 协议。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="7">
+<li>The Agentic AI Foundation (<a href="https://aaif.io/">AAIF</a>) is the fastest-growing open-source foundation. Founded by Anthropic, OpenAI, and Block, the AAIF has more than 300 member companies today, and owns 10 projects, including the <a href="https://aaif.io/projects/model-context-protocol">MCP</a>, <a href="https://aaif.io/projects/opensandbox">OpenSandbox</a>, <a href="http://agents.md/">Agents.md.</a> and <a href="https://aaif.io/projects/goose">Goose</a>. One new, exciting project Angie is working on is in agentic commerce: Visa, Shopify, and Stripe meet once a fortnight to make progress on a new agentic protocol for the industry.</li>
+</ol>
+</details>
+<ol start="8" data-translation="zh">
+<li>Block 的裁员非常艰难。Block 在 AI 采用和使用方面远超行业，今年早些时候生产力收益开始显现。但这一切在 2 月改变了，当时 Block <a href="https://newsletter.pragmaticengineer.com/i/190020609/2-job-cuts-at-block-what-if-ais-not-to-blame">裁员了 40%</a>。迄今为止，这仍然是科技行业最大规模的 AI 相关裁员。Angie 和她的团队被裁掉，她回忆说自己曾质疑这是不是她的错：毕竟，如果 AI 采用率没有那么高，裁员规模会不会小一些？我们永远不会知道。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="8">
+<li>Layoffs at Block were tough. Block was well ahead of the industry in AI adoption and usage, and early this year the productivity benefits began to show. That all changed in February when Block <a href="https://newsletter.pragmaticengineer.com/i/190020609/2-job-cuts-at-block-what-if-ais-not-to-blame">laid off 40% of its staff</a>. To date, it remains the biggest AI-related layoff in tech. Angie and her team were let go and Angie recalls that she questioned whether she was to blame: after all, if AI adoption was not so high, could have layoffs been smaller? We’ll never know.</li>
+</ol>
+</details>
+<p data-translation="zh">幸运的是，Angie 和团队里的每个人都很快找到了新工作，因为市场对擅长使用、教授和推广 AI 的专家需求很高。这提醒我，从职业稳定性的角度看，成为一项新技术的专家永远不会是糟糕的投资。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Happily, Angie and everyone on the team found new jobs quickly because demand was high for experts in using, teaching, and adopting AI. This reminds me that it’s never a bad investment to become an expert in a new technology in terms of career stability.</p>
+</details>
+<ol start="9" data-translation="zh">
+<li>Angie 认为编程面试将会失宠。大多数雇主会寻找熟练、实战经验丰富的 AI 使用者——能使用 agent，而且更重要的是——他们会看重构建和部署 agent 的经验与过往业绩。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="9">
+<li>Angie believes coding interviews will fall out of favor. Most employers will be looking for skilled, hands-on users of AI, in terms of being able to use agents, and – more importantly – they’ll value experience and a track record of building and deploying agents.</li>
+</ol>
+</details>
+<ol start="10" data-translation="zh">
+<li>“现在就开始从零构建 agent。”以下是 Angie 给工程师的建议，用她的原话来说：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="10">
+<li>“Start building agents from scratch now.” Angie’s advice to engineers, in her words:</li>
+</ol>
+</details>
+<blockquote data-translation="zh">
+<p>“很快就会要求你为公司创建 agent，或者在面向客户的应用中构建 agentic 能力。
+[工程师应该问自己]作为一名工程师，是什么让你区别于市场部那个把这些 agent 用得出神入化的“Bob”？”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“The time is coming very soon when you’ll be expected to create agents for your company or build agentic capabilities into customer-facing applications.
+[An engineer should ask] what differentiates them as an engineer from the “Bob” in marketing, who’s a beast at using these agents?”</p>
+</blockquote>
+</details>
+<p data-translation="zh">我同意：我们工程师不仅要会使用 agent，还需要能够构建可靠的 agent，对其进行推理并做出合理的权衡。Angie 的建议是选一个框架（她喜欢 <a href="https://mastra.ai/">Mastra</a>），然后开始构建一个除编程以外任何用途的 agent；你会在这个过程中培养构建新原语的宝贵技能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I agree: we engineers need to be able to build reliable agents, reason about them – and make sensible tradeoffs – as well as use them. Angie’s advice is to pick a framework (she likes <a href="https://mastra.ai/">Mastra</a>) and start building an agent that does anything except coding; you’ll develop valuable skills in building a new primitive.</p>
+</details>
+<h3 id="与本期相关的-the-pragmatic-engineer-深度文章the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">与本期相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</h3>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/openai-software-factory">OpenAI 的 agentic 软件工厂内部</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/openai-software-factory">Inside OpenAI’s agentic software factory</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation">Ramp AI 转型内部</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation">Inside Ramp’s AI Transformation</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the">Steve Yegge 谈 AI agent 与软件工程的未来</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/steve-yegge-on-ai-agents-and-the">Steve Yegge on AI Agents and the Future of Software Engineering</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/mcp-deepdive">在真实世界中构建 MCP 服务器</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/mcp-deepdive">Building MCP servers in the real world</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/mcp">MCP 协议：新的 AI 开发工具构建块</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/mcp">MCP Protocol: a new AI dev tools building block</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/evals">面向开发者的 LLM evals 实用指南</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/evals">A pragmatic guide to LLM evals for devs</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne">与 Hillel Wayne 聊形式化方法</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne">Formal methods with Hillel Wayne</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/ai-skills-with-matt-pocock">与 Matt Pocock 聊 AI Skills</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/ai-skills-with-matt-pocock">AI Skills with Matt Pocock</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy">与 Dex Horthy 聊上下文工程</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy">Context engineering with Dex Horthy</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/from-ides-to-ai-agents-with-steve">与 Steve Yegge 聊从 IDE 到 AI agent</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/from-ides-to-ai-agents-with-steve">From IDEs to AI Agents with Steve Yegge</a></p>
+</details>
+<h3 id="时间戳timestamps" data-reading-heading="">时间戳（Timestamps）</h3>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8">00:00</a> 开场</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8">00:00</a> Intro</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=188s">03:08</a> Angie 如何进入科技行业</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=188s">03:08</a> How Angie got into tech</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=356s">05:56</a> Twitter</p>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=459s">07:39</a> Test Automation University</p>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=575s">09:35</a> 从 Java Champion 到 Rust 维护者</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=575s">09:35</a> From Java Champion to Rust maintainer</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=926s">15:26</a> Block 的 Goose</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=926s">15:26</a> Goose at Block</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1130s">18:50</a> 在整个 Block 推广 agent</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1130s">18:50</a> Rolling out agents across Block</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1202s">20:02</a> Block 的高 AI 采用率几乎没影响交付速度</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1202s">20:02</a> High AI adoption at Block barely impacted shipping speed</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1296s">21:36</a> AI agent 构建块</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1296s">21:36</a> AI agent building blocks</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1508s">25:08</a> AI agent 的构成要素</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1508s">25:08</a> The building blocks of an AI agent</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1676s">27:56</a> agent 循环</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1676s">27:56</a> The agent loop</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1897s">31:37</a> MCP、CLI、skills 和 AGENTS.md</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=1897s">31:37</a> MCP, CLIs, skills, and AGENTS.md</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2124s">35:24</a> 模型路由</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2124s">35:24</a> Model routing</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2359s">39:19</a> Agentic AI 基金会</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2359s">39:19</a> The Agentic AI Foundation</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2717s">45:17</a> 如何构建你的第一个 agent</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2717s">45:17</a> How to build your first agent</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2911s">48:31</a> 让 agent 变得可靠</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=2911s">48:31</a> Making agents reliable</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3417s">56:57</a> Evals 与测试 agent</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3417s">56:57</a> Evals and testing agents</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3685s">1:01:25</a> agent 安全</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3685s">1:01:25</a> Agent security</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3995s">1:06:35</a> 为什么 Angie 不怀念写代码</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=3995s">1:06:35</a> Why Angie doesn’t miss writing code</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4317s">1:11:57</a> 给热爱编程的工程师的建议</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4317s">1:11:57</a> Advice for engineers who love coding</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4470s&amp;pp=0gcJCWYAwfN6Pr3D">1:14:30</a> Block 的裁员</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4470s&amp;pp=0gcJCWYAwfN6Pr3D">1:14:30</a> Block’s layoffs</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4850s">1:20:50</a> 书籍推荐</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4850s">1:20:50</a> Book recommendation</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4877s">1:21:17</a> 总结要点</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=ASQOSHacnS8&amp;t=4877s">1:21:17</a> Takeaways</p>
+</details>
+<h3 id="参考资料references" data-reading-heading="">参考资料（References）</h3>
+<p data-translation="zh">在哪里找到 Angie Jones：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Where to find Angie Jones:</p>
+</details>
+<p data-translation="zh">• 网站：<a href="https://angiejones.tech/">https://angiejones.tech/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Website: <a href="https://angiejones.tech/">https://angiejones.tech/</a></p>
+</details>
+<p>• LinkedIn: <a href="https://www.linkedin.com/in/angiejones/">https://www.linkedin.com/in/angiejones/</a></p>
+<p>• X: <a href="https://x.com/techgirl1908/">https://x.com/techgirl1908/</a></p>
+<p>• GitHub: <a href="https://github.com/angiejones">https://github.com/angiejones</a></p>
+<p>书籍推荐：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Book recommendations:</p>
+</details>
+<p>• Donella H. Meadows《系统之美》（Thinking in Systems: A Primer）：<a href="https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/">https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Thinking in Systems: A Primer by Donella H. Meadows: <a href="https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/">https://www.penguinrandomhouse.com/books/801035/thinking-in-systems-by-donella-meadows/</a></p>
+</details>
+<p data-translation="zh">链接</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Links</p>
+</details>
+<p data-translation="zh">• 与 Hillel Wayne 在 The Pragmatic Engineer Podcast 上聊形式化方法（YouTube）：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Formal methods with Hillel Wayne on The Pragmatic Engineer Podcast (YouTube):</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=KSkcgIYQy0U">https://www.youtube.com/watch?v=KSkcgIYQy0U</a></p>
+<p data-translation="zh">• Angie 2018 年的文章《人工世界中的测试现实》：<a href="https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/">https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Angie’s 2018 article, The Reality of Testing in an Artificial World: <a href="https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/">https://angiejones.tech/the-reality-of-testing-in-an-artificial-world/</a></p>
+</details>
+<p data-translation="zh">• Angie 的文章《Skills 杀死了 MCP 吗？》：<a href="https://angiejones.tech/did-skills-kill-mcp/">https://angiejones.tech/did-skills-kill-mcp/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Angie’s article, Did Skills Kill MCP?: <a href="https://angiejones.tech/did-skills-kill-mcp/">https://angiejones.tech/did-skills-kill-mcp/</a></p>
+</details>
+<p data-translation="zh">• 《Skill 问题：为什么你的 AI agent 还是那么烂》（All Things Open 2026）：<a href="https://2026.allthingsopen.org/sessions/skill-issue-why-your-ai-agent-still-sucks">https://2026.allthingsopen.org/sessions/skill-issue-why-your-ai-agent-still-sucks</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Skill Issue: Why Your AI Agent Still Sucks (All Things Open 2026): <a href="https://2026.allthingsopen.org/sessions/skill-issue-why-your-ai-agent-still-sucks">https://2026.allthingsopen.org/sessions/skill-issue-why-your-ai-agent-still-sucks</a></p>
+</details>
+<p data-translation="zh">• 《构建自主工程组织》（AI Engineer 演讲）：<a href="https://ai.engineer/talks/building-an-autonomous-engineering-org">https://ai.engineer/talks/building-an-autonomous-engineering-org</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Building an Autonomous Engineering Org (AI Engineer talk): <a href="https://ai.engineer/talks/building-an-autonomous-engineering-org">https://ai.engineer/talks/building-an-autonomous-engineering-org</a></p>
+</details>
+<p data-translation="zh">• 《如今的系统设计师》：<a href="https://mega.dev/system-designers-now">https://mega.dev/system-designers-now</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• System designers now: <a href="https://mega.dev/system-designers-now">https://mega.dev/system-designers-now</a></p>
+</details>
+<p>• Steve Yegge 的《欢迎来到 Gas Town》：<a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Steve Yegge’s Welcome to Gas Town: <a href="https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04">https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04</a></p>
+</details>
+<p data-translation="zh">• Gergely 的深度文章《工程领导者的重大职业休整》：<a href="https://newsletter.pragmaticengineer.com/p/the-great-engineering-leader-career-break">https://newsletter.pragmaticengineer.com/p/the-great-engineering-leader-career-break</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Gergely’s deep dive, The great engineering leader career break: <a href="https://newsletter.pragmaticengineer.com/p/the-great-engineering-leader-career-break">https://newsletter.pragmaticengineer.com/p/the-great-engineering-leader-career-break</a></p>
+</details>
+<p data-translation="zh">• Kent Beck 的《增强编程：超越氛围》：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Kent Beck’s Augmented Coding: Beyond the Vibes:</p>
+</details>
+<p data-translation="zh"><a href="https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes?utm_source=substack&amp;utm_campaign=post_embed&amp;utm_medium=web&amp;embedding_publication_id=458709">Software Design: Tidy First? 增强编程：超越氛围 我最近在一个颇具野心的项目上告一段落——使用增强编程构建一个 B+ Tree 库。成果是 BPlusTree3，一个用 Rust 和 Python 编写的、性能有竞争力且或许可用于生产的实现。我和一位朋友坐下来讲述了我的故事，并反思了它所揭示的 GenAI 时代编程的未来……</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes?utm_source=substack&amp;utm_campaign=post_embed&amp;utm_medium=web&amp;embedding_publication_id=458709">Software Design: Tidy First?  Augmented Coding: Beyond the Vibes  I recently came to a good stopping spot on an ambitious project to build a B+ Tree library using augmented coding. The result is BPlusTree3 - a performance-competitive, maybe-production-ready implementation in Rust &amp; Python. I sat down with a friend to tell my story and reflect on what it reveals about the future of programming in the GenAI era…</a></p>
+</details>
+<p>• Test Automation University: <a href="https://testautomationu.applitools.com/">https://testautomationu.applitools.com/</a></p>
+<p data-translation="zh">• Angie 的演讲《人工世界中的测试现实》：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Angie’s talk, The Reality of Testing in an Artificial World:</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=ouLawtQ87Dw">https://www.youtube.com/watch?v=ouLawtQ87Dw</a></p>
+<p>• Angie 关于 goose 从 Slack 修复 bug 的帖子：<a href="https://www.linkedin.com/posts/angiejones_i-dont-think-most-people-get-just-how-much-activity-7382399518987689985-69Lw">https://www.linkedin.com/posts/angiejones_i-dont-think-most-people-get-just-how-much-activity-7382399518987689985-69Lw</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Angie’s post about goose fixing a bug from Slack: <a href="https://www.linkedin.com/posts/angiejones_i-dont-think-most-people-get-just-how-much-activity-7382399518987689985-69Lw">https://www.linkedin.com/posts/angiejones_i-dont-think-most-people-get-just-how-much-activity-7382399518987689985-69Lw</a></p>
+</details>
+<p data-translation="zh">• Angie 的演讲《构建系统，而非代码》：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Angie’s talk, Build Systems, Not Code:</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=ZD9-4fW2HhM">https://www.youtube.com/watch?v=ZD9-4fW2HhM</a></p>
+<p>• Agentic AI Foundation: <a href="https://aaif.io/">https://aaif.io/</a></p>
+<p>• Linux 基金会介绍 AAIF、MCP、goose 和 AGENTS.md 的公告：<a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-Agentic-ai-foundation">https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-Agentic-ai-foundation</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• The Linux Foundation announcement introducing AAIF, MCP, goose, and AGENTS.md: <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-Agentic-ai-foundation">https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-Agentic-ai-foundation</a></p>
+</details>
+<p data-translation="zh">• 引入无状态协议核心的 MCP 规范发布：<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">https://blog.modelcontextprotocol.io/posts/2026-07-28/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The MCP specification release that introduced a stateless protocol core: <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">https://blog.modelcontextprotocol.io/posts/2026-07-28/</a></p>
+</details>
+<p data-translation="zh">• Jack Dorsey 关于 Block 2026 年 2 月裁员的信：<a href="https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm">https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Jack Dorsey’s letter on Block’s February 2026 layoffs: <a href="https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm">https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm</a></p>
+</details>
+<p>• OWASP Top 10: <a href="https://owasp.org/www-project-top-ten/">https://owasp.org/www-project-top-ten/</a></p>
+<p data-translation="zh">• OWASP GenAI 安全项目：<a href="https://genai.owasp.org/">https://genai.owasp.org/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• OWASP GenAI Security Project: <a href="https://genai.owasp.org/">https://genai.owasp.org/</a></p>
+</details>
+<p data-translation="zh">技术、工具与供应商</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Technologies, tools, and vendors</p>
+</details>
+<p>• goose: <a href="https://github.com/block/goose">https://github.com/block/goose</a></p>
+<p>• Model Context Protocol (MCP): <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></p>
+<p>• AGENTS.md: <a href="https://agents.md/">https://agents.md/</a></p>
+<p>• Agent Skills: <a href="https://agentskills.io/home">https://agentskills.io/home</a></p>
+<p>• Mastra: <a href="https://mastra.ai/">https://mastra.ai/</a></p>
+<p>• Applitools: <a href="https://applitools.com/">https://applitools.com/</a></p>
+<p data-translation="zh">• TypeSafe AI 推出的 Jev（决策模型）：<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">https://typesafe.ai/blog/introducing-system-one-models-and-jev</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Jev by TypeSafe AI (decision model): <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">https://typesafe.ai/blog/introducing-system-one-models-and-jev</a></p>
+</details>
+<p data-translation="zh">—</p>
+<p data-translation="zh">制作与营销：<a href="https://penname.co/">Pen Name</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Production and marketing by <a href="https://penname.co/">Pen Name</a>.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Angie Jones" class="entity-link person-link">Angie Jones</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Block" class="entity-link company-link">Block</a>, <a href="/search/?q=Agentic AI Foundation" class="entity-link company-link">Agentic AI Foundation</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=Goose" class="entity-link company-link">Goose</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>, <a href="/search/?q=Goose" class="entity-link product-link">Goose</a>, <a href="/search/?q=AGENTS.md" class="entity-link product-link">AGENTS.md</a>, <a href="/search/?q=Mastra" class="entity-link product-link">Mastra</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

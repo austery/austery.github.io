@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LangChain 新出的 Agent 质检模型成本砍到 1/450，怎么省的、你用得上吗？</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">LangChain 新出的 Agent 质检模型成本砍到 1/450，怎么省的、你用得上吗？</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-27</span>
+    
+
+    <header class="article-header">
+      
+      <h1>LangChain 新出的 Agent 质检模型成本砍到 1/450，怎么省的、你用得上吗？</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">langchain</span>
+      
+        <a class="tag-link" href="/tags/ai-agent/">ai-agent</a>
+      
+        <a class="tag-link" href="/tags/cost-optimization/">cost-optimization</a>
+      
+        <a class="tag-link" href="/tags/model-evaluation/">model-evaluation</a>
+      
+        <span class="tag-pill tag-pill--no-page">raven-1</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">LangChain 发布了专门用于 AI Agent 轨迹质检的模型 raven-1，通过“小模型筛选&#43;开源模型打分”的两阶段架构，将百万 token 长轨迹的质检成本降至旗舰模型的约 1/450，同时提供证据定位。该模型在 10 万 token 以上的超长纯文本任务中性价比最高，但在短对话中优势不明显，且存在不支持多模态、证据定位非 100% 准确、数据跨境等限制，适合用于后台事后复盘而非实时拦截。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/langchain-raven-1-trajectory-eval-20261227.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-27T00:00:00.000Z">2026-12-27</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9F%A5%E4%B8%80%E9%81%8D-agent-%E6%97%A5%E5%BF%97%E8%BF%99%E4%B9%88%E8%B4%B5%E4%BE%BF%E5%AE%9C%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B%E5%8F%88%E6%8E%A5%E4%B8%8D%E4%BD%8F">为什么查一遍 Agent 日志这么贵，便宜分类模型又接不住？</a></li><li class="outline-h2"><a href="#%E5%AE%83%E9%9D%A0%E4%BB%80%E4%B9%88%E6%8A%8A%E7%99%BE%E4%B8%87-token-%E7%9A%84%E8%B4%A8%E6%A3%80%E6%88%90%E6%9C%AC%E6%89%93%E4%B8%8B%E6%9D%A5">它靠什么把百万 token 的质检成本打下来？</a></li><li class="outline-h2"><a href="#%E6%8B%86%E5%BC%80-450-%E5%80%8D%E4%BB%B7%E5%B7%AE%E7%9A%84%E8%AF%84%E6%B5%8B%E5%9B%BE%E5%AE%83%E5%9C%A8%E5%93%AA%E4%BA%9B%E5%9C%BA%E6%99%AF%E7%9C%9F%E7%9A%84%E5%88%92%E7%AE%97">拆开 450 倍价差的评测图，它在哪些场景真的划算？</a></li><li class="outline-h2"><a href="#%E4%B8%8A%E6%89%8B%E5%89%8D%E8%A6%81%E7%9C%8B%E6%B8%85%E5%93%AA%E5%9B%9B%E6%9D%A1%E9%99%90%E5%88%B6%E4%BB%A5%E5%8F%8A%E5%AE%83%E7%9C%9F%E6%AD%A3%E7%95%99%E4%B8%8B%E7%9A%84%E6%80%9D%E8%B7%AF">上手前要看清哪四条限制，以及它真正留下的思路？</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="article-body"><p>将一个能够使用工具、进行多轮对话的 AI agent 推向市场后，团队很快就会遇到一笔算不过来的账。用户用上这个 AI agent 之后，它会在后台执行一系列操作，如读取文件、调用 API、编写和修改代码、在错误时多次重试。一通操作下来没人盯得过来。想知道它有没有陷入死循环，或者在遇到工具调用失败时是不是在糊弄用户，常见的做法是再引入一个顶级大模型把整个记录重新读一遍并打分。按 LangChain 内部测试集的测算，用旗舰模型跑一次平均就要花费近半美元，跑一万次就是近五千美元。大多数团队最后只能对其中一小部分记录做抽查，其余部分全靠猜。</p>
+<p>12 月 16 日，LangChain 发布了一款专门用来给 agent 干活记录打分的模型 raven-1，限时免费到 2027 年 1 月 1 日。根据<a href="https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories">LangChain 官方博客</a>，它在内部测试中达到了 Claude Opus 5.5 九成左右的准确率，官方宣称成本降到了后者的约四百五十分之一。打完分后，它还能直接标出依据的是哪一条原始消息，让团队面对超长任务记录时，也有机会把线上质检从抽查变成全量检查。</p>
+<p>看起来像又一次底层模型的降价。不过细看背后的方案，这四百多倍价差主要靠小模型先筛、精简版开源模型打分这两步省出来的，并非做出了更聪明的通用模型。再加上它按次收取固定底价，在短记录上，它既不比现有的便宜分类模型更准，2 万 token 以下甚至更贵，真正划算的场景落在十几万 token 以上的超长纯文本任务里（10 万 token 大概相当于几万字的长对话）。</p>
+<h2 id="为什么查一遍-agent-日志这么贵便宜分类模型又接不住" data-reading-heading="">为什么查一遍 Agent 日志这么贵，便宜分类模型又接不住？</h2>
+<p>要想理解 raven-1 究竟在解决什么问题，先得想象一个 agent 上线后会留下什么东西。传统的聊天机器人和人一问一答，一次对话不过几百上千 token。换成能自主干活的 agent，它从接下任务到交差，要把用户的指令、自己的思考、每一次工具调用、工具返回的报错和大段文件内容，连同子 agent 之间的分工对话，全部按时间顺序串成一条长记录。业内把这套完整的过程记录叫作轨迹。</p>
+<p>这个轨迹到底有多长呢？LangChain 从自家 7 个内部 agent 里各抽了 100 条、共 700 条会话线程。结果显示，负责编程和内容生成的 agent 轨迹中位数接近 20 万 token，最长的甚至超过 600 万 token；相比之下，LangChain 自家的文档问答机器人中位数只有两三万 token。</p>
+<p>团队以前处理几十万乃至上百万 token 的轨迹主要有两种做法，但两种都会遇到问题。一种是调用 Claude Opus 5.5 这样的旗舰大模型来当裁判。它的理解力够强，但在 LangChain 内部的测试集上，平均每评估一千条轨迹要花费近 500 美元，遇到百万 token 以上的超长任务甚至超过 1100 美元。线上流量如果稍微大一点，质检账单就会反超业务本身。</p>
+<p>第二种是改用今年秋天流行的便宜分类模型，业内常把它们叫作决策模型。决策模型专门用来做选择题和打分，它拿着一段记录和几个预设问题，算完直接给出成立的概率、单选答案或者分档分数，不用一个字一个字往外写回复，所以又快又省。问题是，多数常规决策模型把整条轨迹当普通长文本来读，上下文窗口装不下上百万 token 的记录，系统只能直接截断，截着截着就把真正出故障的那步工具调用剪没了。而且常规决策模型通常只返回分数，不标出问题出在第几步，工程师想修 bug 还得自己去翻几千条消息找现场。</p>
+<h2 id="它靠什么把百万-token-的质检成本打下来" data-reading-heading="">它靠什么把百万 token 的质检成本打下来？</h2>
+<p>面对既要能看完几百万 token、又要把单次费用降到千分之一美元级别的矛盾，LangChain 在<a href="https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories">技术报告</a>里提出了一个朴素的办法：把找材料和做判断拆成两步，让更贵的脑子只管做判断，不用从头读到尾。背后是一个很现实的观察。几十万 token 的编码轨迹里塞满了大段文件内容和重复的编辑参数，真要判断用户有没有发火、测试有没有重跑，有用的信息只占很小一部分。</p>
+<p>第一步用一个 7000 万参数的小模型当最前面的筛子，官方叫投影模型。它最长能看 500 万 token 的轨迹，先把全文切成固定短块，再对照评估问题逐块打分。打完分后，它只挑出最相关的碎片，按原来的时间顺序拼成浓缩版记录，送给后面的核心模型。在官方的一个编码样例里，这个小筛子保留了用户消息、工具调用和测试结果，去掉大部分文件内容和编辑参数，把一条 2.3 万 token 的轨迹压到 1400 token，滤掉九成以上不相关的部分。</p>
+<p>raven-1 的两阶段流水线先用小筛子压缩长轨迹，再交给瘦身后的开源基座统一打分并回指原文</p>
+<p>在实现这个前端筛子之前，团队尝试过两种更省事的方法。一种是手写规则，只留用户消息、最终回复，以及每步工具调用和返回结果的首尾片段；另一种是训练一个小模型，根据评估问题现场生成一个提取脚本来切日志。但这两种方法都有同一个缺陷：它们在动手前根本没看过轨迹里具体写了什么，一旦报错藏在某次意想不到的工具输出中间，就会直接漏掉。换成极小模型低成本扫一遍全文，才算真正把内容看进了眼里。</p>
+<p>压缩过的轨迹随后交给第二步的裁决模型，让它一次最多回答 10 个评估问题，并且把结论的支撑点指回原记录的具体消息和工具参数，给出证据引用。在 LangChain 自己的监控平台 LangSmith 里点开一个告警，就能立刻跳到触发判断的那次工具调用上，不用自己再翻日志。</p>
+<p>为了尽可能降低推理成本，团队希望这个两步流程能在一张显卡上完成。多卡并行一方面租卡贵，另一方面卡间通信也会拖慢速度，单张显卡的算力上限基本决定了每次评估的成本底线。为此，团队选择了一个免费商用的开源模型 <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Qwen3.6-35B-A3B</a> 作为裁决模型的底座。它一共有 350 亿个参数，但内部拆成了很多小专家组，每个词只会唤醒其中一小撮小组参与计算，所以计算量天然就比同等体量的全量模型低一个量级。</p>
+<p>在这个基础上，团队又做了三步瘦身。第一步是直接删掉原模型五分之一的层数，这样计算量就省了两成。第二步是把算力往关键处倾斜，读冗长的轨迹正文时只叫醒 4 个小组，读到评估问题准备下结论时再叫醒 8 个小组。第三步，一次请求里的多个评估问题共用同一份读取结果，系统只把轨迹读一遍并把中间状态留在显存里，所有问题直接复用，省去了反复重读的开销。</p>
+<p>第二步裁决模型的训练数据，是用一个未公开名字的更大开源模型标出来的。整套 38.5 万条问答样本里，超过八成基于 NVIDIA 公开的编程和非编程 agent 轨迹，其余约一成多来自文档合成问答和公开分类数据，全程没有用到任何客户线上记录。不过，虽然底层模型来自开源生态、主要素材取自公开数据，raven-1 本身并没有开源权重，只提供云端接口。</p>
+<h2 id="拆开-450-倍价差的评测图它在哪些场景真的划算" data-reading-heading="">拆开 450 倍价差的评测图，它在哪些场景真的划算？</h2>
+<p>理解了原理之后，再看最吸引人的那个数字。LangChain 用自家内部 agent 收集了两万多条问答测试集，在满分 100 分的综合评分体系下，raven-1 拿到了 77.3 分，按正式定价折算每千条轨迹花了 1.14 美元。同样的题目交给 Claude Opus 5.5 拿了 85.3 分，花了 497 美元。这就是官方对外宣传的大约九成准确率和大约 450 倍价差（精确值约 436 倍）。如果仔细看技术报告公布的数据，会发现这组数字省略了三个前提。</p>
+<p>第一个前提是它对比的靶子太贵。在技术报告里的通用大模型裁判这一类里，只放了 Claude Opus 5.5 一个选手。根据 <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic 官方定价</a>，Opus 5.5 每百万输入 token 收费 4 美元，而同家族定位在分类和信息提取的轻量模型 Haiku 5.5，在 10 万 token 以内每百万输入只要 0.1 美元，价格只是前者的四十分之一。其他更便宜的方案比如 Haiku、Gemini Flash 或者直接用开源模型当裁判，都没有在这份对比里出现。拿专用小模型去比昂贵的旗舰模型，450 倍更像是一个上限参照，并不代表它相对主流低价大模型的真实省钱幅度。</p>
+<p>第二个前提，对比没把前端筛子的功劳单独算，也漏掉了刚发布的新对手。评测其他决策模型和 Opus 5.5 时，团队都给了前面提到的固定规则截断，只有 raven-1 用了 7000 万参数的前端筛子。报告没有测试把同一个筛子装在竞品前面会怎样，所以外界分不清差别有多少是筛子带来的。此外，Google 在前一天刚发布了支持图文音视频的新一代决策模型 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2</a>，但 LangChain 次日公布的评测里，对比的还是 Google 的上一代旧模型，新款还没进场。</p>
+<p>第三个前提藏在轨迹长度上。raven-1 的收费分两段，每次调用不论长短都要先付一笔固定底价（折合每千条轨迹 0.75 美元），再按输入长度收极低价格的 token 费，单条超过 20 万 token 的部分打两折。这笔固定底价造成了一个反直觉的结果：在 2 万 token 以下的短对话中，它的单条费用反而比市面上已有的便宜决策模型更高，例如专门做决策模型的 Jev 和 Liquid 系列的入门款。</p>
+<p>不同轨迹长度下 raven-1 与通用决策模型及旗舰大模型的得分和费用分界</p>
+<p>把准确率和成本按轨迹长度分成三段，立刻就能看见哪类业务真的划算。在 10 万 token 以下的短对话区间（占评测集一半以上，也是大多数客服和文档问答的典型长度），raven-1 拿到 77.7 分，略低于 Jev 1.14 和 Liquid 高配版等主流决策模型。直到轨迹超过 10 万 token，便宜的标准版决策模型因为窗口装不下开始明显掉分，高价版本虽然仍略准但费用涨到每千条 6 美元以上，这时 raven-1 凭 76.4 分和每千条 1.26 美元的性价比才真正拉开身位。</p>
+<p>到了 100 万 token 以上的超长轨迹，即使加上前端筛子，raven-1 自身也比短轨迹掉了将近 10 分，跌到 68.3 分、每千条两美元出头；这里依然比它更准的，只剩个别高价的长窗口决策模型（例如 Jev 1.14 长窗版）和 Opus 5.5，但价格贵出几倍到几百倍。如果你的 agent 像 LangChain 自家的文档问答机器人一样，中位轨迹只有两三万 token，切过去在准确率上并不占优势，省下的钱也有限；只有你在跑动辄几十万 token 的编程、深度调研或长程纯文本任务，才真正落进了它划算的区间。</p>
+<h2 id="上手前要看清哪四条限制以及它真正留下的思路" data-reading-heading="">上手前要看清哪四条限制，以及它真正留下的思路？</h2>
+<p>raven-1 目前限时免费到 2027 年 1 月 1 日，不少团队会趁这几天接入测一把。动手前，先分清三件目前还没有公开答案的事，再看清四条直接影响选型的现实限制。</p>
+<p>第一，截至 12 月下旬，前面提到的准确率、成本和证据定位成绩都来自 LangChain 自报，还没有第三方独立复测。第二，官方文档和两篇博客全程没有公布响应速度，也没有说明模型给出的概率分数准不准，比如模型给出九成把握时，实际上是不是十次能对九次。第三，内部测试集的标准答案究竟是人工标注还是大模型代标，报告也没有交代。再结合<a href="https://docs.langchain.com/langsmith/online-evaluations-trajectory-model">LangSmith 在线评估文档</a>、<a href="https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security">安全说明</a>和技术报告，落地前还要看清四条具体的限制：</p>
+<p>完全看不到图片、声音和文件。系统会把用户或工具传进来的图片换成纯文本占位符，直接丢掉模型自己生成的图片，也不显示音频、视频和文件附件。如果你在做需要看截图判断页面状态的浏览器或桌面操控 agent，它基本帮不上忙。</p>
+<p>证据定位不是百发百中，也不宜直接用来做实时拦截。技术报告测出的证据匹配率是 74.8%，大约四分之一的引用对不上参考证据；LangSmith 在线评估文档也写明，平台只附加模型最有把握的片段，因此部分评估反馈不会带证据。再加上缺乏响应速度数据，现阶段更合适的用法是放在后台事后复盘，不宜塞进用户等回复的主流程里做实时拦截。</p>
+<p>零数据留存只管推理这一步，跨境和平台留存要自己留意。官方强调数据只在内存里临时处理、算完不存硬盘，也不拿客户数据训练，但推理机房设在美国的第三方算力平台。非美区客户只要启用这项功能，整条轨迹就会跨境传到美国，包括前面提到模型其实并不读取的图片和文件附件。同时，在 LangSmith 后台新建在线评估器时，系统默认会延长对应轨迹的留存时间，对合规或存储账单敏感的团队需要手动关掉（更多关于云端<a href="https://yage.ai/share/zdr-promise-vs-architecture-20261017.html">零数据留存承诺与架构边界</a>的讨论见往期分析）。</p>
+<p>后台一键体验有付费和场景门槛。如果想在 LangSmith 后台直接点开高亮证据，账号必须买 Plus 或 Enterprise 云端付费套餐，不支持部署在自家服务器里。这套内置功能目前也只能检查线上真实跑出来的对话，没法直接用来做上线前的离线批量测试。不过，付费门槛只针对 LangSmith 后台功能，raven-1 模型调用本身在 2027 年 1 月 1 日前对各渠道免费。想在免费期内跑离线测试，或没有 LangSmith 付费账号，可以直接通过第三方模型聚合平台发接口请求（见 <a href="https://docs.langchain.com/langsmith/trajectory-model-openrouter">OpenRouter 接入文档</a>和 <a href="https://docs.langchain.com/langsmith/trajectory-model-vercel">Vercel AI Gateway 接入文档</a>），已有 LangSmith 账号的团队也可以走官方接口网关调用。</p>
+<p>把账和限制都算明白之后，再回头看 LangChain 为什么要自己改一个模型，答案其实挺直接。大厂已经把通用的多模态分类模型做成低价基础设施，独立平台再去卷通用榜单很难打出差异。LangChain 干脆反向做减法，输出只留最基础的是非、单选和打分三样，用开源小模型改一改，专攻自己最熟的超长轨迹和原文定位。往深一层看，低成本全量质检不只是给后台画监控表。它还能给海量的杂乱日志自动打标签，方便团队挑出好样本和坏样本，用来训练下一代更便宜的专用模型。关于通用决策模型的技术原理与边界演变，还可以参考此前两篇专题分析：<a href="https://yage.ai/share/jev-timing-analysis-20260919.html">决策模型机制解析</a>和<a href="https://yage.ai/share/decision-model-boundary-20261025.html">品类边界讨论</a>。</p>
+<p>即使暂时不接入 raven-1，它的方法也有启发：对几十万上百万 token 的 agent 日志，与其用昂贵的大模型从头到尾读完，不如先用极小的模型筛出重点，再按单卡算力裁剪打分小模型，最后把打出的标签沉淀复用。这套架构不依赖任何厂商，明天换底层模型也能直接用。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=LangChain" class="entity-link company-link">LangChain</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=Google" class="entity-link company-link">Google</a>, <a href="/search/?q=NVIDIA" class="entity-link company-link">NVIDIA</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=raven-1" class="entity-link product-link">raven-1</a>, <a href="/search/?q=Claude Opus 5.5" class="entity-link product-link">Claude Opus 5.5</a>, <a href="/search/?q=Qwen3.6-35B-A3B" class="entity-link product-link">Qwen3.6-35B-A3B</a>, <a href="/search/?q=LangSmith" class="entity-link product-link">LangSmith</a>, <a href="/search/?q=Gemini Decision 2" class="entity-link product-link">Gemini Decision 2</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gil Feig 阐述构建企业级 Context Graph 的架构与策略</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Gil Feig 阐述构建企业级 Context Graph 的架构与策略</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-09</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Gil Feig 阐述构建企业级 Context Graph 的架构与策略</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-infrastructure/">ai-infrastructure</a>
+      
+        <a class="tag-link" href="/tags/context-management/">context-management</a>
+      
+        <span class="tag-pill tag-pill--no-page">data-synchronization</span>
+      
+        <a class="tag-link" href="/tags/agent-architecture/">agent-architecture</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Merge 联合创始人 Gil Feig 提出 Context Graph 概念，主张结合实时 API、本地同步缓存、技能与记忆四层结构，以解决仅靠 MCP 实时查询的局限，并强调数据可追溯性与路由摘要机制。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=cSz7aL2nl2U" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-09T00:00:00.000Z">2026-10-09</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>5 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-context-graph">什么是 context graph</a></li><li class="outline-h3"><a href="#%E4%B8%BA%E4%BD%95%E4%BB%85%E9%9D%A0-mcp-%E4%B8%8D%E5%A4%9F">为何仅靠 MCP 不够</a></li><li class="outline-h3"><a href="#context-%E7%9A%84%E5%9B%9B%E4%B8%AA%E5%B1%82%E7%BA%A7">context 的四个层级</a></li><li class="outline-h3"><a href="#%E5%8F%AF%E8%BF%BD%E6%BA%AF%E6%80%A7%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90">可追溯性与数据来源</a></li><li class="outline-h3"><a href="#%E6%A0%B8%E5%BF%83%E8%A6%81%E7%82%B9%E6%80%BB%E7%BB%93">核心要点总结</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">感谢各位的到来。我叫 Gil Feig，是 Merge 的联合创始人兼 CTO。Merge 帮助企业非常轻松地构建生产级 AI。我们是把一切连接在一起的基础设施。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Right. Thank you all for for coming. My name is Gil Feig. I am the co-founder and CTO of Merge. Merge helps companies build production AI very easily. We are the connective infrastructure to make everything come together.</p>
+</details>
+<p data-translation="zh">今天，我想聊聊为什么你需要一个 context graph，以及如何构建它。我不会讲具体该用什么技术，这方面你可以去问你的 agent，它会帮你的，有很多不错的技术可以支撑这件事。今天分享的重点是：为什么你需要一个 context graph，以及在更高的层面上，应该如何构建它的结构、应该包含哪些组件，以及如何将它们组合起来，为你的公司打造最强大的“大脑”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Today, I'm going to be talking about why you need a context graph and how to build it. What I'm not going to do is talk about specific technology you should be using. You can talk to your agent about that. It will help you. There's a lot of good technologies that can back this. The focus of this is why you need a context graph, and then sort of in a in a higher level, how you should structure it, what the components should be, and how things come together to build the best possible brain for your company.</p>
+</details>
+<p data-translation="zh">顺便说一句，如果你还没拿到帽子，我的团队正在四处发帽子，上面写着“well connected”。那么我们直接开始吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If you haven't gotten a hat yet, by the way, my team is walking around passing out hats. They say well connected. So let's dive in here.</p>
+</details>
+<p data-translation="zh">我不会花太多时间介绍 Merge，只简单概述一下。我们有 400 多家企业客户，包括 OpenAI、Ramp、Netflix、Perplexity 等，各行各业的很多公司都在用我们支持内部和面向客户的 AI 用例。我们有三款不同的产品：Unified、Agent Handler 和 Gateway，覆盖了其中的很多组件。我和我的联合创始人 Shensi 在六年前创立了公司，至今完成了三轮融资，有 130 名员工，分布在世界上最美的三座城市。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I'm not going to spend much talking about Merge, but just a quick overview of us. We have over 400 enterprise customers, OpenAI, Ramp, Netflix, Perplexity, a lot of companies across the board using us for both internal and customer facing AI use cases. We have three different products: Unified, Agent Handler, and Gateway that cover a lot of the components of it. We were founded six years ago by me and my co-founder Shensi. We've raised three rounds. We're 130 employees in the three most beautiful cities in the world.</p>
+</details>
+<p data-translation="zh">好的，快速过一下今天的议程。第一，我们会聊聊什么是 context graph，以及为什么每家公司都必须有一个。接着我们会探讨 context 的不同层级，看看公司里的哪些数据类型、哪些逻辑应该放进这个 graph 里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. So quick agenda here. Step one or number one, we will talk about what a context graph even is and why it's so important that every company has one. We'll go into the different tiers of context. What types of data, what types of of sort of logic from your company should be making it into your graph.</p>
+</details>
+<p data-translation="zh">我们还会讨论 context 选择策略：在任意时刻，我们如何为 agent 挑选最相关的内容或 context？还有可追溯性和数据来源：我们怎么知道数据来自哪里？是谁请求的？是什么时候的数据？是否够新？这些都会讲到。最后，是一些核心要点总结。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We'll talk about context selection strategy. How are we picking the most relevant content for our agents or context for our agents at any moment in time? Traceability and provenance. How do we know where that data came from? Who requested it? When it when it's from? Is it fresh? All that. And then lastly, some final key takeaways.</p>
+</details>
+<p data-translation="zh">演讲结束后我会留在现场，如果大家有任何问题，欢迎随时过来找我聊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>At the end, I'll stick around if you do have any questions. So feel free to to come up to me afterwards. All right.</p>
+</details>
+<h3 id="什么是-context-graph" data-reading-heading="">什么是 context graph</h3>
+<p data-translation="zh">那么，在这场分享中，context graph 究竟是什么？我们不会去讲节点、连接节点的边，或者真正的图数据库基础设施。我们要聊的是“公司大脑”。你公司的 context graph 由很多不同的组件构成。首先是第三方数据，比如你使用的其他系统，像 NetSuite、Jira 等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So what is a context graph in this talk? We're not going to go into the nodes and the edges that connect each node and a true graph infrastructure. We're going to talk about the company brain. Your company context graph consists of a lot of different components. It has third party data. What are the other systems you use, like NetSuite, like like Jira?</p>
+</details>
+<p data-translation="zh">还有结构化 context。这些数据可能来自其他第三方，也可能是你们自己放进 context 层的数据，比如你希望始终传给 agent 的静态文档。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It has structured context. So that could be data coming in from other third parties. That could be data that that you all have put into your context layer. Things like things like static documents that you want to always be passed to your agents.</p>
+</details>
+<p data-translation="zh">我们还有记忆。这些是在使用过程中形成的内容，大家对记忆都不陌生：你在使用 agent 时让它记住的东西，以及 agent 认为自己应该记住的东西。此外，我们还有技能（skills）。技能是你 context graph 中非常非常关键的一部分，后面我们会专门讲到。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We have memories. These are things that are formed. We all know memory. Things that are formed as you're using the agent, telling it to remember things, things that your agent thinks that it should remember on its own. And then we also have skills. And skills are a very very important part of your context graph, which we'll get to.</p>
+</details>
+<p data-translation="zh">好的，看到有人在拍照了，很棒。我们继续，来看一个例子。我们会通过这个例子说明，为什么仅仅接入一个或几个 MCP server 就草草了事是不够的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. See some pictures. Okay. Cool. So moving on. Let's get let's go through an example here. We're going to use this example to guide why it's not it's not enough to just connect a single MCP server or a couple MCP servers and call it a day.</p>
+</details>
+<h3 id="为何仅靠-mcp-不够" data-reading-heading="">为何仅靠 MCP 不够</h3>
+<p data-translation="zh">我们来问一个简单的问题。你的一位员工或客户问你的 agent：“客户 A 上周为什么不高兴？”这个问题很容易回答。agent 会去查看，发现自己有 Zendesk 工单系统的权限，于是去查：“这个客户上周提交了哪些工单？”很好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's ask a simple question. One of one of your employees or or customers asks your agent, "Why was customer A upset last week? " Pretty simple question to answer. The agent goes, it sees it has access to your Zendesk ticketing, and it can check and say, "Hey, what what tickets were filed by this customer last week? " Great.</p>
+</details>
+<p data-translation="zh">我们看到他们反馈 API 同步坏了，以及具体出了什么问题。我们还看到这个客户一共提交了三张工单。这些信息全都拿到了，很好，问题得到了解答。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We saw that they saw that the API sync was broken and specific details about what went wrong. We also see the customer filed three tickets total. All of that. Great. That answers that question.</p>
+</details>
+<p data-translation="zh">但如果我们想进一步扩展呢？如果我们问：“上周哪些客户不高兴？”这就难多了，因为你现在必须让 agent 加载上周 Zendesk 里的每一张工单。那如果我们问：“过去一年哪些客户不高兴？”我们应该能够回答这个问题，我们的 agent 也应该能够回答，但如果要它实时查询，每次拉取 100 张工单，拉取成千上万次，直到超时，它根本无法回答。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But what if we want to extend that? And what if we want to say which customers were upset last week? That becomes a lot harder because you now have to have your agent load in every single ticket from Zendesk that happened in the last week. What if we're saying which customers were upset in the last year? We should be able to answer that. Our agent should be able to answer that, but it can't if it has to live look up and pull tickets 100 at a time, thousands and thousands of those until it times out and it just can't answer the question.</p>
+</details>
+<p data-translation="zh">所以 MCP 并不能完全解决很多这类问题，因为其他平台底层 API 的访问模式并不支持这种实时查询的方法。如果你能用语义化的方式去问工单系统——如果 Jira 暴露了一个接口，允许你用自然语言查询“上周哪些客户不高兴”，并且直接返回结果，那当然很棒。但没有任何平台有动力去做这件事，因为向量化要花钱，而且这会让你减少访问他们平台的频率。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So MCP is not fully solving a lot of these problems because the underlying access patterns of the APIs of these other platforms don't support a live lookup methodology. If you could ask your ticketing system something semantically, if Jira exposed an endpoint that said, you know, that you could query in English, which customers were upset last week, and it returned that data, that would be great. But no platforms incentivized to do that because it costs them money to vectorize it, and it makes us you don't have to visit their platform as often.</p>
+</details>
+<p data-translation="zh">因此，你需要在上面加一层同步层。对于那些你想深入挖掘、想做语义化提问的数据，你不能只用 MCP 去实时查询。你需要在本地真正同步一份数据副本。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you need a syncing layer on top of this. You can't just use MCP to live look up for things that you want to go deeper into that you want to semantically question. You need to actually sync a copy of the data locally.</p>
+</details>
+<p data-translation="zh">当然，这并不适用于所有场景。比如对 Stripe 的静态查询，我们总是针对某个特定客户去问 Stripe 一个问题，或者在 Stripe 里执行单个操作。这种可以用 MCP，可以实时查询。但如果你需要任何形式的语义查询，或者超越简单查询、简单提问，需要跨海量数据集进行的分析，你就必须同步一份副本。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. This doesn't apply to everything. So you might have, you know, let's say static lookups to Stripe. We're always going to be asking Stripe a question about a specific customer. We're always going to be taking a single action in Stripe. That can be MCP. That can be live. But if you need any form of semantic lookups, any form of analysis that is beyond a simple lookup, simple question, but requires looking across a vast dataset, you have to sync a copy.</p>
+</details>
+<p data-translation="zh">这就成了你 context 层中同步层的一部分。所以你既有 MCP、实时查询，也有同步或缓存下来的查询数据。你把数据从第三方拉下来，放进本地的向量数据库里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that becomes the next part of your syncing layer of your of your context layer. So you have your MCPs, your live lookups. You have your synced or your cached lookups as well. And that you're pulling in from a third party. You're putting in a vector database locally.</p>
+</details>
+<p data-translation="zh">同样，AI 可以相对轻松地帮你搭建这个向量数据库。你需要花心思的是策略：对于这个同步缓存层，怎么把数据存进 context 层，以及怎么从中检索数据。但这就是这里的下一个组件。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Again, AI can build that vector DB for you relatively easily. You got it. You got to you know work on your strategy of how you store data in the context layer and how you retrieve from it for that synced cache layer. But that's sort of the next component here.</p>
+</details>
+<p data-translation="zh">然而，下一个问题是：好，现在我们有了所有相关数据。我们既从向量数据库里拉取语义数据，也通过实时查询获取额外需要的数据。现在我们需要把所有数据汇总在一起，因为我们不能把海量的检索 context 直接一股脑倒给 agent。这就是我们引入路由（router）和摘要器（summarizer）的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But the next problem is all right. Now we have all this relevant data. We're we're pulling from our vector database to get you know semantic data, and we're doing live lookups for other data we might want on top. Now we need to bring all that data together because we can't just dump a massive amount of retrieved context back to our agent. So that's where we introduce the router and the summarizer.</p>
+</details>
+<p data-translation="zh">路由在一开始负责把请求发到正确的地方。prompt 进来后，它决定该由谁来处理、该发往哪里。一旦所有数据都聚合到位，我们的摘要器就会把来自同步 context 和实时 context 的数据汇总起来，做个总结，再发回给发起 prompt 的那个 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The router is sending things to the right place at the beginning. The prompt comes in. It decides where you know who should be handling this, where it should be sent. Once that data is all aggregated and there, our summarizer then takes that data from from the the synced context and from the live context, summarizes it and sends it back to the agent that sent the prompt over.</p>
+</details>
+<p data-translation="zh">但大家应该注意到，这里还有一样东西我们还没讲到，那就是可能独立存放的记忆和技能。为什么它们对你的 context 层很重要？因为获取 context 这件事本身，其实就是一套公司原则和流程。举个例子，“上周哪位客户不高兴”在不同公司里的含义可能截然不同。也许是看提交的工单数量，但万一那些工单内容都是正面的呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But you all notice we have one thing here that we haven't talked about, and that's memory and skills that could live separately. Why is it important for your context layer? The reason is that getting context is actually a set of company principles and processes in and of itself. For example, which customer was upset last week can mean something very different to one company versus another. It could be number of tickets that are opened, but actually, what if those tickets were positive?</p>
+</details>
+<p data-translation="zh">万一我们根本不用工单系统，而且我们知道要判断客户满意度，其实必须先去看 Qualtrics 里的调研数据，因为我们公司就是这么运作的，我们和别人不一样。这就是为什么技能很重要，因为你需要像“我们如何判断客户是否满意”这样的技能。所以现在你的 agent 应该先检查技能，然后再去查同步层和实时层，搞清楚该获取哪些数据，最后总结并返回。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What if actually we don't use a ticketing system and that we know that for customer happiness, we need to actually always go look at Qualtrics first and see survey data because that's just how our company works. We're different. That's why skills are important because you need skills like how do we determine if a customer is happy? So now your agent should first check the skills before it then goes and starts checking your synced layer, your your live layer for what data to get and then summarizing and returning it.</p>
+</details>
+<p data-translation="zh">所以这里的流程是：prompt 进来，被路由到正确的 agent。agent 查看当前问题或任务有没有关联的记忆或技能。据此，它就知道该去同步缓存数据库和实时 MCP 查询里找什么，然后总结、返回。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the flow here is prompt comes in, gets routed to the right agent. The agent looks to see if it has any memory or skills associated with the question or the the task at hand. Based on that, it then knows where to look in the synced cache DB and from the live MCP lookups, summarize, send back.</p>
+</details>
+<p data-translation="zh">这里面没有任何魔法，真的没有，全是物理规律。只要你知道怎么在自己的用例里做好计算，就完全没问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There's no magic here. There really is none. It's all physics. As long as you know how to calculate, you know within within your own sort of use case, you're great.</p>
+</details>
+<p data-translation="zh">像前面查看未关闭工单数量的这个流程，如果只靠实时查询是不可能实现的；但有了本地查询，它就变得非常简单。我们基本上可以收集所有客户、他们的工单数量、总结工单内容，然后给出每个客户的状态。所以，这是实时查询和缓存查询的结合，它们汇总在一起，为提出的任何问题提供极其丰富的数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This flow here, where we looked at the number of open tickets, again, would not have been possible with live lookups, but with a local lookup, it was really simple, and we were able to basically gather all customers, number of tickets they have, summarize their tickets, and then give a status on each one. So it's a mix of some live lookups, some cached lookups. That's all coming together here to build really really rich data for any question that gets asked.</p>
+</details>
+<h3 id="context-的四个层级" data-reading-heading="">context 的四个层级</h3>
+<p data-translation="zh">好的，context 分为不同的层级。有些人可能会争论 prompt、技能和记忆到底算不算 context。只要是传给 agent 的东西，都是 context。我们把它们都放在这里，因为它们都属于你的 context 层。所以第一层是 prompt、技能和记忆，我们刚才已经讲过，它们决定了我们去哪里获取数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. And so there are different tiers of context, and some might debate whether prompt skills and memory are context. Context is anything that's being passed into the agent. We're going to put this all here because they all belong in your context layer. So you have your prompt skills and memory. We talked about how those are going to really drive the the where do we get data from?</p>
+</details>
+<p data-translation="zh">第二层是实时 API 调用。它们更容易构建、更容易接入，运行成本也比同步 context 低。所以当你确定要做的只是简单查询、简单检索时，应该优先使用它们。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You have your live API calls. These are easy easier to build, easier to add on. They're cheaper to run than synced context, so you should prefer these when you know you're going to have simple lookups, simple retrievals.</p>
+</details>
+<p data-translation="zh">如果你想做语义查询、复杂查询，或者对任意数据进行深度提问，缓存数据就绝对必不可少。但要记住，它搭建起来会更复杂一点，运行成本也更高，因为你需要维护一个向量数据库，还得不断同步数据，所以保持数据最新也更难。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cache data is absolutely essential if you want that that sort of semantic data, the the complex lookups, deep deep questions about about any data. But keep in mind it's a little bit more complicated to set up and build. It's more expensive to run because you have to have a vector database and you're constantly having to sync that data, so it is tougher to keep up to date.</p>
+</details>
+<p data-translation="zh">最后，还有一个我们还没怎么讨论的层级，叫衍生 context（derived context），也就是你在从第三方拉取数据时创建的任何额外 context。比如，我们在实时拉取所有工单时，每当某个客户的完整工单集合拉下来，我们就对其做一次总结，然后把这份摘要存进我们结构化的存储 context 里。这样未来如果再遇到常见的问题，我们就不用重新查询、重新总结一遍了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then lastly, something we didn't quite discuss yet is derived context, which is basically any additional context you create when you're pulling in data from the third party. So this could be you know as we're live pulling in all tickets, we're also for every time a customer's full set of tickets comes in, we're summarizing those and we're actually storing in our stored context, our structured stored context, we're storing a summary of the data that we pulled in, so that in the future if we have a common question, we don't have to then also go go re look up and re summarize everything.</p>
+</details>
+<p data-translation="zh">很棒。这四层组合在一起，大家刚才在图里也看到了它们是怎么协作的。这就是全部四个层级。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Awesome. So all four of those come together. You saw the the chart for how they do that. And yeah, those are the tiers.</p>
+</details>
+<p data-translation="zh">我们快速看一张流程图，了解当一个查询或 prompt 进来时这是怎么运转的。第一步：有没有匹配的技能或记忆？如果有，就执行这个技能。这个技能需要外部数据吗？不需要？那就直接生成回复并返回。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So quick flowchart of how this works when when a query comes in or a prompt comes in. So first thing here is do we have a skill or memory match? If so, yes, we want to execute that skill. Does the skill need external data? No. Then we're just generating a response and we're sending that right back.</p>
+</details>
+<p data-translation="zh">不幸的是，事情并不总是这么简单。如果没有匹配的技能或记忆呢？那就直接进入数据选择环节。如果那个技能需要外部数据，也一样，进入数据选择。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Unfortunately, it's not always this easy. So what happens if we don't have a skill or memory match? No. Well, then let's go right to to data selection here. And same thing for if that skill needs external data. So we say yes.</p>
+</details>
+<p data-translation="zh">我们首先要做的，是检查缓存或同步数据存储，问一个问题：这里的数据够新吗？在我们的 SLA 范围内吗？我们能用这份数据吗？如果够新，那就用缓存里的 context。如果不够新，不幸的是，我们就得往下走，去调用实时 API。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The first thing we're doing is checking our cache or our synced data store, and we're saying is the data here fresh? Is it within our SLAs? Can we use this data because it's viewed as fresh enough? Yes. Then let's use that cache context. No. Then unfortunately, we have to go down and we have to call the live API.</p>
+</details>
+<p data-translation="zh">然后，这个过程会循环几次，直到我们构建出所需的足够 context。一旦有了足够的 context，我们可能会把刚刚发现或弄明白的内容存为一条记忆，然后生成回复并返回。如果 context 不够，就去调用实时 API，然后再把回复生成出来发回给客户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, once we do have enough context, we're going to loop through these a few times till we build up the context we need. Once we do have enough context, we might want to store a memory of of whatever we just we just discovered or or figured out. Store that to memory and then generate the response and send it back. And then same thing here. If we didn't have enough context, I just showed that, but we have to call the live API and then we will we will generate that response back to the client.</p>
+</details>
+<p data-translation="zh">我把这张图多停一秒，看到有人在看和拍照。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'll leave it here for a second. I see some people looking and taking pictures. All right.</p>
+</details>
+<h3 id="可追溯性与数据来源" data-reading-heading="">可追溯性与数据来源</h3>
+<p data-translation="zh">最后一部分，分享快结束了：可追溯性和数据来源（traceability and provenance）。一开始这看起来可能不太重要，但千万不要丢掉数据的来源，一定要存下来。MCP 里有这些信息，你同步到向量数据库里的任何数据里也有，叫做元数据（metadata）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So last piece here, pretty much at the end, traceability and provenance doesn't seem important up front up front. Do not drop where the data is coming from. Always store it. You you have that from MCP. You also have that in if for anything you're syncing in vector DBs. There's something called metadata.</p>
+</details>
+<p data-translation="zh">你需要把它存进去，让它和数据进行关联，这至关重要。这就有点像你在 ChatGPT 或其他任何界面里看到的体验：当它告诉你一个事实时，在结尾会标出“3 个来源”，并且链接到出处。当你基于这些数据做关键业务决策时，这一点甚至更加重要。当数据有版本之分、可能过时的时候，你绝不想让它基于一年前同步的数据去做决策。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You want to store it in there. It's associated with the data. It is critical. It's similar to you know the way that this surfaces in ChatGPT or any surface that you're using is when it tells you a fact or it says something at the end, it says three sources and it links to where it came from. That is even more important when you're making business critical decisions off of that data. When that data is is versioned, when that data can become outdated, when you're letting it make a decision on data that it synced a year ago, you don't want that.</p>
+</details>
+<p data-translation="zh">所以你需要知道它来自哪里：我们从哪里获取的？什么时候获取的？是在什么 ID 下获取的？拥有什么权限范围（scopes）？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you need to know where it came from. Where did we fetch it? When did we fetch it? Which is not here. Under what idea? Under what ID? And what scopes?</p>
+</details>
+<p data-translation="zh">是谁访问的数据？访问时使用了什么权限？数据有没有经过转换？它原本长什么样？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Who accessed the data? What permissions were used to access it? Was it transformed? What did it originally look like?</p>
+</details>
+<p data-translation="zh">最后，什么条件应该让它失效？比如数据年龄——如果数据超过一个月了，我们就再也不想参考它了。无论是在你的平台上展示，还是在你的内部平台或你构建的任何系统里展示，甚至只是为了在出问题时（因为问题一定会发生）能够排查原因，这都非常关键。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then lastly, what should invalidate it? That could be age, for example. The data is more than more than a month old. We don't want to consider this ever. Really important for showing in your platform, and if not for showing in your internal platform or whatever you're building, even for for being able to investigate when something does go wrong, because it will.</p>
+</details>
+<p data-translation="zh">把所有这些结合起来，再看另一个可能会用到的例子：“给我一段关于客户 Acme 的状态更新，包含续约风险和上次客服互动情况。”首先，我们会去缓存里查账户摘要。假设这里没有相关的技能，我们就先查缓存。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So putting it all together, here's another example of one that we might use. So give me a one paragraph status update on our customer Acme. Include renewal risk and last support interaction. First, we're going to check the cache for the account summary. We're going to assume there's no skills here, so we'll check that.</p>
+</details>
+<p data-translation="zh">如果缓存失效或缺失，我们就用实时 API 去查 CRM。接着我们会查工单系统，获取上次客服互动情况。同样，如果在 SLA 范围内就用缓存，否则就得做实时查询。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If it's still or missing, we're going to call the CRM using a live API lookup. Then we'll query the ticketing system for the last support interaction. Again, that's cached if within the SLA. Otherwise, it might have to do a live lookup.</p>
+</details>
+<p data-translation="zh">我们只想拉取五张工单，不能拉取完整历史记录，因为实时查询还是会有超时风险。最后，我们生成一份衍生摘要，可能会把这份摘要存下来，然后返回结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We're only we only want to pull five tickets. We can't pull the full history because again, when we have live lookups, we run into timeout risk. And then lastly, we'll generate a derived summary. We might store that derived summary, and we'll pass that back.</p>
+</details>
+<h3 id="核心要点总结" data-reading-heading="">核心要点总结</h3>
+<p data-translation="zh">所以核心要点是：工具不是 context。context graph 会帮助你跨越整家公司进行推理。它不只是工具，更是数据、同步过来的数据，以及你作为一家企业的业务流程。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So key takeaways: tools are not context. A context graph is going to help you reason across the whole company. It's not just tools. It's data. It's synced data. It's processes that you have as a business.</p>
+</details>
+<p data-translation="zh">谁来写文档？当客户投诉时，我们该怎么做？系统怎么知道始终把请求路由到正确的地方？这就是技能。它是你公司的技能、你的流程、你的数据，以及你需要执行的工具和操作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Who is documenting? You know, when a customer complains, what do we do? How does it know to always route to the right place? That is a skill. These it's your company's skills. It's your processes. It's your data, and it's your tools and actions you need to take.</p>
+</details>
+<p data-translation="zh">数据多不一定更好。你需要的是新鲜、高质量的数据。只拉取你需要的东西。当你确实需要同步数据时，要妥善设计数据结构，以便用正确的方式去访问它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>More data, not always better. You want fresh, high quality data. You want to pull only what you need. When you do have to sync data, you want to structure it properly so it's accessed in the right way.</p>
+</details>
+<p data-translation="zh">最后，每一个回答都必须是可追溯的。你绝不想陷入这样的境地：你的 AI 做出了一个糟糕的决定，而你完全不知道它为什么这么做。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then lastly, every answer has to be traceable. You do not want to be left in a position where your AI made a bad decision and you have no idea why it did that.</p>
+</details>
+<p data-translation="zh">最后，给 Merge 打个广告。企业级 AI 运行在我们之上。我们为很多公司提供这些功能支持。我们有 Gateway，它是一个 LLM 路由；我们有 Unified，帮助你从客户的第三方平台同步数据；我们还有 Agent Handler，提供跨数百种工具的预构建实时 MCP 连接，内置权限管控的身份体系，并且自带数据来源追溯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So last piece, plugging Merge here. Enterprise AI runs on us. We power these features for a lot of companies. We have Gateway, which is an LLM router. We have Unified, which helps you sync data from third parties out of your customers' platforms, and then we have Agent Handler, which is live MCP connections pre-built across hundreds of tools, governed identity, all built in, including provenance.</p>
+</details>
+<p data-translation="zh">无论是内部用例还是面向客户的用例，它都是即插即用的。如果你想轻松搭建一个 context 层，欢迎联系我们。感谢大家的聆听。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, it's plug and play for both internal and customer facing use cases. So if you want to build an easy context layer, hit us up. Thank you everyone for listening.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Gil Feig" class="entity-link person-link">Gil Feig</a>, <a href="/search/?q=Shensi" class="entity-link person-link">Shensi</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Merge" class="entity-link company-link">Merge</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=Ramp" class="entity-link company-link">Ramp</a>, <a href="/search/?q=Netflix" class="entity-link company-link">Netflix</a>, <a href="/search/?q=Perplexity" class="entity-link company-link">Perplexity</a>, <a href="/search/?q=Zendesk" class="entity-link company-link">Zendesk</a>, <a href="/search/?q=NetSuite" class="entity-link company-link">NetSuite</a>, <a href="/search/?q=Jira" class="entity-link company-link">Jira</a>, <a href="/search/?q=Stripe" class="entity-link company-link">Stripe</a>, <a href="/search/?q=Qualtrics" class="entity-link company-link">Qualtrics</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Unified" class="entity-link product-link">Unified</a>, <a href="/search/?q=Agent Handler" class="entity-link product-link">Agent Handler</a>, <a href="/search/?q=Gateway" class="entity-link product-link">Gateway</a>, <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

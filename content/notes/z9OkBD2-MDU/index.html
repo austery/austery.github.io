@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAI Dev Day 回顾：Computer Use 进展、Decisions API 与 GPT-6 新能力</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">OpenAI Dev Day 回顾：Computer Use 进展、Decisions API 与 GPT-6 新能力</span>
+      <span data-pagefind-meta="speaker" style="display:none;">Latent Space</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>Latent Space</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-09-30</span>
+    
+
+    <header class="article-header">
+      
+      <h1>OpenAI Dev Day 回顾：Computer Use 进展、Decisions API 与 GPT-6 新能力</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/computer-use/">computer-use</a>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <span class="tag-pill tag-pill--no-page">api-update</span>
+      
+        <a class="tag-link" href="/tags/model-performance/">model-performance</a>
+      
+        <a class="tag-link" href="/tags/automation/">automation</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文回顾 OpenAI Dev Day 发布内容，重点讨论 Computer Use 在速度、多模态接口及 Appshots 技术上的突破，以及 Dots 个人助手的应用。同时介绍基于 Luna 权重的 Decisions API、GPT-6 的异步工具调用与 WebSockets 支持，以及 Responses API 的性能优化和上下文压缩机制。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/latent-space/">Latent Space</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=z9OkBD2-MDU" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-09-30T00:00:00.000Z">2026-09-30</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#dev-day-%E5%8F%91%E5%B8%83%E5%9B%9E%E9%A1%BE">Dev Day 发布回顾</a></li><li class="outline-h3"><a href="#dots-%E4%B8%8E%E4%BA%91%E7%AB%AF%E7%94%B5%E8%84%91%E7%94%A8%E4%BE%8B">Dots 与云端电脑用例</a></li><li class="outline-h3"><a href="#%E6%8A%80%E6%9C%AF%E6%BC%94%E8%BF%9B%E4%B8%8E%E5%A4%9A%E6%A8%A1%E6%80%81%E7%AA%81%E7%A0%B4">技术演进与多模态突破</a></li><li class="outline-h3"><a href="#%E7%93%B6%E9%A2%88%E4%BF%A1%E4%BB%BB%E4%B8%8E%E5%BC%80%E5%8F%91%E5%B7%A5%E4%BD%9C%E6%B5%81">瓶颈、信任与开发工作流</a></li><li class="outline-h3"><a href="#api-%E6%9B%B4%E6%96%B0%E4%B8%8E-gpt-6-%E6%96%B0%E8%83%BD%E5%8A%9B">API 更新与 GPT-6 新能力</a></li><li class="outline-h3"><a href="#decisions-api-%E4%B8%8E%E5%88%86%E7%B1%BB%E6%A8%A1%E5%9E%8B">Decisions API 与分类模型</a></li><li class="outline-h3"><a href="#responses-api-%E6%80%A7%E8%83%BD%E4%B8%8E%E7%BC%93%E5%AD%98">Responses API 性能与缓存</a></li><li class="outline-h3"><a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9%E4%B8%8E-compaction">上下文压缩与 Compaction</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><blockquote>
+<p>Speakers (inferred automatically, may be wrong)</p>
+<ul>
+<li>Part 1 Speaker 1 → Ari Weinstein (Guest): "Yeah, yeah, it was a super exciting day. We just got out of the keynote."</li>
+<li>Part 1 Speaker 2 → Host</li>
+<li>Part 1 Speaker 3 → Nikunj Handa (Guest): "Been working on launching models."</li>
+<li>Part 1 Speaker 4 → Host</li>
+<li>Part 2 Speaker 1 → Host</li>
+<li>Part 2 Speaker 2 → Guest</li>
+<li>Part 2 Speaker 3 → Host</li>
+</ul>
+</blockquote>
+<!-- chunk 1/2 -->
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 现在在大多数情况下，computer use 完成任务的速度可能已经比普通人更快了。我认为下一个前沿是让 computer use 的表现真正达到超人水平，也就是在使用软件方面和我们这样的专家级电脑用户一样快甚至更快。如果能实现这一点，将会非常有意义且令人兴奋，因为我们突然就能构建出提供更加实时体验的产品。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Now computer use is like faster at accomplishing tasks than like the average human, probably in most cases. And I think that the next frontier is to have computer use be like literally superhuman in its performance, where it actually is as fast or faster at using software than like expert computer users like us. And I think that'll be really consequential and exciting when that happens, because I think we'll be able to all of a sudden build products that provide just much more real time experiences.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 大概四周前，情况还不是这样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Like four weeks ago, this is not.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 不不不，这是受 Jev 启发的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: No, no, no, no, this is like Jeff inspired and like.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我觉得你们正式成为第一个复刻并采用这个方案的前沿实验室了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: I think you're officially the first frontier lab to like clone and adopt this.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 我觉得 OpenAI 有着非常浓厚的黑客文化，大家对新事物都很容易兴奋起来。所以推理团队的一个人，还有基础架构团队里这个超棒的家伙就说：“这太酷了，我们来折腾一下。”他们做出了一个原型，结果真的能跑通。现在我们就在不断优化延迟，尽量把它做得越快越好。我们想在接下来几天内就发布它。所以只要达到我们的延迟目标，我们就会试着把它推出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: I feel like OpenAI has such a strong like hacker culture and like people are just like, they get excited about things. And so guy from inference, this one awesome guy from the infra team are like, this is amazing. We're gonna like hack on it. They build a prototype, it like works. And now we're just like hill climbing on latency and trying to make this as fast as possible. And we want to like launch it in the coming days. So as soon as we hit our like latency target, we'll try to get this out.</p>
+</details>
+<h3 id="dev-day-发布回顾" data-reading-heading="">Dev Day 发布回顾</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 好的，我们非常高兴来到这里。今天是 OpenAI Dev Day。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Okay, we're very excited to be here. Today is OpenAI Dev Day.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我们是直播结束后的第一个播客。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: We're the first podcast after the live stream.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我们今天请到了 Ari，他负责 computer use agent 的产品和工程团队。在我们深入聊 computer use 之前，要不要先快速回顾一下？今天都发布了些什么？有哪些重磅消息？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: We have Ari here, who leads the product and engineering team for computer use agents. Before we kick in and dive deep on computer use, you want to give a quick recap? What was announced? What's the quick slew of announcements you guys had today?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 好啊，今天真的非常令人兴奋。我们刚从主题演讲出来，现场太棒了。今天有一批关于 computer use 的发布我觉得很值得聊聊。我们有 Dots，这是一款新的个人助手产品，它有一些非常令人兴奋的 computer use 功能。还有 GPT 6.1 Soul，这是一个非常棒的新模型，我认为它特别适合 computer use，因为它在成本和速度上有优势。我记得我们分享过，它的成本是 Astra 的五分之一，如果单看 computer use，成本更是只有七分之一，这真的太棒了。抱歉，今天发布的东西太多了，我还在梳理。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, yeah, it was a super exciting day. We just got out of the keynote. It was really sick. There were a bunch of computer use announcements that I think are worth thinking about. We have Dots, which is the new sort of personal assistant product. And that has some really exciting computer use features. There's GPT six point one soul, which is this amazing new model that I think is particularly great for computer use because of sort of the cost and speed advantages. I think, I think we shared that it's a fifth of the cost as Astra and a seventh of the cost if you're looking at computer use specifically, which is really amazing. Sorry, there were so many things. I'm trying to sort through it.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 有 API 吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Any API?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: Agents API 现在也内置了 computer use，这非常酷，因为开发者现在可以基于 Codex 和 ChatGPT 里所用的同一套 computer use 来构建应用了。此外还有一些现有 computer use 功能的演示，比如 Appshots，它可以把你电脑上正在做的事情的上下文非常快速地带入 Codex 和 ChatGPT。还有 Mac 上的原生 computer use，Roman 当时让它自动给自己的应用截图，在 computer use 操作他的应用时，他还可以同时在电脑上做别的事情。所以，今天的主题演讲真的很让人兴奋。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Agents API, which now has computer use in it, which is really cool because now developers can build on the same computer use that is part of Codex and ChatGPT. And then there were some demos of our existing computer use features like Appshots, where you can take the context of something you're doing on your computer and bring it into Codex and ChatGPT really fast. And, and then like native computer use on your Mac where Roman had it taking screenshots of his app automatically. And he could do other things on his computer while computer use was using his applications. So yeah, really exciting keynote.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 更不用说还有这个 Decisions API。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: And not to mention this Decisions API.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: Decisions API.</p>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 一上来先问一句，它们都是同一个模型吗？用的是同一套数据集吗？还是两个不同的模型？简单来说，computer use 是在用 Decisions API，还是它们算是分开的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Off the bat, are they all the same model? Like this is, are they same data set? They're still to different models? Like basically like is computers using Decisions API or are they like kind of separate?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: Decisions API 最酷的地方在于它拥有所有这些新能力。它是并行做推理的，没有推理过程，而且它比我们用于 computer use 的模型更小。这些特性让它变得非常快。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: So what's really cool about the Decisions API is it, you know, it has all these new capabilities. It does inference in parallel. It doesn't have reasoning. It's a smaller model than the ones we use for computer use. And so those, those capabilities make it really fast.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 不过这也让它在处理长周期的复杂任务时稍微弱一点。所以我认为，如何把这两种方法结合起来，目前还是一个开放的研究领域。但我非常期待看到大家用 Decisions API 做出什么来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: They also make it a little bit less good at doing like long horizon sort of sophisticated tasks. And so I think it's, I would say it's still an open area of research for how we like bring those approaches together. But yeah, I'm really excited to see what people build with the Decisions API.</p>
+</details>
+<h3 id="dots-与云端电脑用例" data-reading-heading="">Dots 与云端电脑用例</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 其中一件很有意思的事是，Dots 现在配有专属的个人电脑，所以它看起来持久性要强得多。你已经用了一段时间了，大家应该怎么去探索它的边界？应该以什么为目标？应该尝试些什么？就我个人而言，我现在经常用它来处理各种客服问题，比如“哦，这里出错了，我不想登录，我不想做验证，你自己找出来搞定它。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: One of the interesting things is Dots now have attached personal computers. So it seems like they're very much more persistent. You've been using them for a while. How should people push the bounds? Like what should people aim for? What should they try? Personally, right now I use it for a lot of customer service, like, oh, this was wrong. I don't want to sign in. I don't want to authenticate, find whatever and just get it fixed.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我们该怎么进一步推进？大家应该尝试什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: How should we push further? What should people try?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: Dots 是一款非常酷的产品，因为每个 Dot 都可以访问自己在云端的一台 Linux 虚拟电脑，这跟我们其他产品不一样。过去我们通常只能访问云端浏览器，或者访问你自己的电脑。但现在你在云端拥有一整台自己的 Linux 电脑，它可以运行完整的桌面应用程序，也可以使用网页浏览器。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Dots are a really cool product because each dot has access to its own Linux virtual computer in the cloud, which is different from our other products. You know, traditionally we've have access to a browser in the cloud or it has access to your own computer. But now you get your own entire Linux computer in the cloud. And so it can run full desktop applications and it can also use a web browser.</p>
+</details>
+<p data-translation="zh">所以我认为 computer use 最强大的地方，也是我觉得它如此令人兴奋的原因，在于它让 agent 能够做你作为一个人能做的任何事情。因为世界上所有的软件都是为人类设计的，而现在 agent 也可以使用同样的软件，你可以把任务委派给 agent。所以，任何你在电脑上会做的事，你都可以让 Dot 去帮你做。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so, yeah, you know, I think the powerful thing about computer use and the reason why I think it's so exciting is because it makes it so that the agent can do anything you as a, as a person can do. Because all the software in the world was designed for humans and now agents can use that same software and you can delegate to the agent. So yeah, like anything that you would do on a computer, you can ask a dot to do.</p>
+</details>
+<p data-translation="zh">我觉得具体什么功能最有用，很大程度上取决于最终用户是谁，以及在他们的生活中什么是有价值的。不过我会建议大家先想想：你平时把时间花在了哪些事情上？怎么把那些事委派给一个 agent？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, I think what particularly useful is going to really depend on who the end user is and what's valuable in their life. But yeah, I would just start by thinking about like one of the things that you spend time on and how could you delegate those to an agent?</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 对，比如订机票、购物，老实说，甚至玩游戏之类的都行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, a lot of flight booking and shopping and honestly, even like playing a game or whatever.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 完全没错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Totally.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我最近做过一件事，因为我想吃得健康一点，所以订阅了一个备餐服务。我很喜欢我找到的这个备餐服务，因为它允许我非常精细地定制我订的餐食。所以我可以指定我要多少克鸡肉、多少克米饭。但它实在太复杂了，我下一单要花两个小时。后来我发现可以交给 computer use 帮我下单，它 15 分钟就搞定了。所以我实际上省下了两个小时。它在 GPT 6.1 Soul 上不仅做得比我快八倍，还替我省了两个小时。我觉得这类任务就非常强大。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, I don't know. For me, something I did recently, I've been working on, I subscribed to a meal prep service because I was trying to like eat healthy, you know? And I really liked this meal prep service I found because it lets me customize the meals I order to like a high degree of granularity. So I can say like, I want this many grams of chicken and this many grams of, of rice. But it was so complicated. It took me two hours to do an order. And I found that I could ask computer use to do it for me and it did it in 15 minutes. So I actually saved two hours. It both did it eight times faster than I could and it saved me two hours on, on GPT six point one soul. So those are the kinds of tasks that I feel like are really powerful.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 作为一个创作者，我可以立刻脱口而出，我的头号用例就是自动化运营 YouTube。因为 YouTube 没有通过 API 开放很多功能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: As a creator, I can tell you automatically, immediately, my number one use case is automating YouTube. Because YouTube doesn't expose a lot of things via API.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 你只能把它放在一个虚拟机里去跑，比如他们的 A B 测试功能或者发社区帖子。这些都没提供 API，因为他们讨厌开发者。不管怎样，就是这样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: And you have to just put it in a VM and just like run it for like, let's say, their A B texting feature or making community posts. None of this is available by API because they hate developers. Anyway, so.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我也从我们的开发者体验团队那里听说过这个。他们经常用它来操作 YouTube，确实很棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: I've heard that from our developer experience too. They use it with YouTube a lot. Yeah, it's really awesome.</p>
+</details>
+<h3 id="技术演进与多模态突破" data-reading-heading="">技术演进与多模态突破</h3>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我想问一个稍微尖锐一点的问题。有一档我们朋友做的顶尖 AI 播客，他们以说过“computer use 在过去两年没有任何进步”而闻名。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: So I want to draw for, you know, let's say, I want to get a little bit spicy. One of our, the leading AI podcasts are our friends. It's famous for saying that computer use hasn't advanced in the last two years.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这是一个很有趣的说法，我觉得你是世界上最适合聊这个话题的人之一，这些年到底有多大进展？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Which is a very interesting statement and I think you're one of the best people in the world to, to talk about this, like how things have progressed.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我想他们大概是几个月前说的吧，我希望他们现在会有不一样的看法，因为现在的 computer use 已经和过去来了个 180 度大转弯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, you know, they said that a few months ago, I think, and I hope they have a different perspective now because computer use is like 180 degrees different than it was.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 他可不是个容易被折服的人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: He's a tough guy to impress.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 好吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, okay.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 那我们会继续努力的。你几乎整个职业生涯都在做某种形式的电脑自动化，对吧？比如在 Apple 做 Shortcuts，然后创办 Sky，再后来加入 OpenAI。你能梳理一下是什么一直驱动着你吗？当时有哪些事还做不到？你觉得有哪些关键的里程碑？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Well, we'll keep working on it. You worked on, you used like basically your whole career working on like some kind of computer automation, right? Like shortcuts at Apple and then Sky and then, and then joining, joining OpenAI. Can you draw like what your through line is for like what is driving you and what you, what wasn't possible back then maybe? Like what your sort of milestones were?</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我再顺着追问一个问题，相比上周使用 Codex 的 computer use，今天最大的变化是什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: I guess to add on to that as a follow up question, what's the major change from using Codex computer use from like last week?</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 今天到底变了什么？是模型？是 Dots？是 harness？请你把整个发展历程，加上今天发布中真正发生的变化都聊聊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: To today? Is it model? Is it dots? Is it harness? So all the history plus what, what really just changed in today's announcements?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 说到主线的话，我一直对自动化和帮人们把任务自动化充满热情，因为这样你就能在生活中节省时间，把精力放在对你更重要的事情上，而不是繁琐地操作电脑。这就是为什么我们之前在 Apple 做过一些那样的产品。后来我们创办了一家叫 Sky 的公司，最后加入了 OpenAI，这真的很令人兴奋。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, on the through line, I guess I've always been excited about automation and helping people automate tasks because then you can like save time in your life and focus on things that are more important to you than like operating a computer very intricately. And so, yeah, that, that was why we worked on some of those products that was at Apple before. We made a company called Sky. We ended up joining OpenAI, which is really exciting. And I think something that was.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 而且你几乎是靠不断折腾 Apple 的东西，直到 Apple 说“好吧，我们干脆雇了你，你到里面来做吧”，对吧？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: And almost like you have to hack around Apple until Apple was like, fine, like we'll just hire you and you can just work on the inside, right? Like.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 那确实是一个很棒的工作环境。回头看 Sky 的时候其实挺有意思的，我们当时也在做 computer use，但那时候的模型能力远不如现在。而就在过去一年里，模型在 computer use 上的能力变得异常强大。我认为我看到的最大变化是，以前它们能可靠地启动任务，但一遇到问题就卡住了；而现在它们非常擅长调试，非常擅长重试，也能内省到底哪里行、哪里不行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: It was, it was a cool place to get to work. It was really interesting looking back at Sky is we were, we were working on computer use there as well. And the models were so much less capable. And now the models just in the last one year have become extraordinarily capable of computer use. I think the biggest delta that I see is before they could like reliably start tasks, but then they would run into problems and now they're really good at debugging. They're really good at trying again, introspecting what is and isn't working.</p>
+</details>
+<p data-translation="zh">而且我觉得 computer use 这个领域本身也在向前发展。我们现在用到了更多的技术。现在 computer use 经常会直接写代码。如果你在 Codex 里实际观察它，并手动展开工具调用，你会看到它不只是每次执行一个动作，而是实际上在写 JavaScript 代码，然后由电脑执行这些代码，有时一次就能完成很多个动作，这带来了很大的提速和能力提升。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think we've also brought the computer use, the, the computer use field itself has moved forward. I think we're using more techniques. Now, computer use often writes code. So if you actually look at it in Codex and you expand the tool calls manually, you can see that it's not just doing one action at a time. It's actually writing JavaScript code that it executes, that, that the computer executes to perform sometimes many actions at once, which is a great, you know, speed up and great capability.</p>
+</details>
+<p data-translation="zh">我们使用了更多无障碍（accessibility）之类的多模态接口。所以模型可能会看截图，可能会用无障碍接口，也可能会用 Playwright。它可以根据手头的任务使用很多不同的机制。此外，模型的加速进化也真的令人惊叹。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We use more accessibility sort of multimodal interfaces. So the model may use screenshots, it may use accessibility, it may use playwright. It can use a lot of different mechanisms based on the task at hand. And then, yeah, the, the model acceleration has been, has been just amazing.</p>
+</details>
+<p data-translation="zh">所以今天有什么不同？我觉得我们一直在让电脑操作变得更好。单看一天的变化，可能不如看过去一个月甚至过去两个月的变化那么显著。不过 Dot 里的 computer use 以及我们今天发布的新模型确实都很令人兴奋。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, yeah, what's different today? I think we're making computers better all the time. And so I think just like one day's difference is, is probably a little bit less consequential than like even the past month or the past two months. But yeah, I think the, the computer use in dot is really exciting as well as the, the new model that we came out with.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 在主题演讲上，Tijal 提到 computer use 的速度提升了七倍，在几个基准测试上的表现也好了很多。你们内部是怎么衡量它的？就像你说的，computer use 的提升是一个渐进的过程。那这主要是 harness 的功劳、模型的功劳，还是后训练的功劳？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: On the keynote, Tijal was mentioning seven X improvements in computer use speed. A lot better on a few benchmarks. How do you guys think about measuring it? Computer use is one of those things where, as you say, you know, it's improvements over time. Is it harness? Is it model? Is it post-training?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Right.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 你们内部怎么看如何衡量它有多好？新模型又带来了哪些改变？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: How do you guys look at it internally about measuring how good it is? And what were the changes with the new model?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 其实我们有很多种不同的衡量方式，其中一些是在 harness 的不同排列组合和配置下跑的。这事儿有点复杂，因为我们的正式产品会有更多的安全检查，而且这些检查会根据手头任务的需求做不同配置。所以衡量方式很多。但不管怎么衡量，我们都看到了相当一致的提升。这些提升有时候来自 harness，有时候来自模型。我很兴奋地看到，相比 Astra，GPT 6.1 在 computer use 上的性价比甚至超过了它本身基础成本降幅所带来的优势，看到这个结果真的很酷。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: We actually have a bunch of different ways of measuring it, some of which are on different permutations and configurations of the harness. It's a bit of a complicated story because, you know, our production products have, you know, some more safety checks. And, you know, those are configured differently based on the, the needs of the task at hand. So there's a lot of ways to, to measure it. But I think regardless of how we measure it, we find pretty consistent gains. And those gains are sometimes in the harness and sometimes in the model. And yeah, I was really excited by this result that GPT six point one is even more cost effective for computer use than its baseline cost improvement as compared to Astra. It's like really cool to see.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 直播里有一张图我特别喜欢，就是你们一直在往外推那条帕累托前沿曲线。当时也聊了很多你们如何把模型和 harness 结合起来一起改进。你能不能举几个让你顿悟的例子，不管是模型驱动 harness，还是 harness 驱动模型都行？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, I mean, one of the visuals I really liked from the live stream was that you're sort of improving the Perito frontier of your curve. And there was a lot of talking about how you're improving it together with the harness. Can you give some examples of aha moments that you had, whether it's on like model driving the harness, harness driving the model, whatever?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我不是想重复自己，但我认为引入更多模态真的非常强大。举一个更具体的例子：过去我们看到很多 computer use 产品不得不花大量时间在滚动页面上，先截个图，试着做点什么，然后发现“哦，我得往下滚到下一页结果”，然后再截个图，再试着做点什么，然后再往下滚。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: I don't mean to repeat myself, but I think like introducing more modalities has been really powerful. One, one more specific example of that is in the past, I think we saw a lot of computer use products had to spend a lot of time like scrolling, you know? So it would like take a screenshot, it would try to do something, it would be like, oh, I gotta like scroll down to the next page of results. And then it would take a screenshot and then would try to do something, it would scroll down again.</p>
+</details>
+<p data-translation="zh">而通过无障碍接口、直接访问 DOM 之类的能力，现在语言模型实际上能看到整个页面或者整个应用。它还可以写代码一次完成好几个步骤。所以我觉得这些大概是最大的几个顿悟时刻。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so I think with, with accessibility and other, and, and direct access to the DOM and other things like that. Now the language model can actually see like an entire page or an entire application. It can write code that can do multiple steps at once. And so I think those have been probably the biggest single aha moments.</p>
+</details>
+<p data-translation="zh">还有很多相对没那么激动人心的小改进。但实际上我们也发现，很多速度上的提升正是靠着去解决一大堆这样的小毛刺才换来的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There's like a lot of tiny ones that are less exciting in comparison. But actually we do find also that a lot of speed improvements are driven by like a lot of little paper cuts that we gotta go in and.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 对，背后有很多非常硬核的工程工作。说到 Appshots，我觉得大家可能不太明白它的区别，因为你在 Codex 里截一个 Appshot 时，画面上看起来挺好看的，但他们可能没意识到，你实际上可以操控每一个按钮，而且每一段文字都以非常优化的方式呈现给了模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, a lot of really hard engineering. I mean, Appshots in general, like, like I think people don't quite get the difference because there's like a nice visual in Codex when you take an app shot, but they don't, maybe they had the difference that you are able to actually drive each button and you have, you have each text in, in a very optimal representation.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 没错，确实如此。其实挺好玩的。如果你比较极客一点，可以在 Codex 里按两次 Command 键抓一个 Appshot，这样就能把你正在操作的任何应用里的内容抓到 Codex 或 ChatGPT 的对话里。然后你点击那个附件，再点击右上角那个小按钮，就能看到原始文本和原始的无障碍信息表示。我们在这上面花了很多心思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, yeah, exactly. Yeah, it's kind of fun. Actually, if you want to be like really nerdy about it, you can go into Codex, take an app shot by hitting the two command keys. So you grab the content from whatever app you're working with, bring it into, into the Codex or ChatGPT chat. And then if you click on the attachment and you click on this like little tiny button in the top right, you can see the raw text and you see the raw accessibility representation. And yeah, we've put a lot of work into.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 就是把所有东西都倒出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: They're just dumping everything out. Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 倒出来是一方面，同时还要做到 token 高效、处理高效，这里面有点艺术成分在。事实证明，当初为了有障碍需求、需要使用屏幕阅读器的人类而发明的这项技术，不仅对他们使用电脑非常有帮助，对大语言模型使用电脑也同样非常有帮助。所以做这件事真的挺有意思的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Dumping it out, but also making it token efficient, doing it efficiently. There's like a bit of an art to it. And, you know, it turns out that the same technology that was invented for humans, you know, who maybe have accessibility needs, who want to use a screen reader technology, that technology is really helpful for them to be able to use computers. It's also really helpful for L M's to be able to use computers. So that's been like really fun to get to work on.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 补充一点背景，我觉得很多人其实不理解 Appshots，甚至不知道有这个功能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: For context, I feel like a lot of people don't understand Appshots. They don't even know it's a feature.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 就是你双击 Command 键，它会拉进来一个看起来像截图的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: It's when you double hit command, it pulls in what looks like a screenshot.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Right.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 你可能就会想：“哎，我干嘛要开个截图扔进去？”但其实它把所有元数据、代码之类的东西全都拉进来了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: And you're like, oh, why have I opened up just a screenshot and thrown it in? No, it's actually pulling all the metadata, all the code, everything.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 完全正确。如果你只给一个带链接的网页截图，截图里是不包含链接指向哪里的；如果你给日历截图，日程标题可能是被截断的。但当你抓一个 Appshot 时，它会把一切的完整上下文都给到语言模型，这让模型能做的事情多得多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, exactly. Yeah. So it's like, you know, if you take a screenshot of a webpage that has a link, the screenshot doesn't include where the link goes. It doesn't include, you know, maybe you take a screenshot of your calendar, the event titles are truncated, you know? But when you take an app shot, it gives like the language model like full context about everything. And that lets it just sort of like do, do much more.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 如果大家想了解更多，我邀请了 Jason Liu 在 AI Engineer 上专门做了一个关于这个的工作坊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah. For those who want to see more, Jason Liu, I invited him to do a full workshop on this, AI engineer.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Amazing.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 讲得肯定很好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Do a great job.</p>
+</details>
+<h3 id="瓶颈信任与开发工作流" data-reading-heading="">瓶颈、信任与开发工作流</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我有一个关于 computer use agent 更大图景的问题。你刚才举了截屏、滚动、再截屏的例子，那是我们过去的阶段。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: I have a broader vision question on computer use agents. So your example of take a screenshot, scroll page, take a screenshot where we were.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Right.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 今天它们已经能自动化很多事情了。那现在的瓶颈在哪里？是模型？是 harness？你觉得两年后它会发展成什么样？你会看到它连续跑上好几个小时吗？我们要怎么走到那一步？你对 computer use 的未来有什么预测？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Today they can automate a lot. What are the bottlenecks? Is it models? Is it harnesses? What, where do you see it going in like two years? Do you see it just running for hours? How do we get there? Any, any predictions on where computer use goes?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我觉得过去几个月团队完成了一件非常疯狂的事，就是现在在大多数情况下，computer use 完成任务的速度可能已经比普通人更快了。我认为下一个前沿是让 computer use 的表现真正达到超人水平，也就是在使用软件方面和我们这样的专家级电脑用户一样快甚至更快。如果能实现这一点，将会非常有意义且令人兴奋，因为我们突然就能构建出提供更加实时体验的产品。同时，降低使用 computer use 的门槛——或者说是启动能量吧——也会让我们开始默认把一些习惯手动做的事交给 agent 去做。这同样令人兴奋，因为它会替我们省下大量时间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, I mean, I, I think what's really crazy that I think, you know, the teams accomplished over the past couple of months is that now computer use is like faster at accomplishing tasks than like the average human, probably in, in most cases. And I think that the next frontier is to have computer use be like literally superhuman in its performance, where it actually is as fast or faster at using software than like expert computer users like us. And I think that'll be really consequential and exciting when that happens because I think we'll be able to all of a sudden build products that provide just much more real time experiences. And I think it'll also lowering the barrier to entry of, or the activation energy, I suppose, of using computer use, I think will make us start to default to doing certain things in agents that we've become accustomed to doing manually. And I think that's exciting also because it'll save us a ton of time.</p>
+</details>
+<p data-translation="zh">而且我觉得挡在前面的还有不少小毛刺和瓶颈。模型侧有，推理侧有，harness 侧有，信息表示侧也有。我们发现随着 computer use 越来越快，我们越来越受限于操作本身执行的速度。比如，在我们的 computer use 任务基准测试里，有相当一部分时间其实是花在——比如说你在 doordash.com 上自动化一个任务，很多时间其实是在等 doordash.com 网页自己加载完。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think there's a, you know, there are a lot of different little paper cuts and bottlenecks that are sort of standing in the way of that. I think that there is, yeah, there's things on the model side, there's things on the inference side, there's things on the harness side, there's things in the, in the representation. You know, we find that as computer use gets faster, we're increasingly bottlenecked by just like the speed of doing an operation. Like for example, you know, a non-trivial amount of time in our benchmarks of computer use tasks is actually like, like, let's say you're automating a task on doordash.com. Like a lot of the time is actually waiting for doordash.com itself to load, you know?</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 对，然后你就得写一个等待指令，再去执行等待。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, then you just write a wait and then you execute the wait.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 对。而且把这件事做好其实非常重要，你希望从它最终加载完成到你触发语言模型执行下一个动作之间的延迟越小越好，这本身其实就有点像一门统计科学。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah. And you want to get, actually, it's, it's actually really important that you get that, like, you want as little delay as possible between when it finally finishes loading and when you go and trigger the LM to do the next action, which is actually itself a statistical science.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 也许可以用一种事件驱动的方式来做。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Like an event driven way maybe to do that.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 只要有可能，你肯定希望它是事件驱动的。浏览器针对网页导航有 JavaScript 的 load 事件，但还有其他类型的事件其实真的没办法做成事件驱动，所以这里面有很多复杂性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: When possible, you want it to be event driven. And JavaScript has load events for, the web browser has load events for web navigation, but there's other types of events that actually really can't be event driven. So there's a lot of complexity.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我脑海里立刻想到的就是跟客服聊天。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: The one that comes to mind is like chatting with customer service.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 回复可能 30 秒就来，也可能要等三分钟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: replies could take 30 seconds, could take three minutes.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 哦，确实。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Oh, right.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我用 Codex 跟好多机器人打过交道了。体验很棒，但我也会好奇对面是不是知道自己在跟一个机器人说话。因为我回复得都是完整句子，大小写全对，还把完整的编号、参考号全都列出来，这显然太规整、太好了。不过我不在乎，我只是想把我的事办成。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: I have dealt with so many bots with Codex. It's great, but I also wonder if the other side knows that they're talking to a bot. Because I'm like answering in complete sentences, like I'm capitalizing correctly. Like I'm giving full number, full reference numbers and everything like it's too, it's clearly too good. I don't care. Like, like I'm just like trying to get my.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我给它加了提示词：“别装得像个机器人，要表现得像个很烦躁的人类，发简短的一句话，比如废话少说，赶紧给我办了。”我还会告诉它在等回复的时候，用 subagent 去研究更好的办法来解决我们的需求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: I prompted it to like, you know, don't pretend you're a bot. Be, be very annoyed human, short one liners, like bullshit, do all this. I'd also tell it while you're waiting for responses, like use subagents to research better ways to figure out what we need.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 不错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Nice.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 就一点点人类的小干预。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: It's just like human little intervention.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 太棒了。我也觉得一半时间对面也是个机器人，所以现在就是机器人和机器人在聊天。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: That's awesome. I also feel like half the time it's a bot on the other end. So now you've got the bots talking to each other.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我还想说，我们现在达到了 computer use 的一个里程碑：三四年前，我们连把大语言模型接到网页和设备上都觉得害怕；而现在我已经在让它帮我配置 DNS 了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, I will also say, you know, like, you know, one milestone of computer use that we're at now is, you know, three, four years ago, we were scared of hooking up L M's to, to, to the, to the web and to, to our, to our devices. And now I'm having it configure DNS for me.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 哇。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Wow.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我让它帮我付账单，真就是几万美元的东西，直接就丢给 computer use 放手让它去干，心想最坏能怎么样呢？这些都很棒。不过既然你们自己肯定也要吃自己的狗粮，现在又把它作为 API 开放出来了，你有什么踩坑经验或者建议想告诉开发者吗？毕竟他们很快就要亲身碰到这些情况了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: I'm having it pay my bills and like really like tens of thousands of dollars of like stuff. I'm just sending it over and yoloing with computer use and like, you know, what's, what's, what's the worst thing that happened? So that's, that's all really good. I think now that you've, you know, obviously you, you also have to dog food your own products and all these things. Now that you've sort of released this in API, what are some pitfalls or tips that you want to tell developers? Because they're about to, I guess, encounter all this firsthand.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 首先，我非常兴奋我们把 computer use 带进了 Agents API。这真的很棒，因为显然有很多开发者在构建希望能够对接第三方网站和服务的应用。computer use 具有这种通用性，它什么都能操作。所以现在开发者突然就能基于我们自己也在用的同一套 computer use 实现来开发了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: First of all, I'm just really excited that we brought computer use into the agents API. I think this is really great because obviously a lot of developers are building applications that want to be able to work with third party websites and, and, and services. And so computer use has this universality to it. It can work with anything. So now all of a sudden developers can build using the same computer use implementation that we're building on.</p>
+</details>
+<p data-translation="zh">如果你想自己搭一套 computer use harness，确实有很多有意义的工作可做，但这很难。而且我们的模型是在我们自己的 computer use harness 上训练的，所以使用处于模型分布内的那一套是有优势的，在速度、成本和准确率上可能都会更好。所以我觉得让大家能在此基础上开发真的很棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think there's great work to be done if you want to build your own computer use harness, but it's hard. And also we train our models on our computer use harness. So there is an advantage to using the one that's in distribution for the model. There actually might be a speed and cost and, and accuracy advantage. So I think it's really great for people to get to build on top of that.</p>
+</details>
+<p data-translation="zh">而且呼应你刚才说的，我们大家其实都还在逐渐适应并信任这项技术的过程中，也许我们在座的一些人比世界上很多人走得更靠前一点。所以我认为我们有责任随着时间的推移去建立这种信任，方式包括确保我们构建的东西是可靠的，加入恰当的安全检查，在执行付钱这类重大操作之前征得用户同意，以及根据应用场景确保只让它访问完成任务真正需要的网站或应用。这些都是很值得思考的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, you know, I think kind of to, to the point that you were making, like, I think we're all sort of still in the process and maybe like some of us are ahead of many people in the world of like getting comfortable with this technology and trusting it. And so I think it's incumbent on us to sort of build that trust over time by making sure we're building things that are reliable, by building the right kinds of, of safety checks, by asking for the user's consent before doing something consequential, like making a payment, by asking, you know, maybe depending on the application, making sure you're only letting it access the websites or applications that it actually needs for the task. So that's, I think, something important to, to think about.</p>
+</details>
+<p data-translation="zh">不过我真的很鼓励大家去试试新的 Agents API，在上面做出各种酷东西。根据你们的使用情况，我们很乐意听到大家的反馈。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But yeah, I'd really encourage people to try the, the new agents API, build all kinds of cool stuff on it. We'd love to hear your feedback if, if, you know, depending on how it goes.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 你有没有看到它改变开发工作流的方式？Dots 的一个特点是，你会看到它在 Slack 里工作，人们用语音沟通并开发东西。Roman 展示的例子也是让它改这个应用，并且一路把截图发给我。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Have you seen any changes in the way it affects dev workflows? So one of the things with dots is, you know, you're seeing it in Slack, you're seeing people use voice and build. The example Roman showed of change this app and send me screenshots along the way and all this.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 在大家采用 computer use 辅助编码工作流方面，你观察到了什么有趣的现象吗？有什么经验大家可以借鉴？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Is anything that you're seeing there in adoption about how people are using computer use for coding workflows? Any tips people should take from that?</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 我最喜欢的 computer use 用例之一，也是我们在实际使用中经常看到的，就是让 agent 去测试它自己构建出来的软件，这比听起来要有意义得多。因为过去你在 Codex 里做出一个东西，Codex 帮你写好了，然后你得自己去测试，你成了 agent 的 QA，对吧？而有了 computer use，你就可以跑通整个软件开发生命周期：agent 可以构建软件，也可以自己测试它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: One of my favorite use cases for computers, actually, and one that we see a lot in the wild, is computer use letting the agent actually test the software that the agent has built, which is far more consequential than it sounds. Because traditionally, you know, you'd build something in Codex and then, and the Codex builds it for you. And then you have to test it and you are now like QA for the agent, right? So with computer use, you can complete the develop, the software development lifecycle where the agent can build software, it can test it.</p>
+</details>
+<p data-translation="zh">所以我现在做东西、让 agent 自己测试，玩得很开心。等东西交到我手里的时候，它已经能跑通了。我还觉得更好玩的是，有时候我开发的就是 computer use 本身，于是我就让一个 computer use agent 去操作我开发的另一个 computer use agent，而后者又在操作别的东西。所以我真的觉得这是一类非常强大的用例。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I have a lot of fun, you know, building stuff, having the agent test it. By the time it comes to me, it's already working. I have extra fun because sometimes I'm like developing computer use itself. And so now I have a computer use agent that's using my computer use agent that's using something else. So yeah, I, I really, I really think this is a super powerful class of use case.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 我开发了一个视觉实测技能，确实能抓出很多设计问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: I have a visual play test skill that I've developed that really catches a lot of design issues.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 不错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Nice.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这些问题平时光看代码通常看不出来。不过它也非常适合用来克隆应用。如果你在用一个很烂的 SaaS，想把它淘汰掉，那就一屏一屏地把它克隆下来。显然，computer use 可以完全驱动这一切，截图、记录下来，然后再用 Codex 把所有东西都克隆出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: That, you know, normally when you just look at code, you wouldn't really pick it up. It's also really good for cloning apps, though. If you're using a shitty SaaS and you want to kill the SaaS, you just clone it screen by screen by screen. And obviously computer use can completely drive everything, take screenshots, note it down and then clone everything with Codex.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 真的很酷。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: It's really cool.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 感谢你们的所有进展。我想我们的时间差不多了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: But yeah, thanks for all your progress. I think that is our time.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这不会是我们最后一次聊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: This is not the last that we're, we're going to talk.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 挺好的，今天聊得很开心。谢谢你们邀请我。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah, cool. This has been really fun. Thank you guys for having me.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: All right.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: All right.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 好的，我们时间卡得很严，直接进入下一段。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Okay, we're strict cutoff. We're just gonna dive right in.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 开始吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Let's do it.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah.</p>
+</details>
+<h3 id="api-更新与-gpt-6-新能力" data-reading-heading="">API 更新与 GPT-6 新能力</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: Nikunj，很高兴邀请到你。就像我们刚才和 Ari 聊的那样，你在 API 这边发布了很多东西，现在大家可以用 computer use agent 来构建应用了。API 这边的变化有什么你想重点介绍的吗？也顺便简单介绍一下你的工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Okay, so Nikunj, we're very excited to have you. You've shipped a lot on the API side, like we just talked about with Ari. You can now build with computer use agents. Anything you want to highlight the API side of changes and introduce yourself a little on what you do?</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 好的，没问题。我叫 Nikunj，负责 API 团队的产品。我在这儿大概三年了，一直都在做模型发布相关的工作。感觉这就像我在 OpenAI 这段时间里一直不变的主线。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yeah, for sure. My name is Nikunj. I lead product for the API team. Been here for roughly three years. Been working on launching models. I feel like this has been like a thing, constant thing throughout, throughout my time here at OpenAI.</p>
+</details>
+<p data-translation="zh">每当有新模型出来，我们都会和后训练团队、研究团队非常紧密地合作，弄清楚里面有什么新东西，然后把这些能力通过 API 开放出来。简单来说就是这样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And with every new model, we try to like basically work super closely with the post-training team, the research team, to figure out what's new in it. And then we like expose those capabilities in the API. So that's like the, the basic way of putting it.</p>
+</details>
+<p data-translation="zh">如果看 GPT-6 带来的所有新东西，我们推出的很酷的新能力，首先是异步函数调用（async function calling）。你在 Codex、dots 这些产品里经常会看到，工具调用耗时很长，其实没必要在工具运行时暂停模型的执行。你可以直接发起一个工具调用，继续运行、继续推理，然后再回头检查结果。所以我们推出了异步工具调用，还推出了中途引导（midterm steering）。现在你可以在模型推理到一半的时候注入消息，所以当你的工具调用完成时，就可以把那些指令放进去。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And if you just look at everything that's new with GPT six, the, the cool new capabilities that we launched were firstly async function calling. So what do you see with like, like a lot of the things that you're seeing in like Codex and dots and everything is that tool calls take so long that you don't have to like pause the model's execution while the tool is running. So you could just like kick off a tool call, keep running, keep reasoning and then check back in. So we launched async tool calling, we launched like midterm steering. So now you can like inject messages while the model is reasoning in the middle. So as your tool call finishes, you can put, put in that instructions.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这部分也是一种模型对齐能力，对吧？他们得在训练里把这种能力训进去。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: And that's also partially a model alignment capability, right? Like they have to train in the ability to.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 没错，是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Exactly, yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 我觉得我们在应用里之前就有这个功能，它推理的时候你随时都可以去引导。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: I feel like we've had it in the app. You could always, as it's reasoning, you could steer.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 以前效果不是最好的，现在好多了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: It wasn't the best. It's gotten much better.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 很期待看到这个表现如何。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Excited to see how does this.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 我们在 API 这边的主要目标，就是等某个东西在 harness 里训练成熟了，再把它放进 API。所以我们会等到它足够好。这其中很多能力其实是由 WebSockets 驱动的，我记得我们大概几个月前就推出了。WebSockets 打开了这种与模型之间的全双向通信。我说的不是 GPT Live，只是 GPT-6。你可以做所有这些异步工具调用、异步推理、注入消息。这是一个做起来很有趣的 API。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yeah, and then like our main goal in, our main goal in the API is to like put things in the API once it's trained into the harness. And so we kind of wait for that moment until it's good enough. And a lot of that is like actually being powered by web sockets, which we launched a few, I want to say months ago. And so web sockets just opens this like whole bidirectional like communication thing with the model. This is not the GPT live thing. I'm just talking about GPT six. And you can do all these like async tool calling, async reasoning, injecting messages. It's a really fun API to work on. I think like really.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这就是为什么我们是工程播客，因为我们可以聊 WebSockets。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, this is why we are the engineering podcast, because we get to talk about web sockets.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 这和 UltraFast 也非常搭，对吧？我觉得那现在是有史以来第一次在 API 中可用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: This also pairs very well with ultra fast, right? Like that is now like, I think for the first time ever available in the API.</p>
+</details>
+<p data-translation="zh"><strong>[Ari Weinstein]</strong>: 是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Ari Weinstein]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 它基本上就是你在前沿智能水平上能拿到的理论最快速度。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Which is basically the, the theoretical fastest speed you can ever get frontier intelligence.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 是的，参与那个项目真的非常令人兴奋。在聊 API 之前，我觉得 UltraFast 最有意思的地方，就是看着推理团队用 Astra 不断打磨。他们就一直让这些 Codex agent 跑着，想尽办法再榨出更多性能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yeah, yeah, it's been so exciting to work on that project. I think before I go into the API, the most fun part of ultra fast has been just watching the, the inference team cook with Astra. Like they're just like constantly having these like Codex agents running, trying to like squeeze out more performance.</p>
+</details>
+<p data-translation="zh">而且我觉得至少有几个月的时间，大家主要都在关注效率和降低成本，这也是我们能够把 Luna 价格降低大约 80% 的原因。很大程度上就是靠他们落地的那些推理改进。现在他们换了挡位，转向“怎么才能让它跑得尽可能快”。所以在 Astra 这样的模型上看到 UltraFast，能跑这么快真的太酷了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I would say like, at least for a couple of months, a lot of it was focused on efficiency and driving the cost down, which is how we like, we're able to cut the lunar price by like 80%. It was like, a lot of that was driven by like all the, the inference improvements they landed. And then now they've like shifted gears towards like, how can we make this run as fast as possible? And so ultra fast has just been like amazing to see on a, on a model like Astra, like to go that fast has been really cool.</p>
+</details>
+<p data-translation="zh">还有 WebSockets，其实我们第一次推出 WebSockets 是为了 GPT-5.3 Codex Spark——真不敢相信我们给模型起了这么个名字，不过当时确实是为了它推出的。显然它帮助很大，因为你得做工具调用，必须大幅减少和工具来回交互的开销，而 WebSockets 在这方面棒极了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, web sockets is like, actually was like, the, the first time we launched web sockets, it was for GPT five point three Codex Spark, which was, can't believe we named a model that. But you know, that, that's what we launched it for. And obviously it helps so much because like you gotta have the tool calls. You got like really reduce the overhead of, of going back and forth with tools. And, and so web sockets is awesome for that.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 看到我的重置用量上限，旁边还有一个我从来不用的 Spark 用量上限，总是觉得挺可爱的。只要我想用，它就在那儿。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, it's always cute to see like I have my reset usage limit and then I have my spark usage limit that I never use. Like it's there if I want it.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 我觉得它终于没了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: I think it's gone. Finally.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 没了，没了。你们正在慢慢把那些东西都砍掉。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: It's gone. It's gone. Yeah, you're slowly killing off all the, you know, the.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 那是很棒的一周。毕竟那是我们第一次以极快的速度用上前线智能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: It was a great week. I mean, it was the first time we had frontier intelligence at extreme speeds.</p>
+</details>
+<p data-translation="zh"><strong>[Nikunj Handa]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Nikunj Handa]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 大家真的很喜欢它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: People really liked it.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 是的，是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 第一次它回来的时候。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: First time it comes back.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 2]</strong>: 而且 5.3 Spark 是明确归功于 Cerebras 的。你们现在既不确认也不否认 UltraFast 和 Cerebras 有没有关系，但我得说大家确实很关心、很好奇。另外你们也有自己的芯片。接下来聊聊那个显而易见的话题？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 2]</strong>: Yeah, and for five point three Spark is explicitly attributed to cerebrus. You guys are not confirming or denying that ultra fast is related to cerebrus, but people are, I'll, I'll just say that people do, do care and are wondering about it. And you have your own silicon as well. Elephant in the room?</p>
+</details>
+<!-- chunk 2/2 -->
+<h3 id="decisions-api-与分类模型" data-reading-heading="">Decisions API 与分类模型</h3>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 决策模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Decision models.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 哦，是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Oh, yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: Decisions API。我们是第一个和 Diogo 深度聊 Jev 的播客，我还在 AI Engineer 上请他做过分享。你们看到 Jev 后多久就决定要做了？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Decision API. We were the first podcast to do a big Jev deep dive with Diogo. And I also featured him at AI Engineer. How quickly did you see Jev and go like?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 首先，非常感谢 Diogo 和 Jev 团队，他们真的启发了</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah. Yeah. Firstly, like huge props to Diogo and like the Jev team for like really inspiring.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 整个细分市场。Jev 一出来，大家都疯了一样。我们的用户一直在联系我们，我们内部团队也在说，我们需要一个快得多的分类系统。我不想提前剧透即将推出的一些 dots 功能，但你很快会看到一些基于 Decisions API 构建的、非常酷、响应极快的功能。不过确实要感谢 Jev 启发了整件事。OpenAI 里有一群人明显被这件事吸引住了，他们就在想，我们怎么才能把这个做出来？我们并不打算去训练一个新模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Whole segment in the market like obviously Jev comes out, everyone's like losing their minds over it. Our users are like hitting us up, but also like our internal teams are like, we need like a much faster classification system. We can, I don't want to like get ahead of some of the the dots features that are going to come, but you're going to see like some cool, like really snappy fast things built on top of the decisions API. But you know, like, yeah, props to Jeff for like inspiring this whole thing. Obviously, a bunch of people at OpenAI get nerd sniped by that and they're like, how can we like make this work? We're not going to like train a new model.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 大概四周前，情况还不是这样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Like four weeks ago, this is not.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 完全没有，不会。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: No, not at all. No.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Okay.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 这就是受 Jev 启发的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: This is like Jev inspired and like.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 我觉得你们正式成为第一个复刻并采用这个方案的前沿实验室了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: I think you're officially the first frontier lab to like clone and adopt this.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 我觉得 OpenAI 的黑客文化真的很浓，大家很容易对新东西兴奋起来。然后推理团队的一个人，还有基础架构团队的一个很厉害的家伙就说，这太棒了，我们要搞一下。他们搭了个原型，跑通了。现在我们就是在不断压低延迟，想办法让它尽可能快。我们想在未来几天就发布它，所以只要达到我们的延迟目标，就会尽快放出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: I feel like OpenAI is such a strong like hacker culture and like people are just like, they get excited about things. And so guy from inference, this one awesome guy from the infra team are like, this is amazing. We're going to like hack on it. They build a prototype, like works. And now we're just like hill climbing on latency and trying to make this as fast as possible. And we want to like launch it in the coming days. So as soon as we hit our like latency target, we'll try to get this out.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 挺有意思的。在保持这种黑客文化的同时，就像 Sam 说的，你们也是 99% 最可靠的 API 之一，用量可能也是最大的，这正是你们团队直接负责的。大家应该怎么看待 Decisions API？我觉得很多人看过 Jev、听过热度，但还没用它构建过东西。你们正在把它变成非常主流的东西。大家应该怎么理解它、怎么使用它？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: It's interesting. At the same time of hacker culture, you also, as Sam said, like 99% one of the most reliable APIs with, I think, probably the most usage, which is your team directly. How should people see decisions API? I feel like a lot of people saw Jev, heard the buzz, haven't built with it. You're making it very mainstream. What should people see it as? How should they use it?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 我觉得我们看到的主要用例就是极快的分类。所有的 computer use 演示都非常棒、很酷。当然，让 Astra 去写一段 JavaScript 脚本来控制你的电脑，和让 Luna 一次选一个动作相比，肯定会有局限性。我觉得智能水平不会在一个层级上，但也许有些 computer use 任务用它就足够好了，所以我很期待看到这方面的进展。另一个我在内部看到的很酷的原型，是大家把它和 GPT Live 接起来。GPT Live 是我们的双向实时 API，基于前端模型和后端模型这种模式构建。所以 GPT Live 是这个</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, I think that the main use cases we've seen is like really fast classification. All the computer use demos have been amazing and really cool. I think there will be limitations, of course, in terms of, you know, having Astra like write like a JavaScript like script to control your computer versus having Luna pick like one action at a time. I think it's not going to be at the same intelligence level, but like maybe there's some computer use task that this is good enough for. So excited to see that come through. The other cool prototype I've seen internally is people hooking it up with GPT Live. So GPT Live is like, you know, our our bidirectional like real time API. And it's built on this like model of front end models and back end models. So GPT Live is this like</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: Thinker Talker.</p>
+<p data-translation="zh"><strong>[Guest]</strong>: 超级快的，对，Thinker Talker。GPT Live 是 Talker，超级快，非常擅长做委派，然后后端放一个像 Astra 这样的模型。但工具调用在 GPT Live 里一直让人觉得很慢。所以大家把 GPT Live 控制电脑的工具调用演示拼在了一起，感觉响应快得多、自然得多。所以我挺期待看到大家用 GPT Live 加上 Decisions API 上的 Luna 能做出什么东西，那会非常令人兴奋。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Super fast, yeah, Thinker Talker thing. So GPT Live is the talker, super fast, really good at delegation. And you have something like Astra sitting at the back, at the back. But tool calling has always felt like really slow in GPT Live. And so people have been like putting together these like tool calling demos of GPT Live controlling a computer. It just feels like so much more snappy and natural. So I'm like, kind of excited to see like what people do with live and with with with Luna on decisions API. So that'll be pretty exciting. Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 我想替大家理清一件事，特别是从产品角度，因为最近两周有很多人在做 Jev 的克隆版，大概有一百个了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: So I want to iron this out for people, especially from the product side, because a lot of people have been putting out Jev clones. There's been about 100 in the last two weeks.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 哦，真的吗？太棒了，好吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Oh, really? That's amazing. Okay.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 一开始就是。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: In the first place.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 但他们能克隆的只是 Jev 的 API，说实话那就是结构化输出（structured outputs），而 OpenAI 是第一个做的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: But like, they can clone the Jev API, which is honestly structured outputs, which OpenAI was first to.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 对吧？所以我觉着我们还是帮大家理清一下：什么是决策模型？在你看来，重要的是什么？它不只是延迟，也不只是结构化输出，对吧？因为我完全可以把 Luna 拿来——决策模型的定价和 Luna 一样，对吧——关掉推理，然后用结构化输出。那我就有了一个 Jev 吗？没有，对吧？这才是真正的关键。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Right? So like, I think let's let's iron out for people. What is a decision model? As far as you, as far as like, what is important? It is not just latency, it's not just structured output, right? Because I could just have Luna, it's the decision model is priced the same as Luna, right? Have turn off reasoning and then have structured output. Do I have a Jev? You know, no, right? And that's the that's the real.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 里面有一个置信度（confidence）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: There's a confidence there.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，完全正确。我们并没有为此训练一个新模型，我们纯粹是在现有的 Luna 权重之上构建的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, totally. I think the way that, so we haven't trained like a new model for this. We're like building this purely on top of the same Luna weights that we have.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 哦。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Oh.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，它真的就是 Luna。在这之上，你做的事情是加约束——所以结构化输出是很大一部分。你真正优化推理栈，是为了在 TTFT 上跑得非常快。而且因为你可以有多个问题，你基本上就是把它们并行跑起来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: So yeah, this is like really just Luna. And on top of that, what you're doing is you're constraining. So like structured output is a big part of it. You're really optimizing the inference stack to like get get very fast on TDFT. And because you can have multiple questions, what you do is like you basically run those in parallel.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 作为一个批次（batch）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: As a batch.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 对，把它们作为一个批次来跑。大家在用各种推理技术，尽量让它跑到最快。但至少我们一开始的这个实现、这个第一版，是在 Luna 上做 zero-shot 来看看效果。显然，你想先把它放出去——这就是 OpenAI 经典的迭代式部署。先放出去，看看大家怎么想，然后根据需要再做更多模型上的改进。这就是 Decisions API。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, you run those in as a batch. You, all sorts of like inference techniques people are working on to try to make it as fast as possible. But I'd say like, at least our implementation of it at the start, and this first version is like zero shotting this on top of Luna to see how it goes. And obviously, you want to like, put it out there, like this is OpenAI is like classic iterative deployment thing. Put it out there, see what people think, and then like we'll we'll make more model improvements as needed. So yeah, that's the decision API.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 而且显然还有一个好处，你们有视觉能力，他们没有视觉能力，对吧？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah. And obviously, as a benefit, you have vision, they don't have vision, right?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 确实是这样。用 Luna 我们是免费自带的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: That's true. Yeah, yeah, yeah. Like we get it for free with Luna.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 我确实觉得，如果还是同样的 Luna 权重，那听起来有些创新还在后面，比如置信度之类的东西，然后就是校准（calibration），我们在播客里聊过校准基准测试。因为核心问题在于，RLHF 某种程度上会让你坍缩到用户想听的答案上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah, I do think that, like, you know, some of the innovations, it sounds like it's still to come if it's still the same Luna weights, which is like the confidence stuff, then calibration is something that we've talked about on the podcast with benchmarking calibration. Because basically, the whole point is that RLHF kind of collapses you towards what you want to hear.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 而不是它实际有多大把握。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: But like, not actually like what the amount of confidence is.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，完全正确。我也很想看看这件事会怎么发展。也许这些正是我们接下来需要持续攻关的关键领域，</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, yeah, totally. I mean, I'm eager to see how it pans out. Maybe maybe this like going to be, these are going to be like the key areas where we may have to like hill climb.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 在未来的模型版本里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: With the with the future model release. But yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 然后在架构上，另一个大家争论的点——显然没人知道，因为 Diogo 不谈这个——有两种猜测：一种是也许用了扩散模型而不是自回归，不过你们用自己的方式也实现了并行生成；另一种是某种机械可解释性（mech interp）的做法，分析激活值然后直接输出。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: And then architecture wise, the other thing that's in the debate, obviously, you, nobody knows because Jeff doesn't talk about it. But the the two speculations are, one, maybe diffusion model instead of autoregressive. But you you are able to achieve a parallel generation in your way. And then the other one is some mech interp type thing that you're like analyzing the activations and then just outputting.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 那会很酷。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: That'll be cool.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 权重方面，你们都做过这方面的研究，大家都在猜。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: The weights, which like you guys have all done the research on this. People have speculated.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 这两种也都有人做过演示。我觉得 Gemini 分享过一个用 Gemma 扩散模型做类似 Jev 输出的演示；做可解释性的人也从中间层提取过东西，但这都只是猜测。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: There've been demos on both of these as well. I think Gemini shared a Gemini diffusion, Gemma diffusion on a Jev style output. And inter people have also, you know, pulled out inter from a middle layer, but this is all speculation.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 关键还是你的目标是什么。因为 API 形态大家都能做出来，其实挺简单的。但接下来还有速度、准确率，还有其他校准相关的特性，不知道还有什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: It's just like, what are you trying to aim for, right? Because you can achieve the API. Everyone can achieve the API. It's actually pretty trivial. But like, then there's the speed, then there's the accuracy, then there's the other calibration features. I don't know what else.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，完全没错。整个领域现在被点燃了，这真的太酷了，大家会做出很多很酷的东西，互相学习。我对此很兴奋。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, yeah, no, totally. It's it's so cool that this like whole space has been kicked off now and people are going to do so much cool stuff and everyone's going to learn from each other. And yeah, I'm excited about it.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 我觉得在平台团队里，你很大一部分工作是给开发者赋能。你认为大家应该用 Decisions API 和 computer use agent 来构建什么？你们内部一直在做的东西里，有没有什么是在这些新变化之后真正被解锁的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: I feel like being on the platform team, a lot of your job is to empower builders. What do you think people should build with decisions API and also computer use agents? Any, any stuff that you've been building with internally that you think really opens up after the new changes?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 让我想想。Decisions API 在内部的用例非常明显。比如用户运营团队马上就扑上去了，说我们要把所有的客服工单都分类。还有什么？显然还有那些很酷的 GPT Live 演示。我敢肯定 Codex App 团队可能也会接过去，尝试用它做点很酷的东西。这整件事大概一周前才开始，所以还非常非常早期。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah. Okay, let's think. Decisions API, use cases internally have been pretty obvious. Like the user ops team was like jumping on it. We're like, we're going to classify all of our support tickets. What else came up? Obviously, there were like the really cool GPT Live demos. I'm sure like the Codex App team might like pick this up and try to do something cool with it. So, you know, like this whole thing started like a week ago. So it's like very, very early.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 哦，才一周。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Oh, one week.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 在评估（evals）、LLM as a judge 这块也有很大的需求，需要非常低的延迟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: There was a big push in evals, LLM as a judge, having really low latency there.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 对吧？那会很有意思。然后是 Agents API，我们基本上有一堆 OpenAI 的第一方产品是完全构建在它之上的。刚发布的 Codex Security 就是完全基于 Agents API 的。我们今天还有一个类似会议的功能要上线。我觉得之前有个演示，你还记得 Sam 展示插件扩展的时候吗？有个演示是你在日历里，可以安排你的会议。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Right? Yeah, yeah. That'll be interesting to see. And then with the agents API, we have, we're basically like having a bunch of first party products like at at OpenAI built fully on top of it. We've had the Codex Security stuff that just went out, that's fully built on top of the agents API. We have sort of the, we're having like a meetings type of thing launching today. I think there was like a demo. Do you remember like the plugin extensions when Sam was showing it? There was like a demo for like, you're in a calendar, you can sort of like have your meeting.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 像进入 Zoom 通话那样，类似 Granola 的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Like drop into a Zoom call, like granola type thing.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 对。所有那些东西都是完全构建在 Agents API 之上的。我现在很兴奋，我们刚把它放出来，看看大家会在上面做出什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah. And so that all of that stuff is like fully built on top of the agents API. And yeah, I'm like just excited to see like, we're just getting this out and let's see what people build on top of.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 我觉得你们展示得很好。整个编辑空间、页面、协作、在你的 dot 里添加东西，信息量很大。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: I think you shut it off very well. The whole edit spaces, pages, collaborate, add in your dot. Like, that's, that's a lot. So.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 大家可以从中获得很多灵感去构建东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: There's a lot of inspiration people can build from.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是啊，有了 Astra 这些都成为可能，现在事情推进得太快了。大家从想法到执行的速度快得惊人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, yeah. All possible with Astra, you know, like things just move so fast now. Like people go from idea to execution so quickly. It's amazing.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 有没有什么是你希望大家重点关注并给你们反馈的？比如你刚把这个放出来，面前有个岔路口，你想让开发者帮你做决定？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Is there something that you want people to focus on to give you feedback? Like what, like, you know, maybe you're, you're just putting this out there and you want, and there's like a fork in the road and you want developers to help you decide?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 我觉得 Agents API 和 Decisions API 是我们最新的产品，非常欢迎任何反馈，帮我们决定下一步该往哪走。在这块我们非常开放。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: So I think agents API and decisions API, they're like, these are our newest products. Would love like any and all feedback on that to figure out where to take them. I think over here, we're like very open.</p>
+</details>
+<h3 id="responses-api-性能与缓存" data-reading-heading="">Responses API 性能与缓存</h3>
+<p data-translation="zh">在 Responses API 这边——它算是我们的主力——现在非常聚焦于性能。性能主要体现在两个方面。第一就是延迟。我们一直在重写整个 Responses API 链路，从 TTFT 和 TBT 的角度让它尽可能快。所以这仍然是我们主要关注的领域。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>On responses API, which is sort of like our workhorse over here, like really focused on performance right now. And the performance comes in like two main ways. First is just like latency. We've been like rewriting the whole responses API track to like make it as fast as possible from a TDFT perspective, TBT perspective. So there's like, that's like continues to be like a main area of focus for us.</p>
+</details>
+<p data-translation="zh">第二件我们一直努力做的事，就是在缓存（caching）上下大功夫，特别是针对这些个人 agent——它们基本上就是一个永远持续下去的单线程。我们一直在努力提升缓存能力。现在我们提供 30 分钟内缓存命中的保证。其实我们刚给其中一个用户推出了更长的缓存窗口，提供一个 12 小时的缓存保证，这样你就能确保缓存命中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The second thing we've been trying to do is like really go deep on caching, particularly with these like personal agents that are, you know, like, basically like a single thread that just goes on and on forever. We've been trying to like really up our game on caching. We provide now guarantees of like cache hits within like 30 minutes. We're actually like, we, for one of our users, we just launched like a much longer cache window. So we have like a 12 hour caching guarantee that we offer so that you you have like guaranteed cache hits for.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 那是公开的 API 吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Is that a public API?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 还不是，目前在预览阶段。我们会尽量尽快向所有人开放。只要为缓存多付一点钱，我们就能保证在更长的时间内命中缓存读取。所以就算你某个线程做了一点事，三四个小时后再回来，依然能享受到缓存带来的性能优势。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Not yet. That's in preview. We're going to like try to get that out to everyone as soon as possible. But like, just pay a little bit more for the cache, right? And we like guarantee like cache reads for like a much longer period. So even if like your instinct thread, for example, like you just like do something on it and then come back to it like three to four hours later, you're still getting the caching performance out of it.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 而且随着新模型出来，你们也把成本降了不少，对吧？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: And you cut the posture quite a bit too, right? With the new model.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 哦，对，没错。我们一直在压低缓存读取的成本。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Oh, yeah, that's right. Yeah, we're like driving down cache reads. Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 对开发者来说，他们应该把缓存用起来，因为便宜太多了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: For builders, they should implement because it's significantly cheaper.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，构建应用时一定要有很强的缓存意识，用我们的提示词诊断或者缓存诊断工具，看看哪里没命中。所以缓存这部分非常重要。另外我还想聊聊预热（pre-warming），现在 API 里已经有了。如果你知道自己很快要收到某个提示词，就可以提前预热缓存，现在付一笔缓存写入费，然后让它在接下来的 30 分钟里随时待命。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, yeah. Just like building your apps with like, to be very cash aware and sort of like use our prompt diagnostics or cache diagnostics tool to figure out like where things are dropping off. And and so the caching part is like really important. Yeah, I also want to talk about pre-warming. We have that in the API now. So like, if you know that, hey, I'm going to get a cache like, I'm sorry, I'm going to get this prompt. I just want to like pre-warm the cache, pay like the cache write fee right now, and then like have it sort of ready to go for the next 30 minutes for whenever.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 而且它可以派生出很多个那个线程的实例。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: And it can spawn many instances of that thread.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 没错，你就可以一直继续下去。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Exactly. Yeah, you can just keep going and have.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 只要把系统提示词留在那儿就行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah, just keep a system prompt there.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 所以我很期待收到大家关于底层性能的反馈，这样我们就能持续把 Responses API 打造成基于 LLM 构建应用最强大、最可靠的方式。至于我们的新产品，我就期待收到各种各样的反馈。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: And so, yeah, like, I'm very excited about getting feedback on like the low level performance thing so that we can keep making responses API the most performant and reliable way to like build on top of an LLM. And then you you basically have our like new products where I'm just looking for like any and all feedback.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 对，直接用起来就行了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah, just use it, right?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，直接告诉我们，请帮我们定义路线图。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: So yeah, just tell us what, yeah, define our roadmap for us, please. So, yeah.</p>
+</details>
+<h3 id="上下文压缩与-compaction" data-reading-heading="">上下文压缩与 Compaction</h3>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 我觉得对我来说，缓存当然很棒，显然也非常需要。但归根结底，你还是会撞上一百万 token 的上下文上限，而且在可预见的未来这大概不会变。你还是需要好的压缩（compression）方式。这方面的最佳实践是什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: I think for me, the caching thing, great, right? Like, obviously, very needed. But at the end of the day, you're still bumping out against a million token context. And that's probably not going to change for the foreseeable future. Like, you still need good compression. What is the best practice there?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，完全正确。首先，OpenAI 有自己专有的压缩方案，它在</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, yeah, totally. So firstly, OpenAI has its own like proprietary compression, which is in.</p>
+</details>
+<p><strong>[Speaker 3]</strong>: Compaction.</p>
+<p data-translation="zh"><strong>[Guest]</strong>: 在 API 里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: It's in the API.</p>
+</details>
+<p><strong>[Speaker 3]</strong>: Agents API.</p>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 你们替我们决定，对吧？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: You decide for us, right?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 没错。在 Agents API 里，它是内置在 harness 里的。如果你用的是 Responses API，有两种做法：一种是我们称之为服务端压缩（server side compaction），就是你告诉 Responses API，一旦达到某个 token 阈值，就自动压缩，减少占用的上下文；第二种是斜杠命令 compact（slash compact），如果你想完全自己控制，就可以随时调用 slash compact，用自己的逻辑决定什么时候去压缩。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, exactly. So in the agents API, it comes built into the harness. And if you're in responses API, there's like two ways of doing it. One is what we call server side compaction, which is you basically tell responses API that if you ever hit this this threshold of tokens, just auto compact it and like go back or sorry, like reduce the context being used. And the second way is like slash compact, which is like if you want full control. So you can like slash compact at any time, have your own logic on when to like.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 它不是 EGI。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: It's not EGI.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 嗯，但它是手动覆盖。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah. But I mean, it is the manual over.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 对，它是手动的方式。不过很多大型编码 agent 都喜欢手动做。如果你看开源 Codex harness 里的 Codex 实现，就会看到他们用的就是 slash compact。顺便说一下，我们也在研究新的压缩技术，其中一些你很快就能在 Codex harness 里看到——其实已经在 Codex harness 里实现了。我们在实验一些基于文件的系统。所以压缩这边也有很多很酷的事情在发生。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, it is the manual way. And like, I don't know, but a lot of the the big coding agents like to do it manually. I mean, like, if you look at the Codex implementation of it in the open source Codex harness, you can see that they they use slash compact and do it. And there's also like new, by the way, new compaction techniques that we are working on. Some of them you will be able to see in the Codex harness, like it's already implemented in the Codex harness. And so they're like some file based systems that we are like experimenting with. So yeah, lots of cool stuff going on around in compaction as well.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 好的，我们时间快到了。你聊了很多性能，也聊了很多你们正在发布的新 API。关于平台的未来，你还能给我们透露一点你感兴趣的方向吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Cool. We are running out of time. I think you've talked about a lot about performance and talked a lot about the new APIs that you're launching. Can you give us any other hints as to things that you're interested in as far as the future of the platform is concerned?</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 我们显然是非常底层的。我来这儿之前在 Stripe 工作，在 Stripe 很大一部分工作就是在核心支付原语之上构建更高层的原语和产品。所以我一直很好奇，在 AI 领域做这件事的最佳方式是什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: We're obviously like very low level. Like I used to work at Stripe before this. And at Stripe, a lot of the game was like building these higher level primitives and products on top of like the core payments primitives. And I'm always like curious about what the best way of doing that is in in AI.</p>
+</details>
+<p data-translation="zh">我觉得我们已经做过几次尝试了。早些时候我们推出过 Assistants API，当时不太合适。现在我们推出了 Agents API，给你提供 Codex harness。但在里面该给多大程度的灵活性，这是一个开放的问题——比如我们该怎么设计记忆库（memory vaults）以及所有这些更高层的 API 对象，来进一步抽象掉存储概念？这整个空间怎么设计，我非常好奇。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think we've had a couple of attempts at that. We like had launched assistance API like way back in the day and like wasn't really the right fit. We're sort of like going off with this like agents API and it gives you the Codex harness. But like, where's like the, what's the right amount of flexibility to give in that? That's like an open question, like how should we like have memory vaults and like all of these like higher level like API objects to to take away, also like to to abstract away more like storage concepts? Like, this is like a whole like, there's a whole space that I'm like very curious about figuring out how we design.</p>
+</details>
+<p data-translation="zh">我觉得 AI 里很多事情其实就是：给你一个底层 API 原语，再给你看一个示例 harness，然后让你的编码 agent 去实现。但我们到底该把多少东西内置进 API 里，这是我一直在思考的问题。不知道大家对此有什么想法，如果有人有好主意，会非常有趣。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think a lot of things in AI are just have a low level API primitive and see an example harness and go and have your coding agent implement that. But how much of that do we build into the the API is like a constant question that I'm thinking about. So I don't know if folks have thoughts on that. If if anyone has ideas, it'd be super interesting.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 我总是拿“你在构建一个 AI 云”来类比，这也是 Sam 一年前说过的。你几乎就像在重新发明 AWS，得决定好，这是 EC2，这是 S3，只不过你们做的是每一个组件的 AI 原生版本。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Yeah, the analogy I always bring back to in there is you're building an AI cloud, right? Like, which is something that Sam said a year ago. And you're, it's almost like you're kind of doing the AWS invention and you have to do, okay, this is EC2, and this is S3, and this is like, but you're doing the AI native versions of each of these.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 类比确实很多。就像你为你知道会用到的东西提前预热缓存。而且这些全都开放给开发者是件好事，因为它打开了构建新东西的新方式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: There are a lot of analogies. So you're pre-warming caches for stuff that you know. And it's nice that it's all exposed to builders, because it just opens up ways that you can build new things.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 是的，完全没错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Yeah, absolutely.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 1]</strong>: 好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 1]</strong>: Okay.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: Awesome.</p>
+</details>
+<p data-translation="zh"><strong>[Guest]</strong>: 太棒了，谢谢你们。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Guest]</strong>: Awesome. Thank you, guys.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 3]</strong>: 谢谢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 3]</strong>: Thank you.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Computer Use" class="entity-link product-link">Computer Use</a>, <a href="/search/?q=Dots" class="entity-link product-link">Dots</a>, <a href="/search/?q=GPT-6" class="entity-link product-link">GPT-6</a>, <a href="/search/?q=GPT 6.1 Soul" class="entity-link product-link">GPT 6.1 Soul</a>, <a href="/search/?q=Decisions API" class="entity-link product-link">Decisions API</a>, <a href="/search/?q=Agents API" class="entity-link product-link">Agents API</a>, <a href="/search/?q=Responses API" class="entity-link product-link">Responses API</a>, <a href="/search/?q=Appshots" class="entity-link product-link">Appshots</a>, <a href="/search/?q=Astra" class="entity-link product-link">Astra</a>, <a href="/search/?q=Luna" class="entity-link product-link">Luna</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

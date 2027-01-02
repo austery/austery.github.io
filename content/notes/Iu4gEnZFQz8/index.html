@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurboPuffer 创始人 Simon Eskildsen 谈向量数据库架构、创业历程与 P99 工程师文化</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">TurboPuffer 创始人 Simon Eskildsen 谈向量数据库架构、创业历程与 P99 工程师文化</span>
+      <span data-pagefind-meta="speaker" style="display:none;">Latent Space</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>Latent Space</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-03-12</span>
+    
+
+    <header class="article-header">
+      
+      <h1>TurboPuffer 创始人 Simon Eskildsen 谈向量数据库架构、创业历程与 P99 工程师文化</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/vector-database/">vector-database</a>
+      
+        <a class="tag-link" href="/tags/system-architecture/">system-architecture</a>
+      
+        <a class="tag-link" href="/tags/startup-journey/">startup-journey</a>
+      
+        <a class="tag-link" href="/tags/engineering-culture/">engineering-culture</a>
+      
+        <span class="tag-pill tag-pill--no-page">object-storage</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">TurboPuffer 创始人 Simon Eskildsen 在播客中分享了基于对象存储和 NVMe SSD 的向量数据库架构设计思路，回顾了从 Shopify 离职后通过服务 Cursor 等早期客户验证 PMF 的创业经历，并阐述了其对“P99 工程师”人才密度的定义及团队组建理念。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/latent-space/">Latent Space</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=Iu4gEnZFQz8" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-03-12T00:00:00.000Z">2026-03-12</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>11 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#turbopuffer-%E6%98%AF%E4%BB%80%E4%B9%88">Turbopuffer 是什么</a></li><li class="outline-h3"><a href="#shopify-%E7%BB%8F%E5%8E%86%E4%B8%8E%E5%88%9B%E4%B8%9A%E5%A5%91%E6%9C%BA">Shopify 经历与创业契机</a></li><li class="outline-h3"><a href="#%E5%9F%BA%E4%BA%8E%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8%E7%9A%84%E6%9E%B6%E6%9E%84%E6%80%9D%E8%B7%AF">基于对象存储的架构思路</a></li><li class="outline-h3"><a href="#%E4%B8%8E-cursor-%E7%9A%84%E6%97%A9%E6%9C%9F%E5%90%88%E4%BD%9C%E6%95%85%E4%BA%8B">与 Cursor 的早期合作故事</a></li><li class="outline-h3"><a href="#%E4%BB%A3%E7%A0%81%E6%90%9C%E7%B4%A2rag-%E4%B8%8E%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2">代码搜索、RAG 与混合检索</a></li><li class="outline-h3"><a href="#agentic-search-%E5%B8%A6%E6%9D%A5%E7%9A%84%E5%B9%B6%E5%8F%91%E6%8C%91%E6%88%98">Agentic search 带来的并发挑战</a></li><li class="outline-h3"><a href="#%E5%AE%9A%E4%BB%B7%E7%AD%96%E7%95%A5%E4%B8%8E%E6%97%A9%E6%9C%9F%E5%88%9B%E4%B8%9A%E7%BB%8F%E5%8E%86">定价策略与早期创业经历</a></li><li class="outline-h3"><a href="#%E7%BB%84%E5%BB%BA%E5%9B%A2%E9%98%9F%E5%88%9B%E4%B8%9A%E4%B8%8E%E5%8A%A0%E5%85%A5">组建团队：创业与加入</a></li><li class="outline-h3"><a href="#%E4%BB%80%E4%B9%88%E6%98%AF-p99-%E5%B7%A5%E7%A8%8B%E5%B8%88">什么是 P99 工程师</a></li><li class="outline-h3"><a href="#turbopuffer-%E7%9A%84%E6%9C%AA%E6%9D%A5">Turbopuffer 的未来</a></li><li class="outline-h3"><a href="#%E5%85%B3%E4%BA%8E%E8%8C%B6%E7%9A%84%E5%81%8F%E5%A5%BD">关于茶的偏好</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><blockquote>
+<p>Speakers (inferred automatically, may be wrong)</p>
+<ul>
+<li>Speaker 1 → Simon Eskildsen (Guest): "So I grew up in Denmark, right? I left, I left when I was 18 to go to Canada"</li>
+<li>Speaker 2, 5 → Alessio (Host): "This is Alessio, founder of Kernel Labs, and I'm joined by Swix" "Well, as we were saying, we have instant hot water at Kernel."</li>
+<li>Speaker 3 → Swix (Host): "And today we are joined by Simon Eskildsen of TurboPuffer. Welcome."</li>
+<li>Speaker 4 → Host</li>
+</ul>
+</blockquote>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我想我以前没公开说过这件事，但我当时直接给 Lachy 打了电话，说：听着 Lachy，如果到年底这东西还没找到 PMF，我们就把钱全退给你。除非真的能做起来，否则我和 Justine 不想干这个。所以今年我们想尽最大努力拼一把，真的要全力以赴。我们要招一批人，而且对每个人都坦诚相待。我不知道怎么玩某个游戏的时候，就会摊牌明着打。Lachy 是唯一一个没吓到的人。他说，我以前从没听谁这么说过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I don't think I've said this publicly before, but I just called Locky and was like, look Locky, like if this doesn't have PMF by the end of the year, like we'll just like return all the money to you. Justine and I don't want to work on this unless it's really working. So we want to give it the best shot this year and like we're really going to go for it. We're going to hire a bunch of people and we're just going to be honest with everyone. Like when I don't know how to play a game, I just play with open cards. Locky was the only person that didn't freak out. He was like, I've never heard anyone say that before.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 大家好，欢迎来到 Late in Space 播客。我是 Kernel Labs 的创始人 Alessio，和我一起的是 Late in Space 的编辑 swyx。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Hey, everyone. Welcome to the Late in Space Podcast. This is Alessio, founder of Kernel Labs, and I'm joined by Swix, editor of Late in Space.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 哈喽，哈喽。我们还是第一次在 Kernel 的录音室录制，非常兴奋。今天请到了 TurboPuffer 的 Simon Eskildsen，欢迎。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Hello, hello. We're still recording in the Kernel studio for the first time. Very excited. And today we are joined by Simon Eskildsen of TurboPuffer. Welcome.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 非常感谢邀请我。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Thank you so much for having me.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: TurboPuffer 最近势头真的非常猛。我必须提一下，你是丹麦 Aarhus Mafia 的成员之一，那里出了很多传奇程序员，比如 Bjarne Stroustrup、Rasmus Lerdorf、Anders Hejlsberg，还有 V8 团队和 Google Maps 团队。你现在主要算是加拿大人了，但这难道不很有趣吗？丹麦人在这个圈子里的存在感这么强。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: TurboPuffer has like really gone on a huge tear. And I do have to mention that like you are one of, you're not my newest member of the Danish Akkus Mafia, where like there's a lot of legendary programmers have come out of it, like Bjorn Stolstrup, Rasmus Lerdoff, Anders Halsberg, and the V8 team and Google Maps team. You're mostly a Canadian now, but isn't that interesting? There's so much like strong Danish presence.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 是啊，我前不久还写了一篇文章，聊这些背景对我的影响。我在丹麦长大，18 岁离开去加拿大的 Shopify 工作。所以我还是觉得自己更像丹麦人而不是加拿大人。这也是我口音这么奇怪的原因，我发不出 TH 这个音，我太太也是加拿大人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, I was writing a post not that long ago about sort of the influences. So I grew up in Denmark, right? I left, I left when I was 18 to go to Canada to work at Shopify. And so I like, I would still say that I feel more Danish than Canadian. This is also the weird accent. I can't say TH because this is like, I don't, you know, my wife is also Canadian.</p>
+</details>
+<p data-translation="zh">我觉得丹麦的一个特点就是非常务实，几乎到了无情的程度。同时也很注重美学，大家真的很在意东西看起来怎么样。加拿大有很多优点，美国也有很多优点，但我觉得自己还是带上了很多丹麦的好东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think, I think like one of the things in Denmark is just like, there's just such a ruthless pragmatism. And there's also a big focus on just aesthetics, like they're like very, people really care about like where, what things look like. And like Canada has a lot of attributes, US has a lot of attributes, but I think there's been lots of the great things to carry.</p>
+</details>
+<p data-translation="zh">不过我也不知道 Aarhus 的水里到底有什么。而且和我们刚才提到的那些了不起的人物相比，我还不确定自己现在算不算 Aarhus Mafia 的一员。但 Rasmus Lerdorf 也是丹麦裔加拿大人。我不知道他现在住哪儿，但他就是 PHP 之父。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I don't know what's in the water in Alhust though. And I don't know that I could be considered part of the Alhust Mafia quite yet, compared to the phenomenal individuals we just mentioned. But Rasmus Lerdoff is also Danish-Canadian. Yeah, I don't know where he lives now, but he's the PHP.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 是啊，而且很明显 Toby 是德国人，也搬到了加拿大。这就像人才引进一样，挺有意思的人才流动。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, and obviously Toby, German, will move to Canada as well. Like this is like import, that is an interesting talent move.</p>
+</details>
+<h3 id="turbopuffer-是什么" data-reading-heading="">Turbopuffer 是什么</h3>
+<p data-translation="zh"><strong>[Alessio]</strong>: 我想听听你对 TurboPuffer 的定义，因为我觉得你们可以算作向量数据库，不过现在在某些圈子里这可能不太讨喜。你们也可以算作搜索引擎。不如就从这里开始，然后再聊聊你是怎么走到这一步的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: I think I would love to get from you the definition of TurboPuffer, because I think you could be a vector DB, which is maybe a bad word now in some circles. You could be a search engine. It's like, let's just start there. And then we'll maybe run through the history of how you got to this point.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 当然可以。TurboPuffer 目前是一个搜索引擎。我们做全文搜索，也做向量搜索，这就是我们真正专注的事情。如果你想做的远不止这些，那这里目前可能还不是最合适的地方。但 TurboPuffer 的核心就是搜索。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: For sure. Yeah. So TurboPuffer is at this point in time a search engine, right? We do full text search and we do vector search. And that's really what we're specialized in. If you're trying to do much more than that, like then this might not be the right place yet. But TurboPuffer is all about search.</p>
+</details>
+<p data-translation="zh">另一种理解方式是，我们可以把世界上所有的知识，也就是那艾字节又艾字节的数据，都拿来作为 token 去训练模型。但我们没法把所有这些内容都压缩进几太字节的权重里。我们能压缩进几太字节权重里的，是如何对世界进行推理，如何理解这些知识。但我们必须以某种方式把它连接到一个外部系统，由那个系统以完整保真且真实的方式保存这些数据。这就是我们打算成为的角色。这种说法听起来有点自命不凡，但成为非结构化数据的搜索引擎，就是 TurboPuffer 目前的重点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The other way that I think about it is that we can take all of the world's knowledge, all of the exabytes and exabytes of data that there is, and we can use those tokens to train a model. But we can't compress all of that into a few terabytes of weights, right? We can compress into a few terabytes of weights how to reason with the world, how to make sense of the knowledge. But we have to somehow connect it to something external that actually holds that like in full fidelity and truth. And that's the thing that we intend to become, right? That's like a very holier-than-thou kind of phrasing, right? But being the search engine for unstructured, unstructured data is the focus of TurboPuffer at this point in time.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 我们来拆解一下。有些人可能会说，Elasticsearch 不是已经干过这事了吗？另一些人可能会问，这是搜我自己的数据吗？这更接近 RAG，还是更像 X 或者公共搜索那样的东西？你怎么划分不同类型的搜索？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: And let's break down. So people might say, well, didn't Elasticsearch already do this? And then some other people might say, is this search on my data? Is this like closer to RAG than to like an X or like a public search thing? Like, how do you segment like the different types of search?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我通常这么看：数据库公司有很多。如果你想打造一家真正庞大的数据库公司，大气候里需要同时具备几个条件，这种机会大概每 15 年才出现一次。你需要一个新的工作负载。你基本上得有这样的野心：地球上每一家公司都会把数据放进你的数据库里，而且不止一次。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: The way that I generally think about this is like, there's a lot of database companies. And I think if you want to build a really big database company, sort of you need a couple of ingredients to be in the air, which only happens roughly every 15 years. You need a new workload. You basically need the ambition that every single company on earth is going to have data in your database multiple times.</p>
+</details>
+<p data-translation="zh">看看像 Oracle 这样的公司，我觉得你在地球上找不到哪家有数字化业务的公司，没有在某种程度上把一些数据放在 Oracle 数据库里。而且到了现在，这对 Snowflake 和 Databricks 来说也是一样。15 年后，甚至更久以后，地球上没有哪家公司不直接或间接使用 Snowflake、Databricks 或其他大型分析型数据库。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You look at a company like Oracle, right? You like, I don't think you can find a company on earth with a digital presence that it not, doesn't somehow have some data in an Oracle database, right? And I think at this point, that's also true for Snowflake and Databricks, right? 15 years later, it's, or even more than that. There's not a company on earth that doesn't indirectly or directly is consuming Snowflake or, or Databricks or any of the big analytics databases.</p>
+</details>
+<p data-translation="zh">我觉得我们现在就处在这个时刻。未来几年里，我觉得你找不到哪家公司不直接或间接把它们所有的数据都开放出来供搜索使用，并连接到 AI。所以你需要那个新的工作负载，需要有某种变化让这件事发生。而这个新的工作负载，就是把海量数据连接到 AI。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think we're in that kind of moment now, right? I don't think you're going to find a company over the next few years that doesn't directly or indirectly have all their data available for, for search and connect it to AI. So you need that new workload, like you need something to be happening where there's a new workload that causes that to happen. And that new workload is connecting very large amounts of data to AI.</p>
+</details>
+<p data-translation="zh">第二个需要的条件，打造一家大型数据库公司的第二个条件是，底层存储架构需要出现某种新的变革，是以前的数据库做不到的。看看 Snowflake 和 Databricks，商品化的大规模 HDD 集群在 90 年代是不可能的，当时根本没有这个条件。所以我们当时不会去构建这样的系统，S3 之类的东西也还不存在。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The second thing you need, the second condition to build a big database company is that you need some new underlying change in the storage architecture that is not possible from the databases that have come before you. If you look at Snowflake and Databricks, right? Comoditized like massive fleet of HDDs, like that was not possible. And it just wasn't in the air in the 90s, right? So you just didn't, we just didn't build these systems. S3 and so on was not around.</p>
+</details>
+<p data-translation="zh">而我觉得现在成为可能、但 15 年前还不可能的架构，就是全面押注 NVMe SSD。这要求数据库采用一种特定的架构，很难直接改造到已有的数据库上，包括你刚才提到的那些。第二点是全面押注对象存储，程度比我们 15 年前能做到的还要彻底。我们没有共识层，几乎什么都没有。事实上，就算你把 TurboPuffer 的所有服务器都关掉，我们也不会丢失任何数据，因为我们完全押注在对象存储上。这意味着我们的架构非常简单。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think the architecture that is now possible, that wasn't possible 15 years ago, is to go all in on NVMe SSDs. It requires a particular type of architecture for the database that is difficult to retrofit onto the databases that are already there, including the ones you just mentioned. The second thing is to go all in on obic storage, more so than we could have done 15 years ago. Like, we don't have a consensus layer. We don't really have anything. In fact, you could turn off all the servers that TurboPuffer has and we would not lose any data because we are completely all in on obic storage. And this means that our architecture is just so simple.</p>
+</details>
+<p data-translation="zh">这就是第二个条件。第一，有一个新的工作负载，意味着地球上每一家公司都会直接或间接地使用你的数据库。第二，有一种新的存储架构，意味着在你之前的公司做不到你正在做的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's the second condition, right? First, being a new workload that means that every company on earth, either indirectly or directly, is using your database. Second being, there's some new storage architecture that means that the companies that have come before you can't do what you're doing.</p>
+</details>
+<p data-translation="zh">我觉得打造一家大型数据库公司需要做的第三件事是，随着时间的推移，你差不多得在数据上实现各种各样的查询计划。这意味着你不能只停留在“这就是数据库唯一能做的事”的阶段。它必须不断演进。因为当别人把数据放进数据库里后，时间久了，他们会期望差不多什么问题都能问它。所以你必须这么做，才能把存储架构的能力发挥到极致。这就是那三个条件。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think the third thing you need to do to build a big database company is that over time, you have to implement more or less every query plan on the data. What that means is that you, you can't just get stuck in like, this is the one thing that a database does. It has to be ever evolving. Because when someone has data in the database, they over time expect to be able to ask it more or less every question. So you have to do that to get the storage architecture to the limit of what it's capable of. Those are the three conditions.</p>
+</details>
+<h3 id="shopify-经历与创业契机" data-reading-heading="">Shopify 经历与创业契机</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: 我就是想多了解一点你的动机。你离开了 Shopify，当时在那里是基础设施团队的 Principal Engineer，后来也给 Readwise 做过顾问，那件事给了你灵感。我想请你讲讲那个故事，也许你以前讲过，但还是给大家介绍一下那个新的工作负载，以及 TurboPuffer 的顿悟时刻。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I just wanted to get a little bit of like the motivation, right? Like, so you left Shopify, you were like principal engineer in for Guy. You also hit a Kernel Labs inside of Shopify, right? And then you consulted for Readwise and that kind of gave you that idea. I just wanted you to tell that story. Maybe you've told it before, but just introduce the people to like the new workload, the sort of aha moment for TurboPuffer.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 当然。我在 Shopify 待了将近十年。我从 2013 年左右比较早期的时候就加入了基础设施团队。当时觉得公司增长得太快了，所有指标每年都在翻倍。但跟今天的公司面对的情况比起来，那点增长简直挺可爱的。我觉得现在有些公司每个月都在翻倍。当然，Shopify 已经复利增长很长时间了。我在那里干了十年。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: For sure. So yeah, I spent almost a decade at Shopify. I was on the infrastructure team from the fairly, fairly early days around 2013. At the time, it felt like it was growing so quickly and everything, all the metrics were, you know, doubling year on year. Compared to the, what companies are contending with today, it's very cute in growth. I feel like my luck, some companies are seeing that month over month. Of course, Shopify has been compounding for a very long time now. But I spent a decade doing that.</p>
+</details>
+<p data-translation="zh">其中大部分工作就是保证网站今天能正常运行，一年后也能正常运行。很大一部分挑战其实就是，比如卡戴珊家族在轮换周边商品、做大生意的时候，会给 Shopify 带来极其庞大的流量。我们只需要确保能扛得住。有时候这些活动能达到每秒一百万次请求。当时我们还有自己的数据中心，后来往云上迁移，做了大量的分片之类的工作。所以我花了一十年时间都在扩展数据库，因为这从根本上说是这些网站最难扩展的部分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the majority of that was just make sure the site is up today and make sure it's up a year from now. And a lot of that was really just the, you know, the Kardashians would drive very, very large amounts of data to Shopify as they were rotating through all the merch and building out their businesses. And we just needed to make sure we could handle that, right? And sometimes these were events, a million requests per second. And so, you know, we had our own data centers back in the day and we were moving to the cloud. And there's so much sharding work and all of that that we were doing. So I spent a decade just scaling databases because that's fundamentally what's the most difficult thing to scale about these sites.</p>
+</details>
+<p data-translation="zh">在那段时间里，对我来说最难扩展、值班时最让人头疼的数据库就是 Elasticsearch。它非常非常难对付。我也看到很多项目因为用了它，在野心上受到了限制。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The database that was the most difficult for me to scale during that time and that was the most aggravating to be on call for was Elasticsearch. It was very, very difficult to deal with. And I saw a lot of projects that were just being held back in their ambition by using it.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 而且我是说——自托管。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And I mean- Self-hosting.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对，自托管。而且那是 2015 年左右，版本很老了。它现在在很多方面可能好多了。但当时真的很难搞。我就想，它就是个倒排索引，本来应该很擅长这类查询、能搞定所有这些事情。但我们经常没法让它完全按我们的需要工作，或者说没法直接把 Lucene 底层暴露出来供我们使用。所以它当时只是我们顺手维护的东西，需要的时候就恐慌式扩容，但并不是我的特别重点。后来我离开了，离开的时候还不确定自己到底想做什么。毕竟我在同一家公司待了将近十年，几乎是在那里长大的，18 岁就开始在那里工作了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Self-hosting, yeah. And this was like 2015, right? So it's like a very particular vintage, right? It's probably better at a lot of these things now. It was difficult to contend with. And I'm just like, I just think about it, it's an inverted index. It should be good at these kinds of queries and do all of this. And it was, we often couldn't get it to do exactly what we needed to do or basically get Lucene to do, like expose Lucene raw to what we needed to do. So that was like just something that we did on the side. It just panic scaled when we needed to, but not a particular focus of mine. So I left and when I left, I wasn't sure exactly what I wanted to do. I mean, I spent like a decade inside of the same company. I'd like grown up there. I started working there when I was 18.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你只用 Rails。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: You only do Rails.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 是啊，Rails 和——</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, I mean, yeah, Rails and-</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 他是个 Rails 党。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: He's a Rails guy.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 爱死 Rails 了，太好用了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Love Rails. So good.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 我们都希望自己还能用 Rails 写代码。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: We all wish we could still work in Rails.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我知道，我知道，但有些——</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I know, I know, I know, but some-</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我试过学 Ruby。就是太多了，做同一件事的选择太多了。我知道它确实有它的一套做法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I tried learning Ruby. It's just too much, like too many options to do the same thing. It's my, I know there's a, there's a way to do it.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我非常喜欢它。不过现在有了 Claude Code 和 Cursor 之类的工具，我不确定自己还会不会用它，但如果我只是坐下来写点常规代码，我脑子里的思维方式还是那样的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I love it. I don't know that I would use it now, like given Claude code and cursor and everything, but, but still, if I'm just sitting down and writing a seasonal code, that's how I think.</p>
+</details>
+<p data-translation="zh">不管怎么说，我离职后和几家公司聊了聊。我觉得自己需要多看看外面的世界，才知道接下来要专注做什么。所以我决定去做一种我称之为“天使工程”的事，就是以三个月为单位在朋友们的小公司之间轮转，帮他们搞定一些东西，拿一点股权，顺便解决一些有意思的基础设施问题。当时我和不少公司合作过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But anyway, I left and I wasn't, I talked to a couple of companies. I was like, I don't, I need to see a little bit more of the world here to know what I'm going to like focus on next. And so what I decided is like, I was gonna, I called it like angel engineering, where I just hopped around in my friends' companies in three months increments and just helped them out with something, right? And, and just vested a bit of equity and solved some interesting infrastructure problem. So I worked with a bunch of companies at the time.</p>
+</details>
+<p data-translation="zh">Readwise 是其中之一，Replicate 也是，还有 Causal，不知道你试过没有，它是一个电子表格引擎，可以做概率分布。他们最近被收购了。我们在 TurboPuffer 的财务规划与分析里也用过它。当时合作了一批这样的公司，超级有趣。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Readwise was one of them. Replicate was one of them. Causal, I don't know if you've tried this, it's like, it's a spreadsheet engine, yeah, where you can do distribution. They sold recently, yeah. We've been, we used that in FPNA at TurboPuffer. So a bunch of companies like this, and it was super fun.</p>
+</details>
+<p data-translation="zh">就在 ChatGPT 时刻发生的时候，我正好在 Readwise 帮忙。我们当时在准备 Reader 的上线，就是那个把文章加入队列稍后阅读的应用。我当时只是在帮他们把 Postgres 调优好，基本上就是调整 auto vacuum。我正干着这事，然后 ChatGPT 就出来了。我们就想，哦，也许我们应该做个小推荐引擎，加点功能试着接入 LLM。当时的 LLM 还没那么强，但很明显里面大有可为。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so when the ChatGPT moment happened, I was with, with Readwise for a stint. We were preparing for the reader launch, right? Which is where you queue articles and read them later. And I was just getting their Postgres up to snuff, like which basically boils down to tuning auto vacuum. So I was doing that and then this happened. And we were like, oh, maybe we should build a little recommendation engine and some features to try to hook in the LLMs. They were not that good yet, but it was clear there was something there.</p>
+</details>
+<p data-translation="zh">于是我搭了一个小推荐引擎，就是把用户最近读过的文章做 embedding，然后做推荐。它的效果好到什么程度呢：当我拿 Readwise 一位联合创始人的数据跑测试时，系统推荐了关于生孩子的文章。我当时心想，天哪，我不知道他们要生孩子了。我都不知道该怎么处理这个信息。但那个推荐引擎好到真的在推荐这方面的文章，而且效果确实非常好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so I built a small recommendation engine, just, okay, let's take the articles that you've recently read, right? Like embed all the articles and then do recommendations. It was good enough that when I ran it on one of the co-founders of Readwise, like I found out that I got articles about, about having a child. I'm like, oh my God, I didn't, I didn't know that they were having a child. I wasn't sure what to do with that information. But the recommendation engine was good enough that it was suggesting articles about that. And so there was, there was recommendations and it actually worked really well.</p>
+</details>
+<p data-translation="zh">但这是一家所有基础设施加起来每个月大概只花五千美元的公司。当我粗略算了一下把所有文章做 embedding、放进向量索引、上线到生产环境的成本后，发现一个月得花三万美元。这根本不现实。Readwise 是一家自负盈亏、并引以为豪的公司，为了一个功能花三万美元的基础设施费，而其他所有东西加起来才五千美元，根本不可能接受。所以我们把它归到了“有用、挺好，但等成本降下来再说”的篮子里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But this was a company that was spending maybe five grand a month in total on all of their infrastructure. And when I did the napkin math on running the embeddings of all the articles, putting them into a vector index, putting it in prod, it's going to be like 30 grand a month. That just wasn't tenable, right? Like Readwise is a proudly bootstrapped company and paying 30 grand for infrastructure for one feature versus five, it just wasn't tenable. So sort of in the bucket of, this is useful, it's pretty good, but let us, let's return to it when the costs come down.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你是说它按功能增长？所以从五千涨到三万，是按什么扩展的？按你做 embedding 的文章数量吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Did you say it grows by feature? So from five to 30 is by the number of, like, what's the, what's the scaling factor? It scales by the number of articles that you embed?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 确实是，但我刚才的意思是，五千美元是其他所有东西的总和，比如 Heroku dyno、Postgres 之类的，然后这一个——</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: It does, but what I meant with that is like five grand for like all of the other, like the Heroku dynos, Postgres, like all the other, and this-</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 然后光存储就要三万？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Then the storage is 30?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对，然后光这一个功能就要三万美元，也就是“还有哪些文章和这篇相关”。用来支撑全部数据实在太贵了。他们的预算大概也就几千美元，哪怕那样也算很多了。所以我们把它先放一边，心想行吧，以后再做，等成本降下来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, and then like 30 grand for one feature, right? Which is like, what other articles are related to this one? So it was just too much, right, to power everything. Their budget would have been maybe a few thousand dollars, which still would have been a lot. And so we put it in the bucket of, okay, we're going to do that later. We'll wait, we'll wait for the cost to come down.</p>
+</details>
+<p data-translation="zh">但这件事一直萦绕在我心头，我停不下来去想它。我觉得这里明显存在某种潜在需求。如果成本只有十分之一，我们当时就上线了。而且这其实是我手头唯一的数据点，我根本没出去跟其他任何人聊过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And that haunted me. I couldn't stop thinking about it. I was like, okay, there's clearly some latent demand here. If the cost had been a tenth, we would have shipped it. And this was really the only data point that I had, right? I didn't, I didn't, I didn't go out and talk to anyone else.</p>
+</details>
+<p data-translation="zh">然后我就开始查资料，根本停不下来。我以前不知道向量索引是什么，对怎么生成向量也几乎一无所知。当时是 2023 年初，向量数据库特别火，融了很多钱。但我真的什么都不懂，就是试着跑这些小模型、做微调，试着摸清这个领域的门道。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It was just, so I started reading, right? I couldn't, I couldn't help myself. Like, I didn't know what like a vector index is. I generally barely do about how to generate the vectors. There is a lot of hype about, this is the early 2023. There's a lot of hype about vector databases, they're raising a lot of money. And I really didn't know anything about it. It's like, you know, trying these little models, fine tuning them, like I was just trying to get sort of a lay of the land.</p>
+</details>
+<h3 id="基于对象存储的架构思路" data-reading-heading="">基于对象存储的架构思路</h3>
+<p data-translation="zh">我就坐下来开始算账。我在 GitHub 上有个叫 NapkinMath 的仓库，里面列着一行行的数据，比如内存平均每秒能做到 25GB 带宽，SSD 每秒能写 5GB，等等所有这些数字。还有 S3，每个连接能打多少带宽。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I just sat down, I have this GitHub repository called NapkinMath. And on NapkinMath, there's just rows of like, oh, this is how much bandwidth. Like this is how many, you know, you can do 25 gigabytes per second on average to DRAM. You can do, you know, five gigabytes per second of writes to an SSD, blah, blah, all of these numbers, right? And S3, how many you could do, how much bandwidth can you drive per connection?</p>
+</details>
+<p data-translation="zh">我坐下来就在想，为什么没人做一个把所有东西都放在对象存储上的数据库呢？然后在用到数据时把它拉到 NVMe 里，如果查询非常频繁再拉到内存里。这看起来相当显而易见。唯一真正的缺点是，如果你全面押注对象存储，每次写入都会有几百毫秒的延迟。但除此之外，几乎全是好处。第一次查询可能要半秒。我突然意识到，这种架构非常适合对象存储，非常适合 NVMe SSD。正如我们前面聊到的，这在 10 年前根本做不到。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I was just sitting down, it's like, why hasn't anyone built a database where you just put everything on obic storage? And then you puff it into NVMe when you use the data and you puff it into DRAM if you're, if you're querying it a lot. It's just like, this seems fairly obvious. And you, the only real downside to that is that if you go all in on obic storage, every write will take a couple hundred milliseconds of latency. But from there, it's really all upside, right? You do the first query, it takes half a second. And it sort of occurred to me, it's like, well, the architecture is really good for that. It's really good for obic storage, it's really good for NVMe SSD. It's, well, you just couldn't have done that 10 years ago, back to what we were talking about before.</p>
+</details>
+<p data-translation="zh">你真的必须设计一个往返次数尽可能少的数据库。今天的 CPU、NVMe SSD、S3 都是这么工作的，你希望同时有大量并发请求发出去。比如访问 S3 时，在一次往返里发出上千个请求去拉数据，等结果回来，再做新的决定，然后再发一次。尽量把这种过程控制在最多三次以内。但以前没有任何数据库是这么设计的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You really have to build a database where you have as few round trips as possible, right? This is how CPUs work today, it's how NVMe SSDs work, it's how S3 works, that you want to have a very large amount of outstanding requests, right? Like basically go to S3, do like that thousand requests to ask for data in one round trip. Wait for that, get that, like make a new decision, do it again. And try to do that maybe a maximum of three times. But no databases were designed that way.</p>
+</details>
+<p data-translation="zh">用 NVMe SSD 的话，如果你按这种方式使用，带宽能做到内存带宽的很小一个倍数之内。S3 也一样，你可以把网卡完全打满，而通常情况下网卡是打不满的。你能获得非常非常好的带宽。但没人做过这样的数据库。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>With NVMe SSDs, you can drive like within, you know, within a very low multiple of DRAM bandwidth if you use it that way. And same with S3, right? You can fully max out the network card, which generally is not maxed out. You get very, like very, very good bandwidth. And, but no one had built a database like that.</p>
+</details>
+<p data-translation="zh">我就想，好吧，难道你不能把所有向量都拿来，放到所谓的坐标系里，算出聚类，在 S3 上放一个叫 clusters.json 的文件，然后为每个聚类再放一个文件，比如 cluster1.json、cluster2.json。这样就只需要两次往返：先拿到聚类信息，找到最近的几个聚类，然后下载对应的聚类文件，也就是最近的 N 个，两次往返就能搞定。对，然后就能构建这个文件。虽然超级简陋，但其实跟 TurboPuffer 第一版差得并不远。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it's like, okay, well, can't you just, you know, take all the vectors, right? And plot them in the proverbial coordinate system, get the clusters, put a file on S3 called clusters.json and then put another file for every cluster, you know, cluster1.json, cluster2.json. You know, that like, it's two round trips, right? So you get the clusters, you find the closest clusters and then you download the cluster files, like the closest N, and you could do this in two round trips. Yes, yes. And then, and you would build this, this file, right? Just like ultra simplistic, but it's not a far shot from what the first version of TurboPuffer was.</p>
+</details>
+<p data-translation="zh">为什么以前没人这么干过？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Why hasn't anyone done that?</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 在那一刻，从工作负载的角度看，你会觉得这是一个读多写少的东西吗？因为你在做推荐——是不是因为现在写入太贵了，所以用 AI 其实写得没那么多？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: In that moment, from a workload perspective, you're thinking, this is going to be like a read-heavy thing because you're doing recommend- like is the fact that like writes are so expensive now, oh, with AI, you're actually not writing that much?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 当时我并没有想太多，不过其实我一直都很清楚写入量会很大。因为在 Shopify，搜索集群大概只有几十到几百的 QPS，因为总得有人坐在那儿打字搜索。但每秒的更新量我不知道有多少，肯定有上百万次写进集群。所以我一直都知道读写比大概在 1 比 10 到 1 比 100 左右。哪怕在 Readwise 的场景里，读大概也比写少得多，流入的数据变动量远大于查询量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: At that point, I hadn't really thought too much about, well, no, actually, it was always clear to me that there was going to be a lot of writes. Because at Shopify, the search clusters were doing, you know, I don't know, tens or hundreds of QPS, right? Because you just have to have a human sit and type in. But we did, you know, I don't know how many updates there were per second. I'm sure it was in the millions, right, into the cluster. So I always knew there was like a 10 to 100 ratio on the read-write. In the Readwise use case, it's, even, even in the Readwise use case, there'd probably be a lot fewer reads than writes, right? There's just a lot of churn on the amount of stuff that was going through versus the amount of queries.</p>
+</details>
+<p data-translation="zh">我当时没太纠结那个，主要是在想：用今天手头有的基础设施原语，在云上构建数据库从根本上最便宜的方式是什么？答案就是这个。现在你只需要一台机器，假设你在 S3 上有一太字节的数据，每个月付 200 美元。然后也许有 5% 到 10% 的数据需要放在 NVMe SSD 上，更少的数据放在内存里。你为“激活”这些数据付出的成本非常非常低。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I wasn't thinking too much about that. I was mostly just thinking about what's the fundamentally cheapest way to build a database in the cloud today using the primitives that you have available. And this is it, right? You just, now you have one machine and, you know, let's say you have a terabyte of data in S3. You pay the $200 a month for that. And then maybe 5 to 10% of that data needs to be in NVMe SSDs and less than that in DRAM. Well, you're just, you're paying very, very little to inflate the data.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 顺便问一下，你说没人做过，你觉得 Neon 在“S3 优先”和存算分离这方面算不算走了类似的路？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: By the way, when you say no one else has done it, would you consider Neon to be on a similar path in terms of being sort of S3 first and separating the compute and storage?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 嗯，我刚才的意思是全新构建一个数据库。我不知道我们是不是第一个，我只是算了算账，觉得这太明显了。所以我相信肯定有一百个人同时想到了这个点子，就像灯泡和历史上的每项发明一样，它就在空气里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, I think what I meant with that is just build a completely new database. I don't know if we were the first, like it was very, it was, I mean, I hadn't, I just looked at the napkin math and was like, this seems really obvious. So I'm sure like 100 people came up with it at the same time, like the light bulb and every invention ever, right? It was just in the air.</p>
+</details>
+<p data-translation="zh">我觉得 Neon 是最早做这件事的，他们是在往 Postgres 上做改造。他们构建了整个架构，把数据放在内存里，然后通过 mmap 回落到 S3。我觉得当时在 OLTP 领域这么做非常新颖。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think Neon, Neon was, was first to it and they're trying, they're retrofitted it onto Postgres, right? And then they built this whole architecture where you have, you have it in memory and then you sort of like, you know, M Map back to S3. And I think that was very novel at the time to do for OLTP.</p>
+</details>
+<p data-translation="zh">但我还没见过一个真正全面押注于此的数据库，不是去改造旧系统，而是纯粹为此而建。没有共识层，甚至直接用对象存储上的 compare and swap 来做共识。我没见过谁押注得这么彻底。当然，我敢肯定在我们之前可能也有人这么做过，只是我不知道。我当时只是在看那些估算数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But I hadn't seen a database that was truly all in, right? Not retrofitting it, the database built purely for this. No consensus layer, even using compare and swap on obic stories to do consensus. I hadn't seen anyone go that all in. And I mean, I'm sure there's someone that did that before us, I don't know. I was just looking at the napkin math.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你说到共识层，你们是强依赖 S3 的强一致性吗？是的。所以那就是你们的共识层？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And when you say consensus layer, are you strongly relying on S3's strong consistency? You are. Okay. So that is your consensus layer?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 那就是一致性层。而且我觉得大部分人也没意识到，S3 是在 2020 年 12 月才开始提供强一致性的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: It is the consistency layer. And I think also, like, this is something that most people don't realize, but S3 only became consistent in December of 2020.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我记得那是在疫情期间发布的，大家的反应就像“哦，就是个免费升级”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I remember this coming out during COVID and like people were like, oh, like it was like, it was just like a free upgrade.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 他们就宣布说“兄弟们，我们支持强一致性了”，大家就“哦，挺酷的”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: They were just, they just announced that we saw consistency, guys, and like, okay, cool.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我敢肯定他们在生产环境里早就跑了一段时间了，只是最后说“好了，搞定了”。大家觉得“哦，不错”，但其实那是个巨大的时刻。还有 NVMe SSD，也是到 2017 年左右才上云的。一开始只有一两个机型支持，大家也是觉得“行吧”，要过几年才能普及。第二件事就是 S3 在 2020 年实现了强一致性。这意味着你不再需要维护一个庞大的 FoundationDB 或 ZooKeeper 之类的东西去抢占键，而 Snowflake 和其他公司以前都是这么干的——</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: And I'm sure that they just, they probably had it in prod for a while. They're just like, it's done, right? And people are like, okay, cool, but that's a big moment, right? Like NVMe SSDs were also not in the cloud until around 2017, right? So you just sort of had like 2017 NVMe SSDs and people were like, okay, cool. There's like one SKU that does this, whatever, right? Takes a few years. And then the second thing is like S3 becomes consistent in 2020. So now it means you don't have to have this like big foundation DB or like zookeeper or whatever, sitting there contending with the keys, which is how, you know, that's what Snowflake and others have-</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 一下子省掉了好多东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: So much for gone.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 没错，全没了。直接丢给 S3 背后那几百号人去解决就行。不过当时 S3 还没有支持 compare and swap。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Exactly, just gone, right? And so just push to the, you know, whatever, how many hundreds of people they have working on S3, solved. And then compare and swap was not in S3 at this point in time.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 顺便问一下，我不懂那是什么，你能解释一下吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: By the way, I don't know what that is, so maybe you want to explain?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 可以。所谓 compare and swap，你可以想象如果你有一个数据库，可能会很想放一个叫 metadata.json 的文件。这个文件里可以写着：哪些键在这里，这个文件代表什么。运行数据库需要很多元数据，这就是最简单的做法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yes, yes. So what compare and swap is, is basically, you can imagine that if you have a database, it might be really nice to have a file called metadata.json. And metadata.json could say things like, hey, these keys are here and this file means that. And there's lots of metadata that you have to operate in the database, right? But that's the simplest way to do it.</p>
+</details>
+<p data-translation="zh">现在你可能会有很多服务器想要修改这个元数据。它们可能写了一个新文件，想让元数据里包含这个文件。但你有 100 个节点同时在争抢这个 metadata.json。compare and swap 让你能做到的是：你先下载文件，做完修改，然后只有在你修改期间文件没有被别人改过的情况下，才把它写回去。如果被改过了，你就重试，就是一个重试循环。你可以想象，如果有 100 个节点都在这么干，速度会很慢，但它最终会收敛。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now you have, you might have a lot of servers that want to change the metadata. They might have written a file and want the metadata to contain that file. But you have 100 nodes that are trying to contend with this metadata.json. Well, what compare and swap allows you to do is basically just, you download the file, you make the modifications and then you write it only if it hasn't changed while you did the modification. And if not, you retry, right? You just have this retry loops. Now you can imagine if you have 100 nodes doing that, it's going to be really slow, but it will converge over time.</p>
+</details>
+<p data-translation="zh">那个原语当时在 S3 上是没有的，S3 直到 2024 年底才支持，但 GCP 上早就有了。真实的故事当然不是我早就高瞻远瞩，心想“好，我们先从 GCS 开始，反正 S3 以后也会支持”。根本不是那样。我们只是运气特别好，一开始就在 GCP 上做，原因仅仅是 Shopify 跑在 GCP 上，那是我最熟悉的平台，而且我认识那里的加拿大团队，以前在 Shopify 共事过。所以我们在那里起步是很自然的事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>That primitive was not available in S3. It wasn't available in S3 until late 2024, but it was available in GCP. The real story of this is certainly not that I sat down and like bake-brained it. I was like, okay, we're going to start on GCS, S3 is going to get it later. Like, it was really not that. We started, we got really lucky. Like we started on GCP and we started on GCP because Shopify ran on GCP. And so that was the platform I was most available with, right? And I knew the Canadian team there because I'd worked with them at Shopify. And so it was natural for us to start there.</p>
+</details>
+<p data-translation="zh">所以我们刚开始建数据库的时候，心想“行吧，我们确实得建个共识层，搞个 ZooKeeper 之类的东西”。但后来我们发现了 compare and swap，就觉得“哦，可以先拖一拖，直接用 metadata.json 就行，应该没问题”。我们就这么一直拖着，直到我们对这个想法有了非常非常强的信心。然后我们基本上就把公司押在了“S3 大概迟早也会支持这个功能”这件事上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so when we started building the database, we're like, oh yeah, we have to build a, we really thought we had to build a consensus layer, like have a zookeeper or something to do this. But then we discovered the compare and swap, it's like, oh, we can kick the can. We'll just do metadata.json and just, it's fine, it's probably fine. And we just kept kicking the can until we had very, very strong conviction in the idea. And then we kind of just hinged the company on the fact that S3 probably was going to get this.</p>
+</details>
+<p data-translation="zh">2024 年年中左右开始变得非常痛苦，因为当时我们正在和 Notion 敲定合作，而 Notion 跑在 AWS 上。我们就说：“相信我们，你们真的想让我们把它跑在 GCP 上吗？”他们说：“不，这不好说，我们所有东西都在 AWS 上。”跨云延迟非常大，而我们信念太强，甚至在俄勒冈州的 AWS 区域之间买了暗光纤，走互连交换中心。GCP 那边都说：“我们从来没见过哪个创业公司这么干，你们这是在搞什么？”我们就是坚持：“不，我们不想这么做。”为了把延迟降下来，我们把 TCP 窗口什么的能调的都调了，因为我们非常坚定地不想在 S3 上再搞一个元数据层。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It started getting really painful in like mid 2024 because we were closing deals with Notion, actually, that was running AWS and we're like, trust us. You, you really want us to run this in GCP? And they're like, no, I don't know about that, like we're running everything in AWS. And the latency across the cloud was so big and we had so much conviction that we bought like, you know, dark fiber between the AWS regions in, in Oregon, like in the inter exchange. And GCP is like, we've never seen a startup like, do, like what's going on here? And we're just like, no, we don't want to do this. We were tuning like TCP windows, like everything to get the latency down because we had so high conviction in not doing like a metadata layer on S3.</p>
+</details>
+<p data-translation="zh">所以这就是那三个条件：用来做元数据的 compare and swap，S3 直到 2024 年底才支持；S3 的强一致性，直到 2020 年 12 月才实现；还有 NVMe SSD，直到 2017 年才在云上落地。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So those were the three conditions, right? Compare and swap. To do metadata, which wasn't in S three until late twenty twenty four. S three being consistent, which didn't happen until December twenty twenty, uh, twenty twenty. And then NVMe SSDs, which didn't land in the cloud until twenty seventeen.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 从某种意义上说，这确实是一个非常大的云成功故事，你们能把这些全都拼到一起。但像买暗光纤这种操作，我倒是真的从来没听说过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I mean, in some ways, like a very big like cloud success story that like you were able to like. Put this all together, but also doing things like doing, buying dark fiber, that, that actually is something I've never heard.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对大公司来说这很常见，比如连接自己的数据中心什么的。但 Notion 这件事之所以特别痛苦，是因为大多数情况下，如果你买的是弗吉尼亚州阿什本、也就是美东那边的机房，GCP 和 AWS 的数据中心在公共交换中心上相距不到 1 毫秒。但俄勒冈州很特殊，GCP 的数据中心在波特兰以东几百公里，AWS 的区域在波特兰，可它们之间走的网络交换中心却绕到了西雅图，所以延迟整整有 14 毫秒左右。总之，我们当时就觉得：“不行，我们必须走波特兰的交换中心。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I mean, it's very common when you're a big company, right? You like connecting your own like data center or whatever, but it's like. It was uniquely just a pain with Notion because the. The or like most of the, like if you're buying in Ashburn, Virginia, right? Like US East. The Google, like the GCP and, and AWS data centers are like within a millisecond on, on each other, on the public exchanges. But in Oregon, uniquely, the GCP data center sits like a couple hundred kilometers like east of Portland. And the AWS region sits in Portland, but the network exchange they go through is through Seattle. So it's like a full like fourteen milliseconds or something like that. And so anyway, yeah, it's, it's, so we were like, okay, we can't, we have to go through an exchange in Portland.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 而且你们宁愿这么干，也不愿意自己跑个 ZooKeeper。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And you'd rather do this than like run your zookeeper and.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对，宁愿这样，因为这样没有状态。我不想在两个系统里维护状态。我想这全都源于我和联合创始人 Justine 之前值班 on-call 太久了。最糟糕的故障，就是你在多个地方存了状态，而且它们没同步上。所以这真的源于非常纯粹的痛苦经验：想象一下自己愿意在凌晨三点被什么问题叫醒，而 ZooKeeper 里出问题绝对不在其列。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yes, way rather, like it doesn't have state. I don't want state in two systems. And I think I, all of that is just informed by Justine, my co-founder and I had just been on call for so long. And the worst outages are the ones where you have state in multiple places that's not syncing up. So it really came from, from a, like just a very pure source of pain. Of just imagining what we would be okay being woken up at three AM about. And having something in Zookeeper was not one of them.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 当时跟 Notion 谈的时候，他们会在意这些吗？还是说他们只……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: We were talking to like a notion or something, do they care? Or do they just?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 他们只在意延迟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: They just cared about latency.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 只在意延迟成本，仅此而已。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: The latency cost, that's it.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 他们只在意延迟。我们就自己扛下了成本。我们当时觉得，我们对这件事很有信心，总有一天可以把他们迁到 AWS 上，所以就买光纤好了，没关系。大概要五千美元，通常买光纤会买好几条线，但我们当时只买得起一条。不过我们会测试，确保走公网时也很顺畅。所以我们做了很多工作，总之，确实是那样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: They just cared about latency, right? And we just absorbed the cost. We're just like, we have high conviction in this. At some point we can move them to AWS, right? And so we just, we'll, we'll buy the fiber. It doesn't matter, right? And it's like five thousand, and we, usually when you buy fiber, you buy like multiple lines and we're like, we can only afford one. But we will just test it that when it goes over the public internet, it's like super smooth. And so we did a lot. It's anyway, it's, yeah, it was.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 挺酷的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: That's cool.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 可以想象你们跟 GCP 销售代表说话的场景：“不，我们要买，因为我们知道自己会流失。大概六个月后我们就会从你们这儿迁到 AWS，但在这期间，我们先这么干。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Can imagine talking to the GCP rep and it's like, no, we're gonna buy because we know we're gonna churn. We're gonna churn from you guys and go to AWS in like six months, but in the meantime, we'll do this.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 说真的，顺便一提，这个工作负载现在依然跑在 GCP 上，因为它非常稳定可靠。所以这从来不是要搬离 GCP 的问题，老实说，就是为了给 Notion 提供他们应得的延迟，而且我们不想让他们操心任何这些事。他们当时还说：“哦，出站流量费可能会很贵。”我们就说：“行，管他呢，我们在 AWS 里直接和你们做 VPC 对等连接，成本我们来扛，需要做什么我们就做什么。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I mean, like they, you know, this workload still runs on GCP for what it's worth, right? Because it's so, it was just, it was so reliable. So it was never about moving off GCP. It was just about, honestly, it was just about giving notion the latency that they deserved, right? And we didn't want them to have to care about any of this. We also, they were like, oh, egress is gonna be bad. It was like, okay, screw it. Like, we're just gonna like VPC peer with you in AWS. We'll eat the cost. Yeah, whatever needs to be done.</p>
+</details>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 实际的工作负载是什么？因为我想，在 AI 场景下，相对于模型生成的时间，14 毫秒好像真的不算什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: What were the actual workloads? Because I think when you think about AI, it's like fourteen milliseconds is like really, doesn't really matter in the scheme of like a model generation.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 对，别人告诉了我们必须要打败的延迟目标。所以我们就盯着 trace 看，然后像手绘一样思考 trace 的各种延伸情况。而且这背后还有很多门道，因为如果是 14 毫秒对比 7 毫秒，你就能多塞进一次往返通信。所以我们必须调优 TCP，尽量在每次往返里发送尽可能多的数据，提前预热所有连接。这些往返会带来很多叠加效应。但总的来说，就是不管对手是谁，我们必须把延迟降到比对方更低。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, we were told the latency, right? That we had to beat. All right, so, so we're just looking at the traces, right? And then sort of like hand draw, like, you know. Kind of like looking at the trace and then thinking, what are the other extensions of the trace, right? And there's a lot more to it because it's also, when you have, if you have fourteen versus seven milliseconds, right? You can fit another round trip. So we had to tune TCP to try to send as much data in every round trip, pre-warm all the connections. And there was, there's a lot of things that compound from having these kinds of round trips. But in the grand scheme, it was just like, well, we have to beat the latency of whatever we're up against.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我是说，Notion 本身就是一家数据库公司，他们完全可以自己做这件事，他们自己就做了很多数据库工程。你们当初是怎么打进去的？能聊聊这个过程吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Which is like they, I mean, Notion is a database company. They could have done this themselves. They, they do lots of database engineering themselves. How do you even get in the door? Like, yeah, just like talk through that kind of.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 上次我在旧金山的时候，还和 Notion 的一位工程师聊过，他当时是我们在那边的支持者之一。他们当时只是想确保单用户成本符合他们所需的经济模型。我的想法很简单：云厂商向我收费，我得从中赚取回报；然后我的客户也得从我这里赚取回报。所以整个链条上都必须有毛利，产品就是这么做出来的。我们的客户需要做出适合 Turbopuffer 的那套权衡，如果他们对此满意，那就太好了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Last time I was in San Francisco, I was talking to one of the engineers, actually, who, who was one of our champions at, at Notion. And they were, they were just trying to make sure that the, you know, per user cost matched the economics that they needed, you know? Like, it's like the way I think about it is like, I have to earn a return on whatever the clouds charge me. And then my customers have to earn a return on that. And it's like very simple, right? And so there has to be gross margin all the way up and that's how you build the product. And so then our customers have to make the right set of trade off the turbo puffer makes. And if they're happy with that, that's great.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你觉得自己是在和“内部自研还是外购”竞争，还是在和其他供应商之间“外购对比外购”？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Do you feel like you're competing with build internally versus buy or buy versus buy?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 不好意思，前面铺垫了这么多，就是为了回答你这个问题。Notion 的那位工程师告诉我，他们之前大概在餐巾纸上画过架构，还纳闷为什么没人做出这种东西，然后他们看到了 Turbopuffer，就觉得“这简直就是我们要的东西”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, so sorry, this was all to build up to your question. So. One of the notion engineers told me that they'd sat and probably on a napkin like drawn out, like, why hasn't anyone built this? And then they saw turbo puffer and it's like, well, it's literally that. So.</p>
+</details>
+<p data-translation="zh">而且我觉得 AI 也改变了“自研还是外购”的考量：重点不再是“我们能不能做出来”，而是“我们有没有时间做出来”。我觉得他们当时的感觉是，如果这个团队能做到这一点，而且感觉像是自己团队的延伸，那我们就能走得快得多，这对他们非常非常有利。当然，他们也确实把我们狠狠考验了一番，做那个 POC 的时候我们熬了好几个很长的通宵。他们确实是我们继 Cursor 之后的第二个大客户，而做 Cursor 的时候我们也熬了很多夜。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think AI has also changed the buy versus build equation in terms of it's not really about can we build it? It's about do we have time to build it? And I think they, like, I think they felt like, okay, if this is a team that can do that and they, they feel enough of like an extension of our team, well, then we can go a lot faster, which would be very, very good for them. And I mean, they put us through the, through the test, right? Like we had some very, very long nights to, to, to do that POC. And they were really our biggest, our second big customer after Cursor, which also was a lot of late nights, right?</p>
+</details>
+<h3 id="与-cursor-的早期合作故事" data-reading-heading="">与 Cursor 的早期合作故事</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: 我们要不要聊聊 Cursor 的那个故事？他们非常感谢你们和他们紧密合作。我听过 Sualeh 那边的版本，但我很好奇从你的角度看是什么样的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, I mean, should we go into that story, the, the, the cursor story, like a lot? They credit you a lot for working very closely with them. So I just want to hear, I, I've heard this. Story from Swale's point of view, but like I'm curious what it, what it looks like from your side.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 其实我还没听过 Sualeh 那边的版本，也许你待会儿可以交叉印证一下。在我的记忆里，那是在我们发布产品的第二天。我整个夏天都在做第一版，Justine 当时还没加入，因为那个夏天我没告诉任何人我在做这个，我就是全神贯注地把它做出来。不然很容易把“聊一件事”误以为是“真正在做这件事”。所以我当时就决定不说了，直接干。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I actually haven't heard it from Swale's point of view, so maybe you can now cross-reference it. The way that I remember it was that the day after we launched, which was just, you know, I'd worked the whole summer on, on the first version. Justine wasn't part of it yet because I just, I didn't tell anyone that summer that I was working on this. I was just locked in on building it. Because it's very easy otherwise to confuse talking about something to actually doing it. And so I was just like, I'm not gonna do that. I'm just gonna do the thing.</p>
+</details>
+<p data-translation="zh">我把它发布出来的时候，Turbopuffer 就是一个跑在单台八核机器的 tmux 会话里的 Rust 二进制文件。我部署的方式就是盯着请求日志，然后按 Ctrl+C 停掉，心想“好，现在没请求了，升级二进制文件吧”。真的是你能想象到的最简陋的做法。这是故意的，因为以前在 Shopify 我们也老这么干，在一个东西至少看到一点 PMF 的苗头之前，先跑在 tmux 里。当时就是想看看，到底会不会有人在乎这个东西？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I launched it and at this point, TurboPuffer is like a rust binary running on a single eight core machine in a T-MAX instance. And me deploying it was like looking at the request log and then like command seeing it or like control seeing it to just like, okay, there's no request. Let's upgrade the binary. Like it was like literally the, the, the scrappiest thing you could imagine. It was on purpose because just like at Shopify, we did that all the time. Like we like move, like we ran things in T-MAX all the time to begin with before something had like at least the inkling of PMF. This is like, okay, is anyone gonna care about this?</p>
+</details>
+<p data-translation="zh">然后 Cursor 的联合创始人之一 Arvid 联系了我。Cursor 团队里全都是 IOI、IMO 级别的选手，所以他们说话就是列要点、摆事实。那次邮件往来特别棒，全都是“我们有多少 QPS”“我们现在付多少钱”“我们要往哪儿走”之类的，我们就一直用要点在沟通。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And one of the cursor co-founders, Arvid, reached out and he just, you know. The, the cursor team are like all I O I, I M O, like contenders, right? So they just speak in bullet points and, and facts. So it's like this amazing email exchange just of this is how many QPS we have. This is what we're paying. This is where we're going, blah, blah, blah. And so we're just conversing in bullet points.</p>
+</details>
+<p data-translation="zh">我试着约他们打了几次电话，但那时是 2023 年底，他们正踩在 PMF 的风口上狂奔。有一次 Sualeh 在太平洋时间凌晨 4 点（还是 5 点）给我发邮件，说：“嘿，你现在方便打电话吗？”我在美东，当时是早上 7 点，我就说：“行，没问题。”我们聊了起来。我当时对销售一窍不通，但有种感觉驱使着我：我必须去见见这个团队，这里面一定有戏。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I tried to get a call with them a few times, but they were so, they were like really riding the PMF bull here, just like late twenty twenty three. And one time Swale emails me at like five, no, what was it? Four AM Pacific time? Saying like, hey, are you open for a call now? And I'm on the East Coast and I, it was like seven AM, like, yeah, great, sure, whatever. And we just started talking and something then, I didn't know anything about sales. It was something that just compelled me. I have to go see this team, like there's something here.</p>
+</details>
+<p data-translation="zh">所以我飞去了旧金山，去了他们的办公室。在我的记忆里，我去的时候他们的 Postgres 挂了——Sualeh 跟你说过这事吗？没有？行，当时 Postgres 挂了，所以他们正忙着处理这个。我尽量看看自己能不能帮上忙，毕竟我稍微懂一点数据库，于是又回到了调 autovacuum 的老话题，我说：“我觉得你们得调一下 autovacuum，Sualeh。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I, I went to San Francisco and I went to their office. And the way that I remember it is that Postgres was down. When I showed up at the office, did Swale tell you this? No, okay, so Postgres was down. And so it's like they were distracting with that. And I was trying my best to see if I could, if I could help in any way, like I knew a little bit about databases. Back to tuning auto vacuum is like, I think you have to tune auto vacuum, Swale.</p>
+</details>
+<p data-translation="zh">那天晚上我们聊了聊如果合作会是什么样子。我就说：“听着，我们全力以赴，你们让我们做什么我们就做什么。”接下来的大约一两周里，他们把所有东西都迁了过来，我们把他们的成本降低了 95%。我想这算是解决了他们的单用户经济模型问题，也顺带解决了好多其他问题。也正是在这个时候，我邀请 Justine 加入做我的联合创始人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so we, we talked about that and then that evening just talked about like, what would it look like? What would it look like to work with us? And I just said, look, like we're all in, like we will just do what, we'll do whatever, whatever you tell us, right? They migrated everything over the next like week or two and we reduced their cost by ninety five percent. Which I think like kind of fixed their per user economics and it solved a lot of other things. And we were just, Justine, this is also when I asked Justine to come on as my co-founder.</p>
+</details>
+<p data-translation="zh">她是我在 Shopify 共事过最棒的工程师，就住在离我两个街区远的地方。我们当时就决定：“好，我们把这事干成。”我们做到了。我们帮他们完成了迁移，接下来一两个月拼了命地工作，确保我们永远不出问题。这就是 Cursor 的故事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>She was the best engineer that I ever worked with at Shopify. She lived two blocks away and we were just, okay, we're just gonna get this done. And we did. And so we helped them migrate and we just worked like hell over the next like month or two to make sure that we were never an issue. And that was, that was the cursor story.</p>
+</details>
+<p data-translation="zh">对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah.</p>
+</details>
+<h3 id="代码搜索rag-与混合检索" data-reading-heading="">代码搜索、RAG 与混合检索</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: 代码和普通文本是不同的工作负载吗？我不知道，它只是普通文本吗？还是一样的东西？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And is code a different workload than normal text? I don't know. Is, is it just text? Is it the same thing?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: Cursor 的工作负载基本上是把整个代码库做 embedding，他们会按自己的方式切块。他们有自己的 embedding 模型，这一点他们公开过。他们在评估中发现，在一个非常特定的工作负载上能有 25% 的提升。他们发过好几篇博客讲这个。我觉得它在大型代码库上效果最好，而他们专门为此训练了自己的 embedding 模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah. So Cursor's workload is basically they, they will embed the entire code base, right? So they, they will like chunk it up in whatever they would, they do. They have their own embedding model, which they've been public about. And they find that on, on their evals, it, there's one of their evals where it's like a twenty five percent improvement on a very particular workload. They have a bunch of blog posts about it. I think it works best on larger code basis, but they've trained their own embedding model to do this.</p>
+</details>
+<p data-translation="zh">如果你用过 Cursor 的 agent，你会看到它会做搜索。他们也公开过，他们对模型做了后训练，让它非常擅长语义搜索。他们就是这么用的，所以在“帮我找另一段和这个相似的代码”或“实现某个功能的代码”这类查询上效果非常好。他们也会用 grep 来做补充。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so you'll see it if you use the cursor agent, it will do searches and they've also been public around. How they've, I think they post-trained their model to be very good at semantic search as well. And that's, that's how they use it. And so it's very good at like, can you find me another code that's similar to this or code that does this and just in, in this queries? They also use grep to supplement it.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 当然。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Of course.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 现在大家一直在热烈讨论：因为有 grep 了，RAG 是不是已经死了？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: It's been a big topic of discussion, like is rag dead because grep, you know?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 但我确实看到编程公司这边有非常大的需求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: And I mean, like I just, we, we see lots of demand from the coding companies.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 到处都在做搜索，是的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Search in every part, yes.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我们看到了实实在在的需求。我喜欢看案例研究，不喜欢空谈“行业未来会往哪儿走”或者对 AI 搞宏观经济分析，后来证明那纯属浪费时间，因为没人能真正预测。所以我只收集案例研究。Cursor 把他们正在做的事情分享得很棒，我也希望其他使用 Turbopuffer 的编程实验室能这样做。但在特定查询上，这确实能带来差异。当然，我们也能做文本搜索，也能做正则。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: We, we, we see demand. And so, I mean, I'm, I like case studies. I don't like, like just doing like thought pieces on this is where it's going and like trying to be all macroeconomic about AI. That's has turned out to be a giant waste of time because no one can really predict any of this. So I just collect case studies and I mean, Cursor has done a great job talking about what they're doing. And I hope some of the other coding labs that use TurboPuffer will do the same. But it does seem to make a difference for particular queries. I mean, we can also do text, we can also do rejects.</p>
+</details>
+<p data-translation="zh">不过我也得说，Cursor 接入 Turbopuffer 时的安全姿态非常出色。他们用自己的 embedding 模型，这让逆向工程变得非常困难；他们会混淆文件路径，所以光看数据很难了解代码库的任何信息。另外，针对他们的客户，他们会用自己的加密密钥把数据加密后存在 Turbopuffer 的存储桶里。所以整个设计真的非常非常棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But I should also say that Cursor's like security posture into TurboPuffer is exceptional, right? They have their own embedding model, which makes it very difficult to reverse engineer. They obfuscate the file paths, they like, you, it's very difficult to learn anything about a code base by looking at it. And the other thing they do too is that for their customers, they encrypt it with their encryption keys in TurboPuffer's bucket. So it's, it's, it's really, really well designed.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 也就是说，这些都是他们为了和你们合作而额外做的，因为你们不是 Cursor 内部系统。没错，这其实就是使用任何数据库的最佳实践，不只是对你们。是的，很有道理。对我来说，得到的经验就是：所有工作负载都是混合的。你既想要语义搜索，也想要文本搜索、正则，甚至 SQL，谁知道呢。把所有赌注都押在某一种查询模式上是挺傻的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And so this is like extra stuff they did to work with you because you are not part of Cursor. Exactly. And this is just best practice when working in any database, not just you guys. Okay, yeah, that makes sense. Yeah, I think for me, like the, the, the learning is kind of like, you're like, all workloads are hybrid, like, you know? Like you, you want the semantic, you want the text, you want the reg X, you want SQL, I don't know. But like, it's silly to like be all in on like one particular query pattern.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我很喜欢 Cursor 的 Sualeh 描述这件事的方式——我这里可能会转述得不太准确，毕竟我是做数据库可扩展性的，除了网上看到的，我对训练模型一窍不通。他把这描述成“缓存计算”：在某个时间点，你看着某段特定的上下文，聚焦在某个数据块上，然后说“这就是神经网络在这个时间点的一层”。做这样的缓存计算从根本上来说非常有用。至于它的价值随时间会怎么变化，我不确定，但目前看来价值很大。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I think like, I really like the way that, that Swale at Cursor talks about it. Which is, I'm gonna butcher it here and you know, I'm a, I'm a database scalability person. I'm not a, I, I don't know anything about training models other than what the internet tells me. And what, the way he describes it, this is just like cache compute, right? It's like you have a point in time where you're looking at some particular context and focused on some chunk. And you say, this is the layer of the neural net at this point in time. That seems fundamentally really useful to do cache compute like that. And how the value of that will change over time, I'm not sure, but there seems to be a lot of value in that.</p>
+</details>
+<h3 id="agentic-search-带来的并发挑战" data-reading-heading="">Agentic search 带来的并发挑战</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 能聊聊工作负载的演变吗？大概两年前，搜索只是在 LLM 查询开始时做一次，用来构建上下文。现在有了 agentic search（不管你怎么叫它），模型既在写代码、改代码，又会在之后再次搜索。有哪些新型的工作负载？你们又为此对架构做了哪些调整？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Maybe talk a bit about the evolution of the workload, because even like. Search, like maybe two years ago, it was like one search at the start of like an LLM query to build the context. Now you have agentic search, however you want to call it, where like the model is both writing and changing the code and it's searching it again later. Yeah. What are maybe some of the new types of workloads or like changes you've had to make to your architecture for it?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我觉得你说得对。以前我一想到 RAG，就会想到“有一个 8,000 token 的上下文窗口，你得物尽其用”，而搜索就是实现这一点的办法。现在一切都在转向“直接让 agent 自己去干”。回到刚才说的，LLM 很擅长基于数据做推理，所以我们现在只是一个工具调用。我们越来越看到客户都在这么用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I think you're right. When I think of rag, I think of, hey, there's an eight thousand token context window and you better make it count. And search was a way to do that. Now, yeah, everything is moving towards the, just let the agent do its thing, right? And so back to the thing before, right? The LLM is very good at reasoning with the data and so we're just a tool call, right? And that's increasingly what we see our customers doing.</p>
+</details>
+<p data-translation="zh">现在我们看到客户提出更多需求的是高并发。比如 Notion 在每一次往返里都会发起多得离谱的查询，就因为他们能这么做。我现在用 Cursor 的 agent 时，也看到它们发出的并发比我以前见过的都高。这有点像我们设计数据库的方式——尽可能在每次往返里压榨出最高并发——agent 现在也是这么干的。这是个新变化，意味着趁数据集还在热缓存里，用尽可能少的轮次，一次性向数据集发出海量的查询。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What we're seeing more demand from, from our customers now is to do a lot of concurrency, right? Like Notion does a ridiculous amount of queries in every round trip just because they can't. And I'm also now, when I use the cursor agent, I also see them doing more concurrency than I've ever seen before. So a bit similar to how we designed the database to drive as much concurrency in every round trip as possible, that's also what the agents are doing. So that's new. It means just an enormous amount of queries all at once to the data set while it's warm in as few turns as possible.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 关于这一点我能确认一下吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Can I clarify one thing on that?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 可以。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 他们是把多个用户的请求打包在一起，还是单个用户就会驱动多个查询？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Is it, are they batching multiple users or one user is driving multiple?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 单个用户驱动多个，单个 agent 驱动的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: One user driving multiple, one agent driving.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 并行搜索一堆东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Parallel searching a bunch of things.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 没错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Exactly.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 是啊，做 fast context 那件事的时候也是这样，一次性 8 个并行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, yeah. So the condition also did, did this for the fast context thing, like eight parallel at once.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 可以。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 还有一个很有趣的问题是：怎么确保有足够的多样性，不至于把同一个请求发 8 遍？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And, and like, an interesting problem is, well, how do you make sure you have enough diversity so you're not making the, the same request eight times?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我想这大概也是混合搜索派上用场的地方，它是增加多样性的另一种方式，是一种完全不同的搜索方式。这是个很大的变化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: And I think like, that's probably also where the hybrid comes in, where. That's another way to diversify. It's a completely different way to, to do the search. That's a big change, right?</p>
+</details>
+<p data-translation="zh">以前真的就是一次调用，然后 LLM 花上好几秒返回结果。但现在我们看到的是海量的查询。既然查询量变大了，我们就想办法降价——我们已经把查询价格下调了。这大概是我第一次公开说这个，查询价格降了大概 5 倍，而且为了适应这种海量查询的工作负载，我们可能还会继续往下降。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So before it was really just like one call. And then, you know, the LLM took however many seconds to return. But now we just see an enormous amount of queries. So the, we just see more queries. So we've like tried to reduce query, we've reduced query pricing. This is probably the first time actually I'm saying that, but the query pricing is being reduced like five X. And we'll probably try to reduce it even more to accommodate some of these workloads of just doing very large amounts of queries.</p>
+</details>
+<p data-translation="zh">这是变化之一。我觉得写入比例目前还是非常高，每次读取对应的写入量依然很大，但如果大家真的深入采用这种模式，我们可能很快就会看到这个比例发生变化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>That's one thing that's changed. I think the right, the right ratio is still very high, right? Like there's still an enormous amount of writes per read, but we're starting probably to see that change if people really lean into this pattern.</p>
+</details>
+<h3 id="定价策略与早期创业经历" data-reading-heading="">定价策略与早期创业经历</h3>
+<p data-translation="zh"><strong>[Speaker 4]</strong>: 能稍微聊聊定价吗？我很好奇，传统数据库是按存储收费的，但现在生成 token 非常贵，一次好的搜索查询所带来的实际价值高得多，因为它帮后续节省了推理时间。你们是怎么设计定价结构的？客户那边的接受度又如何？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Speaker 4]</strong>: Can we talk a little bit about the pricing? I'm curious, because traditionally a database would charge of storage. But now you have the token generation that is so expensive, where like the actual. Value of like a good search query is like much higher because they're like saving inference time down the line. How do you structure that as like, what are people receptive to on the other side too?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: Turbopuffer 一开始的定价非常简单。在 Turbopuffer 之前，搜索引擎的定价非常偏重服务器，就是“这是虚拟机，这是每小时的费用”。而我只是拿了张纸坐下来算：如果 Turbopuffer 做得真的很好，加上一点点利润，大概会是多少钱。那就是 Turbopuffer 的第一版定价。我就是在纸上大概估了一下存储放大之类的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, the, the TurboPuffer pricing in the beginning was just very simple. The pricing on this, on for search engines before TurboPuffer was very server full, right? It was like, here's the VM, here's the per hour cost, right? Great. And I just sat down with like a piece of paper and said like, if TurboPuffer is like really good. This is probably what it would cost with a little bit of margin. And that was the first pricing of TurboPuffer. And I just like sat down and I was like, okay, like this is like probably the storage amp or whatever on a piece of paper.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我当时是凭感觉定价（vibe pricing）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I was vibe pricing.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 完全是凭感觉定价，而且定错了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: It was very vibe price and I got it wrong.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 哦。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Oh.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 也不能说定错了，只是 Turbopuffer 当时还没做到第一性原理级别的定价。所以 Cursor 接进来的时候，我根本不认识什么 VC，也完全不懂融资之类的事，我就只看到我的 GCP 账单比收 Cursor 的钱高出一大截。于是我和 Justine 就想：“好吧，我们得优化它。”结果让现在的 VC 有点懊恼的是，正因为一开始面临这么大的定价压力，我们现在是盈利的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Well, I didn't get it wrong, but like TurboPuffer wasn't at the first principle pricing, right? So when Cursor came on TurboPuffer, it was like, like I didn't know any VCs. I didn't know, like, I was just like, I don't know, I didn't know anything about raising money or anything like that. I just saw that my GCP bill was, was hot, was a lot higher than the Cursor bill. So Justine and I were just like, well, we have to optimize it. And I mean, to the chagrin now of, of it, of, of the VCs, it now means that we're profitable because we've had so much pricing pressure in the beginning.</p>
+</details>
+<p data-translation="zh">因为当时刷的是我的信用卡。我和 Justine 在算力账单、公司分拆、还有请不太靠谱的加拿大律师这些事情上花了好几万美元，就是因为我们什么都不懂。如果你一直泡在旧金山，你自然知道要先去融一轮种子前轮。而我当时连“种子前轮”这个词都没听说过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Because it was running on my credit card. And Justine and I had spent like, like tens of thousands of dollars on like compute bills and. Like spinning off the company and like very like, like bad Canadian lawyers and like things like to like get all of this done because we just like, we didn't know, right? If you're like steeped in San Francisco, you're just like, you just know, okay, like you go out, raise a pre seed round. I, I never heard the word pre seed at this point in time.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你们拿下 Cursor 和 Notion 的时候，都没有融资吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: When you had Cursor, you had Notion, you had no funding.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 拿下 Cursor 的时候没有融资。到拿下 Notion 的时候，Lucky 已经投我们了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: With Cursor, we had no funding. Yeah. And by the time we had Notion, Lucky was, Lucky was here. Yeah.</p>
+</details>
+<p data-translation="zh">所以一开始真的就是百分之百按第一性原理凭感觉定了个价，但系统的实际性能还没达到第一性原理的水平。所以我们一开始拼命优化，好歹能有个 5% 左右的毛利，让我不至于崩溃。因为 Cursor 随着业务增长，账单也是直线往上涨，我的债务和信用额度也在跟着飙升，我得不停给银行打电话说“我需要更高的额度”。总之，起步阶段就是那样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it was really just, we vibe priced it one hundred percent from first principles, but it wasn't, it, it was not performing at first principles. So we just did everything we could to optimize it in the beginning for that. So that at least we could have like a five percent margin or something. So I wasn't freaking out because Cursor's bill was also going like this as they were growing. And so my liability and my credit limit was like actively. Calling my bank is like, I need a bigger credit, like it was, yeah, anyway, that was the beginning.</p>
+</details>
+<p data-translation="zh">不过定价维度确实就是存储、写入和查询。我们现在的定价基本上还是靠胶带和唾沫糊出来的，试图去贴近底层物理硬件的成本再加点毛利。今年你们会看到我们推出越来越多定价上的调整。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. But the pricing was, yeah, like storage, writes and query, right? And the, the pricing we have today is basically just that pricing with duct tape and spit to try to approach like, you know. Like a, as a margin on the physical underlying hardware and we're doing, this year, you're gonna see more and more pricing changes from us. Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 像 VPC 对等连接这种事有多重要？毕竟你们在 AWS 生态里，出站流量是要收费的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: And like, is how much does stuff like VPC pairing matter because you're working in AWS land where egress is charged and all that, you know?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我们有个企业版方案，只收一个基础费用，因为我们还没来得及给所有这些东西设计详细的 SKU 定价。但你可以用三种方式运行 Turbopuffer：SaaS 模式，Cursor 就是这么用的；单租户集群，完全独享，Notion 就是这么用的；还有 BYOC 模式，所有东西都在客户自己的 VPC 里面，比如 Anthropic 就是这么用的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: We probably don't like, we have like an enterprise plan that just has like a base fee because we haven't had time to figure out SKU pricing for all of this. But I mean, yeah, you can run TurboPuffer either in SaaS, right? That's what Cursor does. You can run it in a single tenant cluster. So it's just you. That's what Notion does. And then you can run it in, in, in BYOC where everything is inside the customer's VPC. That's what, for example, Anthropic does.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我听下来觉得，这对能进来帮你们理顺这些事的 CRO 来说，可能是最好的职位了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: What I'm hearing is that this is probably the best CRO job for somebody who can come in and.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 说真的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I mean.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 帮你搞定这些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Help you with this.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: Turbopuffer 在第 12 号员工左右的时候就招了一位全职 CFO——具体是第几个我记不清了。我听很多公司说他们有一百个员工了还没有 CFO，我真不知道他们是怎么做到的。有 CFO 感觉就是……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Like TurboPuffer hired, like, I don't know what, what number this was, but we had a full-time CFO as like the twelfth hire or something at TurboPuffer. I think I hear a lot of companies, I don't know how they do it, like they have a hundred employees and not a CFO. It's like having a CFO is like.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 像在正经做生意了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Running a business, man, like, you know?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 太棒了。就像我们的“钱袋子 Mike”，他把钱和很多业务上的事都打理得井井有条，进来帮我们扛起了大量公司运营工作，角色大概介于 COO 和 CFO 之间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: It's so good. Yeah. Like Money Mike, like he just, you know, it just handles the money and a lot of the business stuff. And so he, he came in and just helped with a lot of the operational side of the business. So like COO, CFO, like somewhere in between.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 再顺便提一下 Lucky，我挺好奇的。我见过 Lucky，他现在投 Physical Intelligence 也非常成功。我称他为“通才型超级天使”，什么都投。我一直在想，对于创业者来说，找一个专注开发者工具或数据库、说“我投了二十年数据库”的投资人，和找像 Lucky 这样能帮你牵线所有你需要客户的投资人，哪种更有吸引力？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Just a quick mention of Lucky, just because I'm curious. I've met Lucky and like, he's obviously a very good investor in now on physical intelligence. I call it a journalist super angel, right? He invests in everything. And I always wonder like, you know, is there something appealing about focusing on developer tooling, focusing on databases, going like, I've invested for twenty years in databases versus being like a Lucky where. He can maybe like connect you to all the customers that you need.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 这个问题问得太好了，从来没人问过我。为什么选 Lucky？当时我们确实在和几个人聊。融资的时候我们甚至有点焦虑，因为有个同行刚发布了一个跟 Turbopuffer 很像的产品。当时有人给了我一条建议：就选那个你觉得随时可以拿起电话、不用做任何准备就能完全坦诚相告的人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: This is an excellent question. No, no one's asked me this. Why Lucky? Because there's a couple of people that we were talking to at the time. And when we were raising, we were almost a little, we were like a bit distressed because one of our, one of our peers had just launched something that was very similar to TurboPuffer. And someone just gave me the advice at the time of. Just choose the person where you just feel like you can just pick up the phone and not prepare anything and just be completely honest.</p>
+</details>
+<p data-translation="zh">我之前好像没公开说过这件事：我当时直接给 Lucky 打了个电话，说：“听着，Lucky，如果今年年底前这东西还没有 PMF，我们就把钱全退给你。如果不真的能成，我和 Justine 也不想干下去。所以我们今年想尽全力搏一把，招一批人，而且对所有人都坦诚相待。”我不太懂玩什么套路的时候，我就喜欢明牌打。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I don't think I've said this publicly before, but. I just called Lucky and I was like, look, Lucky, like if this doesn't have PMF by the end of the year, like we'll just like return all the money to you. But it's just like, I don't really, Justine and I don't want to work on this unless it's really working. So we want to give it the best shot this year and like, we're really gonna go for it. We're gonna hire a bunch of people and we're just gonna be honest with everyone. Like when I don't know how to play a game, I just play with open cards.</p>
+</details>
+<p data-translation="zh">Lucky 是唯一一个没被吓到的人。他说：“我从来没听任何人这么说过。”就像我前面说的，我那时候大概连种子轮和种子前轮是什么都不知道，所以就对他非常坦诚。我还问他：“Lucky，你以前投过数据库公司吗？”他说：“没有。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And Lucky was the only person that didn't, that didn't freak out. He was like, I've never heard anyone say that before. As I said, I didn't even know what a seed or pre seed round was like before, probably even at this time. So I was just like very honest with him. And I asked him like, Lucky, have you ever, have you ever invested in database company? He was just like, no.</p>
+</details>
+<p data-translation="zh">当时我心里还犯嘀咕：我是不是太傻了？但我觉得 Lucky 身上有种特别吸引我的地方。他非常真实、非常坦诚，让我觉得自己可以毫无保留地把一切都摊开来说。我觉得那在当时就是绝配，说实话现在也是。他当时就说：“太好了，这是我听过别人对我说过的最坦诚、最离谱的话，不过我喜欢。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And at the time I was like, am I dumb? Like, but I think there was something that just like really drew me to Locky. He is so authentic, so honest, like, and there was something just like, I just felt like I could just play, like just say everything openly. And that was, that was, I think that was like a perfect match at the time. And, and, and honestly still is. He was just like, okay, that's great. This is like the most honest, ridiculous thing I've ever heard anyone say to me, but like that, like that.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 为什么说“竞争对手发了新产品，这事可能做不成”会显得离谱呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Why is it ridiculous to say competitor launch, this may not work out?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 其实更多是因为我说“如果做不成，我就打算在月底或者年底关门大吉”。我不知道，也许这其实很常见吧，但我不知道。他告诉我这很不常见。反正这就是我们选他的原因，而他的表现也一直非常出色。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: It was more just like, if this doesn't work out, I'm going to close up shop by the end of the month, the year, right? Like it was, I don't know, maybe it's common. I, I don't know. He told me it was uncommon. I don't know. That's why we chose him and he'd been phenomenal.</p>
+</details>
+<p data-translation="zh">当时我们聊的其他人都是数据库专家，非常懂数据库，而 Lucky 不懂。结果这反而成了一笔巨大的财富。我和 Justine 都很懂数据库，我们招来的人也都很懂数据库。我们需要的恰好是一个不太懂数据库、也不假装自己懂数据库，只是真心想帮我们对接候选人和客户的人。而他确实做到了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The other people were talking at the time were database experts, like they, you know, knew a lot about databases and Locky didn't. This turned out to be a phenomenal asset, right? I like Justine and I know a lot about databases, the people that we hired know a lot about databases. What we needed was just someone who didn't know a lot about databases, didn't pretend to know a lot about databases and just wanted to help us with candidates and customers. And he did.</p>
+</details>
+<p data-translation="zh">我有一张清单，记录了和我打过交道的所有投资人。在“能归功于他的具体贡献”这项下，Lucky 的子条目多到表现惊艳，简直不可思议。大家常说“没有 ego、一切以创始人利益为重”，我觉得没人比得上他——连我的律师都说：“Lucky 是你能找到的最友善的人。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I have a list, right, of the investors that I have a relationship with. And Locky has just performed excellent in the number of sub bullets of what we can attribute back to him. Just absolutely incredible. And when people talk about like no ego and just the best thing for the founder, I like, I don't think that anyone like even my lawyer is like, yeah, Locky is like the most friendly person you will find.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 好吧，这是我听过最热情洋溢的推荐了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Okay, this is my most glowing recommendation I've ever heard.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 他当之无愧，他非常特别。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: He deserves it. He's very special.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 好的，太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, yeah, okay, amazing.</p>
+</details>
+<h3 id="组建团队创业与加入" data-reading-heading="">组建团队：创业与加入</h3>
+<p data-translation="zh"><strong>[Alessio]</strong>: 既然你提到了候选人，我们或许可以聊聊组建团队。尤其是在旧金山，感觉自己创业比加入一家公司还容易。我很好奇你的经历，特别是你并不全职待在旧金山，而且做的又是技术细节极其底层的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Since you mentioned candidates, maybe we can talk about team building, you know, like especially in SF, it feels like it's just easier to start a company than to join a company. I'm curious your experience, especially not being in SF full time and doing something that is maybe, you know, a very low level of detail and technical detail.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 说到加入还是创业，我从没想过自己会成为一名创始人。Turbopuffer 最开始只是一篇博客文章，后来变成了一个项目，再后来几乎是阴差阳错地变成了一家公司，现在又感觉正在变成一家更大的公司。这些从来都不是我原本的打算。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah. So joining versus starting, I never thought that I would be a founder. I would start with like TurboPuffer started as a blog post and then it became a project. And then sort of almost accidentally became a company and now it feels like it's, it's like becoming a bigger company. That was never the intention.</p>
+</details>
+<p data-translation="zh">最初的动机非常纯粹，就是觉得“怎么还没人做这个？”，然后想“我想成为第一个做出来的人”。我觉得有些创始人会有那种“我绝对不可能给别人打工”的心态，我真的没有这种感觉。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The intentions were very pure. It's just like, why hasn't anyone done this? And it's like, I want to be the, like, I want to be the first person to do it. I think some founders have this like, I could never work for anyone else. I really don't feel that way.</p>
+</details>
+<p data-translation="zh">我只是想看到这件事做成，想和一些我非常喜欢共事的人一起把它做成，并且在过程中享受乐趣。从这个角度来说，这一切都感觉非常自然。所以对我来说，从来不存在“加入还是创业”的抉择，只是这件事在恰当的时机找上了我。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Like, it's just like, I want to see this happen. And I want to see it happen with some people that I really enjoy working with and I want to have fun doing it. And this, this, this has all felt very natural on that, on that sense. So it was never like join versus, versus, versus found. It was just this found me at the right moment.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 我觉得也有理由说你应该加入 Cursor。所以我很好奇你是怎么权衡的：一方面是“我应该去融资，把它做成一家公司”，另一方面是“这是一家正在疯狂增长的公司，技术问题也很有趣，我干脆在 Cursor 内部把它做出来，这样他们就不用加密、不用混淆这些东西了”。你当时有过这种想法吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Well, I think there's an argument for you should join Cursor, right? So I'm curious like how you evaluate it. Okay, I should actually go raise money, make this a company versus like this is like a company that is like growing like crazy. It's like an interesting technical problem. I should just build it within Cursor and then they don't have to encrypt all this stuff. They don't have to obfuscate things like was that on your mind at all or?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 在拿 Lucky 那笔小额支票之前，我确实认真照了照镜子，问自己：“我真的想做这件事吗？”因为一旦拿了钱，我就必须真的去做。我的看法 almost 是这样的：你得有点“够疯狂”，才能愿意一路走到底。那次自我对话就是：“好吧，打造这家公司、尽我所能做到最好，将成为我人生旅程的一部分。”因为如果我邀请别人加入我、让别人进入股权结构表，那我就有最终的责任倾尽所有。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Before taking the, the small check from Locky, I did have like a hard like look at myself in the mirror of like, okay, do I really want to do this? And because if I take the money, I really have to do it, right? And so the way I almost think about it is like, you kind of need to have, like, you kind of need to be like fucked up enough to want to go all the way. And that was the conversation where it's like, okay, this is going to be part of my life journey to build this company and do it in the best way that I possibly can. Because if I ask people to join me, ask people to get on the cap table, then I have an ultimate responsibility to give it everything.</p>
+</details>
+<p data-translation="zh">我觉得好像不是每个人都把这件事看得这么重，也许是我太较真了，我不知道。但那确实是一个非常刻意的决定时刻。从那之后就非常清楚了：“好，我要干了，而且我会倾尽所有。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I don't, I think some people, it doesn't occur to me that everyone takes it that seriously. And maybe I take it too seriously. I don't know. But that was like a very intentional moment. And so then it was very clear like, okay, I'm gonna do this and I'm gonna give it everything.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 确实有很多人不会把它看得那么重。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: A lot of people don't take it that seriously.</p>
+</details>
+<h3 id="什么是-p99-工程师" data-reading-heading="">什么是 P99 工程师</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: 我们来聊聊你提出的“P99 工程师”概念。现在大家都在说十倍效能，甚至有人说工程师可能要失业了，我不知道你怎么看。但你显然很看重 P99 工程师，我想听你详细讲讲。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Let's talk about, you have this concept of the P99 engineer. People are 10xing, everyone's saying, you know, maybe engineers are out of their job. I don't know. But you definitely see a P99 engineer and I just want you to talk about it.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: “P99 工程师”一开始只是我们内部用来讨论候选人、讨论如何打造公司的一个词。大家都说“我们要打造一家人才密度高的公司”，我觉得这句话现在都快成陈词滥调了。我很佩服 Cursor 的创始人的一点是，他们是从第一性原理推导出这一点的：“我们就是需要一支人才密度高的团队。”我见过一些人才密度不高的团队，也亲眼见过反面教材——只要你在大公司待过，就会发现那种情况在大公司里几乎是必然发生的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah. So the P99 engineer was just a term that we started using internally to talk about candidates and talk about how we wanted to build the company. And, you know, like everyone else is like, we want a talent dense company. And I think that's almost become trite at this point. What I credit the Cursor founders a lot with is that they just arrived there from first principles of like, we just need a talent dense, talent dense team. And I think I've seen some teams that weren't talent dense and like seen the counterfactual run, which if you've run in, been in a large company, you will just see that, like it's just logically will happen at a large company.</p>
+</details>
+<p data-translation="zh">所以这一点对我和 Justine 来说超级重要，而且非常难维持。因此我们需要一套语言来描述它。我有一份文档叫《P99 工程师的特质》，上面列着一条条要点。每次面完试以及每次复盘会，我都会看一遍那份清单。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so that was super important to me and Justine. And it's very difficult to maintain. And so we just needed, we needed wording for it. And so I have a document called traits of the P99 engineer. And it's a bullet point list. And I look at that list after every single interview that I do and in every single recap that we do.</p>
+</details>
+<p data-translation="zh">而且每次复盘会，不管前面讨论得怎么样，我最后都会以某种方式说一句：“我打算拒掉这个候选人。”因为我想看大家会不会为这个人据理力争。默认选项不应该是“我们要录用这个人”，而应该是“我们绝对不录用这个人”。如果大家只是敷衍地说“嗯，也许还行吧”，那这个人就不对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And every recap, we end with, I end with some version of, I'm going to reject this candidate. Completely irregardless of what the discourse was. Because I want to see people fight for this person. Because the default should not be, we're going to hire this person. The default should be, we're definitely not hiring this person. And, you know, if everyone was like, ah, maybe throw a punch, then this is not the right.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你们的做法是不是必须至少有一个支持者站出来说：“是的，我愿意押上我的职业声誉担保他”？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Do you operate like if there's one, there must have at least one champion who's like, yes, I will put my career on, on, on the line for this, you know?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 差不多就是“押上职业声誉”的意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I see career on the line.</p>
+</details>
+<p data-translation="zh">是的，得有人举起双拳说“我愿意为他争一争”。只要有一个人这么说，那就行，我们录用。不需要所有人都这么认为。面试本来就是设计来考察不同维度的特质的，一个人能在每个维度上都大放异彩的情况其实相当少见。但这一点非常重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, you know, like, I would say someone needs to like have both fists up and be like, I'd fight, right? And if one person said, then okay, let's do it, right? And it doesn't have to be absolutely everyone, right? And like the interviews are always designed that you're checking for different attributes. And if someone is like knocking it out of the park in every single attribute, that's, that's fairly rare. But that's really important.</p>
+</details>
+<p data-translation="zh">《P99 工程师的特质》里有很多条，还有 P99.9 工程师、P99.99 工程师的特质，清单很长。我给你举几个我们看重的例子。我觉得 P99 工程师都有过把发展轨迹或某件事“按自己的意志强行扭转”的经历——在某个时刻，他们就是硬生生让计算机做到了它必须做到的事。他们的职业生涯中会有这样的时刻，而且希望不止一次。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so the traits of the P99 engineer, there's lots of them. There's also the traits of the P like triple nine engineer and the quadruple nine engineer, right? This is like, it's a long list. I'll give you some samples, right, of what we, what we look for. I think that the P99 engineer has some history of having bent like their trajectory or something to their will, right? Some moment where it was just, they just, you know, made the computer do what it needed to do. There's something like that and it will, it will occur to them at some point in their career and hopefully multiple times, right?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 能举一个你们工程师的例子吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Give me an example, one of your engineers that like.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我举一个。我们发布了一个叫 ANN V3 的东西，现在也在做 V4 和 V5。ANN V3 可以检索 1000 亿个向量，P50 延迟大约 40 毫秒，P99 延迟 200 毫秒。也许别人也做到过，我敢肯定 Google 等公司做到过，但我们还没见过有哪家——至少在面向公众提供的 SaaS 产品里——能做到这一点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I'll give an engineer. So we, we, we launched this thing called ANN V3. We could, we're also, we're working on V4 and V5 right now, but ANN V3 can search 100 billion vectors with a P50 of around 40 milliseconds and a P99 of 200 milliseconds. Maybe other people have done this. I'm sure Google and others have done this, but we haven't seen anyone, at least not in like a publicly consumable SaaS that can do this.</p>
+</details>
+<p data-translation="zh">这就是 Turbopuffer 首席架构师 Nathan 干的事。当时的软件根本做不到这一点，他在团队许多人的协助下，在六到八周内硬生生让它在一个非常特定的工作负载上做到了。Turbopuffer 里有很多这样的例子，而这真的就是把软件和 X86 架构按你的意志强行扭转。亲眼看着那个过程简直令人惊叹。你希望能看到候选人有过这样的时刻。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And that was an engineer, the chief architect of TurboPuffer, Nathan, who more or less just bent this, the software was not capable of this. And he just made it capable for a very particular workload in like a, you know, six to eight week period with the help of a lot of the team, right? There's numerous of examples of that at TurboPuffer, but that's like really bending the software and X86 to your will. It was incredible to watch. You want to see some moments like that.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 那不是 P99.9 了吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Isn't that triple nine?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我觉得……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I think.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 那才叫 P99.9？刚才说的还只是两个 9。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: What's called triple nine? That was only 29.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 我觉得这对 P99 来说要求太高了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I feel like this is too high for 99.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: Nathan 确实是，他那个 P 后面跟着很多个 9。我觉得这是一项特质。另一项特质是，P99 工程师花很多时间看地图。通常来说，那是他们最喜欢的 UX，他们就是喜欢看地图。你见过那种坐在那儿滑手机、不停在地图上划来划去的人吗？你们平时不常看地图吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Nathan, Nathan is, Nathan is like, yeah, there's a lot of nines of that P. So I think that's one trait. I think another trait is that the P99 spends a lot of time looking at maps. Generally, it's their preferred UX. They just love looking at maps. You ever seen someone who just like sits on their phone and just like scrolls around on a map? Or did you not look at maps a lot? You guys don't look at maps?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 那我大概算不上这一类人了，我不知道。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I guess I'm not here in there. I don't know, but.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 你已经被取消资格了。那火车呢？你喜欢火车吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: You just disqualify. What about trains? Do you like trains?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 说真的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I mean.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 不够喜欢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Not enough.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 好吧，我管这叫“武器化的自闭倾向”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, okay. This is just like weaponist autism is what I call it, like.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我超爱看地图，那就是我最喜欢的 UX，我喜欢很多……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I love looking at maps. Like it's like my preferred UX and just like, I, you know, I like lots of.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 而不是随便找地方逛？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Instead of like random places?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 就是……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: So like, you know.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 好，这就对了。所以不是随便找地方？你是怎么探索地图的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Yes. Okay, there you go. So instead of like random places? Like, how do you explore the maps?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 没有，刚才只是开个玩笑。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: No, it's, it's just a joke.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 哈哈，其实就是你对某样东西非常着迷，喜欢钻研一件事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: A laugh. It's like you are just obsessed by something and you like studying a thing.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 这个说法的起源是我之前看过一篇某位 IOI 金牌得主的采访。记者问他业余时间做什么，他说“我喜欢看地图”。我当时觉得太有共鸣了，我也超爱在地图上滑来滑去，心想：“哇，加拿大好大，Baffin Island 在哪儿？”我也不知道，但我就是喜欢。总之，P99 工程师就是会有这种执着、着迷的特质。我们在 Turbopuffer 的面试——或者说多轮面试——就是想筛选出其中一些特质。还有很多其他特质，但这些就是我们在找的类型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: The origin of this was that at some point I read an interview with some IOI gold medalist. And it's like, what do you do in your spare time? It's just like, I like looking at maps. I was like, I feel so seen. Like, I just like love like scrolling. I was like, oh, Canada is so big. Where's Baffin Island? I don't know. I love it. Anyway, so those traits of P99, P99 is obsessive, right? Like there's just like, you'll, you'll find traits of that. We do an interview at, at, at TurboPuffer or like multiple interviews that just try to screen for some of these things. So there's lots of others, but these are the kinds of traits that we look for.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 跟你说，有些人听过我聊 DevRel，我确实把 DevRel 看作画地图。你为人们画一张地图，地图会标出公认的地理特征和边界在哪里，同时也会告诉你哪些地方不在范围内。我觉得很多开发者工具公司都想告诉你它们什么都能干，但现实一点吧：你的三个地标就在这里，大家先到这里，再到这里，再到这里，你画一张地图，然后画出一条穿过地图的旅程。对我来说，这就是开发者关系。我确实是这么思考问题的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: I'll tell you, some people listen for like some of my DevRel stuff. I do think about DevRel as maps. You draw a map for people. Maps show you the, what is commonly agreed to be the geographical features of what a boundary is. And it also shows you what is not doing. And I, I think a lot of like developer tools companies try to tell you they can do everything. But like, let's, let's be real, like you, your, your three landmarks are here. Everyone comes here, then here, then here and you draw a map and and then you draw a journey through the map and like that, to me, that's what developer relations looks like. So I do think about things that way.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我觉得 P99 工程师会从权衡的角度思考问题。P99 非常清楚：“嘿，Turbopuffer 没法跑高事务性的工作负载，写入延迟是 100 毫秒。”这是一个非常清晰的权衡。我觉得 P99 非常擅长把每个决定背后的权衡讲清楚。在你的例子里，这不就正是地图的意义吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I think the P99 thinks in trade offs. Right? The P99 is very clear about, you know, hey, TurboPuffer, you can't run a high transaction workload on TurboPuffer, right? It's like the right latency is 100 milliseconds. That's a clear trade off. I think the P99 is very good at articulating the trade offs in every decision. Which is exactly what the map is in your case, right?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 对对，我的世界就是这样的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah, yeah, my, my, my world, my world.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 但你怎么调和这两点呢：一方面你说要强行扭转计算机的意志，另一方面又强调权衡？有时候大家会说“这就是权衡”，但 P99.9 会说“其实这不是真正的权衡，因为我们可以做出以前没人做出来的东西，让它真的跑起来”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: How, how do you reconcile some of these things when you're saying you bend the will of the computer versus like the trade offs? You know, I think sometimes it's like, well, these are the trade offs, but the three nines is like, actually it's not a real trade off because we can make something that nobody has ever made before and actually make it work.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我对“把发展轨迹按意志扭转”的理解是：当你坐下来做粗略估算时，比如“我有 100 台机器，有这么多个 TB 的磁盘，有这么大的带宽”，然后像做高中数学题一样算出理论上能撑起多少 QPS——和我做“vibe pricing”的方式差不多——如果你算完之后再观察真实系统，发现“哦，我们差了 10 倍”。那么“扭转轨迹”就是不断让软件逼近那条第一性原理的理论曲线。P99 甚至可能通过发现超越第一性原理估算的优化手段，直接突破那条线。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: The way I think about the bending trajectory to your will is if you sit down and do the napkin math, right, where you're just like, okay, like if I have 100 machines, they have this many terabytes of disk, they have this bandwidth, whatever, right? And you sit down and you just do the like high school napkin math on this is how many QPS we should be able to drive to it, similar to how I did the vibe pricing, right? If you can sit down and do that and then you observe the real system and you see, oh, we're off by like 10x. Bending trajectory to your will is like just making the software get closer and closer to that first principle line. The P99 might even be able to cross the line, right, by finding even more optimizations than, than, than from first principle.</p>
+</details>
+<p data-translation="zh">所以“让软件按你的意志运行”指的就是这个。至于“让 S3 的 P99 延迟做到 100 毫秒”，那得是能动性极强的人亲自跑到西雅图，找到 S3 团队问“我们怎么把它做到 10 毫秒”——我们说的倒不完全是那种情况，但大概就是这个意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So bending the software to your will is about that, right? Like 100 millisecond P99 to, to S3, I mean, now you're talking like someone really high agency that like goes to Seattle, finds the S3 team and it's like, how are we going to make this 10? You know, like it's, that's not quite what we talk about, right? But yeah.</p>
+</details>
+<h3 id="turbopuffer-的未来" data-reading-heading="">Turbopuffer 的未来</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: Turbopuffer 的未来是什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: What's the future TurboPuffer?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: Turbopuffer 起步的时候，第一幕是向量搜索，最开始我们只做这个。第二幕是全文搜索。今天的 Turbopuffer 已经拥有一套相当先进的全文搜索引擎。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: TurboPuffer started out, act one of TurboPuffer was vector search. That was all we did to begin with. Act two of TurboPuffer is, is and was full text search. TurboPuffer today has a fairly start of the state of the art full text search engine.</p>
+</details>
+<p data-translation="zh">我们在某些查询上超越了 Lucene，特别是我们专门优化过的超长查询，因为那就是今天常见的文本搜索查询——它们由 LLM 生成或经由 LLM 增强，而且是在网络规模的数据集上运行的，比如有人在全部 Common Crawl 数据里搜索一段非常长的文本字符串。我们在其中一些基准测试上击败了 Lucene，而且预计未来会在越来越多的查询上击败它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We beat Lucene on some queries, in particular very long queries that we've optimized for because those are the text search queries we see today. They're generated by LLMs or augmented by LLMs. And we see them on web scale data sets, right? Like someone searching for a very long text string on all of common crawl. We beat Lucene on some of those benchmarks. And we expect to continue to beat Lucene on more and more queries.</p>
+</details>
+<p data-translation="zh">这是性能和规模方面。Turbopuffer 现在在全文搜索的性能和规模上表现非常出色。我们现在的工作重点是为全文搜索增加越来越多的功能。大家对全文搜索的功能预期很多，而且全文搜索依然非常有价值。比如你按下 Command+K 搜索“SI”，基于 embedding 的搜索可能会觉得“哦，这是表示同意的意思”，因为“sí”在西班牙语里是“是”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>That's the performance and scale. TurboPuffer does phenomenally now at full text search performance and scale. What we work on now is more and more features for full text search. People expect a lot of features with full text search. And full text search is still very valuable, right? If you go in and you press command K and you search for SI and embedding based search might be like, oh, this is something agreeable because that's C, that's yes in Spanish, right?</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 在意大利语里也是，而且还让人想到 Python。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: With Python and Italian too.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 但在全文搜索里，它可能是一篇文档的前缀，比如“我讨厌 Simon 的所有理由”，这完全是两码事。所以这种贴合人类大脑运作方式、将数据精准映射到用户的能力非常重要，但这需要大量功能。我们现在正全力推进这些功能的增长，你会看到我们每个月都在更新日志里加入越来越多的全文搜索功能，从而做到完全兼容，我们也确实看到有人因此从传统搜索引擎迁移到了 Turbopuffer。这是我们今年的一大重点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: But in full text search, that's the prefix of maybe a document of like, you know, these are all the reasons I hate Simon, right? Like this, this is like, that's a completely different. So that augmentation to like how the human brain works and mapping like data to user is very important, but it's a lot of features. That feature growing is what we're firmly on and you will see us just adding to the change log every month, just more and more full text search features. So we're like fully compatible and we see, we're seeing people move from some of the traditional search engine onto TurboPuffer for that. That's a big focus of TurboPuffer this year.</p>
+</details>
+<p data-translation="zh">今年 Turbopuffer 的另一个重点就是规模。我们看到越来越多的公司想要搜索基本达到 Common Crawl 级别的数据集，无论是公司内部还是外部，比如一次性查询 1000 亿个向量或 1000 亿篇文档。这非常棘手，我们想让它更便宜、更快。这就是我们今年的一大重点：我们刚发布了前面提到的 ANN V3，正在开发 ANN V4，同时也规划好了 ANN V5 的方向。至于全文搜索，很多功能会归入 FTS V3，不过它们会逐步推出。这些都是目前最重大的特性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The other, the other focus of TurboPuffer this year is just on scale. We're seeing more and more companies that want to search basically common crawl level types of data sets. Both internally a company and externally at a time, like query like 100 billion vectors or 100 billion documents at once. This is tricky and we want to make it cheaper and we want to make it faster. That's a big focus for TurboPuffer this year. That's, you know, we just released ANN V3, which we talked about before. We're working on ANN V4 and we're also have planned what we're going to do with ANN V5, right? And then on full text search, we're working on a lot of these features will be like FTS V3, but it will all roll out incrementally. Those are some of the really big features.</p>
+</details>
+<p data-translation="zh">另一件事是我们的控制台（dashboard）。你们有谁登录过 Turbopuffer 的控制台吗？上面其实没多少东西，看起来几乎像是两年前某个创始人坐下来凑合写了个能用的界面，然后接下来两年别人又在上面零零碎碎地打补丁，到了某个时候为了跟上需求才加了 SSO 之类的东西。实际情况可能确实如此，反正我想要把像 phpMyAdmin 那样的体验带回来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then the other thing is our dashboard, have any of you ever logged into the TurboPuffer dashboard? There's not very much there. It almost looks like if a founder two years ago just sat down and wrote enough dashboard that there was at least something there. And then other people just sort of added stuff on for the next two, like the, the following two years and then at some point SSO and other things to just catch up. And it may or may not be what happened, but adding like, I want PHP my admin back.</p>
+</details>
+<p data-translation="zh">你们还记得 phpMyAdmin 吗？它真的太好用了。我觉得数据库控制台与数据库本身之间那种软硬件般的紧密结合，让我非常期待。未来还会有不少新东西发布，比如我们之前聊到的一些定价调整之类的，但目前最重头戏的就是这些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Like, do you, do you guys remember? It was, it was so good, right? And I think that that like software hardware integration between the, the dashboard of the console of the database and the database itself. I'm, I'm really excited for that. There's lots of other things that are going to come out in the next two, like we talked a bit about some, some pricing and, and things like that. But those would be some of the big hitters right now.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你提到了 Turbopuffer 的不同“幕”。我忍不住要问：是的，今年有这些要做的事，但我肯定你脑海里已经在思考下一个阶段了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: You talk about eras of like TurboPuffer. I just, I have to ask like, yes, there's the stuff that you're working on this year, but like, I'm sure in your mind, you already have the next phase that you're already thinking about.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 第三幕？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Act three?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 可以。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yes.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 第四幕？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Act four?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 对。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 第五幕？关于这个，我想说的是……</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Act five? What I'll say about that.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 都不算数，你不用现在决定。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: None of the candidates. You don't have to decide.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 好吧，我只想说，如果你想打造一家大型数据库公司，随着时间推移，这个数据库几乎必须实现每一种查询计划。因为一旦数据存进了数据库，用户过一段时间就不会只满足于搜索，还会说“我想对这一列做聚合”“我想 join 这份数据”，什么都想要。但作为一家初创公司，你唯一的模式就是专注。所以你必须规划好每一幕，不能操之过急。我觉得我们看到一些同行非常急躁，战线拉得太长了。我今天早上刚和我们的 CTO 以及首席架构师吃早饭，我一直在跟团队说，到了年底我们最有可能后悔的事，就是试图做得太多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah. I, I'll just say that if you want to build a big database company, the database over time has to implement more or less every query plan. Because when you have your data in a database, you expect it to over time, not just search, but also, hey, I want to aggregate this column. I want to join this data, all of that. But when you're a startup, your only mode is really just focus. So you have to lay out the acts and you have to not get over eager. And I think we've seen some of our peers get very over eager and over extend themselves. And what I keep telling the team, I was just having breakfast this morning with our CTO and chief architect and we were talking about like, what we're most likely to regret at the end of the year is having tried to do too much.</p>
+</details>
+<p data-translation="zh">所以第三幕的候选方向可能是支持一些更简单的 OLAP 查询；也可能是稍微往日志和 trace 追踪这边靠一点，我们看到有些人有这方面的需求，一些非常简单的场景也许可以做；还可能是时序数据，也有人在尝试。用 Turbopuffer 其实能做很多不同的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so act three candidates could be, you know, a bunch of simpler OLAP queries, right? It could be lending ourselves a little bit more into, we see some people who want to do traces and logging and things like that. Some very simple use cases could be that, right? It could be maybe some time series. Some people are trying to do that, right? Like there's lots of different things that you can do with TurboPuffer.</p>
+</details>
+<p data-translation="zh">但就目前而言，如果你想把 Turbopuffer 主要用于非搜索场景，那大概不太合适。不过我们确实看到有客户这么干，比如 Cursor 有一次就把大约 20 TB 的 Postgres 数据迁到了 Turbopuffer，因为反正数据已经在那儿了，而且能跑通，那几种特定的查询计划我们知道表现很好，所以他们直接全迁过去以推迟分片。我们在决定真正加倍投入 Turbopuffer 的下一幕之前，会先观察类似这样的模式。但今天如果你使用 Turbopuffer，应该是出于搜索对你非常重要。在此基础上我们可能会支持很多辅助查询，但现阶段那些不该是你选择 Turbopuffer 的主要理由。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But for now, the like, if you're trying, trying to do not search on TurboPuffer is the primary use case, you probably shouldn't. But we see some customers that are like, oh, like at some point Cursor moved like 20 terabytes of Postgres data into TurboPuffer. Because like it's, it's there, it works. And these particular query plans we know work well. And so they just moved it all to defer sharding. So we look for patterns like that in what future acts of TurboPuffer are going to be before firmly doubling down on them. But we wouldn't, if today, if you're using TurboPuffer, it should be because search is very important to you. And then we might do a lot of auxiliary queries to that, but that should not be the main reason to go to TurboPuffer at this point in time.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 你没提到一个我原本在等的东西，就是图查询，比如图数据库那样的查询。用你们现有的能力是不是基本能很轻松地复现？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Yeah. You didn't mention, one thing I was looking for was graph type queries, like graph database, graph queries. Can you basically trivially replicate this with what you already have?</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我们确实看到有人在这么做了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: We see some people doing that.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 因为你们有并行查询，本质上是一回事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Right? Because you have parallel queries and it's, it's the same thing.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 没错，我们确实看到有人这么做。在底层，Turbopuffer 就是一个 KV 存储，然后我们在上面暴露各种接口。所以确实有人在用它做图。我觉得我们的路线图非常明确，就是打造那个将 AI 连接到海量数据的数据库，关键在于按正确的顺序推进——而好公司之所以好，就在于做事的顺序。我们的客户本身就是 P99，他们会告诉我们下一步最关心什么。现在他们中有些人正在做图，如果他们需要更多图数据库特性，自然会来敲我们的门，我们也会相应调整优先级。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Exactly. So we see some people doing that, right? Like at the under, like TurboPuffer is just a KV, right? And then we expose things on top of it. So we are seeing people do that. And I think, you know, our roadmap is very much just the database that connects AI to a very large amount of data is what the path is to do that in the right order, which is what a good startup is around, what is the order to do things in. Our customers are P99 and they will tell us what they care most about next. And so some of them are doing graphs now. And if they need more graph database features, they'll be banking our door and we'll prioritize accordingly.</p>
+</details>
+<h3 id="关于茶的偏好" data-reading-heading="">关于茶的偏好</h3>
+<p data-translation="zh"><strong>[Swix]</strong>: 好了，聊聊茶吧。你很贴心地送了我们你最喜欢的茶，这款来自 The Green Tea Shop 的 Yabukita Kamairicha（薮北釜炒茶）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Okay, give us the tea. This, you, you kindly gifted us your favorite tea. This is Yabukita Kamari Richa from the green tea shop.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 没错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: That's right.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 聊聊你对茶的热爱吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Talk about your love of tea.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我们刚才录之前也在聊咖啡因，尤其是像这次来旧金山出差的时候，我会摄入很多咖啡因。但茶是我最喜欢的咖啡因来源，就是这款绿茶。我有一张 Airtable 表格，记录了过去大约 15 年里我喝过的 200 种茶，这款是我的最爱。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah, we, we were just talking beforehand about caffeine, I think. And especially when I'm on a trip like this to San Francisco, I consume a lot of caffeine. But this is my preferred, preferred caffeine. It's this green tea. I have an air table with 200 teas that I've tried over time, over the past like 15 years, and this one is my favorite.</p>
+</details>
+<p data-translation="zh">喝茶的话，大概分六大茶类。我喜欢绿茶，尤其是通常更偏爱中国绿茶，其实不太喜欢日本绿茶。但日本某个小县专门用中国的方法来做日本绿茶，味道简直绝了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, when you drink a tea, there's different, there's like six different types of tea. I like green tea. In particular, I generally prefer Chinese green tea. And I don't really like Japanese green tea, but this little prefecture somewhere in Japan has specialized in like, they're like Japanese, but doing it the Chinese way. And it's just phenomenal.</p>
+</details>
+<p data-translation="zh">茶界很有意思的一点是，虽然你可能在几百家店里都能买到同一种茶，但每家店对接的都是不同的茶农家庭，各自在某座山上种着茶树。而多伦多 The Green Tea Shop 的那位日本女士，我不知道她怎么做到的，反正她找到了一户非常棒的茶农，因为她家的这款就是最好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But then the interesting thing about the tea world is that all of the different, like you can find this particular tea. There's probably, you know, hundreds of places that sell it, but they all go to a different family, right? On whatever mountain that they have these like camellia sinensis bushes, bushes on. And this woman, Japanese woman in Toronto from the green tea shop. I don't know. She's just like, has found a really good family because that's the best one.</p>
+</details>
+<p data-translation="zh">喝这款茶最好的季节是再过几个月春茶采摘的时候。现在这批有点陈了，我最喜欢春天的鲜茶。希望你们还是会喜欢，只是现在不太应季。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The best time of year to get this is in a few months when they do the spring harvest. Now it's like kind of old. It's just like, I love the spring for the fresh tea. So I hope you enjoy it, but it's not the right time of year.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 过季了。我以前甚至不知道茶还分季节，显得好没见识。不过我觉得这和你喜欢地图、做事执着、在所有事情上都追求 P99 的性格特别契合，真棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: It's out of season. Yeah. I, I actually didn't even know tea has seasons. This is unsophisticated. Yeah. But I, I think it like, it ties in with like, you know, loving raps and being obsessed and being P99 and everything that you do. Yeah, but that's great.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 太好了。就像刚才说的，我们 Kernel 这里有即热饮水机，我也是个爱茶的人，随时欢迎你来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: Awesome. Well, as we were saying, we have instant hot water at Kernel. So, I'm a tea lover and come by any.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我有一个随身茶具包，里面还带了个小温度计、温控器。上周五我们做内部演示的时候，我定了个规矩：如果演示不够多，我就用剩下的时间聊点完全离谱的东西，以此激励大家积极上台。结果上次我就花了整整 20 分钟展示我的 Airtable 表格，还把整个旅行茶具包包括温度计全掏出来讲了一遍——因为到了外地通常只有普通烧水壶，你没法把水温控制在合适的度数，这款茶得用 80 度。不好意思，扯远了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I, I have a little tea kit where I bring a, where I bring like a little thermometer to, like a little thermostat, thermometer. Last Friday, when we do demos, I have this thing where if there's not enough demos, then I fill the remaining time talking about something completely ridiculous as an incentive for people to actually demo. And last night time, I spent 20 minutes walking through my air table and going through my entire tea travel kit, including the, the, the temperature monitor. Because like, yeah, you will show up. There's only a boiler. You can't get it to the right, you know, you need this at 80 degrees. But anyway, yeah, sorry.</p>
+</details>
+<p data-translation="zh"><strong>[Alessio]</strong>: 我们家里有个能调温的电水壶。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Alessio]</strong>: We have a, we have electric kettle with the temperature thing at home.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 这我可太爱看了。你应该给公司开个 YouTube 频道，完全不聊搜索，专门聊茶和其他各种吐槽。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Now, I would watch this. You should start a company YouTube, but it doesn't have anything about search. It just has tea and like other rants.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我不知道自己能不能撑住聊那么多。不过我最近确实开始做一件事——你们俩认识 PlanetScale 的 Sam Lambert 吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I don't think I could talk, but something that I started doing, do you, do you two know Sam Lambert of Planet Skill?</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 当然认识，非常直率的一个人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Of course. Very outspoken guy.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 我超喜欢他。就在上周，我们俩直接开了场 X Live，坐下来瞎聊了一个小时。我觉得以后可能还会继续做，不知道该叫什么名字，也许叫 P99 Live 或者 P99 Pod 之类的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: I love the guy and we just, we just last, like last week, we just went on X Live and just sat and like shut the shit for like an hour. And I think we'll probably do that again. Yeah. So probably come up there. Well, I don't know what we'll call it, maybe P99 Live or the P99 Pod or something like that.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 茶播客（Tea Pod）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: T Pod.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 茶播客（Tea Pod）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: T Pod.</p>
+</details>
+<p data-translation="zh"><strong>[Swix]</strong>: 太好了。非常感谢你抽出时间，我知道你还得赶下一场，但这次聊得非常开心，你显然非常有激情也非常有魅力。我敢打赌这期播客播出后，你肯定能招到几个 P99 工程师。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Swix]</strong>: Cool. Well, thank you so much for your time. I know you have to go, but this is a blast and you're clearly very passionate and charismatic. So I, I bet you'll get some P99 engineers out of this podcast.</p>
+</details>
+<p data-translation="zh"><strong>[Simon Eskildsen]</strong>: 谢谢你们邀请我，非常愉快。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><strong>[Simon Eskildsen]</strong>: Yeah. Thank you so much for having me. It was a pleasure.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Simon Eskildsen" class="entity-link person-link">Simon Eskildsen</a>, <a href="/search/?q=Alessio" class="entity-link person-link">Alessio</a>, <a href="/search/?q=swyx" class="entity-link person-link">swyx</a>, <a href="/search/?q=Justine" class="entity-link person-link">Justine</a>, <a href="/search/?q=Nathan" class="entity-link person-link">Nathan</a>, <a href="/search/?q=Arvid" class="entity-link person-link">Arvid</a>, <a href="/search/?q=Sualeh" class="entity-link person-link">Sualeh</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=TurboPuffer" class="entity-link company-link">TurboPuffer</a>, <a href="/search/?q=Kernel Labs" class="entity-link company-link">Kernel Labs</a>, <a href="/search/?q=Late in Space" class="entity-link company-link">Late in Space</a>, <a href="/search/?q=Shopify" class="entity-link company-link">Shopify</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Readwise" class="entity-link company-link">Readwise</a>, <a href="/search/?q=Neon" class="entity-link company-link">Neon</a>, <a href="/search/?q=PlanetScale" class="entity-link company-link">PlanetScale</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=TurboPuffer" class="entity-link product-link">TurboPuffer</a>, <a href="/search/?q=Elasticsearch" class="entity-link product-link">Elasticsearch</a>, <a href="/search/?q=Postgres" class="entity-link product-link">Postgres</a>, <a href="/search/?q=Lucene" class="entity-link product-link">Lucene</a>, <a href="/search/?q=ANN V3" class="entity-link product-link">ANN V3</a>, <a href="/search/?q=Cursor" class="entity-link product-link">Cursor</a>, <a href="/search/?q=phpMyAdmin" class="entity-link product-link">phpMyAdmin</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

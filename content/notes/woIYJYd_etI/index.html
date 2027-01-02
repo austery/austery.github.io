@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>推理引擎架构与性能优化技术解析</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">推理引擎架构与性能优化技术解析</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-06</span>
+    
+
+    <header class="article-header">
+      
+      <h1>推理引擎架构与性能优化技术解析</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/inference-engine/">inference-engine</a>
+      
+        <a class="tag-link" href="/tags/llm-optimization/">llm-optimization</a>
+      
+        <span class="tag-pill tag-pill--no-page">gpu-computing</span>
+      
+        <a class="tag-link" href="/tags/system-architecture/">system-architecture</a>
+      
+        <a class="tag-link" href="/tags/speculative-decoding/">speculative-decoding</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">演讲深入剖析了推理引擎的内部架构，涵盖调度器、模型前向传播及多进程设计。重点讨论了KV cache管理、CUDA Graph、投机解码等关键技术，并分析了不同工作负载下的性能指标与可观测性实践。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=woIYJYd_etI" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-06T00:00:00.000Z">2026-10-06</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E4%B8%89%E7%B1%BB%E5%85%B8%E5%9E%8B%E5%B7%A5%E4%BD%9C%E8%B4%9F%E8%BD%BD">三类典型工作负载</a></li><li class="outline-h3"><a href="#%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E7%9A%84%E6%9E%B6%E6%9E%84">推理引擎的架构</a></li><li class="outline-h3"><a href="#%E8%AF%B7%E6%B1%82%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">请求的生命周期</a></li><li class="outline-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8%E5%A4%9A%E8%BF%9B%E7%A8%8B%E5%92%8C-python">为什么使用多进程和 Python</a></li><li class="outline-h3"><a href="#%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E7%9A%84%E5%86%85%E9%83%A8%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%86%85%E6%A0%B8">推理引擎的内部架构与内核</a></li><li class="outline-h3"><a href="#%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E7%9A%84%E5%85%B3%E9%94%AE%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF">推理引擎的关键性能优化技术</a></li><li class="outline-h3"><a href="#%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7%E4%B8%8E%E6%80%A7%E8%83%BD%E6%8E%92%E6%9F%A5">可观测性与性能排查</a></li><li class="outline-h3"><a href="#%E6%9B%B4%E5%A4%9A%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90">更多学习资源</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">好的，趁大家还在入座，我就直接开始了。我们的时间安排得比较紧；这次活动有很多非常精彩的 workshop，所以我想确保我们有充足的时间。我预留了 10 到 15 分钟的提问时间，不过我觉得，特别是考虑到这是一个 workshop，如果大家在我讲的过程中随时打断我、举手提问，我点到你来回答，这样会更好。咱们保持互动吧。我觉得这样效果更好，而且刚才和几个人聊了聊，感觉在座有不少人都很懂推理、懂引擎，所以我们可以展开一场很有深度的对话。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so I'm going to go ahead and get started while people get seated. We got a pretty tight turnaround; a lot of really wonderful workshops at this event, so I want to make sure we have plenty of time. So I prepared for 10 or 15 minutes of questions, and I think it'd be best, especially given this is a workshop, if people just interrupted me as I was going, raise your hand, and I'll call on you and answer your question. And so, just like let's keep this interactive. I think it's it's better that way, and it seems like talk to a couple of people. It seems like we got a lot of folks here who know their who know their inference, know their engines, and so we can get a sophisticated conversation going.</p>
+</details>
+<p data-translation="zh">这次演讲的标题是《推理引擎到底是什么？》。我的目标是揭开 API 背后的几层封装，看看当你自己运行推理时，运行推理的代码内部究竟发生了什么。大致来说，就是 token 进去，token 出来，很多时候你不用去思考中间发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the title of this talk is "What is an inference engine anyway?" And the goal is to sort of peel back some of the layers that are behind APIs and what is actually going on inside of the code that runs your inference when you run it yourself. So roughly, you know, tokens go in, tokens come out, and a lot of the time you get to avoid thinking about what happens in between.</p>
+</details>
+<p data-translation="zh">现在市面上有非常高质量的开源软件，可以用来运行语言模型或多模态模型的推理。比如 SGLang、vLLM、TensorRT、LLM。很多人也在公司内部自己写了类似的东西。他们设计的这些引擎，从高层来看，只是接收一些 token、输出一些 token，其实并不难。用 PyTorch 和 Hugging Face Transformers 花一两个小时就能写出类似的东西，特别是如果你擅长使用 agent 的话。但让它达到极高的性能，从而以良好的 tokenomics（token 经济学）产出 token，才是真正有挑战性的部分，也正是这一点驱动着这些系统的设计与架构。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There's this really high-quality open-source software out there for running your running your language or multimodal model inference. You've got SGLang, VLM, TensorRT, LLM. Many people write similar things to these in-house. They design these these engines that, like at a high level, just taking in some tokens, putting out some tokens is not that hard. You can write something like this in using PyTorch and Hugging Face Transformers in like an hour or two, especially if you're good with agents. But making it extremely high performance so that you can produce tokens with good tokenomics is the challenging part, and that like sort of drives the design and architecture of these systems.</p>
+</details>
+<p data-translation="zh">在回到高层讨论我们为什么在这里之前，先简单勾勒一下概貌。这些系统通常被架构为一组相互通信的进程。一个进程负责 I/O，做 HTTP 或 RPC 服务，响应外部世界；然后用 tokenizer 和 detokenizer 做一点预处理和后处理；这些包裹着系统的核心，也就是真正干活的地方，分为两部分。一部分是调度器（scheduler），负责定义并调度在加速器（通常是 GPU）上运行的工作；另一部分是实际在 GPU 上运行的代码。右下方这两个组件就是绝大多数性能敏感工作发生的地方，也是复杂问题所在。因此，我们大部分时间都会用来讨论这两个部分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So just as like a very quick sketch before we jump back to the high level and talk about why why we're here, the these are generally architected as a set of communicating processes. One that does I/O does HTTP or RPC serving and responds to the outside world, and then there's a little bit of pre and post processing with tokenizers and detokenizers, and this wraps the sort of core of the system where the real work gets done in sort of two pieces. One, a sort of scheduler that like defines and schedules work to run on the accelerator, usually a GPU, and then the actual code that runs on the GPU. And so, this these two components in the bottom right here are where the sort of majority of the performance-sensitive work gets done, and where the complicated problems are. So that's where we'll spend the majority of our time discussing.</p>
+</details>
+<p data-translation="zh">好的，背景铺垫完毕。我觉得我从 AI Engineer 还是峰会（summit）的时候就一直在参加，每次都在讲运行推理，而这个问题的答案一次比一次好。问题是：为什么要关注推理，为什么你应该关心它，为什么你应该考虑成为一名运营推理引擎的推理工程师。我们无所畏惧的领袖、一个人就是一支会议军队的 Shawn Wang 最近发推说，所有做 AI 基础设施的人——那些做推理引擎之类枯燥工作的人，而不是搞性感研究的人——终于要发大财了。我觉得他想指出的是，运行推理有着巨大的需求。实验室有需求，想要拥有自己技术栈的公司有需求，搭建和重构基础设施栈也有需求，而所有这些都围绕着核心的推理工作负载。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so with that stage set, I think I've been to AI engineer since it was the summit and talked about running running inference every time, and the answer to this question gets better and better each time. The question of like why inference and why you should care about it, why you should think about being an inference engineer who operates inference engines. Our fearless leader and one-man conference army, Sean Wang, tweeted recently that everybody in AI infrastructure, the boring stuff like inference engines, not the sexy research stuff, is finally getting filthy rich. And so, what I think he's pointing to here is there's tremendous demand for these to run inference. There's demand at the labs. There's demand within companies who want to own their own stacks. There's demand to set up and rethink the infrastructure stack, and all of this wraps this core inference workload.</p>
+</details>
+<p data-translation="zh">但 Sean 也指出，到目前为止，大家思考的大多是研究端，也就是模型的生产。那为什么不考虑训练呢？为什么不把你宝贵的时间花在听训练引擎的演讲上呢？我觉得，这里之所以成为工程工作的关键阵地，也是工程师非常酷的工作方向，最根本的原因在于：归根结底，训练是成本中心，而推理是收入中心。事实证明，在训练模型时，人们通常没法靠直接向客户出售模型权重来跑通商业模式，所以你很难把训练体系变成一个真正能自我造血的系统。但推理不一样，一旦你有了模型，人们就会愿意为之付费。人们愿意为一个系统付费，让它接收他们的 token 和上下文，为他们生成新的 token、编写软件等等。做推理有很多机会。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But Sean is also pointing out that a lot of what people have been thinking about up to this point is sort of the research side, the production of models. So why not you know why not think about training? Why not go to the training engines talk with your precious time? I think the fundamental reason why this is such a critical place for engineering work to get done, and why it's such a like cool place to work as an engineer, is that in the end, training is a cost center, and inference is a revenue center. So when you train models, it turns out people have not generally been able to make businesses work where they sell model weights to people directly, and so you can't really turn a training setup into like a proper self-supporting system. But inference, once you have a model, is something that people will pay for. People will pay for a system to you know take in their tokens and their context to produce new tokens, produce software for them, whatever. There's a lot of opportunities to do inference.</p>
+</details>
+<p data-translation="zh">我们现在已经形成了一种格局：有少数几家本质上是模型代工厂的机构生产基础模型，然后由推理工程师进行部署和定制。而且，即使在训练中，推理也已经悄悄渗透进来了。这些基础模型的大量后训练适配，都需要在推理过程中从模型生成样本，许多相同的技术会发挥作用，许多相同的问题也会出现。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We have set up where there are a small number of essentially model foundries who produce foundation models that are then deployed and customized by inference engineers. And then, even for training, inference has snuck its way in. A lot of the post-training adaptation of these foundation models requires that you generate samples from the model in inference, and a lot of the same technologies come to play. A lot of the same concerns are present.</p>
+</details>
+<p data-translation="zh">最后，从工程师更自私一点的角度来看，尽管这项新技术已经发展了好几年，但现在推理仍然非常新，所以你会横跨整个技术栈，从应用架构、线性代数一直到电子和硬件层面。这里是工程师的游乐场。随着演讲的推进，我们会看到很多这样的内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then, finally, sort of more selfishly as an engineer, there's but right now inference is still very new, even though we're years into this new technology, and so you end up kind of straddling the whole stack from application architecture through linear algebra down to like electrons and hardware. So it's a an engineer's playground. So we'll see a lot of that as we go.</p>
+</details>
+<p data-translation="zh">因为时间紧、开始得比较仓促，我可能会跳过这一部分。不过简单说一下，我之前是在训练领域，后来在 Modal 做了几年的推理工作，帮助很多团队在 Modal 平台上用成百上千张 GPU 部署和优化他们的推理。我自己也做过很多推理应用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'll maybe in the interest of time, since we kind of had to get started very quickly, I'll skip over this. But I've been working on inference for a couple of years, mostly at Modal, since coming from the sort of training world before that, and helping a lot of teams sort of deploy and optimize their inference on hundreds or thousands of GPUs on the Modal platform. I've also been making a lot of inference applications myself.</p>
+</details>
+<p data-translation="zh">这是我做的一个小艺术品，上周刚刚在 Legion of Honor 展出过。这个艺术品会把看到的东西传给一个视觉语言模型——运行在 Modal 上、通过 SGLang 推理引擎提供服务的某个 Qwen Moe 模型。它会接收输入，然后像描述一件艺术品一样描述它，生成这种博物馆小说明牌。大家都知道，只有当有人给你写了这种小说明牌来描述你的作品时，你才算艺术。所以我把它对准了进门时的排队人群，它就生成了一段挺可爱的小描述。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is a little art piece that I made. We had it in the Legion of Honor just this past week. This art piece takes what it sees, passes it through a vision language model, one of the Quan Moes running on served via the SGLang inference engine and running on Modal. It takes that input and it describes it as though it were an art piece, so it produces one of these little museum placard type things. And as everybody knows, you're not art until somebody writes one of these little placards to describe what you've done. So I pointed it pointed it at the line on the way in, and it came up with a cute little description.</p>
+</details>
+<p data-translation="zh">总之，这算是介于最低延迟和最高吞吐量之间的一类推理应用。接下来我会先更详细地讲讲工作负载，也就是有哪些工作负载会落到这些推理引擎上；然后很快切入架构，讲讲这些引擎是如何设计的，以及在这个架构内有哪些提升性能的关键技术；最后讲讲让这些系统在生产环境中正常运行的关键一环——引擎在正确性和性能方面的可观测性与可调试性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Anyway, so this is the kind of you know sort of in the middle of the set of inference applications between the lowest latency and the highest throughput applications that get deployed. So I'll start by talking in more detail about those workloads, like what workloads land on these inference engines, and then jump quickly jump move from that quickly into architecture, how these engines are designed, some of the key techniques that fit within that architecture to make their improve their performance, and then lastly a key piece for making these things work in production, observability and like debuggability of these engines for correctness and for performance.</p>
+</details>
+<h3 id="三类典型工作负载" data-reading-heading="">三类典型工作负载</h3>
+<p data-translation="zh">好的，我们先快速过一下工作负载。我喜欢把它们分成三类。第一类是 Chatbot Plus，这是推理最初的杀手级应用，比如 ChatGPT 或 Claude Code。另一端有一个人在等待，与这个推理系统交互并提供额外上下文。这个“Plus”表示它不仅与人对话，还可能通过工具调用与外部系统交互。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so let's start with workloads really quick. I like to break things down into kind of three pieces. There's chatbot plus, which is like the original killer app of inference, something like ChatGPT or Claude Code. There's a person waiting on the other side interacting with this inference system and providing additional context. The plus indicates that not only does it talk to a person, it also probably interacts with external systems via tool calls.</p>
+</details>
+<p data-translation="zh">第二类是后台 agent（background agents）。它们通常做和 Claude Code 类似的任务，但在后台运行，不直接响应某个人的实时操作。比如 Devin、Ramp、Inspect、Open Claw，或者非编程领域的后台 agent 案例 Herbies。这类应用有着相似的交互能力或工作负载，但性能特征不同。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then you have background agents; they often do similar tasks to something like Claude Code, but they do it in the background, not directly in response to a person. So something like Devin, Ramp, Inspect, Open Claw, or Herbies for a non-coding case of a background agent. So this is characterized by a similar sort of affordances or workloads, but a different performance profile.</p>
+</details>
+<p data-translation="zh">最后一类是数据处理器。它们通常运行相对较小的模型，接收 PDF 这样的非结构化数据，并将其转化为结构化数据。它们从中提取信息，通常是那种你会插入数据库的内容。比如 Reducto 文档处理平台，或者 Fathom 这种接收视频并提取文字记录的工具。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then lastly, data processors; these generally run relatively small models. They take unstructured data like a PDF and they turn it into structured data. They extract some information from it, usually the sort of thing you might insert in a database. So this is something like the Reducto document processing platform or something like Fathom that takes a video and extracts the transcript.</p>
+</details>
+<p data-translation="zh">好的，在底层，这些工作负载是什么样的呢？你从客户端发送一些 token，它们会到达某个地方的服务器。目前我们只关注推理的云端部署，因为现阶段绝大多数推理都发生在云端。显然，未来几年内，很多推理引擎最终都会运行在人们自己的机器上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so under the hood, what do these workloads look like? You send in some tokens from a client that goes to some server somewhere. For now, we're going to focus on cloud deployment of inference because that's where the majority of it happens right now. Obviously, in the future, a lot of these inference engines are going to end up running on people's machines, like in a couple of years.</p>
+</details>
+<p data-translation="zh">请讲。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, go ahead.</p>
+</details>
+<p data-translation="zh">屏幕大小，还有屏幕亮度。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The size of the screen, brightness of the screen.</p>
+</details>
+<p data-translation="zh">好的，刚才的问题是关于调整亮度的。我不确定我们能不能调。这就是我做深色模式幻灯片的后果，不好意思。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, so the question was about adjusting the brightness. I'm not sure if we can fix that. That's what I get for making dark mode slides, but yeah, yeah.</p>
+</details>
+<p data-translation="zh">好的，客户端提交输入后，由运行在某台服务器上的引擎进行处理。首先，我们在 prefill 阶段处理输入 token，然后在 decode 阶段生成输出 token。一次 prefill 运行会对模型执行一次前向传播，然后多次 decode 运行每次生成一个或几个 token，完成后将它们返回给用户，或者生成工具调用并与外部系统交互。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so a client submits an input, and then it's processed by our engine running on a server somewhere. First, we process the input tokens in the prefill phase, and then we generate the output tokens in the decode phase. And so we have one one prefill run does a forward pass through the model, and then multiple decode runs produce one or a few tokens at a time, and then once we're done, return them to the user or generate a tool call and interact with an external system.</p>
+</details>
+<p data-translation="zh">外部接口以及这种内部的 prefill/decode 拆分，共同决定了我们关心的那组工作负载指标，这些指标告诉你该如何部署推理引擎，以及如何衡量它的成功与性能。比如每秒输入查询数（QPS）和每秒产出查询数。这个指标不太好思考，因为它由用户控制。在引擎层面去思考可能更容易：每个推理引擎副本能处理多少 QPS，然后再看来自用户的总需求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So with these work these both the external interface and this sort of internal prefill decode split defines these the sort of metrics that you care about for a workload that sort of tells you how to deploy your inference engine and and how to measure its success and performance. So you have something like queries per second in and queries per second produced. This one pretty tricky to think about under control of your users. You probably have a better time thinking of it at the engine level, thinking of how many queries per second you can handle per replica of your inference engine, and then you have aggregate demand coming from users.</p>
+</details>
+<p data-translation="zh">然后对于这些查询，你要看每个查询的输入和输出有多少个 token，也就是 prefill 和 decode 的长度。这也很棘手，因为它不仅受用户控制，还受模型控制。决定什么时候结束处理一个查询，并不在你的确定性控制之下，而是在推理引擎内部模型的控制之下。这两重非确定性意味着你需要去测量它、做 benchmark 才能拿到数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then with those queries, you want to look at how many tokens there are per query input and output, aka prefill and decode. So this one is tricky because it's not only under control of users, but it's also under the control of a model. So the determination of when to finish processing a query is not under your deterministic control; it's under the control of the model inside the inference engine. So this is something not both of those sources of non-determinism means you need to kind of like measure this benchmark it to get it.</p>
+</details>
+<p data-translation="zh">另外，在处理过程中，我们会生成一些希望缓存在 KV cache 中的中间产物，而这个缓存的可复用程度，是定义我们工作负载的一个关键组成部分。这也主要由用户控制，不过取决于具体工作负载，前缀复用其实往往有相对固定的模式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then when we do our processing, we we produce some intermediate artifacts that we want to cache in the KV cache, and then the degree to which that cache is reusable is a key component of the definition of our workload. This is also mostly under control of users, but you can get like depending on the workload, there's actually like pretty relatively fixed patterns of prefix reuse.</p>
+</details>
+<p data-translation="zh">最后，来自应用层还有一个延迟预算，也就是某个 SLO（服务水平目标），规定你希望多快返回 token。它可以是你多快完成 prefill 阶段并准备好向用户发送第一个 token，也可以是你在 decode 期间多快生成每一组 token 并返回给用户。这就是你的首 token 延迟（time to first token）和每个输出 token 延迟（或 token 间延迟，inter-token latency）。这将是你运行时的主要约束条件。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then finally, coming from the application layer, you have some latency budget, some SLO of like how quickly you want to return tokens. That could be how quickly you finish something like the prefill phase and have your first tokens ready to send to users, or it can be how quickly you can generate each set of tokens during your decodes and get them back to users. So that's your time to first token and your time for output token or inter-token latency. So this is going to be the like primary constraint that you operate under.</p>
+</details>
+<p data-translation="zh">好的，我们可以把这些指标映射回前面的应用原型。比如 Chatbot Plus 和后台 agent，前缀复用率非常高，存在一定的交互性，无论是与人还是与 agent 交互。Chatbot Plus 的 decode 通常相对较短，输出大概几十到几百个 token，而且对延迟的容忍度非常紧。人最多只想等几百毫秒就能看到东西，否则就会觉得无聊、生气，然后走开。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, and we can map those back onto application archetypes like chatbot plus background agent, really high prefix reuse. There's some interactivity going on, whether that's a person or an agent. The chatbot plus generally has relatively short decodes, relatively short outputs of tens to hundreds of tokens, and a very tight latency tolerance on that. Like a person wants to see something in a few hundred milliseconds at the very most, or they get bored, they get angry, they turn away.</p>
+</details>
+<p data-translation="zh">对于后台 agent，你也许有几分钟的时间去生成一个 PR。如果质量能达到工程师的水平——比如一个优秀软件工程师的水平——也许你有几个小时的时间，所以对网络开销之类的几毫秒延迟，预算就没那么紧张。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>With a background agent, you maybe have a few minutes to produce a PR, right? If it's as high quality as an engineer, maybe as like what would be produced by a good software engineer, maybe you have a few hours, and so there's not as tight of a of a budget on your milliseconds of network overhead or whatever.</p>
+</details>
+<p data-translation="zh">而对于数据处理器，前缀复用率通常非常低。你每次看到的都是不同的文档。可能会有一个系统提示词，但相对于其他输入来说通常很小；而且你的 decode 非常短。你生成的是某个结构化对象，通常比输入短得多——结构化版本比非结构化版本短。这里的需求通常不在于延迟，而更多在于总吞吐量，因为很多时候你是在跑数据库回填（backfill）之类的任务。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then with a data processor, you generally have very low prefix reuse. You are seeing different documents each time. There's maybe a system prompt, but it's generally small relative to the other inputs, and then you have a very short decode. You're producing some structured object that's generally short relative to the input. The structured version is shorter than the unstructured version, and then the demand here is less on latency generally and more on aggregate throughput because you're generally like ripping through a database backfill type job in a lot of these.</p>
+</details>
+<p data-translation="zh">好的，看完了这些之后，我想特别指出一点：尽管从应用层用户的视角来看，这感觉像是一个单一的工作负载，但一旦你开始深入引擎内部在做什么，它其实更像是两个子工作负载。一个是做 prefill、处理输入提示词的工作负载，另一个是做 decode、生成输出的工作负载。它们在引擎内部半独立地运行，因此需要不同的视角来看待，也往往走不同的代码路径。它们的区别在于：在 decode 阶段，每个用户每次 decode 所做的算术运算、数学计算，要比 prefill 阶段少得多；prefill 阶段的算术强度要高得多，每个请求的计算量大得多。这既是你的根本约束，也是你在配置引擎、添加功能或调整引擎行为以同时服务这两者时的操作空间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, and so maybe we just want to call out like now that we've looked through this, you can see that like even though at the application layer this feels like kind of one it's one single workload from the fresh perspective of the user. Once you start drilling down into what the engine is doing, it really feels like there's two sub workloads going on. There's the like workload to do your prefills to do the processing of input prompts, and then there's work to do the decodes to produce the outputs. And these they sort of operate semi independently inside the engine, and so need like a sort of like different perspective, and they follow often like different code paths, and they're sort of defined by the fact that the per user and the decode phase you do you're doing far less arithmetic, far less math per per decode per user than you do in the prefill phase, which is a lot like much higher arithmetic intensity, a lot more a lot more math per request, and so that's your fundamental constraint, but also the sort of space in which you operate in configuring an engine and then like adding features or adjusting the engine behavior to serve these two things.</p>
+</details>
+<h3 id="推理引擎的架构" data-reading-heading="">推理引擎的架构</h3>
+<p data-translation="zh">好的，在拆开内部仔细看之前，我想先确保大家对这些引擎实际在做的核心事情达成共识。那么，推理引擎的架构是什么样的呢？这张小图从高层展示了推理引擎的功能。推理服务器的目标是接收一个 HTTP 请求或 gRPC 请求，然后把它变成返回给客户端的 HTTP 响应，实现方式就是经过下面所有这些组件。这张图的理念是，你沿着任何一组箭头走，得到的都是同一个东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so wanted to make sure we're all on the same page about some of the core stuff about what these engines are actually doing before we peel open the insides and start looking at them. So what is the architecture of an inference engine? So this is a little little diagram showing at a high level what an inference engine does. So the goal of an inference server is to take an HTTP request or a GRPC request and turn it into an HTTP response to the client, and so it does that by passing through all these things down here. So the idea in this diagram is that if you follow any set of arrows, you get the same thing.</p>
+</details>
+<p data-translation="zh">所以你可以剥开一层箭头往里看，然后说：“好吧，推理服务器做了这件高层的事，那下一层是什么？”推理引擎才是真正有意思的部分，也就是不做 HTTP 服务的那部分——因为我们并不处在 HTTP 服务成为难题或瓶颈的场景下。它不像代理服务器。在这个场景里，每个副本最多处理几十、几百、也许上千个请求和响应，通用硬件处理这些简直易如反掌。所以真正有意思的东西都在这一层下面。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you can sort of peel back a layer of the arrows and look inside and say, "All right, so what what is the the inference server does this high-level thing? What's the next level down? The inference engine is the sort of like interesting part of it is the is the part that is not doing the HTTP serving because we aren't in one of those situations where HTTP serving is the hard part is your bottleneck. It's not like a proxy. It's it's a this is a case where you're handling tens, hundreds, maybe thousands at most of requests and responses per replica, and so general purpose hardware just you know kind of eats this for lunch. So the real interesting stuff is all at the layer below this.</p>
+</details>
+<p data-translation="zh">顶层是用于处理 HTTP 请求的服务器 I/O，底层是实际的引擎及其进程集合，你可以把它拆成三部分。请求进来时，用的是对人类友好或外部友好的表示形式，比如 Unicode 字符串、PNG 图片、MP4 视频或 WebRTC 流，这些在传给真正的推理之前需要做预处理。它们会被转换成 token 集合，再映射到 GPU 上的张量（tensor），然后我们就可以执行推理引擎中真正的“推理”部分：在最简单的情况下，它接收一个有 k 个元素的张量，然后返回一个有 k+1 个元素的张量。这些是预测下一个 token 的机器学习模型。它们根据训练时见过的数据——无论是互联网数据、有用的 agent 会做什么的数据，还是 RL 数据——来猜测这个大张量的下一个元素是什么。这就是最核心的部分，也是推理引擎其余部分所包裹的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the top is your like your server I/O for HTTP requests, and at the bottom is the actual engine and its like collection of processes, and you can kind of break this out into three pieces. The request comes in, expressed using like sort of human-friendly or external representations. So you have Unicode strings, you have PNG images, you have MP4 videos, or WebRTC streams, and these need to be preprocessed before they can get passed to the actual inference. So they get turned into collections of tokens, which then get mapped into tensors on the GPU, and then we can actually do the inference part of the inference engine, which takes you know in the simplest case it takes a tensor with k entries in it and gives you a tensor with k plus one entries in it, and these are machine learning models that predict the next token. They guess what would the next entry in this big tensor look like based off of the data I've seen in training, whether that's data from the internet or data from what a helpful agent would do or RL data, whatever you learn to predict this next tensor entry. So that's the core right there, and that is what is wrapped by the rest of the inference engine.</p>
+</details>
+<p data-translation="zh">然后我们这边有后处理。后处理把那个新张量变成响应，这通常由 detokenizer 来完成，它先回到 token 空间，再变回响应中对人类和外部系统友好的表示形式，然后返回给用户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So then we have post processing on the side here. So post processing turns that new tensor into a response, and that's generally done by this detokenizer that goes back to the sort of like token space first and then and then back to our back to the human and external system-friendly representation in the response so it can be returned to the user.</p>
+</details>
+<p data-translation="zh">有提问。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Question.</p>
+</details>
+<p data-translation="zh">好问题。提问是：推理服务器（inference server）和推理引擎（inference engine）有什么区别，以及像 vLLM 这样的东西属于哪一层？推理服务器意味着你在核心操作（接收请求并转化为响应）外面包了一层输入输出。所以 vLLM 两者都有。vLLM 可以作为 HTTP 或 gRPC 服务器运行，而引擎层则是作为 vLLM 或 SGLang SDK 的一部分，比如 <code>vlm.engine</code>。大多数部署都是作为一个服务器来部署的，具有如图所示的单个请求、单个响应的接口。这样回答你的问题了吗？好的，太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Great question. Yeah, so the question was what is the difference between an inference server and an inference engine, and where does something like VLM lie? So inference server means that you've wrapped some like input output around the core operations of like taking requests and turning them into responses. So VLM has both of these. Like VLM operates as an HTTP or GRPC server, and then you the engine layer is sort of like part of the VLM or SGLang SDK as like VLM dot engine. So most deployments are look like are deployed as a server with like a single request, single response kind of interface as depicted here. Yeah, does that answer your question? Yeah, cool.</p>
+</details>
+<p data-translation="zh">我之前说过，但后来又有人进来了。如果有任何让人困惑的地方，或者你想深入探讨，请随时举手打断我提问。好，Rustum。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I said this earlier, but some people have come in since. Like, please interrupt, raise your hand with questions if I'm like if there's anything confusing or if you'd want to dive deeper. Yeah, Rustum.</p>
+</details>
+<p data-translation="zh">好的，Rustum 的问题是：这是有状态还是无状态的工作负载？答案是：如果你不在乎性能，它是无状态的；一旦你在乎性能——几乎所有情况都是如此——它就是有状态的。你在处理请求过程中随时间积累的主要状态就是 KV cache，也就是之前请求中已经计算好的内容，它们会附着在某种“会话”（session）的概念上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, so the question from Rustum is: Is this like a stateful or stateless workload? So. The answer is it is stateless if you don't care about performance. It's stateful once you do care about performance, which is pretty much every case. So, the primary state that you accumulate over time for requests is the KV cache of like previously computed things for a previous request attached to some notion of session.</p>
+</details>
+<p data-translation="zh">而处理会话之类的事情，通常位于推理服务器/推理引擎之外。所以单个引擎副本可以跟踪这个 KV cache，但要由外层的包装层——比如 NVIDIA Dynamo 或 LLMd——来定义什么是会话。在那种架构中，相当于由客户端来定义会话，这也是很多棘手问题的来源。我们不会过多讨论那一层，因为光谈引擎就已经够多内容了，不过如果你想聊那一层，会后可以来找我。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And that handling things like sessions actually lives outside of the inference server slash inference engine in general. So, an individual engine replica can track this KV cache, but is up to the wrapping layer, which might be something like NVIDIA Dynamo or LLMd, to handle like defining what a session means. So, it's like the clients in that architecture sort of define the the sessions, and that is where a lot of the trickiness comes in. So, we won't talk too much about that because it's kind of outside the. There's enough to talk about with engines already, but yeah, come find me afterwards if you want to talk about that layer.</p>
+</details>
+<p data-translation="zh">好的。这张图我们之前也聊过，现在了解了更多背景，我们再回来看一眼。最外层是我们的服务器 I/O 进程，这具体是 SGLang 的架构，和 vLLM 有一点细微差别。这个服务器 I/O 进程与外部世界通信，然后与预处理和后处理通信。这些组件再与调度器进程通信——调度器负责定义并向 GPU 调度工作，处理排队之类的事情。然后是一个或多个与 GPU 紧密绑定的进程，它们才是真正执行推理干活的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Right. So, this diagram we also talked about it previously. We just want to return to it now that we've seen a little bit more. So, this outer layer is our server I/O process. This is specifically SGLang's architecture. There's some slight differences with the LLM, but this server I/O process communicates with the outside world and then with our pre-processing and post-processing. Those things communicate with a scheduler process, which is the one that defines and schedules work onto the GPU, handles things like queuing, and then the actually not ready for that yet. And then the one or more processes that are sort of closely tied to the GPU are the ones that do the real work of doing the inference.</p>
+</details>
+<p data-translation="zh">这里需要提取出的关键点是：如果你是老派 ML 出身、在这个领域待了很久的人，那你最熟悉的就是模型前向传播这一层。绝大多数 PyTorch 和类似的代码都出现在这里。GPU 或者说加速器总体上是成本最高、算力最强的组件，拥有 petaflop 级别的每秒运算能力。所以这里就是那种硬核的、抠每一微秒的性能工程所聚焦的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the yeah, so the key things to pull out here is that if you are an old school ML person who's been in this world for a long time, the model forward passes layer is the one that you're familiar with. This is where the vast majority of the sort of like PyTorch and similar code shows up, and this is the like the GPU or the accelerator in general is the component that costs the most and is capable of the most work, like petaflop per second scale operations. So, this is where the like hardcore shave a shave a microsecond performance engineering is focused.</p>
+</details>
+<p data-translation="zh">但非常关键的是，外面的这个调度器进程（或者其他架构中的等价组件），才是那个组件的瓶颈。在我们将要讨论的实现中，它通常是字面意义上的单线程，而且在语义上也是单线程的。就是这一个组件在定义 GPU 上要发生的工作，它必须管理 GPU 上的一堆资源，而并发做这些事情有一些非常繁琐、棘手的细节。所以它变成了一个语义上的单线程控制点；尽管它本身做的事情不多，计算量远不如 GPU 上的工作，但它实际上可能成为你的瓶颈。它是通往 GPU 的守门人，所以在设计和运营推理引擎时，另一大部分性能工程和心思都需要花在这里。随着讲解的推进我们会看到更多细节，但这就是高层面的核心结论。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But critically, this scheduler process out here, or its equivalent in another architecture, is your is the bottleneck to that component. And so this is it's generally operates it is literally single threaded in implementations we'll talk about, but it's also like semantically it's single threaded. It's this one thing that is defining somebody has to define the work that happens on the on the GPU. Somebody has to manage a bunch of resources there, and there's some some fiddly like tricky things to do concurrently, and so this becomes this like semantically single threaded like point of control that can potentially, despite the fact that it's not doing much, it's not doing as many operations as the work on the GPU, it actually becomes your bottleneck. It's the sort of gatekeeper to the GPU, and so this is the other place where the majority of like performance engineering and care needs to go in the design and operation of an inference engine. So we'll see more on that as we go, but but that's like the high level takeaway about these things.</p>
+</details>
+<p data-translation="zh">好的。问题是：解决那个瓶颈的方法是并行运行调度器，还是改进外部消费它的组件？我觉得目前的现状是，还没到那一步——你完全可以用 Python 运行这些服务器进程，只需要在主机端（host side）比 GPU 端快就行。试图在 GPU 资源上管理锁或做协调所带来的复杂度增加，远远大于它带来的收益。因为就算你能把调度耗时降到 1 微秒，工作也得等到 GPU 上前一个任务完成才能开始执行；取决于具体工作负载，那通常是几十毫秒到几百毫秒。所以大部分时候你都能绕开它。我们后面还会再聊一点这个，如果到时候觉得还不够满意，可以再问。非常好的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. So the question was is the solution to that bottleneck to you know operate the schedulers in parallel or or to improve some of the external components that consume from it? I think the current state of affairs is that this is not reached the like that you can operate these server processes in Python and you just have to be faster on the host side than the GPU side, and there's not the like complexity increase that you get from trying to manage like locks or coordination on the GPU resources is much that complexity increase is much greater than the gain because even if you were able to get it down to a microsecond, the work wouldn't start happening until the previous work on the GPU finished, and that's you know depends on the particular workload, but you're talking generally tens of milliseconds to hundreds of milliseconds, and so the like yeah there are general most of the time you can get around it. We'll we'll talk a little bit more about this and maybe ask again once we get to that if that wasn't satisfying. But yeah, great question.</p>
+</details>
+<p data-translation="zh">请多提好问题。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>More good questions, please. Okay.</p>
+</details>
+<h3 id="请求的生命周期" data-reading-heading="">请求的生命周期</h3>
+<p data-translation="zh">刚才那是工程视角下的架构图，现在我们来看看这个架构中一个请求的生命周期。服务器从外部世界接收到一个输入，说“好，我们收到一个请求了”。它把请求发给 tokenizer 做预处理，然后送到调度器，调度器决定：“好，这个东西要消耗多少资源？现在有哪些资源可用？”然后调度器运行核心循环，把请求组成批次（batch），送入模型运行器（model runner）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So then, just looking at that that was like the architecture diagram that you think of as you're like engineering. Let's look at the like life of a request in this architecture. So the the server like receives an input from the outside world. It says okay, we've got a request. It sends it to the tokenizer to prepare pre-process the request that then goes into the scheduler that decides like okay, how many resources is this thing going to consume? What resources are available? And then that runs this core loop of creating batches of requests to go in the model runners.</p>
+</details>
+<p data-translation="zh">通常来说，大多数加速器都受益于并行处理多个请求——特别是 GPU，还有 TPU 以及很多其他加速器。所以你想把一堆请求收集在一起同时运行。如果你是做数据库的，你可以想象：“我马上要跑一次顺序扫描了，不如顺手抓三四个都要读取整张表的查询，把它们的查询一次性全做了，因为最难的部分是把整张表加载进来的顺序扫描。”这里发生的是类似的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So generally, most of the accelerators like benefit from operating on multiple requests in parallel. So especially GPUs, but also TPUs and and many others. So you want to collect a bunch of requests together and run them. If you're a database person, you might imagine like I'm gonna I'm about to run a sequential scan, so I might as well grab like three or four queries that are all going to like read this entire table and do all of their like you know do all their queries at once because the hard part is that like sequential scan of loading the entire table. So there's a similar thing going on here.</p>
+</details>
+<p data-translation="zh">这个核心循环不断重复，启动一个批次，然后输出 token 以及 token 上的概率分布（也就是 logits），这些来自一个或多个模型运行器。这个过程持续运转；一旦 token 准备好了，就可以传给 detokenizer，变回给外部世界的合适响应，再发回给服务器。有意思的是，相对数据库、文件系统、Web 服务器内部的东西来说，这其实很简单——部分原因是因为它还比较新，另一部分原因是因为中间就这么一个核心部分，你只想让它以最高速度运转。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this core loop operates over and over again, start a batch and outputs the like the tokens and the probability distribution over tokens, the the logits that comes from the the model runner or runners. So that operates sort of continually, and then as tokens are ready, they can be passed to the tokenizer to be like turned back into a proper response to the outside world and then sent back to the server. So yeah, this is what's interesting about this stuff is that it is simple relative to what's going on inside databases, file systems, like web servers, partly because it's fairly new, but partly because there's just this core bit at the middle that you just want to operate at maximum speed.</p>
+</details>
+<p data-translation="zh">好的，请提问。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, question.</p>
+</details>
+<p data-translation="zh">问题是：tokenizer 和 detokenizer 之间有没有通信？据我所知，在 SGLang 中 tokenizer 和 detokenizer 之间没有直接通信。在 vLLM 中，它们实际上住在同一个进程里，也就是引擎管理器（engine manager）里，所以比较难确定它们之间有没有通信，但总体上它们其实不需要互相通信。它们只需要运行本质上相同的系统，把输入映射到 token，或者把 token 映射到输出。好的，这样回答你的问题了吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The question was is there communication between the tokenizer and the tokenizer? To my knowledge, there's no direct communication between the tokenizer and the tokenizer in SGLang. In VLM, they actually live inside the same process, the manager, the engine manager, and so like it'll be a little harder to determine if there's any communication there, but in general, they actually don't need to communicate with each other. They just need to operate essentially the same system for mapping from like inputs to tokens or tokens to outputs. Yeah. Did that answer your question?</p>
+</details>
+<p data-translation="zh">对。这个问题基本上是关于如何保持 tokenizer 和 detokenizer 之间的一致性，以及如何处理可能存在歧义的输入。答案是：它们运行相同的底层库，通常是 Hugging Face 的 tokenizers 库。而且我觉得，tokenization 部分比 detokenization 部分更难；detokenization 部分则更完全在实现者的掌控之中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Right. So the the question was about basically maintaining coherence between the tokenizer and the tokenizer and how would you handle maybe like ambiguous like ambiguous inputs? The answer is that yeah, they they run the same like underlying like underlying libraries like the usually like the tokenizer's library from Hugging Face and they I would say the tokenization part is the one that is harder than the detokenization part. The detokenization part is like a little bit more entirely under under the control of the person implementing the the tokenizer. Yeah.</p>
+</details>
+<p data-translation="zh">是的。问题是：软件能不能保证 tokenizer 和 detokenizer 总是做出相同的决定？我觉得可以。我尽量不在这里过度承诺，但我认为不需要它们之间有通信，也能确保做出相同的决定。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yes. So the question was does the software allow the tokenizer and tokenizer to always make the same decisions? I would say yes. I'm trying I'm like trying to make sure that I'm not over promising here, but I don't think you need communication between them to ensure that the same decisions are made. Yeah.</p>
+</details>
+<p data-translation="zh">提问。不好意思，后面那位。对，你请。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Question. Sorry, the person. Yeah. Yes.</p>
+</details>
+<p data-translation="zh">好的。首先指出 tokenizer 是可以并行化的，而且通常确实是多个进程，但如果你输入序列更长，首 token 延迟（TTFT）还是会更长。这是为什么呢？答案是：处理更长的 token 序列，在这个核心循环里耗时就是更长。这是主要驱动因素。如果你有 10 万个 token，花的时间大概就是 1 万个 token 的 10 倍。一旦超过一定规模，它基本上与输入序列长度成线性关系。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Right. So well, first pointing out that the tokenizer can be parallelized and generally is like multiple processes, and yet you still see longer time to first token if you have longer input sequences. So why is that? So the answer is that processing a longer sequence of tokens takes longer inside of this core loop. So it's the like primary driver. If you have 100,000 tokens, that will take let's call it 10 times 10,000 tokens. Once you get to a certain size, it's basically linear in the input sequence size.</p>
+</details>
+<p data-translation="zh">另外，在正在运行的推理引擎中，还有一个影响：你会把输入 token 拆成多个部分，作为独立的批次来运行。所以如果存在排队和拥塞，长批次受到的影响比短批次更大，你可能会多次遭遇排队延迟。不过，也许有一个底层概念需要澄清一下：“生成第一个 token”指的是生成第一个输出 token，而不是 tokenization 的过程。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then in a like running inference engine, there's also effects from like you break up the input tokens into multiple pieces and run them as separate batches, so you can also get additional. If there's like queuing and congestion, that adds more to the processing of a of a long batch than to a short batch. You experience the queuing delay multiple times, possibly. But maybe the one underlying point to clarify, like producing the first token means producing the first output token, not the tokenization process.</p>
+</details>
+<p data-translation="zh">最后，虽然不是问题的一部分，但我想指出一点：至少在 SGLang 架构中，你通常会有多个 tokenizer 进程，而只有一个 detokenizer 进程，这很有趣。原因在于，输入 token 进来的速率远高于输出 token 产生的速率，而这又和 prefill 通常能以比 decode 高得多的总 token/秒速率运行有关。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then finally, not a part of the question, but something I wanted to point out, it is interesting that you generally have multiple tokenizer processes and one de-tokenizer in the SGLang architecture at least. And the answer there is that input tokens are come in at like a much higher rate than output tokens are produced, and that's related to the fact that prefill can operate at much like higher rates of total tokens per second than decode can in general.</p>
+</details>
+<p data-translation="zh">因此，系统中 detokenizer 组件在运行速度方面承受的压力并没有那么大。而且从某种意义上说，它虽然会成为你向用户返回响应的瓶颈，但并不会成为核心模型前向传播资源的瓶颈，所以它也稍微有点不在关键路径上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so there isn't as much pressure on the de-tokenizer component of the system to operate like at the as quickly. And it's also in some it's bottlenecking your response to the user, but it's not bottlenecking the core model forward pass resource, so it's also like off the hot path a little bit, yeah.</p>
+</details>
+<p data-translation="zh">嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah.</p>
+</details>
+<p data-translation="zh">所以问题是，延迟中有多少来自 tokenizer 这一部分，又有多少来自核心循环这一部分。这取决于你的工作负载。我想应该是 Crusoe 的一篇很不错的内容指出过，如果你的模型总参数量在比如 200 亿或以上，现有的 tokenizer 通常不会成为瓶颈；但如果你运行的是较小的模型，并且处理非常长的输入上下文，那它就可能成为瓶颈。所以这也许是一个不错的粗略参考。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the question was how much of the latency comes from this part in the tokenizer versus this part in the core loop. This is going to depend on your workload. I would say there was a nice thing from who was that Crusoe, I think, that pointed out that the existing tokenizers generally don't show up as a bottleneck if you have models that are let's call it like twenty billion parameters total or or above, and that and if you but if you are operating a smaller model and you're operating on very large input contexts, then it can show up as a as a bottleneck. So that's maybe a good rough guide.</p>
+</details>
+<p data-translation="zh">对我来说，我其实很少需要考虑 tokenizer 的延迟。延迟瓶颈通常主要是 prefill，尤其是 decode。对于 decode 来说，如果你每秒生成 1000 个输出 token，平均每个 token 就是 1 毫秒；但如果 decode 吞吐量较低——比如你以较低的交互性运行一个大型 MoE 模型——每个 token 可能高达 10 毫秒、20 毫秒甚至更多。而 tokenizer 肯定是在毫秒级或更短，而且每个请求只发生一次。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I would say like I actually have not had to think about the tokenizer latency very much. It's generally been prefills and substantially decodes that are your the like latency bottleneck. And so decodes if you're producing one thousand output tokens a second, each one is like one millisecond on average, and the but up to like ten milliseconds, twenty milliseconds, or even more if you have a lower decode throughput, like a large MoE that you're running at lower interactivity, and so that very the tokenizers are definitely millisecond scale or less, and only happens once per request.</p>
+</details>
+<p data-translation="zh">嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah.</p>
+</details>
+<p data-translation="zh">还有一点值得注意：没人讨论 tokenizer 缓存。大家都在谈论 KV cache，却不谈 tokenizer 缓存，尽管其实是可以做的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Also notable that nobody talks about tokenizer caching. People talk about KV caching, but not tokenizer caching, even though you could do it.</p>
+</details>
+<p data-translation="zh">为了确保我们能讲到更多内容，我就继续往下讲了，不过刚才的问题都很棒，如果后面还有相关问题，请随时提。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'm going to keep going just to make sure we get through more stuff, but these have been great questions, and so if it's still relevant, please ask.</p>
+</details>
+<h3 id="为什么使用多进程和-python" data-reading-heading="">为什么使用多进程和 Python</h3>
+<p data-translation="zh">另一个值得问的重要问题是：等等，我们为什么要做多进程？关键原因在于，我们希望为每个子组件——服务器 I/O、tokenization、detokenization，以及每个模型 runner——都配备独立的控制线程。我们希望它们能尽可能彼此独立地运行。这样的组件有很多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another important question to ask. Wait, why are we doing multi-processing? The key reason is we want separate threads of control for each sub-component for our server I/O for tokenization and de-tokenization for each model runner. We want them to be able to sort of operate as independently of each other as possible. They are many of them.</p>
+</details>
+<p data-translation="zh">相对于大部分发生的事情来说，tokenizer 和 detokenizer 做的是相对计算密集的工作。也许在 Web 服务器中，模型 runner 就像是在和 GPU 或加速器打交道，它的交互方式有点像在 Web 服务器里和网卡打交道，也就是说，你把工作卸载到它上面。所以你会给它单独的事件循环。理论上也许可以把它放到一个更宽泛的事件循环里，但拥有这些独立的控制线程并优化它们的延迟，显然会更干净利落。而且进程间通信也没有多到需要它们待在同一个线程里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The tokenizer and the de-tokenizer are doing relatively compute-intensive work relative to most of what happens. Maybe in a in a in a web server, the model runner is like interfacing with the GPU or accelerator. It interacts with that in a way that's kind of similar to the way you would interact with a NIC in like a web server, which is to say you offload work onto it. And so that one you're giving it its own event loop. Maybe in theory that could be part of like a broader event loop, but it's certainly like cleaner to have these separate threads of control and optimize their you know optimize their latencies. And there's not sufficient inter-process communication to require them to like say live in the same thread.</p>
+</details>
+<p data-translation="zh">但为什么不给每个组件用线程，而是用进程呢？一个根本原因是，Python 在每个进程内是单线程的。这一点最近开始有所改变，但在兼容性和性能方面还有很多工作要做，所以因为 Python 对同一进程中的所有线程都有全局解释器锁（GIL），你会频繁阻塞在它上面。这就是把它们拆分开的另一个原因。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But why not threads for each of these instead of processes? And one of the fundamental reasons is that Python is single-threaded per process. This has recently started to change. There's still a lot of work for compatibility and performance to be done there, so that because Python has a global interpreter lock for all the threads in the same process, you would like frequently block on that. So it's so that is another reason to sort of split these up.</p>
+</details>
+<p data-translation="zh">但这又引出了一个问题：为什么用 Python？答案是 Python 对模型和 GPU 有极佳的支持，所以用 Python 在加速器上运行代码很容易，特别是对于模型前向传播那个组件。那等等，为什么 Python 在这方面支持得这么好？部分原因是它对研究人员来说是一门很棒的语言，因为它简单易用，而这些模型仍然出自偏研究和数据科学的环境。但还有一个更深层的原因：Python 一直把极深的 C 和 C++ 互操作性作为核心设计原则之一，这使得它与这些加速器以及一般的加速代码通信，比 JavaScript 这样可能同样顺手的语言要容易得多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But that just begs the question, or I guess begets the question, why Python? And the answer is Python has excellent model or GPU support, so it's like easy to run code on accelerators with Python. So specifically for that model model forward pass component, and so wait, but why wait? Why does Python have excellent support here? Partly it's that it's a great language for researchers because it's like ease of use and these models are still coming out of a sort of researchy data sciencey environment. But there's a deeper reason, which is that Python has really has kept like really deep C and C++ interop as one of its core design principles, and that allows for like much easier communication with these accelerators and with like accelerated code in general than like maybe equally ergonomic language like JavaScript.</p>
+</details>
+<p data-translation="zh">但为什么不用 Rust 重写呢？再说一次，模型 worker 进程只是在尝试告诉 GPU 该做什么。GPU 上的代码是用编译型语言写的，并且经过了极其细致的优化，而模型 worker 进程只是在组织这些工作。而且还有一些技巧，比如 CUDA graph，真的能把所有工作都从 worker 进程里抽离出来，放到 GPU 上快速运行的东西里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But why not like rewrite it in Rust? The model worker processes again, they're just trying to like tell the GPU what to do. So you could like the code on the GPU is written in a compiled language and and like carefully optimized like to within an inch of its life, but the model worker processes are just organizing that, and there's a few tricks like CUDA graphs that like really just pull all the work out of the worker processes and into sort of fast stuff running on the GPU.</p>
+</details>
+<p data-translation="zh">但另一方面还有 scheduler。scheduler 只需要比那些工作跑得更快就行。不过随着 GPU 变得越来越快、GPU 上的工作量下降，scheduler 组件承受的压力就会上升。所以这其实是一个很适合“用 Rust 重写”的目标，因为这一部分在 host 端。它需要操作少量的 GPU 资源，但并不一定需要了解模型和 PyTorch 的细节，所以重写起来比较轻量。它是针对每个引擎特定的，而且只在 host 端。因此，在未来推理引擎的演进趋势中，随着迭代开发速度稍微放缓一些，我预计把这部分变得更快会成为一个重要目标。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But there is the scheduler on the other hand. So the scheduler just needs to stay faster than that work. But as GPUs get faster and as the amount of work on the GPU goes down, the pressure on the scheduler component goes up. So this is actually like a pretty good target for a rewrite it in Rust type moment because this part is host side. It has to manipulate a small number of GPU resources, but it doesn't necessarily have to know stuff about models and PyTorch, and so it's like a thinner rewrite. It's like specific per engine and and host side only. So like in the sort of arc of future inference engines, I'd expect it to be a big target, making that faster now that the the sort of iterative development speed is slowing down a bit.</p>
+</details>
+<h3 id="推理引擎的内部架构与内核" data-reading-heading="">推理引擎的内部架构与内核</h3>
+<p data-translation="zh">好，现在让我们看看这些组件内部到底在发生什么。主要聚焦在模型前向传播这一块。我们大概按由内到外的顺序来讲。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. So now let's look inside of the like what what is going on inside of these components. Mostly mostly focused on the the model forward pass piece. So at the very we're going sort of like inside out.</p>
+</details>
+<p data-translation="zh">最底层是 kernel，它们作为模型架构的一部分来执行各种算子。这些 kernel 大多由引擎委派出去，也就是说，引擎并不会为它需要支持的每一个算子都自己实现所有的 kernel。它有实现这些 kernel 的后端，并且从外部的 kernel 库中调用它们。这也是为什么不同引擎在原始 GPU 性能上没有太大差异的原因之一——重点主要在于你多擅长“别挡 GPU 的道”。每个引擎确实会有少数特殊的 kernel，比如 SGLang 中用于树形投机解码器的 tree attention，所以引擎在个别地方会有特定的 kernel，但如果某个 kernel 既有用又受欢迎，它最终会进入某个可供广泛使用的 kernel 库，然后引擎再从外部库中调用它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So at the very bottom there are kernels that run operations as part of the model architecture in general. These are mostly deferred by the engine, which is to say like the engine doesn't implement all of the kernels for every operation it needs to support. It has backends that implement these kernels and it consumes them from external libraries of kernels. This is one reason why there isn't much differentiation between the engines on sort of raw GPU performance. It's mostly about how good are you at getting out of the way of the GPU. There are a few special kernels per engine like tree attention for tree-based speculators in SGLang, and so there's like little bits where an engine will have a specific kernel, but like if it's useful if it's popular, it ends up in some kernel libraries that can be used in lots of places, and then they consume it from an external library.</p>
+</details>
+<p data-translation="zh">然后，这些 kernel 由模型前向传播代码来选择，这部分代码负责控制流，以及选择要运行哪些 kernel。这通常是在每个引擎里按模型单独实现的。如果你想添加对一个新模型架构的支持，就需要在每个引擎里实现一遍。通常会有来自 Transformers 这类库的参考实现，但那里的设置优化得不够充分。我想现在在 SGLang 和 vLLM 中已经有一条路径，可以直接使用 Transformers 的实现，它们也许会做一点点小手术，看看能自动融合哪些 kernel、自动优化或重写什么。但总体而言，对于大多数人想跑的东西，你还是要走这条“手工编写”的路径——以如今软件的编写方式来说尽可能手工——来选择要运行哪些 kernel。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then the kernels are selected by the sort of model forward pass code that does control flow of and sort of like selection of which kernels to operate. And this is this is implemented in each engine in general, and it's implemented per model. Like if you want to add support for a new model architecture, this needs to be implemented in each engine. There's generally a reference implementation that comes from a library like Transformers, but that is insufficiently optimized the like the setup there. So there's I guess in SGLang and VLM there is now a path where you can just use that Transformers implementation, and they'll maybe do a little bit tiny bit of surgery to see what they can automatically kernel fuse or automatically optimize or rewrite. But in general for most things people want to run, you're going to go through this hand handwritten as handwritten as software is these days path for like selecting which kernels to run.</p>
+</details>
+<p data-translation="zh">再往外包一层是我们的 batch 构建，用来为模型前向传播选择输入。这算得上是每个引擎独门秘技的主要来源之一。你需要搭建这种排队机制。比如，你可能不想分别维护独立的 prefill 队列和 decode 队列，而是想维护一个队列，把 prefill 和 decode 混在一起。这可能会带来一些性能影响。你可能还想能够动态切换当前运行的是纯 prefill、纯 decode 还是混合批次。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then wrapping those model forward passes is our batch construction to select the inputs to that model forward pass. This is kind of one of the primary sources of special sauce per engine. You need to set up this this sort of like queuing setup. So you might want to be able to, for example, not operate separate prefill and decode queues, but operate one sort of queue where you can mix prefill and decodes together. That might have some performance implications. You might also want to be able to like dynamically switch whether you're running pure prefills, pure decodes, or mixes, and then you want to do this.</p>
+</details>
+<p data-translation="zh">我认为在推理服务器的理想运行状态下，是不存在排队的。所以作为一个运维这些系统的人，我把排队当作一个问题，但引擎应该能够处理好它。或者也许说排队是个问题有点太极端了，但你肯定不希望出现一个不断增长的队列，你希望它能被尽快清空。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think in the ideal operation of an inference server, there is no queuing. So as somebody who operates these things, I like I treat queuing as a problem, but the engine should be able to kind of do it. Or maybe it's too extreme to say that queuing is a problem, but you don't want this to be a like yeah a growing queue. You want it to be flushed as quickly as possible.</p>
+</details>
+<p data-translation="zh">最后，再往外包一层就是 detokenization 和 tokenization。我会说这 mostly 挺无聊的，它已经在引擎外部现有的 tokenization 库里解决了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then lastly, wrapping that you have de-tokenization and tokenization. This is like mostly boring, I'll say. It's like solved in the existing tokenization libraries outside of the engine.</p>
+</details>
+<p data-translation="zh">我想这里的例外是多模态输入和输出。我们现在有相当不错的开放权重多模态输入模型，如果你看一些 trace，会发现这条路径上仍然有很多优化空间。在已经有了 tokenizer 的前提下，对图像进行 tokenization 就是比对一串 Unicode 字节进行 tokenization 更难的问题，有更多工作要做。比如你可能需要用 ffmpeg 提取原始帧，再送进某个东西把它转成张量。所以是的，这可能是那里最有趣的部分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think the exception to this being multimodal inputs and outputs. We now have pretty good open weights multimodal input models, and if you take a look at some traces, you'll see that there's like still many opportunities for optimization on this path. Tokenization of an image is just like a harder problem than tokenization of a of a string of Unicode bytes, like conditioned on already having a a tokenizer. There's more more work to be done. You might need like ffmpeg for instance to like pull out raw frames to go in to something that turns it into a tensor. And so yeah, so that is maybe the most interesting part there.</p>
+</details>
+<p data-translation="zh">有一种方式来概念化模型前向传播代码周围的结构：模型前向传播代码会调用几种不同类型的库，或者直接编写自己的代码在 GPU 上运行。其中很多会经过 PyTorch 代码，它有自己的 kernel 库，也能在 GPU 上运行东西。然后还有一些特定的 kernel 库，是引擎从外部引入的。最后，引擎自己也有一组 kernel，可以直接在 GPU 上运行代码。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The one way to sort of conceptualize the structure around the model forward codes is that the model forward code is like going to call into a couple of different types of libraries or directly to write its own code to run on the GPU. So a lot of it goes through like PyTorch code which has its own kernel libraries and and can run things on the GPU. Then there are like specific kernel libraries that you would draw from that aren't in the engine, and then finally the engine has its own set of like kernels that can directly you know run code on the GPU.</p>
+</details>
+<p data-translation="zh">把这一点拆解开来看，这些后端里的 kernel，如今语言建模架构的核心大概是这样的：有一系列层，你输入数据，对序列做一些跨 token 的计算，然后做一些逐 token 的计算来丰富序列，再把结果合并回你的表示中，就这样一层一层地迭代。这很自然地分成了两类非常关键的高速 kernel，尤其是通过各种后端提供的那些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So picking that apart a little bit, the the kernels that exist in their backends, the core of language modeling architectures these days looks something like this. There's a sequence of layers that you take an input, you pass it, do some cross-token computation on the sequence, then you do some per-token computation to enrich the sequence, and then you merge that back in with your representation, and you iterate this layer after layer. And so this splits nicely into the two kind of classes of like really critical fast kernels that are available, especially via the backends.</p>
+</details>
+<p data-translation="zh">跨 token 的计算就是 attention 或 linear attention。attention 有很多不同的后端：Tri Dao 和 Jay Shah 等人开发的 Flash Attention kernel、NVIDIA 的 FlashInfer、同样来自 NVIDIA 的 Cutlass、这些 kernel 的 Triton 实现——那是 OpenAI 的 kernel 编写库——还有 TensorRT-LLM，这个引擎也把自己的 kernel 拆分出来了，可以作为 attention 的后端使用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the cross-token computation is your attention or linear attention. There's a bunch of different backends for attention, the Flash Attention kernels from Tree Dao and Jay Shaw and others, Flash Infer from NVIDIA, Cutlass also from NVIDIA, the Triton implementations of these kernels. That's OpenAI's kernel authoring library, the TRLM, the engine has also split out its kernels and they're available as as backends for attention.</p>
+</details>
+<p data-translation="zh">我想你会看到很多作为 attention 后端出现的名字，同样也会作为逐 token 计算（也就是 MLP 层）内部矩阵乘法的后端出现。这是最大规模的 GEMM 发生的地方。在某些架构中，这是一个稠密 MLP，也就是经典的神经网络；在其他架构中，它是稀疏混合专家（MoE），基本意思就是不要把每个 token 都送到同一个神经网络，而是针对每个 token 决定把它送到哪个更小的神经网络。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I think you'll see many of the same names that show up as attention backends also show up as backends for your matrix multiplications inside of your your per-token computation, which is your MLP layer. It's where the biggest gems are. It's also in some architectures this this is a dense MLP, a classic neural network. In other architectures, it's these sparse mixture of experts, which basically just says don't send every token to the same neural network. Per token, decide which smaller neural network to send it to.</p>
+</details>
+<p data-translation="zh">对于稠密 MLP，DeepSeek 有一个很不错的库叫 DeepGem，在 SGLang 中经常被当作默认选项使用。在 vLLM 中，有一些侧重量化的后端，比如用于分组 GEMM 的 Marlin 和 Bits and Bytes 后端。你可以把这部分拆开来看：首先我们有一个路由或通信问题，即 token 要去哪里、最后怎么把东西汇总回来。这可以用一组单独的 kernel 来完成，比如用于这种 all-to-all 通信和路由的另一个来自 DeepSeek 的库 DeepEP；把它从矩阵乘法步骤中拆分出来可能会有性能惩罚，所以你也可以把它做成一个大的 kernel，即 mega kernel，DeepSeek V4 架构就是这么做的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the the dense MLPs there's a there's a nice library for this from DeepSeek DeepGem that gets used a lot in SGLang as kind of like the default. In VLM, there's some quantization focused backends for this, the Marlin and Bits and Bytes backends on the for the group gem. You can split this out into first like there we have this like routing or communication problem of where tokens go and how do I bring stuff together at the end. So that can be done with a separate set of kernels like the for this all-to-all communication and routing like the another one from DeepSeek DPP, and that could be sort of factored out from the like matrix multiplication step that that can have performance penalties, and so you can also do that as like one big kernel, a mega kernel, which is what is done in the DeepSeek V4 architecture.</p>
+</details>
+<p data-translation="zh">好，在 vLLM 和 SGLang 里，这些都是你可以去设置和控制的。在 SGLang 中，它有点像直接摆在你面前的启动配置项，并带有智能默认值。vLLM 则更侧重于智能默认值这一边，你需要更多地通过环境变量去调整改动。至少我上次看的时候是这样，当然这些东西每隔几天就会变一次。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. So these with VLM and SGLang, these are things that you can sort of set and control. In SGLang, it's like kind of pushed up into your face in the form of configuration at start with smart defaults. VLM is a lot more focused on the like smart defaults side, and then you sort of like patch change things more with environment variables. At least last I checked, you know these things change every like few days, but yes.</p>
+</details>
+<p data-translation="zh">提问：你能聊聊当有成千上万甚至数百万个请求时会发生什么吗？比如是谁决定给每个请求分配多少 KV cache，以及整个过程是怎么运作的？之前有过云服务因为请求过多而停止工作的情况，那么在推理这一侧会怎么应对呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Question. Can you talk a bit about what happens when there are like thousands and millions of requests? Like who decides how much KV cache to give to each request, and how does everything happen? Like there's been instances where like clouds stopped working and there was a lot of requests. So what happens on the inference side to deal with that?</p>
+</details>
+<p data-translation="zh">嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah.</p>
+</details>
+<p data-translation="zh">这个问题基本上是在问，当请求数量非常庞大时，并发是怎么处理的。这要回到比 kernel 和后端高得多的层级，它发生在我们的 batch 构建和 scheduler 层级。基本上，scheduler 会尽其所能决定运行哪些请求，并且通常会优先处理已经分配了 KV cache 的请求，因为那样你就不需要重新计算。如果你需要从缓存中驱逐某些内容来为另一个请求腾出空间，那些内容通常会被移到 CPU 内存，然后再到磁盘。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the question was basically about what's happening with concurrency with really large numbers of requests. So that goes back. So that's much higher level than the kernels and backends that's happening sort of at our like batch construction and scheduler level. So basically the scheduler is going to do the best that it can to decide like which requests to run and generally emphasizing requests that already have KV cache allocated to them because then you don't need to recompute the if you need to evict something from the cache to make space for another request. Yeah, that will generally get like put out to CPU memory and then disk.</p>
+</details>
+<p data-translation="zh">而且我会说，回到我之前关于排队的观点，我认为如果出现 KV cache 抖动（thrashing）或者东西被刷到磁盘的情况，这本质上是引擎的一种故障状态，说明我的引擎部署不当。这就好比操作系统里的交换内存（swap memory），你可以把内存交换到磁盘，但到了那个时候你的 MacBook 基本就没法用了，对吧？所以拥有这个功能是很有用的，但它差不多只是为了让你在遇到服务问题时不会彻底宕机。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I would say yeah to my point earlier about queuing, I think of that as essentially like a failure state of the engine that we like I've deployed my engine improperly. If I get to the case where I have KV cache thrashing or like things being flushed to disk, in the same way that there's like swap memory in your operating system, like you can swap memory to disk, but at that point your MacBook becomes unusable, right? So it's it's a useful feature to have, but almost like so that you don't go hard down when you have a serving problem.</p>
+</details>
+<p data-translation="zh">嗯。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah.</p>
+</details>
+<p data-translation="zh">我可以追问一个问题吗？serverless 推理引擎是如何处理冷启动问题的？比如，和 AWS 或 Google Cloud 相比，Modal 是怎么做的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Can I have a follow up question? How does how does serverless inference engine deals with cold start problems? Like for example, how is model compared to like AWS and like these two or Google Cloud?</p>
+</details>
+<p data-translation="zh">好的，这个问题是关于 serverless 部署和冷启动的。我不会在这上面讲太多，因为我答应过 swyx 不做厂商推广演讲，不过会后欢迎找我聊。我们有一篇叫《Truly Serverless GPUs》的博客文章，讲了我们是怎么解决这个问题的，包括内存快照、GPU 内存快照、自定义文件系统等一系列加快冷启动的组件。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. So the question was about like serverless deployments and cold starts. I'm not going to talk about that this much because I promised Wix I wouldn't do a vendor talk, but please talk to me afterwards. There's a blog post called Truly Serverless GPUs that talks about how we solve that problem, memory snapshotting, GPU memory snapshotting, custom file system, bunch of pieces to make the cold starts faster.</p>
+</details>
+<p data-translation="zh">好，没问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yes. Cool. All right.</p>
+</details>
+<h3 id="推理引擎的关键性能优化技术" data-reading-heading="">推理引擎的关键性能优化技术</h3>
+<p data-translation="zh">那么让我们来聊聊要在推理引擎内部实现哪些关键技术，才能确保性能良好。attention 本质上是平方级的——至少在每个流行架构中，attention 最承重的那部分是如此——所以解决办法是把计算过的东西存下来，做一点时空权衡，用线性的存储空间换取线性的计算复杂度。但这会遇到一个问题：你能在 GPU 内存里存多少？因为把它存到别处再加载回来，实际上往往比重新计算还要慢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's talk about some of the key techniques that you need to implement to inside an inference engine to make sure like your performance is good. So attention is fundamentally quadratic, at least like the load-bearing part of the attention in in every architecture that's popular, and the so the solution to that is to store things after you've computed them and you do like a little space time trade off for linear computational complexity in exchange for linear storage. That runs into problems with how much can you store in GPU memory because it's actually often slower to store this somewhere else and then load it back in as opposed to recomputing it.</p>
+</details>
+<p data-translation="zh">GPU 很快，所以你想高效利用 GPU 内存。而且你经常会有共享前缀的请求。比如所有这些诫命都以“thou shalt not”开头，所以你可以复用截至这里的计算。一旦有单个 token 不同，你就不能再共享前缀了，所以它有点像树形或字典树（trie）的结构，但你希望能够利用这一点，特别是如果你有一个长达数万个 token 的庞大系统提示词用于 agent 系统。能够在用户之间共享它非常棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>GPUs are fast, so you want to be efficient with your use of GPU memory, and then you often have requests that share prefixes. So for example, like all these commandments start with thou shalt not, and so you can reuse the computation of everywhere up to here. As soon as a single token differs, you no longer can share the prefix, so it's kind of this like tree or try shaped structure, but you want to be able to make use of that, especially if you have like a giant system prompt for like an agent system that's tens of thousands of tokens. It's like quite nice to be able to share that across users.</p>
+</details>
+<p data-translation="zh">因此，解决办法是使用分页或 radix 形式的 KV cache。你把信息存在类似操作系统中页面缓存（page cache）的数据结构里，然后只需要在运行时动态重构这些张量，再传给 attention kernel。这项工作过去是引擎要解决的问题，现在已经整合进 attention kernel 里了，比如 Flash Attention——我们团队也做过类似的东西，就是你在右边看到的页大小为 1、类似 radix 形式的 KV cache。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so the solution to this is like KV caching with pages or or radixes. So you store the information in this in like a page cache data structure like you'd have in an operating system, and then you just need to reconstruct these tensors sort of on the fly to pass them to attention kernels. So that that job is now it used to be the job of the engine to solve that problem. That's now incorporated into the attention kernels like Flash Attention for something that our team worked on the page size one and sort of like radixy form of KV caching that you can see on the right.</p>
+</details>
+<p data-translation="zh">是的，所以这部分位置发生了一点变化。我把它放在这里，是因为它曾经是引擎的标志性特性，但现在它实际上有点变成 kernel 的一部分了，而引擎真正要面对的问题，是 KV cache 容量的管理和布局。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, so this is this is moved a little bit. I put this in here because it used to be like a defining feature of the engine, but now it's kind of actually part of the kernels and really it's the management of KV cache capacity and and the like layout of the KV cache. That's the problem of the engine.</p>
+</details>
+<p data-translation="zh">另一个问题我之前已经提到过，就是 scheduler 可能会成为 host 端的瓶颈。在 GPU 上运行东西时——无论是在 scheduler 层级还是在模型内部——你希望每一刻都有某个 kernel 在 GPU 上运行，而 CPU 上也在决定接下来该在 GPU 上运行什么，但 CPU 的工作永远不应该阻塞 GPU 的推进。不过，非常容易一不小心就写出某种 host-device 同步。它们之间确实必须传递信息，GPU 不可能直接把响应发给用户，就算它真跑了一个 HTTP 服务器也不会太擅长这事，所以你确实需要这些 CPU 工作，你只是要确保它不会阻塞。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another problem I already talked about how this the scheduler can be this host side bottleneck. What you want when you're running stuff on the GPU like both at the sort of scheduler level and then inside of models is that you want that just like at every moment some kernel is running on the GPU and things happen on the CPU to decide what that should run on the GPU, but they shouldn't ever block progress. But it's very easy to accidentally write some kind of host device sync. There does have to be information passed between them. The GPU can't just like send the response directly to the user. It wouldn't be that good at it if it did run an HTTP server, and so you you do need this CPU work. You just want to make sure it doesn't block.</p>
+</details>
+<p data-translation="zh">解决这个问题的关键技术之一是 CUDA graph 捕获。你把模型前向传播中运行的所有 kernel 都追踪下来，把它们变成一个大的数据结构，也就是一个操作的有向无环图（DAG）：这个 kernel 运行并修改这个指针处的数据，完成后那个 kernel 就可以运行，修改同一个指针处的数据并与另一个指针的数据混合。这个庞大的操作 DAG 就是你的 CUDA graph。这让你从“启动每一个 GPU kernel 都要做一点 CPU 工作来决定跑什么、怎么跑、放哪个指针”，变成只需要一次 CPU 端的工作来决定启动哪个 graph，然后所有东西都从这单个 graph 启动，就像这张 Perfetto trace 里展示的那样。所以这至少能让你对模型前向传播组件里发生的事情放心不少。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>One of the key techniques for this is CUDA graph capture. So you take all of these kernels that get run in the forward pass of the model and you track. All of them, and you turn that into one big data structure, a DAG of operations, of like this kernel runs and and like you know mutates the data at this pointer. Once that is done, this kernel can now run to mutate what was present at that same pointer and mix it with data from another pointer. So this big DAG of of operations is your CUDA graph, and this allows you to go from launching like each one of these GPU kernels having a little bit of CPU work to decide what to run, how to run it, what you know which pointer to put. You turn it into just one CPU side work to decide which graph to launch, and then all of it gets launched from that single graph, which is what's depicted in this Perfetto trace. So this allows you to relax quite a bit about what is going on in the model forward pass component, at least.</p>
+</details>
+<p data-translation="zh">另一个问题：这里的 decode 是顺序执行的，而且每次运行时，默认情况下你都必须为每个 token 一遍又一遍地加载模型的所有参数，或者 MoE 架构中的所有激活参数。所以替你的用户算一下，你可能每个 token 要加载 1 TB 或 100 GB 的数据，而且你希望每隔几毫秒就生成一个 token。这么算下来，你需要的是每秒 PB 级别的内存带宽。这很难实现。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another problem: decode here is sequential, and every time you run it, you have to load like either all of the parameters of the model or all the active parameters in an MoE architecture, and you need to do that over and over again by default for each token. So you're like on behalf of your users, you might be loading like a terabyte of data or 100 gigabytes of data per token, and you want to produce a token every couple milliseconds. So now you're looking at that's petabyte per second scale memory bandwidth. That's pretty hard to achieve.</p>
+</details>
+<p data-translation="zh">所以解决这个问题的一个关键技术是投机解码（speculative decoding）：你拿一个单独的模型——speculator——去猜接下来的几个 token 会是什么，然后把它传给目标模型，再由目标模型并行地给这些 token 打分。如果你应用了正确的采样技术，即拒绝采样（rejection sampling），那么你就能保证目标模型的输出在数值误差范围内与顺序运行的结果完全一致——输出相同，但你现在是并行运行的。你有点像是把 decode 变成了微小的 prefill，这很棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So one solution, key technique for solving this, is speculative decoding, where you take a separate model, the speculator, guesses what the next couple of tokens will be, and then pass it through the target model, and then the target model sort of grades all of those in parallel. And if you apply the right sampling techniques, rejection sampling, then you can guarantee that the output from the target model is the same as you would have gotten if you'd run it sequentially up to numerics, the same output, but you've now run it in parallel. You sort of turn your decodes into tiny prefills, which is nice.</p>
+</details>
+<p data-translation="zh">我就跳过算法细节了，我们在一两周前刚写了一篇关于这个的博客文章。这之所以非常重要，关键原因在于：随着你提高 speculator 的质量、提高它连续猜对的 token 数量，你的 decode 吞吐量实际上会获得基本线性的加速。推理引擎上的很多其他优化，更像是一寸一寸地抠，每次只能提升 1%、5%、10%，而且每抠出一个百分点都得做非常困难的性能工程。但另一方面，你可以坐下来训练一个更好的 speculator 模型，粗略地说就是往上面砸数据和算力，然后在基线之上获得 2 倍、4 倍甚至 8 倍的加速。因此，这已经成为一项关键技术，让你能够在 NVIDIA 硬件上用相当大的模型跑出比如每秒 1000 个 token 的速度，而不必去用 LPU 或 Cerebras 这样的新型加速器。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so the I'll skip over any details about the algorithm. There's a great we wrote a blog post about this just this past week or two. The key reason why this is really important is that as you improve the quality of the speculator, as you improve the number of tokens it can guess in a row, you actually get basically a linear speed up in your decode throughput. So like many other optimizations that you can do on your inference engine are like it's like a game of inches, of like a percent, five percent, ten percent, like each time, and you have to do the like very like difficult performance engineering for each of those you know percentage points. But then on the other hand, you could sit down and train a better speculator model, and to first approximation, throw data and compute at it, and then get a two x speed up, or a four x speed up, or an eight x speed up on top of the the baseline. So this is is emerged as one of the like key techniques to allow you to operate, say, like a thousand tokens per second on on NVIDIA hardware without having for actually fairly large models without having to go to like a novel accelerator like an LPU or Cerberus.</p>
+</details>
+<p data-translation="zh">其实还有很多并行技术，但时间关系我打算跳过这一部分。你希望能把工作拆分到多个加速器上。这很大程度上来自底层的 kernel，你需要能配合这种并行方式工作的优秀 kernel；但在引擎内部，也就是按引擎单独编写的模型前向传播代码中，你需要处理围绕它的一切通信，而通信正是这些并行技术中很多问题的来源。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I actually get there's a lot of parallelism techniques, but in the interest of time, I'm going to kind of skip over this one. You want to be able to split work onto accelerators. A lot of this comes from the underlying kernels. You need good kernels that can operate with this parallelism, but within the engine, in the sort of model forward pass code, which is written on a sort of per engine basis, you need to do all of the communications around that, and so the communications is where a lot of the problems come in in these parallelism techniques.</p>
+</details>
+<h3 id="可观测性与性能排查" data-reading-heading="">可观测性与性能排查</h3>
+<p data-translation="zh">好，最后几分钟我们聊聊可观测性。推理服务和所有服务一样，都会有一些 bug。范围涵盖各种情况：从模型行为异常导致的应用层 bug——这其实不是引擎的问题，而是应用开发者的问题，但它们有时会出现在你的仪表盘上；</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so observability with our last couple minutes here, inference services like all services will have some bugs in them. You have everything from application level bugs from models misbehaving, which is really not the engine's problem; it's the app developers' problem, but they'll show up on your dashboard sometimes.</p>
+</details>
+<p data-translation="zh">到模型质量 bug，这就确实是引擎的问题了。你到底有没有正确地执行推理？当你应用了这项性能优化时，你真的保证它没有改变模型行为吗？这里最常见的一种情况其实发生在模型发布时。tokenizer 经常会有一些小 bug，它们既负责 tokenize 也负责应用 chat template，那里经常会出现一些问题。模型发布后几周内这些问题就会被修掉，但这是你始终要保持警惕的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Model quality bugs; these are the problem of the engine. Are you actually doing your inference correctly? When you applied this performance optimization, did you actually guarantee it didn't change model behavior? One of the most common ones here is actually on model release. Tokenizers are often slightly bugged. They both tokenize and apply chat templates, and there's often some like some issues there. They're beaten down in a couple weeks after model release, but it's something you always have to be like on guard for.</p>
+</details>
+<p data-translation="zh">然后就是性能 bug 或引擎性能问题。最糟糕的一种是随时间推移出现的性能回退。当你长时间运行一个副本时，可能会看到性能下降，原因是有些问题只有在东西运行了很长时间后才会出现。此外，尤其是在异构云部署环境中，你可能会观察到不同副本之间的性能差异，这些也需要排查。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then performance bugs or engine performance issues. The kind of worst ones are regressions over time. As you operate a replica for an extended period, you might see performance degradation from issues that only arise once the thing has been running for an extended period. Then you also might observe, especially in a heterogeneous cloud deployment environment, differences across replicas in their performance that then need to be investigated.</p>
+</details>
+<p data-translation="zh">所以对付这些问题，就像所有生产环境调试一样，目标是可观测性。如果你能记录足够多的信息，让你光靠这些日志就能调试，那你就不用再起一个开发服务器、浪费一堆额外时间了。这涵盖了从应用层的东西，到我认为更应该聚焦的引擎问题——模型质量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the goal with these, as with all kinds of like production debugging, is observability. If you can log enough information to debug just from those logs, then you don't have to spin up a development server and take a bunch of extra time. And so this runs from application level stuff to I think focusing on the engine problems, model quality.</p>
+</details>
+<p data-translation="zh">你需要擅长把模型质量评估（eval）作为部署流程的一部分来运行。你要用评估和基准测试脚本去压测你真正的部署。SGLang 里有脚本，vLLM 里有脚本，也有外部的基准测试工具。跑完这些脚本，算出一些指标，把 trace 记录到某个地方，尽可能多地记录相关数据以便日后调试。然后在生产环境中记录 trace，并尝试从用户那里获取关于正确性的反馈，让你能一路追溯回对应的请求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You'll you want to be able you want to be good at running evals for model quality as part of your deployment. So you want to hit your actual deployment with like evaluation benchmarking type scripts. There's scripts in SGLang, there's scripts in VLM, there's external benchmarking tools. Take those, calculate some numbers, log traces somewhere, log as much data as you can about those so you can debug later, and then in prod log traces and try to get feedback from users on correctness that you can thread through all the way back to those requests.</p>
+</details>
+<p data-translation="zh">对于 tokenizer bug，有个实用小技巧：记录 token ID。把你的引擎配置成把 token ID 也记录下来。最后，对于性能问题，性能 bug 可能出现在任何地方，所以你记录的指标越多越好——比你以为自己需要的还要多——因为你永远不知道哪两个指标的交叉相关性会让一个本来很难找的 bug 变得超级容易发现。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For tokenizer bugs, hot tip: log the token IDs. Set your engine up so that the token IDs are logged as well. And then finally, for performance, performance bugs can show up anywhere. So the more metrics that you log, the better. Like more metrics than you think you need, because you never know which cross correlation will will make the bug super easy to discover instead of super hard.</p>
+</details>
+<p data-translation="zh">与其逐条过那些内容，我不如稍微讲讲这张图。这是 Modal 上的一个 endpoint 仪表盘，以及你可以怎么看它。我在运行开头展示过的那个艺术项目，为了看看在负载增加时会发生什么，我其实就起了三个不同的副本。这里出现了流量尖峰，你们可以在下面看到。这转化为了不断上升的首 token 延迟（TTFT），因为请求开始在 prefill 侧排队，必须等前面的完成才能进入 prefill；同时也表现为 inter-token 延迟的上升，因为随着底层 GPU 出现资源争抢和排队，decode 一开始变慢一点，然后变得慢得多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So rather than going through those, I'm going to talk a little bit about this. This is an endpoint dashboard on Modal and what like how you might read it. I was operating that the art project that I showed at the beginning, and I just actually spun up like three different replicas of it to see what would happen like under increased load. So there was a traffic spike, which you can see down here, that turns into increasing first time to first token as things start to queue on the prefill side and and don't enter prefill until the things have finished, and then also shows up as well as intertoken latency as decodes get first get a little bit slower and then a lot slower with this queuing as there's sort of contention on the underlying GPU.</p>
+</details>
+<p data-translation="zh">回到刚才关于 serverless 部署的问题，在这种情况下解决办法是：系统检测到负载上升，于是拉起新的副本。这些副本上线后，开始分担一部分请求负载，排队数量就下降回基线水平，拥塞也就解决了。所以我认为在很多情况下，我们解决拥塞和排队的主要方式就是扩展出更多资源。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so the solution in this case, with going back to the question about serverless deployments, is this is detected as like increased load. You spin up new replicas. Those replicas come online. They start taking on some of this request load, and then the like the amount queued decreases back down to baseline, and things are you your congestion is solved. So I think that's the like primary way. I think in many cases, you know, we scale up additional resources to solve congestion and queuing.</p>
+</details>
+<p data-translation="zh">当你需要更深入地排查时——这部分我就先跳过了——Nsight Systems（原文 Insight Systems）或 Torch Profiler 是你的关键工具之一。它能让你一次性看到整个引擎：看到所有正在运行的进程、GPU 上发生的所有工作，并挑出类似“哦，这块 GPU 跑什么都比其他 GPU 慢”这样的问题。结果发现那是一个 NUMA 感知问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, when you need to go deeper, I'll skip over this, but there's the Insight Systems or Torch Profiler is one of your key tools here. It allows you to see the whole engine at once. It allows you see all the processes that are running, all the work that's going on on the GPU, and pick out issues like oh this GPU is running like everything slower than the others. Turned out to be a NUMA awareness problem.</p>
+</details>
+<h3 id="更多学习资源" data-reading-heading="">更多学习资源</h3>
+<p data-translation="zh">好，差不多要收尾了。如果你想了解更多，Mini SGLang 和 nano-vllm 是非常好的起点。这是两个团队分别做的引擎架构简化实现。它们对人类很友好，对 agent 来说更是好得不可思议——它们能把整个上下文都塞进自己的上下文窗口里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so closing out here. If you want to learn more, Mini SGLang and Nano VLM are a really great place to start. These are these simple implementations of the engine architecture by the two teams. They're great for humans. They're incredible for agents. They can fit all the context in you know in their context window.</p>
+</details>
+<p data-translation="zh">Aleksa Gordić 写了一篇很棒的 vLLM 讲解博客，我稍后会分享这些幻灯片。也可以跟着那篇博客和一个 notebook 实际操作一下，然后你其实可以把你的 coding agent 指向代码库并向它提问。Cognition 也运营着一个叫 Deep Wiki 的东西，它基本上会抓取包括 SGLang 和 vLLM 在内的一批仓库，画出漂亮的架构图，做成一个类似 wiki 风格的页面，你可以在上面阅读，也可以向他们的 agent 提问。这和 你自己的 agent 配置搭配起来很不错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Alexa Gordich did a great walkthrough blog of VLM and share these slides later. Also work through that and a notebook so you can play with it, and then actually you can point your coding agent at the coding base and ask questions. Cognition also operates this thing called Deep Wiki, which basically crawls these a bunch of repos, including SGLang and VLM, and writes nice architecture diagrams and makes this like wiki style page where you can sort of read and ask and then ask their agent questions, which is a nice thing to pair with your own agent setup.</p>
+</details>
+<p data-translation="zh">那么今天就到这里。我时间到了，所以快速说一句：如果你有兴趣自己部署和掌控推理服务，我们在 Modal 上有一个新产品，叫 Modal endpoints，可以帮助你非常轻松地开始部署，先拿到一个经过合理优化的推理引擎部署基线，在此基础上继续打磨。欢迎去看看。如果你有兴趣为数百个团队部署推理服务，欢迎看看 Modal Jobs。谢谢大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's everything. I'm out of time, so I'll just quickly say if you're interested in deploying and owning your own inference, we we have a new product on Modal to help you like get started with deployment really easily, get optim get an initial baseline of reasonably optimized inference engine deployment that you can work off of with Modal endpoints. So check that out. And if you're interested in working on deploying inference for hundreds of of teams, check out Modal Jobs. Thank you.</p>
+</details></div>
+    
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

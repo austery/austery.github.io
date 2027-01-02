@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用 Agent 构建打磨精良的内部 SaaS 工具：原则与模式</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">用 Agent 构建打磨精良的内部 SaaS 工具：原则与模式</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-12</span>
+    
+
+    <header class="article-header">
+      
+      <h1>用 Agent 构建打磨精良的内部 SaaS 工具：原则与模式</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <span class="tag-pill tag-pill--no-page">software-experience</span>
+      
+        <a class="tag-link" href="/tags/internal-tools/">internal-tools</a>
+      
+        <span class="tag-pill tag-pill--no-page">ux-patterns</span>
+      
+        <span class="tag-pill tag-pill--no-page">validation</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">作者分享了在 Railway 内部使用 Agent 构建一体化营销工具的经验，指出“一次性生成的软件”与“真正好用的软件”之间存在鸿沟。文章强调技术栈规范、自动保存、乐观更新、URL 状态等体验模式的重要性，并建议将偏好封装为 Agent Skills，通过端到端验证确保功能质量。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=oixzVKMAXG0" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-12T00:00:00.000Z">2026-10-12</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%8A%80%E6%9C%AF%E6%A0%88%E4%BE%9D%E7%84%B6%E9%87%8D%E8%A6%81">技术栈依然重要</a></li><li class="outline-h3"><a href="#%E6%89%93%E7%A3%A8%E4%BD%93%E9%AA%8C%E7%9A%84%E5%B8%B8%E8%A7%81%E6%A8%A1%E5%BC%8F">打磨体验的常见模式</a></li><li class="outline-h3"><a href="#%E5%B0%86%E5%81%8F%E5%A5%BD%E5%B0%81%E8%A3%85%E4%B8%BA-agent-skills">将偏好封装为 agent skills</a></li><li class="outline-h3"><a href="#%E7%AB%AF%E5%88%B0%E7%AB%AF%E9%AA%8C%E8%AF%81%E8%87%B3%E5%85%B3%E9%87%8D%E8%A6%81">端到端验证至关重要</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">人们说 SaaS 已死已经有一段时间了，这现在甚至都不算什么激进的观点。既然你可以自己做，为什么要付钱给别人来开发和维护你用的工具呢？直接让你的 agent 去做就行了。但对我来说，有一块很少被提到的拼图，那就是“一次性生成的、能跑起来的软件”和“我真正会去用的软件”之间存在一道鸿沟，一道巨大的鸿沟——后者能让人感到愉悦、打磨精良、用起来很舒服。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>People have been saying that SaaS is dead for a while now. It's not even a hot take at this point. Why pay someone to build and maintain the tools you use when you could just do it yourself? Just ask your agent to do it. And for me, there's one missing piece that rarely gets mentioned, and it's the fact that there's a gap, a big gap between working software that got one-shotted and software I would actually use, software that sparks joy, that is polished, that feels good.</p>
+</details>
+<p data-translation="zh">事实上，我踏上了一条替换 Railway 内部用于营销的各种 SaaS 供应商的旅程，我直接构建了一个我们在内部使用的一体化工具。这个工具让我们能够管理 Railway 网站、更新日志和博客的内容。我们可以用它发送邮件、同时在所有社交平台发布内容、管理网站的媒体资源。它甚至还有一个迷你 CRM，这样当我们与外部创作者合作时，可以跟踪这些合作关系。它还有任务跟踪和发布计划，因为你需要协调多个事项以及它们的上线时间。里面还有日历，同时支持评论和实时编辑，而这一切全都是用 agent 构建出来的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And actually went on a journey to replace a bunch of SaaS providers we're using internally at Railway for marketing purposes, and I just built an all-in-one tool that we use. The tool allows us to manage content for the Railway website, change log, blog. We can use it to send emails, post on all of our social platforms at the same time, manage the website's media. There's even a mini CRM so that when we're working with like external creators, we can keep track of that. There is task tracking, launch planning, because you know you want to coordinate multiple things and when they'll go out. There's a calendar, and at the same time, there's like comments, real-time editing, and it's all built using agents.</p>
+</details>
+<p data-translation="zh">我会说，当我看到 GPT-6 发布时，我感受到了那种突破，而且这一切现在都运行在 Railway 上。所有东西都是自动部署的。现在让我带你走一遍我使用的原则，这些原则用来确保每当我想添加新功能时，它都是经过打磨的，并且能与应用的其余部分保持一致；同时，你也可以在构建自己的工具时借鉴并应用这些原则。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I would say I felt the breakthrough when GPT-6 came out, and all of this is running on Railway. Everything just auto deploys, and let me essentially now walk you through the principles I use to actually make sure that when I want to add a feature, it's you know actually polished and matches the rest of the app, and at the same time, the principles that you can pull from and apply when building tools of your own.</p>
+</details>
+<p data-translation="zh">所以，我没有在无聊的办公室里做这次分享，而是决定换个环境，到户外来录。这里简直太美了。我现在在苏格兰的爱丁堡，风景美得不真实。我坐在户外的长椅上，这就是我的视野，绝对是一张满分的长椅。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So instead of doing my talk from my boring office, I decided to switch things up and do it outside. It is absolutely beautiful. Right now I'm in Edinburgh, Scotland, and it's just unreal. Like I'm on a bench outside, and this is my view. Definitely a 10-hour 10 bench.</p>
+</details>
+<p data-translation="zh">对我来说，这种类型的分享和我平时习惯的有点不太一样，因为我基本上会带你回顾我构建内部工具的历程以及我形成的一些观点，但我也明白这个领域变化非常非常快。所以我说的任何事情都可能在几个月内完全改变，谁知道呢。所以，就把这当作我的免责声明吧。录制时间是 2026 年秋天，10 月份。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, this type of talk for me feels a little bit different than what I'm used to because I essentially will walk you through the journey of me building our own internal tools and the opinions I've developed, but I also understand that the landscape changes very, very quickly. So like anything I say might change completely in like the span of months. Who knows? So I don't know. Consider this my disclaimer. Like by the time of recording is fall 2026. It's October, and yeah.</p>
+</details>
+<h3 id="技术栈依然重要" data-reading-heading="">技术栈依然重要</h3>
+<p data-translation="zh">好了，说完了这些，我们来聊第一点，那就是技术栈依然重要。现在很多人说，你用什么编程语言、什么框架都不重要，只要让你的 agent 帮你构建任何东西，它们就能做出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So anyway, with that out of the way, let's talk about the first point, which is tech stack still matters. Now a lot of people say that it doesn't matter what programming language you use, what framework you use. You can just ask your agent to build you anything and they'll be able to do it.</p>
+</details>
+<p data-translation="zh">虽然我在一定程度上同意这种说法，但我发现，当你构建一个你真正会去使用的工具时，如果你给 agent 一个拥有扎实抽象的、规范的代码库，最终发生的事情是：每当你开发一个新功能时，你得到的结果会一致得多，与你之前构建的内容非常相似。原因很简单：agent 不需要在每次尝试添加新功能时都重复造轮子，也不需要引入新模式，它基本上会直接遵循现有的模式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And while I agree to some extent, what I found is when you're building a tool that you will actually use, when you give the agent a proper code base with solid abstractions, what ends up happening is whenever you're working, let's say on a new feature, you end up with a much more consistent result that is similar to what you've already built before. And the reason is like it's very simple. The agent doesn't need to reinvent the same like wheel every time it tries to add a new feature, or it doesn't need to introduce new patterns. It will just essentially follow existing patterns.</p>
+</details>
+<p data-translation="zh">至于怎么选择，我觉得只要你的代码库结构合理，其实选什么并不那么重要。比如我目前的首选是构建 Web 应用时用 TanStack 的各种库；如果你要构建任何与内容相关的东西，我会说一定要用 Payload，体验很扎实，抽象也很棒。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And when it comes to like what you choose, I feel like it kind of doesn't really matter as long as you have a code base that is properly structured. Like my go-to choice today is one Tanstack libraries for anything when building on the web, and if you're building anything content-related, I would say definitely go with Payload. Solid experience, great abstraction.</p>
+</details>
+<p data-translation="zh">我曾经一度陷入对比各种 CMS 的大坑里，因为我觉得我不应该从零开始构建一个，尽管我有能力这么做。但话说回来，谁知道呢，也许未来情况会变。不过是的，这就是我遇到的第一个主要问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I went down like a big rabbit hole of like comparing CMSs at some point because I don't believe that I should build it from scratch, even though I can. But again, who knows? Maybe the future will change. But yeah, and that's kind of like the main first item that I kind of ran into.</p>
+</details>
+<h3 id="打磨体验的常见模式" data-reading-heading="">打磨体验的常见模式</h3>
+<p data-translation="zh">当你使用许多你真正喜欢、每天都在用的 SaaS 产品时，作为用户，有很多细节是你不会注意到的；但当你真正尝试去复刻那种体验时，你很快就会发现不同的流程背后倾注了多少心思和考量。比如像“我想发一封邮件”或“我想发布点什么”这么简单的事，你完全可以用一个传统的服务端渲染应用加表单提交来轻松搞定。但如果你想构建一个每天都会使用、你会频繁打开的东西，你就会觉得它不该是那种感觉。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When you use like a lot of SaaS products out there that you actually love, they use every day. When you're a user, there's like a lot of things you don't notice, but when you actually try to like replicate an experience, you quickly find out how much care and thought goes into different flows. So like something as simple as oh, I want to be able to send an email or to publish something, you can easily do it by having like a good old you know just like server-side rendered app with like forms that you submit. But if you try to build something that is gonna be used every day, that you will reach for a lot, you're like oh, it shouldn't feel that way.</p>
+</details>
+<p data-translation="zh">我发现有一系列模式，除非你明确要求，否则 agent 通常不会去做。这是我的清单，我们一个一个来看。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And there are kind of like a bunch of patterns that I found that agents don't typically do unless you explicitly ask them to. And this is my list. So we'll go through them one by one.</p>
+</details>
+<p data-translation="zh">第一个是自动保存。我发现，比如在构建某种文档编辑器时，自动保存算是一个基础标配功能。所以与其手动点击保存按钮，不如要求它在后台自动保存进度，并且确保这是一个非阻塞操作，这样你在打字的时候就可以一直打，它会在后台自动保存。你还可以更进一步，在有未保存的更改时阻止浏览器标签页关闭。这两层保障结合在一起，就能确保你正在做的工作不会丢失。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the first one is like autosave. I found that is like let's say I'm building some form of document editor. Autosave is kind of like a table stakes feature. So rather than manually clicking save to save things, you just ask it to automatically save progress in the background and to make sure that it's like a non-blocking action, so that you can let's say if as you're typing, you're able to type and then it just automatically saves. And one other kind of like step further that you could do is to also prevent the browser tab from closing if there are unsafe changes. So it's kind of like these these two layers that kind of guarantee that whatever it is that you're working on is just not going to be lost.</p>
+</details>
+<p data-translation="zh">你还可以再进一步，加上实时协作功能，从而支持并发编辑。同样，我的 agent 在添加这个功能时一点也没觉得吃力。也就是问一下怎么做、审查一下工作原理，然后等这一切搞定，大概消耗了 7 亿个 token 之后，我就拥有了实时协作功能。所以我总体上认为，从产品体验的角度来看，这是我发现 agent 做得不够好的第一件事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now you can also go a step further and to add like real-time collaboration so that you can have like concurrent edits. And again, my agent didn't struggle at all with adding the feature. It was like I don't know asking about it, reviewing how it would work, and then once that's done, just 700 million tokens later, and I had real time. So I would say in general, this is the first thing that I find agents just don't do well from a product experience perspective.</p>
+</details>
+<p data-translation="zh">我发现 agent 完全会忘记实现的另一个模式是乐观更新。与其在用户每次执行操作时都展示一堆加载旋转图标，不如直接乐观地向他们展示成功状态，同时在后台同步他们所做的更改。如果由于某种原因同步或操作失败了，就回滚更改并告诉他们操作没有成功。当然，你也不应该盲目地对所有操作都用乐观更新。有些场景下你确实需要给用户展示加载图标，让他们等待确认一切是否正常完成。但总体而言，使用乐观更新会让整体体验感觉快得多、干脆得多，也更有即时响应感。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another pattern I found that agents completely forget to implement is optimistic updates. So rather than showing your users a bunch of loading spinner whenever they're taking any action, you essentially show them the success state optimistically, and in the background you're going to sync whatever change they made. Now if the sync or the operation fails for whatever reason, you just roll it back and then tell them like oh the operation didn't work. Now of course you shouldn't blindly have optimistic updates for everything. There are some scenarios where you want to show the user a loading spinner and they're going to wait to check that everything worked properly, but in general, having optimistic updates makes the overall experience feel significantly faster, much snappier, and it will just feel much more instant.</p>
+</details>
+<p data-translation="zh">所以我很确定你可以直接跟你的 agent 说，我想在合适的地方实现乐观更新，我们制定一个计划吧，它就会告诉你所有适合这么做的地方。再说一次，agent 构建起来并不难，你只需要主动提要求，并清楚地知道自己要什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So pretty sure you can just ask your agent like hey, I would like to implement optimistic updates where it makes sense. Let's come up with a plan and it will tell you all the areas where it makes sense to do. Again, it's like it's not difficult for the agent to build it. You just need to ask and know exactly what to ask for.</p>
+</details>
+<p data-translation="zh">在我看来，乐观更新的一个延伸是允许用户撤销某些操作。举个例子，如果你让 agent 实现删除记录的功能，它通常的做法是给你一个删除按钮，你点击它，可能会弹出一个确认对话框，你确认后，它才真正执行删除。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now an extension of optimistic updates in my opinion is giving users the ability to undo certain actions. Now for example, if you ask your agent to implement the ability to delete records, what I will typically do is it will give you a delete button. You click it, might show a confirmation dialog, you confirm, and then it will actually do the deletion.</p>
+</details>
+<p data-translation="zh">但好得多的体验是允许用户撤销这个操作。他们点击删除后，你立刻把他们想删除的条目从 UI 中移除，但同时提示他们有几秒钟时间可以反悔；如果他们什么都没做，说明他们确实想删除，那你再去执行真正的删除操作；否则，如果他们点击撤销，你就把更改恢复回来。这同样是在后台完成操作，只是变成了一种延迟执行的操作，这也自然地引出了我的下一个观点，那就是归档。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But a much nicer experience is actually allowing the user to undo that action. So they hit delete, you immediately remove the item they want to delete from the UI, but you tell them like hey, you have like a couple of seconds where you could change your mind, and if they don't do anything, that means you actually want to delete the thing, then you actually implement the operation. Otherwise, if they hit undo, you just bring back the change. So it's kind of like you do the operation in the background as well. It's just kind of a delayed action, which kind of ties into the next point, which is archiving.</p>
+</details>
+<p data-translation="zh">你应该告诉你的 agent，你需要能够归档记录并支持取消归档，因为有时候你想把某个东西彻底从 UI 或者搜索结果中隐藏起来，归档就是最合适的方式。你不应该强迫用户说“如果你不想看到它，就必须把它删掉”。能够归档记录的体验要好得多。所以我认为这是一个绝对应该存在的模式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>You should tell your agent you want the ability to archive records and be able to unarchive them because sometimes you want to hide something from the UI completely, or let's say from search results, and archiving would be the way to do it. And you shouldn't force your user to be like well if you don't want to see this, you have to delete it. Any much better experience is just the ability to archive records. So I think it is a pattern that should definitely exist.</p>
+</details>
+<p data-translation="zh">对我来说另一个很重要的点是 URL 状态。你应该让你的 agent 在合理的情况下把状态持久化到 URL 中，这非常有用，因为当你有一个记录列表，想要对它们进行筛选或排序，并且有一堆条件时，把这些状态保存在 URL 里会让你很容易把链接发给别人，这样其他团队成员打开后就能直接看到你希望他们看到的准确视图。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another big one for me is URL state. You should ask your agent to persistate in the URL whenever it makes sense, of course, and it's so useful because whenever you have let's say a list of records and you want the ability to filter or sort them, and you just have a bunch of like conditions, maintaining these things in the URL makes it trivial for you to give them to someone else, and then let's say another team member is just going to be able to see exactly what you want them to see.</p>
+</details>
+<p data-translation="zh">agent 不会开箱即用实现的另一个小细节是无限滚动。我不想在滚动页面时一遍又一遍地点“加载更多”或者“下一页”按钮。数据应该直接加载出来，我不需要点下一页，到了最后只要看到“已经到底了”就行。这是个很小的细节，但当你每天都在使用一个工具时，我觉得它能带来巨大的差别。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now another small detail that agents don't implement out of the box is infinite scroll. I don't want to be clicking on load more over and over and over or like a next page button as I scroll. I should just get the data. I shouldn't need to click next page, and then in the end, I'll just see that oh I've reached the end. It's a very minor thing, but also when you use something every day, I think it makes a huge difference.</p>
+</details>
+<p data-translation="zh">我发现另一个能显著提升输出质量的模式是，明确告诉 agent 在 UI、数据获取、工作方式以及整体结构上，把现有的页面作为参考。这样我只需要定义一次“什么是好的”，然后就能在更多功能中复用它。不过说实话，有时候就算你告诉 agent 去参考页面 X，它还是不一定会遵循，我不知道是不是模型有时候会变笨，但这种事确实会发生。不过总体而言，只要我让 agent 参考现有页面，成功率就会高很多，因为你最终得到的体验也会更一致。当你使用自己的应用时，如果两个部分共享相同的概念，你会觉得“哦，这跟应用的其他部分很搭”。比如如果应用里有两个部分本质上都是支持增删改查的记录列表，那么这两部分就应该几乎一模一样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now another pattern I found that made the output significantly better is telling the agent explicitly to use existing pages as references when it comes to the UI, the data fetching and how it works, and how the thing is overall structured, and that made it possible for me to essentially define what good looks like once, and then just reuse it for more features. Now to be completely honest, sometimes even when you tell the agent like hey use page X as a reference, sometimes it just doesn't follow it. I don't know if models like get dumber sometimes, but sometimes it does happen. But overall, I would say that my success rate is higher whenever I tell the agent to like well use an existing page as a reference because you also just end up with a more consistent experience. So like as you're using your app, you're like oh this just matches the other part of the app if they both share like the same concept. So like if two parts of the app are essentially lists of records that you can create, update, and delete, and like list, well both of these parts should be pretty much identical.</p>
+</details>
+<h3 id="将偏好封装为-agent-skills" data-reading-heading="">将偏好封装为 agent skills</h3>
+<p data-translation="zh">这个清单也引出了我的下一个观点，那就是每当你对某些事情有自己的观点或偏好时，就应该把它们封装成 agent skills，这样你的 agent 在构建东西时就会非常紧密地遵循这些 skills。在我构建我们所有内部工具的过程中，我发现自己最常用到三个 agent skills。其中两个与设计工程有关：一个让 UI、排版、布局以及整体错误提示都变得更好；另一个是一组设计工程 skills，专门用来做出更好的动画和类似的效果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This list kind of brings me to my next point, which is whenever you have opinions about something, they should be packaged as agent skills, and then this way your agent whenever it's building something, it will actually follow those skills pretty closely. And as I was building all of our internal tooling, I found myself reaching for three agent skills. Two of them are related to design engineering. So one made it easier to have better UI, better typography, better layouts, as well as like better error messages in general. And the second one was a set of design engineering skills that made it easier to just have better animations and other things like that.</p>
+</details>
+<p data-translation="zh">最后同样重要的是 Railway agent skills。当然，我为 Railway 内部构建的一切都运行在 Railway 上，所有东西都是，包括存储桶、数据库、应用本身、实时服务器等等。为了让 agent 能够高效地配合 Railway 工作并完成所有部署，我们直接给它提供了 Railway agent skills，它就能直接把事情办好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then last but not least is the Railway agent skills, of course. So like everything that I built for us internally at Railway runs on Railway, of course, like everything. So like buckets, databases, the app itself, the real-time server, everything. And for the agent to effectively work with Railway and be able to deploy everything, we just give it the Railway agent skills, and it was just able to do it.</p>
+</details>
+<h3 id="端到端验证至关重要" data-reading-heading="">端到端验证至关重要</h3>
+<p data-translation="zh">当你拥有了所有的 agent skills 和其他一切之后，在我看来，最后一步——也是我认为最重要的一步——是验证。通常当你让 agent 构建某个功能时，它会说“好了，功能我实现了，构建通过，测试通过，一切正常”。但我发现，当你真正去试用的时候，有时候会遇到非常糟糕的体验。所以一旦你建立起了验证闭环，效果简直是天壤之别，因为你能直接看到 agent 说“好，我把这个做出来了，我试了一下，失败了，我现在去修”，然后它就一直这么循环下去，直到最后说“我已经完整测试过了”。当 computer use 变得非常非常强大时，我感受到了这种突破。现在每次我想添加新功能时，我都会在最后直接说“你需要端到端地验证这个功能是否正常工作，实际把基础设施跑起来并做端到端测试”，而 agent 完全有能力做到这一点。你只需要告诉它们就行。一旦你把这些拼图都凑齐了，我敢说你就能快速构建出扎实、可靠且体验一致的内部工具。这就是全部内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, so like once you have all of your agent skills and everything, in my opinion, the final step, and I think this the most important step is verification. So the agents typically whenever you ask it to build something, it's going to be like okay I implemented the feature, build pass, test pass, all good, right? But what I found is when you actually try out what happens, you sometimes end up with just like a very broken experience. So once you have like a verification loop in place, it's like a nine-day difference because the agent you can literally see it be like okay I build this thing, I tried it, it failed, I'm going to fix it, and it just keeps going, and then in the end is like okay I fully tested it, and I felt this breakthrough with computer use once it got really, really good, and now everything every time I want to add a new feature, I literally just in the end say well you should verify that the feature works end to end and use it by actually running infrastructure and to test things end to end, and the agents are very capable of doing this. You just have to tell them, and once you have all those pieces, I would say you will end up with solid internal tools that you can build quickly, that work properly and work in a consistent way, and that's it.</p>
+</details>
+<p data-translation="zh">这就是我在构建任何内部工具时都会用到的原则清单。希望你觉得它们有用，但更重要的是，希望这能启发你去构建自己的内部工具——那种手感很好、打磨精良、能带来愉悦感的工具，也希望你也能成为你们公司的 SaaS 层。感谢观看，我们下期再见。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This was my list of principles that I use whenever I'm building any internal tools. I hope you found them useful, but more importantly that you're inspired to build your own internal tools that feel good, that are polished and spark joy, and I hope that you too can become your company's SaaS layer. And with that, thank you so much for watching, and I'll see you in the next one.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Railway" class="entity-link company-link">Railway</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=GPT-6" class="entity-link product-link">GPT-6</a>, <a href="/search/?q=TanStack" class="entity-link product-link">TanStack</a>, <a href="/search/?q=Payload" class="entity-link product-link">Payload</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

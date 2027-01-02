@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM 推理工作坊：从痛点到优化策略</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">LLM 推理工作坊：从痛点到优化策略</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-09-08</span>
+    
+
+    <header class="article-header">
+      
+      <h1>LLM 推理工作坊：从痛点到优化策略</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/llm-inference/">llm-inference</a>
+      
+        <a class="tag-link" href="/tags/model-optimization/">model-optimization</a>
+      
+        <span class="tag-pill tag-pill--no-page">gpu-computing</span>
+      
+        <a class="tag-link" href="/tags/inference-engine/">inference-engine</a>
+      
+        <a class="tag-link" href="/tags/kv-cache/">kv-cache</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Harshul Jain 与 Tanmay Sah 分享 LLM 推理工作坊，解析显存、TTFT 及吞吐量等痛点根源。内容涵盖模型量化、注意力机制优化及 vLLM、SGLang 等服务引擎的基准测试与选型建议。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=y2W4FNAuPEA" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-09-08T00:00:00.000Z">2026-09-08</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>13 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E5%BC%80%E5%9C%BA%E4%B8%8E%E8%AE%AE%E7%A8%8B%E4%BB%8B%E7%BB%8D">开场与议程介绍</a></li><li class="outline-h3"><a href="#llm-%E6%8E%A8%E7%90%86%E7%9A%84%E7%97%9B%E7%82%B9%E4%B8%8E%E6%88%90%E6%9C%AC">LLM 推理的痛点与成本</a></li><li class="outline-h3"><a href="#%E6%8E%A8%E7%90%86%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%8E%E6%98%BE%E5%AD%98%E5%8D%A0%E7%94%A8">推理流水线与显存占用</a></li><li class="outline-h3"><a href="#prefill-%E4%B8%8E-decode-%E9%98%B6%E6%AE%B5">Prefill 与 Decode 阶段</a></li><li class="outline-h3"><a href="#%E5%90%9E%E5%90%90%E9%87%8F%E4%B8%8E%E4%B8%89%E9%9A%BE%E6%9D%83%E8%A1%A1">吞吐量与三难权衡</a></li><li class="outline-h3"><a href="#%E6%A8%A1%E5%9E%8B%E4%BC%98%E5%8C%96%E4%B8%8E%E7%A0%94%E7%A9%B6%E6%A1%86%E6%9E%B6">模型优化与研究框架</a></li><li class="outline-h3"><a href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E4%BC%98%E5%8C%96">注意力机制优化</a></li><li class="outline-h3"><a href="#%E9%87%8F%E5%8C%96%E4%B8%8E%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%BC%94%E7%A4%BA">量化与注意力演示</a></li><li class="outline-h3"><a href="#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E7%9A%84-kv-%E7%BC%93%E5%AD%98%E4%BC%98%E5%8C%96">服务端的 KV 缓存优化</a></li><li class="outline-h3"><a href="#%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81%E5%8F%8A%E5%85%B6%E5%8F%98%E4%BD%93">投机解码及其变体</a></li><li class="outline-h3"><a href="#%E5%89%8D%E7%BC%80%E7%BC%93%E5%AD%98%E4%B8%8E-radix-tree">前缀缓存与 Radix Tree</a></li><li class="outline-h3"><a href="#%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95%E5%AF%B9%E6%AF%94">推理引擎基准测试对比</a></li><li class="outline-h3"><a href="#%E6%96%B0%E5%85%B4%E5%BC%95%E6%93%8E%E4%B8%8E%E5%90%8E%E7%BB%AD%E5%AD%A6%E4%B9%A0%E6%96%B9%E5%90%91">新兴引擎与后续学习方向</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><h3 id="开场与议程介绍" data-reading-heading="">开场与议程介绍</h3>
+<p data-translation="zh">大家下午好。我叫 Harshul Jain，他是 Tanmay Sah，欢迎大家参加这场关于 LLM 推理的两小时工作坊。这场工作坊的目标是从第一性原理出发理解这个领域，深入挖掘其中的细节，并了解整个行业正在发生什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, good afternoon, everyone. My name is Hershel Jan, and he is Tanmisha, and we will like to welcome you all in this two hours workshop on the LLM inference. So, the goal of this workshop is to understand this domain from the first principles, dive deeper into it, and like understand what's going on throughout the industry.</p>
+</details>
+<p data-translation="zh">稍微介绍一下我们的背景。我是 Audible 的高级软件工程师，过去五年一直在构建 ML、AI 和数据平台，业余时间我一直在写一本关于 LLM 推理的开源手册。Tanmay 是 Janska Bank Corporation 的高级量化建模师，他最近刚完成博士学位，目前一直在积极开展 agent 验证器和世界模型方面的研究。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A bit of background about us. So, I am a senior software engineer at Audible. Have been building ML AI data platforms for the past five years, and on the sides, I have been writing this open source handbook on LLM inference. And Tanmey, he is the senior quantitative modeler at Janska Bank Corporation. He recently completed his PhD, and he has been actively doing research in the agent verifiers and the world models.</p>
+</details>
+<p data-translation="zh">简单举手调查一下。这里谁对 LLM 推理是完全新手？好的，太棒了。那谁已经在生产环境中部署过这些模型、做过调优、处理过生产流量？好的，太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, so a quick show of hands here. Wu here is like brand new to the LLM inference. Okay, great. And Wu here has like deployed these models in production. They have been tuning it. They have been serving the production traffic. Okay, great.</p>
+</details>
+<p data-translation="zh">所以这场工作坊主要面向初学者和中级水平，所有的幻灯片和练习都在代码仓库里，我待会就分享给大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this workshop is targeted towards the beginner and the intermediate level, and all of the slides and exercises they are in the repo. I will share that soon.</p>
+</details>
+<p data-translation="zh">这是工作坊的简要议程。我们会先从问题陈述开始，了解围绕 LLM 推理的几个痛点；然后理解导致这些痛点的原因，并以此建立我们的基础知识。接着我们会深入探讨两种优化方式，即模型优化和服务优化；然后开始学习可用于在生产环境中部署 LLM 推理方案的不同服务引擎，最后会展示一些基准测试以及关于该选用哪个引擎的决策图。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here is the quick agenda for the workshop. We will start with the problem statement. We will try to understand few of the pain points around LLM inference. Then we understand what causes those pain points and build our foundations from there. Then we will dive into like two kind of the optimizations that we do, like the model optimizations and the serving optimizations, and then we start learning about different serving engines that are available to deploy your LLM inference solutions in production, and we will showcase some benchmarks and the decision chart on like which engine to use. Cool.</p>
+</details>
+<h3 id="llm-推理的痛点与成本" data-reading-heading="">LLM 推理的痛点与成本</h3>
+<p data-translation="zh">要理解痛点，我们首先需要知道什么是 LLM 推理。可能很多人已经知道了，简单来说，你让 AI 做的任何事情——无论是生成视频、音频，分析任何文本，分析你的医疗报告还是税单——所有这些都属于 LLM 推理。如今这个市场的规模大约在 230 亿美元。SemiAnalysis 最近分享说，如果你想用 LLM 来处理像 Google 搜索那样的查询，你的利润会损失 360 亿美元，每次查询的成本必须低于 0.5 美分，才能让搜索业务保持盈利。另一方面，《商业内幕》（Business Insider）提到，你的 AI 必须“节食”，每个人都得开始审计和规划自己的 token 使用预算。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So to understand the pain points, first we need to know what is like LLM inference. So and probably a lot of us already know this, but yeah, anything that you ask your AI to do, like whether it be generate a video, audio, analyze any text, analyze your medical reports or like your tax bills, all of that is like an LLM inference. And this market is like approximately twenty three billion dollars today. Semi analysis recently shared that if you want to model like a Google search queries with LLMs, you need like a profit drain of like thirty six billion dollars, and query cost has to be less than zero point five cents to keep your search business profitable. On the other hand, the Business Insider mentioned like your AI has to be put on diet, and everyone has to start auditing and budgeting their token usage.</p>
+</details>
+<p data-translation="zh">这一切为什么会发生？因为你的硬件有限，算力昂贵，推理成本高昂，而且随着对 AI 使用需求的不断增长，这种推理成本只会越来越高。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And all of this is happening why? Because your hardware is limited, compute is expensive, your inference is expensive, and with the growing need of like more and more AI usage, this inference cost is rising more and more.</p>
+</details>
+<p data-translation="zh">下面这个数据是 OpenAI 早期的一个统计，但它依然成立。如果你看 GPT-3 的训练成本，大约是 460 万美元，这是一次性的成本；但如果你看推理成本，那是一种持续发生的成本，因为它属于运营成本，会随着每一个进入的用户、每一个输入的 token、每一个在 AI 上发起的会话而不断扩展。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this stat, it's an old stat from the Open AI, but it's still it's still true. So if you look at the like training cost of the GPT three, it was like around four point six million dollars. It was a one time cost, but if you see the inference cost, that has been like it's a recurring cost because it's a operating cost that scales with every user that comes in, that every token that comes in, every session that is being initiated on the like AI.</p>
+</details>
+<p data-translation="zh">应对这个问题的方法基本上只有两种。一种是减少你的 token 使用量；另一种是作为推理服务提供商，为你自己和客户优化推理方案。因此，我们一直看到各种各样的新方案层出不穷，所以我们的想法是：先打好基础，帮助我们理解和评估接下来出现的任何新技术。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And there are only two ways to basically counter this. One way is you reduce your token usage. Alternative is you should try to optimize your inference solutions as an inference service provider for your customers and for yourself. And so this we have been seeing like lot and lot of like new solutions coming out every then and now, and so the idea would be like okay, we will try to build those foundations that will help us understand and evaluate like whatever ships next. Um.</p>
+</details>
+<p data-translation="zh">好了，为了开始，我们先做一个快速演示。这是一个简短的演示，展示围绕推理存在哪些不同的痛点，这就是那个代码仓库。你可以拉取它，也可以在 GitHub 上打开，它叫 LLM inference at scale。稍微说下背景：四个月前，当我对 LLM 推理一无所知时，我开始学习这个领域。我发现很多资源都非常分散，于是我们就开始把它们汇总到一个地方，希望能帮到大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, to get started, like we will do a quick demo. Like it's a short demo of like what are the different pain points around inference, and so this is the repo. I mean, you can pull it or you can also open it on the GitHub. It's called LLM inference at scale. A bit of background here: like four months back, when I didn't knew anything on the LLM inference, I started learning it. I saw like lot of resources were scattered, so we started putting it like all together in one place so that it could benefit people.</p>
+</details>
+<p data-translation="zh">好的，让我退出幻灯片放映模式，切到扩展模式。好的，太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. So let me actually get out of this slideshow mode and probably go into. I will go to this extended mode. Okay, great.</p>
+</details>
+<p data-translation="zh">在这个仓库的 README 文件里，有一个指向幻灯片的链接。点进去会看到一个文件夹，里面有 PPTX 文件，还有一份基准测试报告，你随时可以下载。另外为了演示，我们准备了几个 Jupyter notebook。我们与 MoLab（类似 Google Colab 的替代品）进行了合作，他们基本上为你提供了一个免费的 RTX 6000 GPU，拥有 100 GB 显存。MoLab 和我们已经把这些 notebook 都配置好了，方便大家直接动手实验，所有的资源和环境都已预设完毕。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, yeah. So in this repository, if you see a readme file, there is like a link to the slides. So this it will be like this folder where you have like a PPTX, and there is like a benchmark report in there. You can always like download it, and then for the demo purposes, we have couple of Jupyter notebooks. We have like collaborated with MoLab, who are the like Google Colab alternative, and what they basically provide you is like a free RTX six thousand GPU. It's a hundred GB VRAM GPU. So MoLab and we have like already set up these notebooks so that it becomes easy to like experiment with, and like all of the assets and everything are preset for you.</p>
+</details>
+<p data-translation="zh">我们从一个简单的演示 A 开始。让我看一下，好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we will start with like a simple demo A. Probably. Let me just see. Okay. Yeah.</p>
+</details>
+<p data-translation="zh">说到推理，你需要在某个模型上执行推理。为了本次工作坊，我们使用的是 Mistral 7B 模型，这是一个体积大约 15 GB 的小模型。我们要把它加载到 GPU 中，同时看看一些 GPU 的统计数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So when it comes to the inference, you need to do an inference on a certain model, right? For the workshop purposes, we are using a Mistral seven B model. It's a small model of around fifteen GB in size. So we we are going to like load that into the GPU. So and we would look like some of the GPU stats as well.</p>
+</details>
+<p data-translation="zh">可以看到，我们是在 6000 Blackwell 上运行的。你可能会想我为什么不现场运行单元格——因为我不信任会议现场的 Wi-Fi。所以我大概只会带大家看看我们之前跑出来的结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we see like okay, we are working on the six thousand Blackwell, and you might be thinking I'm not running the cells because I don't trust the Wi-Fi at conferences. So yeah, so I would probably be just going over the results that we kind of ran previously. Yeah.</p>
+</details>
+<p data-translation="zh">我们有一块 102 GB 显存的 GPU。我脑海里冒出的第一个问题是：执行 LLM 推理时，我的显存占用情况是怎样的？我加载了这个模型，看到它占了大概 15 GB，所以我还剩大约 87.5 GB。现在当我在这里做推理时，我注意到我传入的输入越多，需要的显存就越多，虽然增长缓慢，但确实在持续增加。所以想象一下，如果你的上下文长度达到 4,000、16,000 甚至 32,000 个 token，这块显存可能会变得非常庞大，甚至真的会遇到各种显存溢出（OOM）问题。这无疑就是你的第一个问题：显存随 token 数量的增加而增加。用简单的可视化图表来看，它就是这样子的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we have like a GPU which is like hundred and two GB. Now the first thing that comes to my mind is like what's my memory consumption looks like when I do the LLM inference. So I load this model, and I see like okay, I have like a fifteen GB here, so I have roughly like eighty seven point five GB, and now when I do the like inference here, what I notice is like the more the number of inputs I pass, more is the memory that I need, and it's increasing slowly, but it's still increasing. So imagine like if you have a context length of like around four thousand or sixteen thousand or thirty two thousand tokens, so this memory could like really grow big, and it you could actually get like all of those out of memory issues. So definitely, this is like your problem one, like your memory increasing with the increase in tokens. So in form of like a simple visualization, it looks like this.</p>
+</details>
+<p data-translation="zh">你会看到的第二个问题是首 token 时间（time to first token），它非常非常慢。我们用 TTFT 这个指标来衡量它。当你试着去测量 TTFT 随输入大小的变化时，你会发现上下文越长，TTFT 就越慢。所以现在有两个问题了：显存随 token 数量增加而增加，TTFT 随 token 数量——抱歉，不是 token 数量，是上下文大小——增加而增加。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The second problem that you would see is like the time to your first token. It's very very slow. We measure it by a metric called TTFT. It's a short form of it. And when you try to like measure the TTFT with the like input size, you would see like longer the context, you would see like this TTFT being slow. So now there are two problems: your memory increases with the token size, your TTFT increases with the token size. Sorry, not the token size, the context size.</p>
+</details>
+<p data-translation="zh">第三个问题是吞吐量（throughput）。吞吐量是指你每秒能处理多少个 token，以及每秒能服务多少个用户。如果你在本地系统上做一个非常基础的实现，它将会是完全串行的。所以如果你同时发送五个请求，这五个请求会被依次处理，而不是并行处理。这样一来，当有多个用户时，你的请求基本上就需要更长的时间才能完成。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then the third is the like throughput. The throughput is like how many tokens can you serve per second, and then how many users can you serve per second. So if you take a very very vanilla implementation on your local system, it would be like very sequential. So if you send like five requests, all those five requests would be catered like sequentially rather than parallelly. And so like your request basically takes more time to complete if you have like multiple users.</p>
+</details>
+<p data-translation="zh">以上就是这三个问题。其实还有第四个问题，我在这里还没展开说明，随着我们往后讲，可能会慢慢建立起对它的直觉。但我们先记住这三个问题：显存、TTFT 和吞吐量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So these are the like three problems. There is a fourth one I haven't described it here. Probably we will build that intuition as we move forward. But let's remember like these are the three problems: the memory, TTFT, and the throughput.</p>
+</details>
+<p data-translation="zh">好的，我切回幻灯片。好，完美，应该是这个。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cool. I will go back to the slides. Okay, perfect. So it should be this.</p>
+</details>
+<p data-translation="zh">看得到吗？哦，你需要看那个……好的，workshop 文件夹。在那个仓库里，如果你点进 workshop 文件夹，就能看到 README，里面有所有的链接、幻灯片和演示。这样可以了吗？好的，完美。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Is it visible? Oh, you you need the. Okay, workshops. Yeah. So within that repository, if you see a workshop folder, you see that readme, and then the readme has all the links, the slides, and the demos. Ah, does that work? Okay, perfect. Okay.</p>
+</details>
+<h3 id="推理流水线与显存占用" data-reading-heading="">推理流水线与显存占用</h3>
+<p data-translation="zh">那我们来从基础知识开始一步步梳理，理解这些痛点背后的原因。为此，我们必须看看这条推理流水线。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, so let's start working through the foundations. Like, let's start understanding what are the reasons behind those pain points, and for that, like we have to look at this inference pipeline.</p>
+</details>
+<p data-translation="zh">我们拿到一段输入文本，这段文本可能包含任意数量的词。你把它们转换成 token。为了简单起见，你可以假设一个词等于一个 token。然后你把它们转换成 embedding，再送入 Transformer。比如这里有 32 层 Transformer，不过那是 Mistral 7B 特有的，不同的模型层数不同。接着你生成一个新 token，这个 token 基本会再送回输入端，然后你生成下一个 token，如此循环往复。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we get like an input text. That text could have like any number of words. You convert those into the tokens. So for simplicity, you can assume one word equal to one token. Then you kind of convert them into like the embeddings, and then you send it to the like transformers. Like there are thirty two layers of transformers, but that's specific to the Mistral seven B. Different models have different kind number of layers, and then you generate a new token, and that token basically goes back to the input. Then you generate another token, and that keeps on going.</p>
+</details>
+<p data-translation="zh">在这个完整的流水线中，你会发现 95% 的计算量都被这些 Transformer 层占用了。所以很值得看看 Transformer 层里面到底有什么。在 Transformer 层内部，还有更多的层，比如归一化层（normalization layer）、注意力层（attention layer）、前馈层（feed forward layer）等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, in this entire pipeline, you would see like ninety five percent of your compute is like taken by these transformer layers. So it's worth looking at like what goes within this transformer layer. Within this transformer layer, you would have like more layers. You have like a normalization layer. You have an attention layer. You have a feed forward layer, and all.</p>
+</details>
+<p data-translation="zh">我认为注意力层是非常有名的一层，《Attention Is All You Need》这篇论文应该广为人知。注意力层是计算最密集的一层，我们需要理解里面发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And attention layer is the one I think that has been very very famous. Attention is all you need paper. I think that's very well known. So attention is the most compute intensive layer, and we need to understand what goes within that attention layer.</p>
+</details>
+<p data-translation="zh">那么注意力机制在做什么呢？如果你有一段输入文本，它需要计算每个 token 相对于前面所有 token 的注意力分数。为了做到这一点，它需要把每个 token 投影到键（Key）、查询（Query）和值（Value）空间。通俗一点理解就是：如果你有 10 个 token，就需要 10 组不同的 Query、Key 和 Value 向量；如果有 100 个 token，就需要 100 组 Key 和 Value 向量；如果有 1,000 个 token，就需要 1,000 组 Key 和 Value 向量。所以 Key 和 Value 向量的数量会随着输入大小的增加而增加。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So what does attention do? Attention. So if you have an input text, it needs to find the attention scores of every token with respect to all of the previous tokens. And to do that, what it needs to do is like it needs to project every token into like a key query and the value space. So in like in a simpler terms, just understand this: like if you have ten tokens, then it needs like the ten different query key and the value vectors. If there are hundred tokens, you would need hundred key and the value vectors. If there are thousand tokens, you would need thousand key value vectors, and so like your number of the key and the value vectors they increase as you increase the input size.</p>
+</details>
+<p data-translation="zh">如果你计算一下 Mistral 7B 每个 token 的 KV 大小，结果是 131 KB。这是因为你有两个向量 K 和 V，需要乘以维度大小（一个向量是 128 维），再乘以 32 层 Transformer，最后乘以 KV 头数。对于 Mistral 7B 来说，KV 头数是 8 个，而不是 32 个，因为它使用了一种不同的注意力机制，我们后面肯定会讲到。总之，每个 token 的 KV 大小大约是 131 KB。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And if you calculate the like KB size per token for a Mistral seven B, it comes out to be one thirty one KB. This is because like you have two vectors, K and V. You have to multiply the size. One vector is like one twenty eight dimensions. You have to multi multiply it by thirty two transformer layers, and then you have to multiply it by the KV heads. For Mistral seven B, it's eight KV heads. It's not like thirty two because it uses a different kind of an attention mechanism, which we will talk about for sure. But yeah, so the KV size per token is like your one thirty one KB.</p>
+</details>
+<p data-translation="zh">现在想象一下，如果你有 4K 上下文，那么大小就变成半个 GB。如果做 16K 上下文，大小就变成 2.1 GB。现在再乘以用户数。假设你在同一块 GPU 上同时服务多个用户，4K 上下文加上 80 个用户，就可能需要 42 GB。如果你的 GPU 只有比如说 24 GB，那你已经显存溢出了，根本无法在这么长的上下文下服务这么多用户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now imagine if you have four K context, so that size becomes like half a GB. If you do like sixteen K context, that size becomes two point one GB. Now multiply by by the users. Like assume you can serve multiple users together at the same time within that GPU, you could have like forty two GB with a four K context and eighty users. And if your GPU is only like let's say twenty four GB, you are already running out of the memory, so you cannot serve that many users with that many context.</p>
+</details>
+<p data-translation="zh">为了形象地展示这一点，我们来看看 GPU 显存。GPU 显存里有一部分是模型权重，这部分是基本固定的，都是预训练权重。还有一部分是固定开销，它虽然会变，但变化不大，总体上可以认为是固定的。剩下的就是剩余显存。这部分剩余显存就是用来存放你的 Key 和 Value 向量的。假设你只有一个用户，那你最多也只能服务能塞进这整块 80 GB 剩余显存里的那么多 Key/Value 向量，或者说那么多 token。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>To visualize this, look at a GPU memory. So the GPU memory has like a model weights which are pretty fixed. These are pre trained weights. There is like an overhead that is also fixed. That also like that changes, but it does not change that much. Overall, you can assume it's fixed, and then there is like a leftover memory. So this leftover memory is what being used by your KV like key and the value vectors. So assume like you have a one user, you can only serve that many key and the value vectors or that many tokens which can like fit in this entire eighty GB like memory that is left.</p>
+</details>
+<p data-translation="zh">我们也可以用一个简单演示来说明。好的，让我看看能不能运行它……怎么回事？好吧，行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, so we can show this with a simple demo too. Ah, okay. Let me. Okay, great. Okay, great. Ah, let me see if I can actually run this. Probably why the hell is this happening? Okay, great. Yeah.</p>
+</details>
+<p data-translation="zh">可以看到 GPU 已经挂载好了。这里我们只是想根据数学计算和刚才建立的直觉来验证显存占用。假设你有一个 70 亿参数的模型，使用 16 位精度，总显存算下来是 14.6 GB。你基本可以通过数学计算来验证这一点，全部算完确实是 14.6 GB。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you would see like the GPU is attached. So here we are just trying to confirm the like memory based on the maths and based on the intuition that we have built. So the model memory is like let's say if you have a seven billion parameters, you are doing a sixteen bit precision, your total memory comes out to be fourteen point six GB. With you can basically verify that with the maths. So if you do all that maths, that comes out to be the fourteen point six GB.</p>
+</details>
+<p data-translation="zh">接下来是 KV 大小，每个 token 大约 131 KB。如果你做完数学计算并把它可视化出来——稍等，好的，让我们可视化一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now comes the KV K and the KB size. So this KB size is like your one thirty one KB per token, and if you do that maths and you try to like visualize this. Oh, show. Wait. Okay, and then let's just visualize this. Okay, great.</p>
+</details>
+<p data-translation="zh">对，这就是显存图表。如果你仔细看，随着上下文增加，你的显存一直在增长。另一个需要意识到的事情是，随着用户数增加，显存同样在增长。所以如果你想在一块 GPU 上服务 160 个用户，你所能支持的上下文长度就会更短。因此在你能服务的上下文长度，和通过把多个并发用户塞进单块 GPU 所能节省的成本之间，始终存在一种权衡。你必须不断做这种权衡，过几张幻灯片我们还会详细展开。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, yeah. So this is the like a memory chart. So if you see like as your context increases, your memory keeps increasing. Then another thing to realize is like as your users increase, then also your memory increases. So if you want to serve like one sixty users on a GPU, you can support like you can only support like a lesser context length. So there is always a trade off between what context length you can serve versus how much cost you can save by like putting your multiple users or the concurrent users into like a single GPU. So you have to always take that trade off, and we will go through that like in couple of more slides.</p>
+</details>
+<p data-translation="zh">抱歉，能重复一遍吗？对不起，我听不太清。好的，行，让我切回去。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, can you repeat, please? Ah, I'm sorry, I cannot hear you. Yeah. Cool. Okay, great. So let me pull back.</p>
+</details>
+<h3 id="prefill-与-decode-阶段" data-reading-heading="">Prefill 与 Decode 阶段</h3>
+<p data-translation="zh">以上就是关于显存的部分。接下来我们需要理解为什么增加上下文长度时，首 token 时间会变慢。为此，我们需要了解推理的两个阶段：prefill 阶段和 decode 阶段。我想大家应该都看过不少相关文章，但我们还是想在这里解释一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that was like memory. We need to understand why we had like slower time to first token when we increase the context length. So for that, like, we need to understand the two phases of inference, and those phases are like the prefill and the decode phase. I think you would all seen like a lot of articles, but we just wanted to explain it.</p>
+</details>
+<p data-translation="zh">当你发送这些输入 token 时，你想做的是为所有 token 构建我刚才提到的 Key 和 Value 向量，然后计算每个 token 相对于前面所有 token 的注意力分数。你做的所有这些操作都非常依赖矩阵运算，计算非常密集，而我们都知道 GPU 非常适合处理重计算负载。所以我们称 prefill 是计算密集型（compute bound）的，它确实需要一些时间来完成。这个阶段完成所花费的时间，就是你的首 token 时间。所以如果你的输入 token 越多，需要生成的 Key 和 Value 向量就越多，需要做的注意力数学计算就越多，正因如此，你的 TTFT 就会变得越来越慢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So when you send like a lot of like when you send these input tokens, what you want to do is you want to build those key and the value vectors that I mentioned for all the tokens. Then you want to compute the attention scores of every token with respect to the previous token. All this operation that you do, it's a very, very matrix heavy. It's a very, very compute heavy operation, and we all know like the GPUs they are like very well suited for a heavy compute workload. So we call like a prefill to be like a compute bound, and it does take some time to complete. So whatever time that this phase takes to complete, that's your time to the first token. So if you have like more input tokens, you have to generate more key value vectors. You have to do a lot more attention math, and because of that, your TTFT becomes more and more slower.</p>
+</details>
+<p data-translation="zh">而一旦你生成了一个 token，你就需要不断重复这个过程，一个接一个地顺序生成后续 token。但在这个过程中，每次你依然需要构建前面所有 token 的 Key 和 Value 向量——这和 prefill 一样，那边构建，这边也构建。不过在 decode 阶段，你只需要为新生成的那个 token 计算注意力数学，这就是为什么它计算量相对较小，也被称为内存密集型（memory bound）的原因。我们很快就会看到为什么它叫内存密集型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Whereas, if once you generate one token, you need to keep doing this to generate another tokens sequentially, one after another. But in that process, every time you have to build the key and the value vectors of all the previous tokens, which is same as prefill. Like you were building key value vectors there, also here, also. But in decode phase, you are only computing the attention math for the new token, and that is why it's a very less it's lesser compute oriented, and it's also called as memory bound. We will see it shortly why it's called as memory bound.</p>
+</details>
+<p data-translation="zh">所以在经典的时间线中，prefill 和 decode 阶段看起来就是这样。prefill 花费的时间是你的首 token 时间，而每一步 decode 花费的时间基本上就是你的 token 间延迟（inter-token latency）。这就是你需要关注的第四个指标：你的 decode 步骤到底花了多少时间。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So in a classic timeline, you would see prefill and decode phase like this. So time taken by prefill, that's your time to first token, and then your time taken by every decode step, that's your basically your inter token latency. So that's like the fourth metric that you need to worry about, like what's the time being taken by your decode step. Okay. Cool.</p>
+</details>
+<p data-translation="zh">那么，为什么 decode 步骤会花时间，为什么它被称为内存密集型操作呢？我们来试着理解一下。为此，我们需要在宏观层面上看看矩阵数学在 GPU 上是如何工作的。GPU 有两种内存：高带宽内存（HBM）和共享内存（shared memory）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, why why does the like decode step or why does decode takes time, and why it's being called as like a memory bound operation? Let's try to understand that. To understand that, we need to look at how the matrix math basically works on the GPU on a high level. So GPU has two kind of memories. You have a high bandwidth memory. You have a shared memory.</p>
+</details>
+<p data-translation="zh">高带宽内存容量更大，但带宽相对较低——这里的低带宽是指你从里面传输数据的速度较慢。相比之下，共享内存容量更小，但带宽非常非常高，这意味着你可以在里面以极快的速度进出传输数据。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the high bandwidth memory is a larger size, but a lower like lower bandwidth. By lower bandwidth, I mean like you can transfer data out of it at a lower rate. Compared to the shared memory, so the shared memory is smaller in size, but it has a very, very high bandwidth. That means you can transfer data in and out of it at a very fast thing.</p>
+</details>
+<p data-translation="zh">所以当你必须执行矩阵数学计算时，你得把数据分块从高带宽内存取出来，放到共享内存里，完成计算，再把结果写回高带宽内存。对于 prefill 阶段，这套矩阵数学计算你只需要做一次；但对于 decode 阶段，你必须一遍又一遍地重复做，因为你是逐个顺序生成每个 token 的。因此，你的 decode 本身能有多快其实并不重要，因为你只能以一定的速度把数据从高带宽内存传输到共享内存，你受限于高带宽内存的带宽速度。这就决定了你的 token 生成上限，也就是你到底能以多快的速度从 decode 步骤中生成 token。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So when when you have to do a matrix math, so you have to pick the data in chunks from the high bandwidth memory. You have to put it into the shared memory, do that math, write back the result into the high bandwidth memory. For the prefill phase, when you have to do this, you have to do this matrix math only once. But for the decode phase, you have to do this matrix math like again and again because you are generating each and every token sequentially. And so, like you, it doesn't matter like how fast is your decode, because now you can transfer your data out of the high bandwidth memory into the shared memory at a certain speed, because you are limited by the high bandwidth memory bandwidth speed. And so that governs your like token ceiling, like at what rate can you actually generate tokens out of the decode step?</p>
+</details>
+<p data-translation="zh">如果我们从 roofline 图来看，左边那一块就是所谓的内存密集区。在数学上，它由算术强度（arithmetic intensity）决定。算术强度是指每传输一字节数据所执行的浮点运算次数。对于 decode 步骤，由于你要传输大量数据（包括所有历史 token 的 Key 和 Value 向量、模型权重），但做的计算却很少（因为你只为一个 token 计算注意力数学），所以它的算术强度非常低。但对于 prefill 阶段，你只传输一次数据，却执行了非常繁重的计算，所以它的算术强度非常高。现在你就从数学上明白了，为什么 prefill 的算术强度比 decode 高这么多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If we look at this in the roofline plot, so there is a left section which is called to be a memory bound. Mathematically, it's governed by the arithmetic intensity. Arithmetic intensity is the number of flip flop operations that you perform per byte of data being transferred. So for the decode step, decode step since you are transferring lot of data like the key and the value vectors of the all the previous tokens, the model weights, but you are doing the like less computation because you are computing attention math for only one token. So its arithmetic intensity is very low, but for a prefill phase, you are transferring the data once, but then like you are doing this heavy computation, and so its arithmetic intensity is very high. So now you know like in terms of mathematics, like why the compute like why the arithmetic intensity of prefill is very high compared to your decode. Okay.</p>
+</details>
+<p data-translation="zh">这是另一个小演示。好的，太棒了，希望它已经在运行了。对，这里我们又加载了一遍模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is like another small small demo. Every time I hurt you. Okay. Okay, great. I hope this is already running. So yeah, again we are loading the model.</p>
+</details>
+<p data-translation="zh">现在这是 prefill 成本。我们做的事情基本上就是获取输入文本，然后尝试测量 prefill 步骤所花费的时间。可以看到，随着输入 token 数量的增加，prefill 时间也在增加，这就是为什么你的 TTFT 会变慢。然后是你的 decode 时间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now this is the like the prefill cost. So what we are basically doing is we are getting the like the input text, and then we are trying to generate this the prefill step, the amount of time it takes. We see like as we increase the like size of the input tokens, this prefill is increasing. So your and this is the reason why your TTFT increases, and then like your decode time.</p>
+</details>
+<p data-translation="zh">平均来说，decode 时间大致保持不变。所以如果忽略冷启动，你的 decode 时间大致落在平均线附近。当然它仍然会受到输入大小的影响，并不是完全恒定的时间，因为它依然需要从内存中拉取所有历史 token 的 Key 和 Value 向量。所以你还是会看到 decode 步骤的时间有小幅增长。然后这就是经典的 roofline 图。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the decode time is like on average it stays about the same. And so if it is like assuming like you ignore the like cold start, your decode time is like approximately around the average line. It it it is still impacted by like the input size. It's not like it's a constant time, and it is because it still needs to pull the key and the value vectors from the memory for all the previous tokens. So there is still like that basically small increase in time that you would see with the decode step, and then this is the like classic roofline plot.</p>
+</details>
+<p data-translation="zh">好的，演示结束，切回幻灯片。好的，完美。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Presentation. Okay, five. Okay, great. Okay.</p>
+</details>
+<h3 id="吞吐量与三难权衡" data-reading-heading="">吞吐量与三难权衡</h3>
+<p data-translation="zh">现在我们来理解一下吞吐量这个维度。你想知道自己实际能服务多少用户，我想我们之前看过一张 GPU 显存的示意图，里面显示有一部分空闲显存可供 Key 和 Value 向量增长。假设你只有一个用户，那你总共的 KV 大小是多少？你能支持的大小是由你的上下文限制决定的。你能支持的最大用户数，就是你 GPU 上可用的显存，除以每个用户的 Key 和 Value 大小，算出来的结果就是你的并发用户数。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now now let's try to understand like the throughput dimension. You want to understand how many users you can actually serve, and I think we saw like a diagram of the GPU memory where we saw okay there is some memory that is free for the key and the value vectors to grow. So assume like you have just a single user. What's the total KV size that you have? You can basically support. It's defined by your context limit. The max users that you can support is like whatever is your GPU availability, like whatever is the memory that is available in the GPU. You divide it by the key and the value size per user, and when you do that, like it comes out to be like your the concurrent users.</p>
+</details>
+<p data-translation="zh">现在假设你的 GPU 是固定的，模型也是固定的，那么每个 token 的 KV 大小也是固定的。这里只剩下两个维度：上下文长度和并发用户数。如果你想服务更多的并发用户，就必须缩短上下文长度；如果你缩短了上下文长度，就可能影响质量。所以目前我们就是在权衡这两个维度。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, assume like your GPU is fixed, your model is fixed, so your KV size per token is fixed. There are only two dimensions that are left here, which is context and your concurrent users. If you want to serve more concurrent users, you have to reduce the context length. If you reduce the context length, you could impact your quality. So these are the two dimensions right now that we are trading off.</p>
+</details>
+<p data-translation="zh">那么，你真的能服务最大数量的并发用户吗？在理想情况下可能也不行，因为每个业务都有必须满足的延迟 SLA。如果你还记得，在 decode 步骤中我说过，输入越多，decode 时间仍然会增加；用户越多，它同样会增加。所以归根结底，如果你的 batch size 更大，你的 token 间延迟（inter token latency）也会受到影响，TTFT 也会受到影响。因此现在你还有第三个维度需要担心，那就是延迟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then, if we, but can you actually serve the like max number of concurrent users? In an ideal world, probably not, because every business has like a latency SLA that we have to meet. So if you remember, like in the decode step, I said that time for the decode still increases if you have more inputs. It also increases if you have more users. So ultimately, your inter token latency also gets impacted if you have like a higher batch size, and your TTFT also gets impacted. So now there is a third dimension you have to worry about, which is like your latency.</p>
+</details>
+<p data-translation="zh">所以你面临的三个维度是：质量、延迟和吞吐量。这就形成了一个权衡三角形，你必须在其中做取舍。对于高端聊天应用，你肯定想优先保证质量和延迟，你不希望用户等待太久，你可以随时牺牲单张 GPU 能支持的用户数，把这部分成本转化为更好的用户体验。而如果你考虑的是异步 agent 工作负载，你肯定想优先保证质量和吞吐量，因为这些是长时间运行的任务，你希望尽可能多地并发执行任务，同时保持非常高的质量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the three dimensions that you have is like a quality, latency, and the throughput. So it comes out to be like this trade-off triangle where you have to choose between the two. So for a premium chat application, you would want to prioritize definitely the quality, and you want to prioritize the like the latency. You would not want your users to wait infinitely for the like like not infinitely, but probably for the larger latency. You can always sacrifice the number of users you can support on the GPU, and probably take that costed being more customer officers in form of like and and like if you consider like an agent take sorry the async agent workload, you would want to like prioritize definitely quality and the throughput. Because these are the long running tasks, and you would want to like serve as many as concurrent tasks as possible, but but with a very very higher quality.</p>
+</details>
+<p data-translation="zh">很多时候我们会觉得，如果一张 GPU 非常贵，它可能不适合我们。但事实证明，它反而可能给你带来最低的每百万 token 成本，不过你确实必须信任自己对最大用户数的计算，并且把这些估算做准确。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And often, like we think, like okay, if the GPU is like a very expensive GPU, that might not be a good fit for us. But it turns out that could actually serve you the lowest cost per million tokens, but you really have to trust your kind of calculations on the max users that you want, and like you really have to make those estimations correctly. Ah.</p>
+</details>
+<p data-translation="zh">我们这里有一个容量计算器的 Colab 链接，因为我在使用 MOLAB 时遇到了一些问题，需要迁移旧的组件库，而我没时间弄，懒了一下就直接选了 Colab。向 MOLAB 道个歉。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we do have like. Let me just. Okay, great. So for the capacity calculator, there is like a link to the Colab because I was facing certain issues with MOLAB. I had to migrate out the old widget library, and I didn't have time, so being lazy, I just picked Colab there. Apologies to MOLAB.</p>
+</details>
+<p data-translation="zh">我的显存连上了。好的，可能是 Wi-Fi 的问题。好的，太好了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah. So my VRAM is connected. Okay. Wi-Fi probably. Okay, great.</p>
+</details>
+<p data-translation="zh">我们在这里做的是列出了一些 GPU 的显存、带宽、算力以及每小时成本，然后构建了这个简单的容量计算器。这只是一个 KV 可视化工具：当你增加 token 数量时，可以看到 KV 大小在增加；当你增加用户数量时，它的增长速度会快得多。然后在这个容量计算器里，让它跑一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So what we have done over here is we have like shaded some like the GPUs with their VRAMs, with bandwidths, the flip flops, and the cost per hours. Then we kind of like build this simple like capacity calculator. This is just a KV visualizer where you kind of like when you increase the number of tokens, you see like your KV size it increases, and when you increase the number of users, your size is like increasing at a much faster rate. And then in this capacity calculator, let it run.</p>
+</details>
+<p data-translation="zh">我们选了一个 70 亿参数的模型，精度设为 FP16。我们决定 GPU 的方式是，必须先固定一个你最关心的维度。对于高端聊天应用，我说过延迟肯定是那个核心维度；而对于异步工作负载，你希望在单张 GPU 上服务的最小 batch size 是第二个维度。所以你要先固定这些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we have like a model which we which is like a seven billion parameter model that we selected. We set the like precision to be FP16. Now we decide the way we basically go by the GPU decision is you have to decide what's your like you have to fix one dimension first, which you care about the most. For premium chat, I mentioned like latency is definitely the one, and then like for the async workloads, the batch the minimum batch size that you want to serve for from like a single GPU that is the second dimension. So you want to fix these first.</p>
+</details>
+<p data-translation="zh">对于高端聊天应用，我可以把延迟定在 10 毫秒，最小 batch size 我不太在意，比如 2 也可以，也就是单张 GPU 上大概 7 个并发用户。然后上下文限制对我来说非常重要，因为我也想兼顾质量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I will go about like in a premium chat application, so I can go ahead with like ten milliseconds latency, a minimum batch size. I don't care. Like I can so I'm okay with like probably two. Okay, so probably with the seven concurrent users on a single GPU, and then like my context limit is very important to me because I want to focus on the quality as well.</p>
+</details>
+<p data-translation="zh">在这里我看到了一些 GPU。比如 H100 大概每小时 8 美元，MI300X 大概每小时 10 美元。但如果你按我们之前讲的数学方法算一下吞吐量，可能会发现它的每百万 token 成本其实更低。所以你需要通过固定那些维度来做这类计算，然后决定选哪款 GPU 来降低你的推理成本。这至少是你优化推理可以迈出的第一步。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so, like I do see like some of the GPUs. So the H100 HGB, it's like a eight dollar per hour, but like MI300X, is it? Yeah, so it's like around ten dollars per hour, but if you do all that throughput math that we shared in the mathematics before, you could find like your cost per million dollar tokens that could be very very that that could be like lesser. So you need to do such calculations by fixing those dimensions, and you need to decide your GPU to like reduce your kind of inference cost. This is at least the first step that you can take towards optimizing the inference. Okay.</p>
+</details>
+<p data-translation="zh">好的，下一张幻灯片。让我切一下。好的，太好了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cool. So the next slide. So let me. Okay, great.</p>
+</details>
+<h3 id="模型优化与研究框架" data-reading-heading="">模型优化与研究框架</h3>
+<p data-translation="zh">接下来是关于模型优化。现在我们基本上已经打好了基础，理解了其中的一些痛点、痛点背后的原因、它们为什么会发生，以及我们怎么解决 GPU 容量问题。我们还需要了解能进一步做些什么，也就是模型优化。我想邀请 Tanmay 来多讲讲这些模型优化，他在做研究的时候专门研究过这些内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so, like now, the next thing is about the model optimization. So we are now basically have built that foundation where we understood some of the pain points, reason behind those pain points, why those were happening, how we could like address that GPU capacity thing. We need to understand what can we do, like what can we further do about it. So it it is about like model optimization, and I think I would like to invite Tanmay. He can talk more about these model optimizations, provided he has worked on this like during his research times.</p>
+</details>
+<p data-translation="zh">好的，我可以控制了。对，这里。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. I can control. Yeah. Here. Okay.</p>
+</details>
+<p data-translation="zh">大家好，试下麦克风。大家能听到我说话吗？能？好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Hi everyone. Mic check. Am I audible at last? Yeah. Okay.</p>
+</details>
+<p data-translation="zh">大家好，我是 Tanmay Sah。我是一名高级量化建模师，同时也是 AI 研究员。我的工作重点是 agent 验证，目前正在构建世界模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So hi, I'm Tanmisha. I work as a senior quant modeler, and also I'm an AI researcher. My work focuses on agent verification and right now building world models.</p>
+</details>
+<p data-translation="zh">在开始讲模型优化之前，我做了一个研究模板，方便大家理解这些复杂的东西。我们的模板很简单：第一步，识别问题；第二步，用两个算法来解决问题。这两个只是假想的算法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So for this one model optimization, before we start model optimization, so I created a research template so that it will be easy for us to understand all these complex things. So our template is simple. First, we will identify the problem. Second step, we will solve the problem using two algorithms. These are just fake algorithms.</p>
+</details>
+<p data-translation="zh">第一个算法叫“鸵鸟算法”。就像鸵鸟一样，每当看到问题，就把头埋进沙子里。我们也会做同样的事：每当遇到问题，我们就直接忽略它。这是一个我们应该遵循的重要算法。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So first algorithm is called ostrich algorithm. Whenever we see a just like ostrich, whenever we see a problem, ostrich put their head into the sand. So same thing we will do. Whenever we face a problem, we will just ignore it. So this is an important algorithm we should follow.</p>
+</details>
+<p data-translation="zh">第二个算法叫“世界杯算法”。比如，我们不知道谁会赢得这次 FIFA 世界杯，主办方是怎么做的？他们把 48 支球队分成 12 个小组，然后是 32 强（现在正在进行的就是 32 强），接着是 16 强、四分之一决赛、半决赛和决赛。他们做的就是把大问题拆分成小问题，让有用的结果继续往前推进。我们会用同样的类比或算法来理解模型优化以及所有这些东西。那我们开始吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Second one is created. It is called World Cup algorithm. For example, we don't know who will win this FIFA World Cup. So what organizers did? They break the 48 teams into 12 groups. Then round 32. So round 32 right now is currently going on. Then round 16, then quarterfinals, then semifinals, and finals. So what they are doing is that they are breaking it into a smaller problems, and the useful results are moving forward. So same analogy or same algorithm we will use to understand this model optimization, all those things. So yeah, let's start.</p>
+</details>
+<p data-translation="zh">我有一张 H100 GPU，需要运行一个开源模型，叫 GPT OSS 1200 亿参数模型。目前他们是用 BFloat16 训练的，权重大小是 240 GB。我该怎么办？这就是我们面临的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I have one H100 GPU. I have to use this open source model, what is called GPT OSS 120 billion parameter model. So right now, I think it's so they have trained it on BF float 16, and weight is 240 gigabyte. What should I do? This is the problem we have.</p>
+</details>
+<p data-translation="zh">首先，240 GB 对 80 GB 的 H100，而且我必须只装进一张 GPU，不能用多张 GPU。我们能怎么办？最简单的办法就是压缩它。但该怎么压缩呢？这是另一个挑战。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So first thing, what we have to do is that 240 gigabyte and 80 gigabyte H100. So and I have to fit only in one GPU or not in multiple GPU. So what can we do? I think simple step is that just compress it. But how should we compress it? That's the another challenge.</p>
+</details>
+<p data-translation="zh">如果我们把 BFloat16 压缩到 FP8，它大概是 120 GB，但我们的 H100 显存还是只有 80 GB。所以我认为他们的做法是进一步把它压缩到 MXFP4，大小大概在 65 GB 左右。这就是我们可以做的压缩。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if we compress BF BF float sixteen to FP eight, then it will be around one twenty gigabyte. But our GPU H100 is still 80 gigabyte. So what I think they did is that they compressed it into further MX MX FP four, and I think size is around sixty five gigabyte. So this is something we can do compress.</p>
+</details>
+<p data-translation="zh">但是有个问题，我们会用到我们的鸵鸟算法：假设把大模型压缩成小尺寸没有任何损失。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But question. So and we will use our this ostrich algorithm. We are assuming that there is no loss in compressing a bigger model into a smaller size. Second thing in in this one, okay, yeah.</p>
+</details>
+<p data-translation="zh">在这张幻灯片里，我们用了 Mistral 7B，70 亿参数。它是一个小模型，70 亿参数。乘以 2 字节的话，它的权重大小大约是 14.5 GB，可以轻松装进 H100 甚至 A40。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So in this one, in this slide, we have used this Mistral seven B. So seven billion parameters. So it's a small model, seven billion parameters. So so if we multiplied by two bytes, so it so weight of it's around is fourteen fourteen point five gigabyte, which can easily fit into H100 or even a a40.</p>
+</details>
+<p data-translation="zh">接下来我们可以做什么呢？对于 Mistral 7B，我们可以不限于 FP16，而是应用不同的技术，比如 INT8、INT4 或 NF4。基本上，我们只需要用鸵鸟算法，先相信没有质量损失之类的东西。但不知怎么的，我们还是得在数学上证明它，通过在外部基准测试上做测试，看看它到底行不行。这属于训练后量化（post-training quantization）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So so next, what we can do is that like Mistral seven B, instead of compressing it a floating point sixteen, we can apply different techniques like int eight or int four or NF four. So basically, we have to just use ostrich algorithm and just believe that there is no quality loss kind of things. But somehow we also have to mathematically prove that by doing some kind of test testing on some external benchmark that whether it is working or not. So and this comes under post training quantization kind of thing.</p>
+</details>
+<p data-translation="zh">你也可以在微调期间做这件事，也可以做这种量化，这属于量化感知训练（quantization-aware training）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>One can also do this one during fine tuning. One can also do this kind of quantization. This comes under quant aware training kind of thing.</p>
+</details>
+<h3 id="注意力机制优化" data-reading-heading="">注意力机制优化</h3>
+<p data-translation="zh">接下来看下一个问题。我们有巨大的矩阵，想象一下一个 1000×1000 维度的矩阵 A，和另一个 1000×1000 的矩阵。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's move to our next problem. So we have this a huge matrices. Just just imagine imagine one thousand by one thousand dimension matrix A and another matrix matrix one thousand by one thousand.</p>
+</details>
+<p data-translation="zh">如果把这两个矩阵相乘，运算次数就是 1000 的三次方，这在计算上是个大问题。我们希望矩阵乘法既快又能省显存。那该怎么办？假设我们有一个巨大的矩阵，拿 Mistral 的 4096×4096 来说，我们该怎么加速并节省显存呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if we multiply if we multiply by this two matrices, so number of operations will be one thousand raised to the power cube, and this is kind of a problem in terms of in terms of computing. So we wanted our matrix multiplication should be fast and it should save memory. So what should we do? We have a giant matrix. Okay, let's take this one Mistral four zero nine six by four zero nine six. What should we do to solve our problem of speeding up the things and saving the memory four zero nine six by four zero nine six?</p>
+</details>
+<p data-translation="zh">首先，我们还是用世界杯算法。我们可以随便定一个数字，把块竖着切开，选什么数字都无所谓。假设我们有 4096 列，我们把它分成每组 128 列，竖着切成 128、128、128、128。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So first thing is that we will use just our world cup algorithm. We can decide a random number, just break the block vertically. It does not matter what you are choosing it. So you have so let's say we have four zero nine six columns. We will break it. We will break it into a group of one twenty eight column each. So one twenty eight, one twenty eight, one twenty eight, one twenty eight vertically.</p>
+</details>
+<p data-translation="zh">如果把 4096 这样切分，就会得到 32 个块。这样做会发生什么？竖着切开之后，我们就可以用多张 GPU 来加速这个过程。这就是所谓的 Multi-Head Attention（多头注意力）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we will get a thirty. We will get this thirty two blocks if we divide this four zero nine six. Then, what will happen by doing this thing? So, if we just divide this one vertically, then we can use a multiple GPU to speed up the process. So, this kind of thing is called multi-head attention.</p>
+</details>
+<p data-translation="zh">我们还能做什么？我们有一个大矩阵，就像我前面说的鸵鸟算法，我们的主要问题是大小。所以与其保留全部 32 个竖着的块，我们可以扔掉 31 个块，假设只留 1 个块就足以让所有 query 使用了。我们的损失几乎可以忽略不计，这样就得到了一个算法，叫做 Multi-Query Attention（多查询注意力）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, what else can we do? We have a big matrix, like as I have mentioned, that ostrich algorithm. So, our main problem is sizing. So, what we what we can do is that instead of having all those thirty-two thirty-two vertical blocks, we will throw away thirty-one blocks, and we will assume that one block is sufficient enough that all the queries can handle those blocks. Our loss will be almost negligible, and we come up with this algorithm, which and this algorithm is called a multi-query attention.</p>
+</details>
+<p data-translation="zh">可以看到，现在我们处于两个极端：一个是 Multi-Head Attention，我们把它切成 32 块，用不同的 GPU 或做并行处理；同时，我们又直接扔掉 31 块，叫它 Multi-Query Attention。在这两个极端之间，我们应该找一个折中方案，比如与其把 31 块全扔掉，不如把其中一些块分组在一起，假设相似的块会关注相似的 query。这种技术属于 Grouped-Query Attention（分组查询注意力），现在非常流行，甚至在 Mistral 或其他模型里，Grouped-Query Attention 都用得很好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, as we can see, right now we are at two spectrum. One is multi-head attention, where we split it into thirty-two blocks and use our different our different GPUs or do some parallel processing. And at the same time, we are just throwing thirty-one blocks, and we are calling this as a multi-query attention. So, so at both extreme, we should be come up with a middle ground, like something we can say that instead of throwing all the thirty-one, maybe we can group, we can group, we can group some of the blocks together, so that and we can assume that similar blocks will attend to a similar kind of queries. So, this kind of technique comes under group query attention, which is very popular right now, even in even in Mistral or in other models, this group query attention works.</p>
+</details>
+<p data-translation="zh">现在我们明白了，我们有一个大矩阵，可以按想要的方式切分，然后通过一些数学计算证明损失几乎可以忽略不计。那我们还能做什么呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, right now, we have understand that we have a big matrix. We can divide it the way we want, and doing some mathematical calculation proved that loss is almost negligible, kind of thing. So, what else we can do?</p>
+</details>
+<p data-translation="zh">在 Grouped-Query Attention 之后，我们有一个大矩阵，一个是 Key，一个是 Value。我们把那个矩阵压缩成一个 latent 向量，然后再想个算法从 latent 向量重构出原来的矩阵。这种策略叫做 Multi-Head Latent Attention（多头潜在注意力）。但它对 RoPE 有些问题，因为 RoPE 是位置相关的，而它是位置无关的。所以你还需要为 Key 包含一些索引，以便能够映射。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, after that, after this group query attention, see, we have a big matrix. One is one is key, and one is value. Let's compress that matrix into a latent vector, and then come up with some algorithm to reconstruct from latent vector to our original matrix. So, this kind of strategy comes under this one, multi-head latent latent attention. But again, it has some problems with rope because rope is position dependent and and it is position independent kind of thing. So, yeah, one needs to also include some index for keys also so that one can map it.</p>
+</details>
+<p data-translation="zh">但主要问题还是，我们为什么要把所有那些大矩阵都相乘呢？因为注意力机制就是这么工作的，每个 token 都会关注其他所有 token。那不如不要关注所有之前的 token，只关注对我们重要的 token？这个领域正在演进，这就是稀疏注意力，比如 DeepSeek Sparse Attention。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But again, main problem is that why why we are why we are multiplying all those big matrices? So, because that's how this attention mechanism works. That each token will pay attention to every token. So, how about let's don't pay attention to all the previous token, only pay attention to the important tokens, which is important for us. So, this is a kind of this kind of field is evolving. So, this comes under sparse, DeepSeek sparse attention. So, yeah, and yeah, yeah.</p>
+</details>
+<p data-translation="zh">好的，下一个是 FlashAttention。现在几乎所有人都在用 FlashAttention，但在 2022 或 2023 年的时候，它的工作原理是：Query 和 Key 矩阵在 HBM 里，先把它们加载到 Tensor Core 里做一些计算，然后再写回 HBM，这个过程会重复很多次。在 FlashAttention 里，他们没有直接乘整个矩阵，而是像我们的世界杯算法那样，把大矩阵分成小块（tile），只把这些小块放进 SRAM 里，这样就能快速处理乘法，同时只需维护三个变量就能计算 online softmax。好的，下一页。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, okay, next, yeah, so next one is Flash attention. So, so in Flash attention, so main so main problem is that so so currently so currently not currently. So, right now, almost everyone uses Flash attention, but way in twenty twenty two or twenty twenty three. So, that's how it works. That's how it works is that so this Q K query and K and key matrices they were in HBM. It loads it first. It loads into this one tensor core, and it do some it do some calculation, and then it will write it back to HBM, and then this process goes on multiple times. So, in Flash attention, what they did is that is that instead of multiplying the whole matrices, so they just divided it into like our world cup algorithm divided the bigger matrices into a small tile and only put those small tiles into a SBM so that it can process multiplication fast and just keep keeping track of this some three variables so that they can calculate this online softmax. Yeah, next one.</p>
+</details>
+<p data-translation="zh">这只是数学计算。如果一个 Multi-Head Attention 是 524 KB，那就看你想分多少组。如果不用 32 个 KV head，而是只用 8 个 KV head，就能得到 4 倍的压缩。至于 Multi-Head Latent Attention，这个公式取决于具体模型有多少层。在原始的 DeepSeek 论文里，我记得维度是 128，不太记得确切数字了，但根据那个维度，他们用了一个 512 维的 latent 向量，加上 64 维用于 RoPE 索引，然后展示了它比 Multi-Head Attention 多压缩了 56 倍。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, so so this is just mathematics. So if we have a multi-head attention, if it is five hundred twenty-four KB, then it depends upon how much how much grouping we want, and so if instead of thirty-two KB head, we only want to use eight KB heads, so so so we can get a compression of four x times, and this multi-head latent attention, this formula depends on the model to model how many layers your model have. So, in the original DeepSeek paper, I think they have some one twenty eight dimension, one twenty eight one twenty. I don't remember the exact dimension, but according to that, they have used this one latent vector in which they have used five hundred twelve as a dimension and some sixty four for for for rope index. So, and then they show that it is a fifty x fifty six x more compressed than multi-head attention.</p>
+</details>
+<p data-translation="zh">好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Yeah.</p>
+</details>
+<p data-translation="zh">这是权衡图。这里我们还没有讲到线性注意力（Linear Attention）或者 Mamba。主要问题还是所有的矩阵乘法。现在大家都在用注意力机制，假设未来我们不想用注意力机制了，或者不再按顺序生成 token，而是用扩散模型同时生成所有内容，那所有这些算法也都会改变。但在这里，还有另外两个：一个是线性注意力，一个是 Mamba。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So so yeah. So this is so this is the this is the trade-off trade-off diagram. So here, I think we have not talked about this linear attention or Mamba. So main problem is just all this matrix multiplication. Right now, everyone is using attention. Suppose in future, if we don't want to use attention, or rather than generating tokens sequentially, just use maybe diffusion models where we can generate everything simultaneously. So all these algorithms will change also. But here, I think they have two more. One is linear attention, and one is Mamba.</p>
+</details>
+<p data-translation="zh">根据这张幻灯片，如果我们不做任何压缩，MHA 只是把过程并行化，所以没有质量损失，效果很好。然后是 Grouped-Query Attention，我想现在几乎每个模型都在用 GQA 和 DSA 之类的东西。是的，我们在注意力机制评分卡里提供的也是同样的内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So according to this slide, so if we are not compressing anything, so MHA is just we are parallelizing the process. So there is no quality loss, so it's a good, and then this grouped query attention, which is I think almost every model is using just GQA and DSA kind of thing. Yeah, I think same thing we are providing in the attention mechanism scorecard.</p>
+</details>
+<p data-translation="zh">MHA 质量好，吞吐量还行；Grouped-Query Attention 也要看你的用例，虽然质量几乎和 Multi-Head Attention 差不多，但用例关系很大。Multi-Query Attention 就是一个极端，我们不知道为什么，但就假设只需要一个块，所有 query 都去关注那个小块。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So, so I think this one MHA quality is good, throughput is throughput is okay, and for grouped query attention, it depends upon your use case also. Though though yeah though though quality is almost similar to multi-head attention, but use case also matters a lot. Yeah, multi-query attention is just one extreme. We are I don't know why, but we are just assuming that we only need one block, and all the queries will attend to that a smaller smaller block.</p>
+</details>
+<p data-translation="zh">所以 MQA 的质量没那么好。而 Multi-Head Latent Attention，如果你试过一些 DeepSeek 模型，我觉得它们在质量方面做得很好。除此之外还有滑动窗口（sliding window），这些都是调整窗口大小之类的技术。线性注意力则不是把所有东西都相乘，而是先把所有东西汇总起来，再去查它；然后 Mamba 是一个状态空间模型（state space model）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So so quality is not that great for for MQA, and this multi-head latent attention. So yeah, if you have tried some this DeepSeek models, so I think they are doing great job. Yeah, in in quality wise, besides that sliding window, so all these are some techniques which yeah yeah all these are some techniques like adjust slide the windows, all those things, and instead of yeah instead of multiplying everything, so linear attention is just saying that sum summarize everything first, and then look up into it, and then Mamba. This is just a state space model. Yeah.</p>
+</details>
+<p data-translation="zh">好的，很好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Ah, good.</p>
+</details>
+<h3 id="量化与注意力演示" data-reading-heading="">量化与注意力演示</h3>
+<p data-translation="zh">谢谢你，Tummi。对于模型优化，我们这里也有两个 notebook。我需要切到这边。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ah, thank you, Tummi. So, for the model like optimizations, we also have like two notebooks here. So there will be. I have to go to this. Okay.</p>
+</details>
+<p data-translation="zh">这是量化的演示，已经跑过了吗？没有，我来运行一下。我们正在加载 Mistral 7B 模型，这是 FP16 基线。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So for the quantization, like the demo, this is is this already run? No, let me just run this. Okay, so we are loading the model, which is like Mistral seven B. So so this one is like with the FP sixteen baseline.</p>
+</details>
+<p data-translation="zh">等等，它跑了吗？显示两分钟。它跑了吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Wait. Did it run? Okay, so it's two minutes. Second, it's run. Did this run?</p>
+</details>
+<p data-translation="zh">好的，这次它正在获取 FP16 精度的模型。这个 Wi-Fi，估计要花点时间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. So yeah, this time it's fetching that model with the FP sixteen precision. The Wi-Fi. It's gonna take time.</p>
+</details>
+<p data-translation="zh">是的，因为它正在从 Hugging Face 下载权重。MOLAB 是在线运行的，所以需要发网络请求去 Hugging Face 拉取。不知道为什么，但下载好像有点慢。好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Yeah, it because it's downloading the weights from the Hugging Face. Huh? Yeah, so MOLAB is like running online, ah, because it needs to make the network call through to the Hugging Face and like fetching. I don't know, like, but it's taking time to download, probably. Okay.</p>
+</details>
+<p data-translation="zh">好的，这里我们看到 FP16 精度下显存占用大约是 15 GB。我们正尝试用 INT8 做 Tummi 刚才讲的 2 倍压缩。让它下载一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so here we see like the memory size is like fifteen GB around approximately with the FP sixteen precision. We are trying to do the two x compression, as Tummi talked about, with the int eight. Let it download.</p>
+</details>
+<p data-translation="zh">好的，我们看到现在显存占用变成了 7.5 GB。这意味着你现在有更多显存留给 KV 增长了，也就是说你可以支持更高的上下文限制，或者服务更多的并发用户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so we do see like your memory size is now like point seven point five GB. What that means is now you have a more more memory for your KV to basically grow. That means you can either serve higher context limit or you can serve the higher concurrent users there.</p>
+</details>
+<p data-translation="zh">如果你做 4 倍压缩，它会更低，我想大概在 3 到 4 GB，对，4.5 GB。这只是一个基本的图表，这些都是理论数字，我们在这里没有做任何吞吐量测试。但通常你会看到显存空出来更多，吞吐量也会高一点。不过根据我们研究过的一些基准测试，INT8 压缩的吞吐量确实会低一些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If you do the like in for your basic, you are doing the four x compression, so that with the four x compression, it would be more lower. It would be I think around three to four GB, yeah, four point five GB, and yeah, so this is wait. So this is just a basic plot of like so these are the like theoretical numbers. We are not doing the like any throughput test here, but usually you would see like your memory increases. So you would also have like a bit of higher throughput from some of the benchmarks that we studied. We saw like the int eight compression; it does have like a lower throughput.</p>
+</details>
+<p data-translation="zh">好的，然后还有关于注意力机制的演示。我需要运行一下。好的，它跑完了。哦，等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, and then there is like a demo on the like the attention mechanisms. So for the attention, okay, I have to run this. Okay, so it has run. Oh, wait.</p>
+</details>
+<p data-translation="zh">为什么这里显示没有检测到 GPU？它应该能检测到 GPU 的。哦，等等。这挺让人意外的。我猜由于某种原因它没能检测到 GPU。我们这里确实有 GPU。好吧，没关系。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Why does it say no GPU detected? I should say the GPU should be detected. Oh, okay. Wait. This is surprising. Yeah, I guess it's not like able to detect the GPU for some reason. We do have like a GPU here. Okay, never mind.</p>
+</details>
+<p data-translation="zh">这里的基本思路是，当你开始通过不同的注意力机制来压缩计算时，比如从多头注意力转向分组查询注意力，再到 MLA，你就会开始看到一些优化效果。昨晚我们在做一些基准测试，我想更正一下这个地方：它不是 56 倍，而是 14 倍。基本上是演示里的计算出了个错，没有乘以层数。抱歉。所以和标准多头注意力相比，MLA 大约能节省 14 倍。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, so but the like basic idea here was more like as you try to move towards like compressing the computation, like by using different attention mechanisms, like moving from the multi-head to the grouped query attention, and then to the MLA, you would start seeing some optimizations. I think yesterday night we were doing some benchmarking. I wanted to correct this part, so it wasn't like fifty fifty six x. It was fourteen x. Basically, the demo had a mistake of like a computation where it did not multiply the number of layers. Yeah, so apologies for that. So this MLA is like a fourteen x savings worth in comparison to like your multi-head attention.</p>
+</details>
+<h3 id="服务端的-kv-缓存优化" data-reading-heading="">服务端的 KV 缓存优化</h3>
+<p data-translation="zh">现在我们已经理解了痛点、基础知识，以及一方面的优化——也就是模型优化——接下来我们想聊聊在服务端能做什么。首先，我们看到在执行一个简单的 decode 步骤时，你在拉取模型权重，然后重新计算所有前面 token 的 key 和 value 向量，即使你之前已经为这些 token 计算过这些向量了。这显然造成了很大的计算浪费。如果你分析它的时间复杂度，会得出 O(n²)。解决这个问题的方法是经典的用显存换计算：你可以维护一份这些向量与 token 对应的缓存，然后直接引用它。这种缓存就叫做 KV cache，流程大致是这样。而基于这个 KV cache，实际上有四种优化是可行的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now that we have understanding of the pain points, the foundations, the one side of the optimizations, which is the model optimizations, we want to talk about what can you do on the like the serving side. So the first thing is we saw like when you perform like a simple decode step, you are pulling it. You are basically pulling the model weights, and then you are recomputing the key and the value vectors for all the previous tokens, even though you already computed the those vectors for the tokens. So there is definitely like a lot of compute wastage, and if you kind of analyze the time complexity of it, it would come out to be O n square, and the way to resolve that is like a classic trade-off against the memory. You can maintain a memory of those vectors against the tokens, and you can reference that memory. So that memory was called as like KV cache, and like the flow looks something like this, and then based on this KV cache, there were like four optimizations that were really possible.</p>
+</details>
+<p data-translation="zh">第一个是 PagedAttention。现在有什么问题呢？当你把多个请求作为输入发给 GPU 时，这些请求组成一个 batch。每个请求都会被分配一块连续的显存空间。举个例子，假设是 2 KB。然而，你的请求可能只需要 1 KB，这就产生了 50% 的显存碎片，而碎片化直接导致了显存浪费。也就是说，显存里原本还有空间可以服务更多请求，但你却做不到，因为你一直在寻找那块连续的显存。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The first one is about the page attention. So, what's the different? What's the problem today? So, when you send like multiple requests as the input to the GPU, these requests are in a batch. Every request is allocated like a contiguous memory storage. Let's say of I'm just taking an example, like let's say two KB. However, like your request needed only let's say one KB, so there is like a fifty percent of that memory fragmentation, and this fragmentation basically leads to the memory wastage. That means there was a space in the memory where you could have served more requests, but you could not because you were looking for that contiguous block of the memory.</p>
+</details>
+<p data-translation="zh">于是人们从操作系统的工作方式中获得了灵感：维护一个逻辑内存，同时有一个物理内存。在逻辑内存里，每个 token 的 KV 向量看起来仍然是连续的，但它实际上映射到不同的物理地址。这真的帮忙省下了大量显存。而这之所以可行，是因为他们把显存看作一组 block，然后在请求需要时、随着新 token 进来需要这类显存时，动态地分配这些 block。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So an inspiration to was being taken from like how the OS works, like you maintain a logical memory and you basically have a physical memory. So in the logical memory, it would still feel like that the KV vector for the like every token is like a contiguous, but it will be mapping to a different physical address. So that really helped like saving a lot of memory, and it was only possible because they consider like memory as a set of blocks, and you would be dynamically allocating those blocks as the requests need, as the like new tokens comes in and they need that kind of memory.</p>
+</details>
+<p data-translation="zh">另一个抓手是，当你在一个 batch 里发送多个请求时，GPU 会接收这些请求，但在该 batch 中的所有请求都完成之前，它不会接收新的 batch。这张图看起来有点像 PagedAttention，但这里关注的是 GPU 什么时候能腾出手来接收下一个 batch。有一段时间 GPU 实际上处于完全空闲的状态。你想解决这个问题，于是就有了连续批处理（continuous batching）的想法。连续批处理对吞吐量的提升也非常大，因为现在你可以很快地把更多请求送进去，确保 GPU 始终保持忙碌，不会闲置，从而节省了计算资源。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Another lever is like when you are sending multiple requests in the batch, GPU is like taking those requests, but it does not accepts the new batch unless all the requests in that batch gets completed. So the diagram looks more like a page attention, but here it is more about like when is GPU available to take the next batch. So there is a time period where GPU is like sitting really idle. And you want to like resolve for that, and for that like the idea was like okay let's do that continuous batching. So the continuous batching also really helped with like throughput because now you can ship more requests pretty quickly, keep making sure like GPU always get it's always like occupied and it's not like sitting idle. So you are saving on that compute.</p>
+</details>
+<p data-translation="zh">第三个是前缀缓存（prefix caching）。还记得 KV cache 帮你节省了单个请求内跨 token 的计算吗？但如果多个请求之间有相同的 token 怎么办？怎么避免重复计算？vLLM 引入的 prefix caching 正是用来解决这个问题的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The third is the like prefix caching. So you remember like the KV cache helped you save the computation for a single request across the tokens. But what if like you have the same tokens across multiple requests? How do you basically save against that? So the prefix caching which was introduced by the vLLM exactly counters that.</p>
+</details>
+<p data-translation="zh">然后第四个——刚才说成第三个了，其实是第四个。我们聊过量化模型，但你也可以量化 KV 权重。这意味着现在你的 key 和 value 向量需要更小的空间，也就是说你能在显存里放进更多的 key 和 value 向量，进而能服务更多 token、支持更高的上下文限制，也能带来更好的模型质量。而且所有这些都已经内置在 vLLM 里了，你真的不需要重新造轮子。你可以直接把 vLLM 部署到生产环境中，然后就能看到这些提升。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then the third is like we talked about the fourth actually. So we talked about quantizing the model, but you could also you can also like quantize the KV weights. So that means now your you need like a lesser space for your key and the value vectors. That means you can serve more key and the value vectors in the memory, and that means like you can serve more tokens. That means you can serve more context context limit, and that means like you can serve more model quality. And all of this is like already present in the vLLM. You don't really need to reinvent that wheel. And you can like deploy this vLLM in production, and you could see that basically growth.</p>
+</details>
+<p data-translation="zh">接下来是我们做的一个基准测试。让我看看它是不是在这儿的演示里。跑这个基准测试大概需要一个小时，因为你得不停地停止和重启 vLLM 服务，还得重新加载模型等等。测试确实挺花时间的，不过我可以直接在这里告诉你们我们在做什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So next we have like a benchmark that we did. So this benchmark was. Let me see if I have that. Here. The demos. So doing this benchmark takes like around one hour because you have to continuously stop and like restart the vLLM servers, and you have to load the models and all. So it does take a lot of time in doing the testing, but I can like really tell you here what we are doing.</p>
+</details>
+<p data-translation="zh">我们把模型保持不变，用的是 Mistral 7B，然后有一组输入问题作为 prompt 发送过去。这里有几个辅助函数，比如检查服务（也就是 vLLM 服务）是否启动了，还有获取 vLLM 指标的辅助函数，一会儿我会讲这些指标是什么。然后还有一堆基准测试，以及用来测量 KV 使用情况等等的辅助函数。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we have kept the model as same like the Mistral 7B, and then we have like the set of input questions that we are sending. Consider them as the prompts. Then we have couple of helper functions here like checking the server is up or not. The server is the vLLM server. Then there are helper functions to get the vLLM metrics, and I will talk about like what those metrics are. Then there are like a lot of the benchmarks and all, and then you have to measure the KV usage and all. So these are the like helper functions.</p>
+</details>
+<p data-translation="zh">基线非常简单，就是 Hugging Face 基线：直接把文本发给 LLM，然后拿回响应。我们看到一些结果：Hugging Face 的吞吐量大约是每秒 51 个 token，首 token 延迟（TTFT）大约是 54，token 间延迟是 19。这些都是在 H100 上跑的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the baseline is very simple. Like we have a Hugging Face baseline. This is the raw like sending the text to the LLM, getting back the response. We see some results here. We saw like Hugging Face has a throughput of like around 51 tokens per second. Time to first token was like 54, and then the inter-token latency was 19. This this was all run on the H100.</p>
+</details>
+<p data-translation="zh">然后我们启动一个非常默认的 vLLM 服务。默认情况下，vLLM 为你提供了 PagedAttention、连续批处理和 KV cache，这三样是默认开启的。当你对比这些基准测试结果时，会看到吞吐量几乎达到了 15 倍，每秒能服务更多 token；首 token 延迟也有所上升；token 间延迟则有所下降；而 KV 随用户数以及随上下文的变化当然是上升的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then we start like a very default vLLM servers. So by default vLLM provides you the page retention, continuous batching, and the KV caching. So three things are present by default. And when you try to compare those benchmarks, you see your throughput is like almost 15x. You are able to serve more tokens per second. Then your time to the first token, that also rises, and then your the inter-token latency kind of goes down, and then your KV versus users and the versus context it increases for sure.</p>
+</details>
+<p data-translation="zh">现在再加上 prefix caching。加上之后，你会看到吞吐量进一步提高，TTFT 下降，token 间延迟大致不变，KV cache 使用量随用户数的变化有所下降，随上下文的变化则没有下降，大致保持不变。我觉得这两者其实也差不多，差别不是很大。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now when you apply the prefix caching to it, so with the prefix caching you see like your throughput increases, more, your TTFT decreases, your inter-token latency is approximately same, and then your KV cache usage versus the users it's kind of going down. The versus the context it's not going down. It's approximately same. I think this is also approximately same. It's like not that big of a deal.</p>
+</details>
+<p data-translation="zh">当你在此基础上再应用 KV 量化时，你会看到吞吐量几乎差不多，首 token 延迟差不多，token 延迟也差不多，但 KV 使用量确实下降了。这是因为你对 key 和 value 空间做了量化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When you apply the like KV quantization on top of it, so it becomes like so so you see like a throughput is like almost similar. Your time to first token is similar. Your token latency is similar, but then your KV usage actually goes down. This is because like you have quantized your key value space.</p>
+</details>
+<p data-translation="zh">还有 Tanmay 接下来要讲的投机解码（speculative decoding）。当你对它做基准测试时，也会看到 KV 使用量稍微低一点，不过整体结果大致相同。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then there is a concept of speculative decoding that Tanmay will talk about. So when you try to benchmark those, so you also see like there is a like a bit of like the less KV usage there, although like the results are approximately same.</p>
+</details>
+<p data-translation="zh">总体来说，这些就是各项指标的对比。也许我应该缩小一点。好吧，缩小没起作用。行吧。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, I mean, overall like these are the like the metrics across. Probably I should. Zoom out. Okay, it's not zoom out. It's not working. Great.</p>
+</details>
+<p data-translation="zh">这就是 vLLM 的基准测试，顺便说一句，它是你的生产默认选择。一会儿我们聊到其他引擎时，也会分享那张决策树。接下来我们应该聊聊还能在此基础上做哪些其他的推理优化，以及出现了哪些其他的解决方案。我想再次有请 Tanmay 来讲讲这些优化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, this is the like vLLM benchmarks. It's your production default, by the way. We will also share that decision tree. When we try to talk about like the other engines, so yeah, so we should talk about like what are some of the other inference optimizations we can do on top of it, and what were some of the other solutions that came out. So I would like to again invite Tanmay. He is going to talk about like some of these optimizations.</p>
+</details>
+<p data-translation="zh">哦抱歉，真不好意思，我没把幻灯片开出来。刚才说到哪一页？好的，很好，完美。哪一个？投机解码。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Oh sorry, I'm so sorry. I didn't enable the slides. What was the? Okay, great. Perfect. Which one? The speculative decoding.</p>
+</details>
+<p data-translation="zh">谢谢，Harshal。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Thank you, Harshal. Yeah.</p>
+</details>
+<h3 id="投机解码及其变体" data-reading-heading="">投机解码及其变体</h3>
+<p data-translation="zh">所有这些都是投机解码，可以说都是同一种汽水的不同口味。这类技术属于解码加速器。我们先只讲投机解码，不过还有其他变体，比如自投机解码、Eagle、Medusa。我个人只觉得 Eagle 这个算法还不错。就我个人而言，我不认为投机解码管用，因为主要问题在于对齐。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So so all these are like speculative decoding. All these are the so so what we say different flavors of same kind of soda. So this this technique comes under decoding accelerator. So first one so we are only talking about this speculative decoding, but there are other variants like self speculative, Eagle, Medusa. I only like I think this one Eagle algorithm. Personally, I don't think speculative decoding works because main problem is alignment.</p>
+</details>
+<p data-translation="zh">好，我们先从什么是投机解码讲起。主要问题在于，在 Transformer 架构里，所有 token 都是一个一个顺序生成的。那不如用一个更小的模型，让它先生成比如四五个 token，然后由这个教师模型——或者按照我们的世界杯比喻，叫裁判——来决定接受多少个 token，然后这个循环一直进行下去。我们的假设是在某些领域这种做法会管用，比如在几乎没有创造性的解码任务里，代码或语法都很相似，也许能帮上忙。但根据我个人的测试，我完全没觉得投机解码有什么用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so let's start with what is speculative decoding. Main problem is that in transformer architecture, all these tokens are generated sequentially one by one by one. How about just use a smaller model and let smaller model to generate maybe let's say four or five tokens, and this teacher model, or we can say according to our World Cup algorithm, we can say referee. So referee will decide how many are tokens it accept, and this loop keeps on going on, and our assumption is that there are certain domain where this kind of things will work like maybe in decoding, or where almost there is no creativity. Each code or syntax is almost similar, so maybe it can help it, but based on personal testing, I didn't find this speculative decoding useful at all.</p>
+</details>
+<p data-translation="zh">至于其他技术，比如自投机解码，教师模型自己也带一个辅助头，做着和那个小模型类似的事情。但后来出现了 Eagle——Eagle 1、2、3，我不知道现在出到几个版本了——它的思路是与其生成 token，不如训练一个小模型，直接从主模型的某一层提取特征，这样它生成的不是 token 而是特征。所以 Eagle 比其他这类技术要更好。还有一个是 Medusa，它的思路就是直接并行生成所有 token。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But other techniques like self speculative decoding, where teacher model also have one head auxiliary head, and it will do same similar kind of things what this base model or small model is doing it, but then this Eagle came Eagle one two three I don't know how many versions versions are, but it is just saying that instead of create instead of generating tokens, or let's train a small model train a small model and just take a features from one of its one of main models layer, so that instead of generating tokens, it will generate this features. So so Eagle is Eagle is better compared to this other kind of technologies, and then another one is Medusa, which is just saying that just generate all the tokens of parallelly.</p>
+</details>
+<p data-translation="zh">好的，这张幻灯片……对，下一页。好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so here so here in this slide. Yeah. The next slide. Okay. Okay. Yeah. Okay.</p>
+</details>
+<h3 id="前缀缓存与-radix-tree" data-reading-heading="">前缀缓存与 Radix Tree</h3>
+<p data-translation="zh">现在我们来看看前缀缓存。我不知道大家是不是在用这种静态前缀缓存，但它的问题在于，有时我们打字会犯点小错。标准的静态前缀缓存基本上是把 prompt 拿去做哈希，下次用户问类似问题时，就去匹配这个哈希。如果哈希相等，它就直接从存储里读取之前算好的 K 和 V，而不用重新计算。但你也知道，有时候我们打错字，或者只改了一个词甚至一个字母，缓存未命中率就会很高。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now we come to now we will come to this one prefix caching. So I don't know whether people are using this one static prefix caching or not, but thing is that main problem with prefix caching is that sometimes we type and make a small kind of mistake, and this standard static prefix caching is basically it takes a prompt, do some hashing, and then next time when user ask similar kind of question, it will try to match the hash. So if hash is if hash is equal then then it will instead of recomputing all those key and v it will just take it from from the storage, but you know that sometimes we make a mistake or maybe we can just change a word or letter something like that. Then we have a very higher cache hit cache miss hit rate.</p>
+</details>
+<p data-translation="zh">这就是为什么 Radix Tree 变得非常流行，也是因为 agent 的兴起。我觉得现在几乎所有人都在做 agent，大部分计算都花在测试时推理（test-time inference）上，我们要不停地问类似的问题和 prompt。比如“你是一位资深软件工程师”，乘以 200 次。这类循环在 agentic 工作流里不断发生，所以有必要把类似的内容存在 Radix Tree 里。Radix Tree 其实就是前缀树的进阶版，如果一个节点没有分支，我们就把它合并折叠起来。对于这种不停重复相同内容的任务，Radix Tree 帮助非常大，SGLang 就是用这种算法来做前缀缓存的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's why this one radix tree so radix tree is becoming very popular and also because of agent. So I think almost everyone is doing agent, and most of the computation is going during TT during test time inference kind of thing where we keep on asking same kind of questions and prompt. For example, you are an expert software engineer. Multiply by 200 times. This kind of loop keeps on going inside this agentic agentic kind of things, where it is necessary to keep or store similar kind of things in a radix tree. So radix tree is just so so radix tree is just an advanced version of this prefix tree where where we will just where we will just collapse a node if it does not have a does not have any branch, and for this kind of work where keep on repeating same thing, this radix tree helps a lot, and ST Lang use this kind of algorithm for prefix caching.</p>
+</details>
+<p data-translation="zh">好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Yeah.</p>
+</details>
+<p data-translation="zh">然后还有另一个东西，叫 TensorRT LLM。这很容易让人困惑，我刚开始的时候也很纳闷：TensorRT LLM 到底是什么？其实 TensorRT 就是一个标准的 SDK，而 TensorRT LLM 就是一个推理引擎，就像 vLLM、SGLang 一样。只不过它是 NVIDIA 的，他们优化了每一层和每一个问题，就像我刚才在世界杯算法里提到的，他们把所有东西都拆开，甚至在硬件层面也做了优化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then there is another thing. One is TensorRT LLM. This is very confusing. When I first started, I was I was just confused. What is TensorRT LLM? So yeah, so TensorRT is just is just a standard a SDK kind of thing. TensorRT LLM is just an inference engine, just like vLLM, ST Lang, but problem is that it is related to NVIDIA. They optimized each and every layer and every problem, as I mentioned in our World Cup algorithm, they just break everything and optimized everything at hardware level also. So yeah.</p>
+</details>
+<p data-translation="zh">好的，下一页。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So okay. Next. Yeah.</p>
+</details>
+<h3 id="推理引擎基准测试对比" data-reading-heading="">推理引擎基准测试对比</h3>
+<p data-translation="zh">为了这次工作坊，我们也做了一些基准测试，看看哪个最好。我们的设置大概是这样的，我们做了两种测试。第一种是不带 agentic 的测试，直接用 ShareGPT 数据集，分别用 vLLM 和 SGLang 去跑这些问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So for this workshop, we also did some benchmarking, like which is best. So our setup was something similar was so we did two kind of testing. First one is without without agentic testing where we just so we use this shared GPT this one dataset and just ask those questions using vLLM and ST Lang. Okay.</p>
+</details>
+<p data-translation="zh">好的，我把它放大一点。好，很好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. Okay. Let me just zoom it up. Okay. Great. Okay. Yeah.</p>
+</details>
+<p data-translation="zh">这次工作坊我们用的是 H100。第一种测试是把 ShareGPT 里的问题拿出来，分别放进 vLLM 和 SGLang 里跑，结果我们发现两者之间其实没有统计学上的差异，吞吐量（每秒请求数）、TTFT 和延迟都差不多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, for this workshop, we used H100, and our first testing was that we just we just asked we take questions from shared GPT and put it into vLLM, ST Lang, and we found that actually there is no statistical difference between which one is better. So both have almost similar kind. So both are fulfilling similar kind of request per second, TTFT and latency.</p>
+</details>
+<p data-translation="zh">唯一的区别出现在 agentic 分支场景里。我们做的测试是问一个类似的问题：“你是世界上最厉害的软件工程师，请解决这座城市的交通拥堵问题。”然后把这个问题丢给 LLM，让它生成输出。接着我们又做了第二轮：在 LLM 生成输出之后，第二轮里我们专门要求它审查这个方案并给出 1 到 10 的评分。我们做了这两轮，然后不断重复这个循环。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So but only difference we have seen during agentic agentic branching. So what we did was that we asked that similar kind of question that you are the best this one software engineer in the world, just solve the problem of traffic congestion in this city kind of thing. Then we put this into LLM. LLM generates some output. Then we did another round two also. So once this LLM generates this output, then in round two we have especially mentioned that provide review the proposal and give ratings from one to ten. So this are two turns we did, and this loop keeps on repeating it.</p>
+</details>
+<p data-translation="zh">我们发现，对于这种一切都标准化的工作流——各种 prompt 和上下文工程都派上了用场——如果我们做好这种 agentic 分支，SGLang 大概能好三到四倍。不过这同样取决于不同的设置，如果你自己去跑，可能会得到不同的结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What we found is that for this kind of workflow where everything is standard, all those prompts and context engineering comes into the picture. If we do proper this agentic branching, then I think this ST Lang is three to four times better. But again, this depends upon the different setup. Maybe if you do it, you may get different results.</p>
+</details>
+<p data-translation="zh">好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay. Yeah.</p>
+</details>
+<p data-translation="zh">我们把它上传到 GitHub 了吗？好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I think did we uploaded it on GitHub? Okay.</p>
+</details>
+<p data-translation="zh">对，PDF 也在网盘里，和幻灯片是同一个链接。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. So the PDF is like also in the drive. It's the same link as the slides.</p>
+</details>
+<p data-translation="zh">这里做个快速总结。在标准的 API 工作负载吞吐量上，vLLM 和 SGLang 的表现是一样的。所以如果你跑的是标准工作负载，绝对应该选 vLLM，它本来就是生产环境的默认选择。但正如 Tanmay 刚才说的，当你开始转向 agentic 工作负载时，SGLang 就会大放异彩，能给你带来实实在在的好处。所以默认继续用 vLLM；如果你跑的是 agentic 工作负载，并且对 vLLM 不太满意，那就可以考虑转向 SGLang。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So a quick summary here. So on a standard API workload throughput, you would see like a vLLM and the ST Lang would be the same. So if you don't have if you have like a standard workload, definitely go with vLLM. It's the production default anyways. But what Tanmay was also saying is when you try to like make it like agentic workloads, that is where like your ST Lang really shines, and it kind of like provides you all the benefits. So yeah, keep like vLLM as a default, but if you have agentic workloads, probably try to move as the towards the ST Lang if you are not happy with the vLLM.</p>
+</details>
+<p data-translation="zh">另外，这里还有一个针对 1200 亿参数模型——GPT OSS 120B——做的对比，这是 Clarifai 准备的基准测试，这里有一篇博客链接。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But okay, let me. Okay. And then like there is like the like a comparison that is done at the 120 billion like for the GPT OSS 120 billion. This is a benchmark that was prepared by Clarify. So there is like a blog link here.</p>
+</details>
+<p data-translation="zh">不错。他们做了类似的基准测试，而且把 TensorRT LLM 也放进去了。你当然可以去看看这些基准测试，搞清楚哪一个真正适合你的用例。正如我们提到的，TensorRT 在硬件层面也做了优化，以榨干硬件的峰值性能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Nice. Okay. Yeah. So they did the similar benchmark and they included like a TensorRT LLM in it. Definitely, you can always go through these benchmarks and try to understand which basically suits your use case. As we mentioned, like TensorRT, they try to optimize the hardware side as well, having the peak hardware performance.</p>
+</details>
+<p data-translation="zh">等等，这里是……好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Wait. This is. Okay. Yeah.</p>
+</details>
+<h3 id="新兴引擎与后续学习方向" data-reading-heading="">新兴引擎与后续学习方向</h3>
+<p data-translation="zh">说到怎么选择引擎，当你弄清楚了 vLLM、SGLang 和 TensorRT 之间的区别后，还有一些新引擎正在冒出来。NVIDIA Dynamo 肯定是其中之一，他们也做 agentic 会话路由。Hugging Face 一直都在，算是一个简单的保底选择。还有斯坦福最近提出的 M star 引擎，它是面向多模态的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then like in terms of when you want to depict like your engines, once you figure out like between vLLM, ST Lang, TensorRT, so that there are some new engines that are popping up, NVIDIA Dynamo for sure. So they are also for the agentic session routing. Hugging Face is always there. It's a simple no silver. Then there is like an M star engine that was recently proposed by Stanford. They are for like the multimodal.</p>
+</details>
+<p data-translation="zh">这些你都可以去探索一下。简单总结一下：我们从基线开始，找出适合我们用例的模型——你可以选 DeepSeek，别选 Mistral 7B，它不太好。选好模型后，你希望能占用更小的显存，把更大的模型塞进更小的显存里，从而节省 GPU 成本。所以你可以做各种量化，然后在底层选择合适的服务引擎，应用所有这些服务端优化，这样就能真正获得你想要的吞吐量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So definitely you could explore those, and when you try to basically just to like give a quick summary, you we start with like a baseline. We try to find what model could fit our use cases. So you could pick like DeepSeek. You could pick like don't pick like a Mistral 7B. I mean it's not good. But yeah, so you pick your model, and you want to like have a smaller memory, and you want to try to fit that bigger model into smaller memory, so that you could save cost on the GPU cost. So you can do like all those quantization, then you can apply all those serving optimizations by using the right serving engine under the hood, so that can really provide you that throughput that you really want.</p>
+</details>
+<p data-translation="zh">因为我们没办法在这里把所有材料都过一遍，大家回去之后可以自己读一些原始资料，比如不同的注意力机制、不同的引擎，也可以去看看网上已有的各种基准测试。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And now, something that you can do after going back home, because we cannot like actually go over all the material here, is definitely reading about some of the source information, like different attention mechanisms, different like these engines. Like try to just read the different benchmarks which are present online as well.</p>
+</details>
+<p data-translation="zh">接下来还有很多深入的指南或者下一阶段的内容，比如学习一些 KV 驱逐（eviction）策略。整个行业正在走向拥有一个独立的 KV cache 工程领域，所以你需要了解那里正在发生什么：KV cache、KV 驱逐、缓存压缩、混合内存，这方面有很多解决方案。永远要坚持基础原理或者第一性原理，看看哪个方案到底在解决什么问题，以及你的用例是不是真的需要解决这个问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then there are a lot of like in-depth guides or the next phases of it, which is like learning about some KV eviction strategies. So world is moving towards having a separate KV cache engine ring domain. So you want to understand what's going on in there. So KV cache, KV eviction, cache compressions, hybrid memories. So there are like lot of solutions that are happening around there. So always try to stick to those foundations or like the fundamentals or the first principles and try to see like which solution basically solves what problem and whether you actually need that problem to be solved for your use case.</p>
+</details>
+<p data-translation="zh">还有分布式 LLM 推理，那是完全不同的另一类痛点，可能同样需要一场两小时的工作坊才能讲清所有内部原理并做好动手实践。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then there is like distributed LLM inference, which is like different pain point altogether. You would probably need like a two-hour workshop there as well to like go over like all the internals, do all the hands-on.</p>
+</details>
+<p data-translation="zh">这也是我们打算向 AI Engineer 纽约场提交的议题，深入讲解 LLM 推理的进阶部分。今天这场工作坊更偏向入门和进阶之间。在这张表单里有反馈栏，也有兴趣调查。如果你觉得某些部分需要改进，请务必反馈；如果你希望在纽约场看到这场工作坊，也欢迎登记你的兴趣。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, and this is something we are trying to propose for the AI engineer New York session, which is to like dive deeper into the advanced sections of the LLM inference. So this workshop was more for the like beginner and the intermediate level. So in this form, we do have like a feedback as well, plus also the interest. If you think like we need certain improvements in certain sections, definitely give that feedback as well. And if you want to see this workshop in like New York, fair, I mean definitely, feel free to enroll your interest.</p>
+</details>
+<p data-translation="zh">嗯？Pasha，怎么样？让我检查一下。链接能打开对吧？二维码打不开，好的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Uh huh. Oh, how is it, Pasha? Well, let me just check. Huh? URL works right? Not the QR code, okay.</p>
+</details>
+<p data-translation="zh">可能我忘了把这两个关联起来。搜索 G G D A 5。好的，酷。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Probably I forgot to link those two together. Uh. Search G G D A five. Okay, cool.</p>
+</details>
+<p data-translation="zh">大家方便的话可以填一下反馈。这样就行了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, so if you can give that feedback, let me just. Okay. That will be fine.</p>
+</details>
+<p data-translation="zh">我觉得这场工作坊就可以告一段落了。我相信大家肯定还有不少问题，我们可以线下交流，面对面把这些问题都聊一聊。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, I think we would like to wrap this workshop then. And I'm sure like lot of you would be having a lot of questions, so we can take all those like offline. We can meet and we can like talk about those questions.</p>
+</details>
+<p data-translation="zh">好的，谢谢大家，感谢参与。我觉得很有意义，非常感谢你们都来到这里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, sure. Thank you, everyone. Thanks for joining. I think it was really meaningful, and all of you like came here. Thanks a lot.</p>
+</details>
+<p data-translation="zh">对，谢谢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, thanks.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Harshul Jain" class="entity-link person-link">Harshul Jain</a>, <a href="/search/?q=Tanmay Sah" class="entity-link person-link">Tanmay Sah</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Audible" class="entity-link company-link">Audible</a>, <a href="/search/?q=Janska Bank Corporation" class="entity-link company-link">Janska Bank Corporation</a>, <a href="/search/?q=SemiAnalysis" class="entity-link company-link">SemiAnalysis</a>, <a href="/search/?q=Business Insider" class="entity-link company-link">Business Insider</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=MoLab" class="entity-link company-link">MoLab</a>, <a href="/search/?q=NVIDIA" class="entity-link company-link">NVIDIA</a>, <a href="/search/?q=Hugging Face" class="entity-link company-link">Hugging Face</a>, <a href="/search/?q=Stanford" class="entity-link company-link">Stanford</a>, <a href="/search/?q=Clarifai" class="entity-link company-link">Clarifai</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Mistral 7B" class="entity-link product-link">Mistral 7B</a>, <a href="/search/?q=GPT-3" class="entity-link product-link">GPT-3</a>, <a href="/search/?q=GPT OSS 120B" class="entity-link product-link">GPT OSS 120B</a>, <a href="/search/?q=vLLM" class="entity-link product-link">vLLM</a>, <a href="/search/?q=SGLang" class="entity-link product-link">SGLang</a>, <a href="/search/?q=TensorRT LLM" class="entity-link product-link">TensorRT LLM</a>, <a href="/search/?q=NVIDIA Dynamo" class="entity-link product-link">NVIDIA Dynamo</a>, <a href="/search/?q=M star" class="entity-link product-link">M star</a>, <a href="/search/?q=Eagle" class="entity-link product-link">Eagle</a>, <a href="/search/?q=Medusa" class="entity-link product-link">Medusa</a>
+</p>
+      
+        <p><strong>媒体/书籍:</strong> <a href="/search/?q=Attention Is All You Need" class="entity-link media-link">Attention Is All You Need</a>, <a href="/search/?q=LLM inference at scale" class="entity-link media-link">LLM inference at scale</a>
+</p>
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loom 两人团队利用 AI 重构原生 Mac 应用的工作流与经验</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Loom 两人团队利用 AI 重构原生 Mac 应用的工作流与经验</span>
+      <span data-pagefind-meta="speaker" style="display:none;">How I AI</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>How I AI</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-28</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Loom 两人团队利用 AI 重构原生 Mac 应用的工作流与经验</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-assisted-development/">ai-assisted-development</a>
+      
+        <span class="tag-pill tag-pill--no-page">software-refactoring</span>
+      
+        <a class="tag-link" href="/tags/human-ai-collaboration/">human-ai-collaboration</a>
+      
+        <a class="tag-link" href="/tags/product-design/">product-design</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Loom 工程师 Zach 与设计师 Rick 在六周内利用 AI 工具将 Electron 应用重构为原生 Mac 应用。他们通过构建调试工具加速迭代，调整 Figma 使用方式以记录已实现功能，并开发 AI 技能监控生产环境可靠性，展示了小团队在 AI 辅助下的高效协作模式。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/how-i-ai/">How I AI</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=8-PWQD1OAfk" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-28T00:00:00.000Z">2026-12-28</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>5 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E4%B8%A4%E4%BA%BA%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E4%BB%8E%E9%9B%B6%E9%87%8D%E6%9E%84%E5%8E%9F%E7%94%9F%E5%BA%94%E7%94%A8">两人团队如何从零重构原生应用</a></li><li class="outline-h3"><a href="#%E7%94%A8%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7%E5%8A%A0%E9%80%9F%E5%B7%A5%E7%A8%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%8D%8F%E4%BD%9C">用调试工具加速工程与设计协作</a></li><li class="outline-h3"><a href="#figma-%E5%9C%A8%E6%96%B0%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%AD%E7%9A%84%E8%A7%92%E8%89%B2">Figma 在新工作流中的角色</a></li><li class="outline-h3"><a href="#%E9%9D%A2%E5%90%91%E7%94%9F%E4%BA%A7%E7%9A%84-ai-%E8%B0%83%E8%AF%95%E4%B8%8E%E7%9B%91%E6%8E%A7%E6%8A%80%E8%83%BD">面向生产的 AI 调试与监控技能</a></li><li class="outline-h3"><a href="#%E5%BF%AB%E9%97%AE%E5%BF%AB%E7%AD%94">快问快答</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">似乎所有人及其老板都认为，有了 AI，你就能把整个应用完全重写一遍，而且不费时间、不用什么人。很遗憾，我得告诉你，这是真的。今天我们请到了来自 Loom 的 Zach 和 Rick，他们奉命带着只有两个人的小团队，把 Loom 的原生 Mac 应用彻底重构了一遍。他们真的做到了，而且打破了关于在哪里使用 Figma、如何获取反馈以及谁可以提交 PR 的所有规则。我迫不及待想把这一期分享给大家。它既鼓舞人心又有趣，节奏还特别快。我们马上开始。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>Everybody and their boss seems to think that with AI, you can completely recode your full app and it'll take no time and no people. Well, I regret to inform you, it's true. Today we have Zach and Rick from Loom, who were charged with taking [music] their little two-person team and completely rebuilding their native Mac app. They did it and they broke all the rules around where to use Figma, how to get feedback, and who was able to open PRs. I can't wait to share this episode with you. It's inspiring, fun, and super fast. Let's get to it.</p>
+</details>
+<p data-translation="zh">本期节目由 Exa 赞助，[音乐] 它是专为 AI agent 打造的搜索引擎。如今 agent 搜索网络的次数已经超过了人类，但它们搜索网络的方式却依然依赖 [音乐] 为人类设计的陈旧方法。Exa 正在从零构建一个搜索引擎，让 agent 能够更高效地搜索全球 [音乐] 数据。Cursor、Cognition、Hubspot 和 Revolv 等公司的 agent 都信赖 Exa 来驱动它们的网络搜索，在将搜索任务交给 Exa 后，最多可节省 95% 的 token 成本。你还可以将 Exa 的 MCP 直接接入 Claude 或 ChatGPT，获得更精准、更省 token 的结果。前往 exa.ai/howai 注册即可获得 50 美元的免费 API 额度。地址是 exa.ai/howai。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>This episode is brought to you by Exa, [music] the web search engine built for AI agents. Agents now search the web more than humans do, but the way they search across the web relies [music] on antiquated search methods designed for humans. Exa is building a search engine from the ground up that enables agents to search across the world's [music] data much more efficiently. Agents at companies like Cursor, Cognition, Hubspot, and Revolv trust Exa to power their agents' web search, saving up to 95% in token costs when offloading their search tasks to Exa. You can also plug Exa's MCP directly into Claude or ChatGPT for sharper and more token efficient results. Get $50 in free API credits when you sign up at exa.ai/howai. That's exa.ai/howai.</p>
+</details>
+<p data-translation="zh">Rick、Zach，非常高兴邀请你们来到 How AI。欢迎你们。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>Rick, Zach, I am so excited to have you join How AI. Welcome.</p>
+</details>
+<p data-translation="zh" data-turn="new">谢谢，非常感谢邀请我们。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Thanks. Yeah, thanks for having us.</p>
+</details>
+<h3 id="两人团队如何从零重构原生应用" data-reading-heading="">两人团队如何从零重构原生应用</h3>
+<p data-translation="zh" data-turn="new">在 AI 发展的这个阶段，我最喜欢的一点并不是我们写代码快了这么多，而是我们可以用完全不同的方式组建团队。给我们讲讲你们是怎么开启这场小冒险，以及你们在这方面做了哪些实验吧。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">One of my favorite things about this moment in AI is not that we can write all this code so much faster, but that we can team a lot differently. Tell us how you all got to your little your little adventure and um your experiments in this space.</p>
+</details>
+<p data-translation="zh" data-turn="new">去年四月，我加入了 Loom 团队。我之前是从 Confluence 转过来的，那是 Atlassian 旗下的另一个产品。所以我当时算是个新人，并且有原生移动端产品的背景。Zach 是通过一次收购加入 Loom 团队的，他之前曾参与过一个原生 Mac 录屏项目。所以我们俩差不多同时入职时，我觉得 Zach 一直在问我们什么时候能做个原生应用，因为当时我们只有一个 Electron 应用，用来同时支持 Windows 和 Mac。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Back in April, uh I had joined the Loom team. I was coming over from Confluence, uh which is another Atlassian product. And so I was sort of fresh there and uh I had a background in native mobile products. Uh Zack had had joined um the Loom team from an acquisition uh where he had previously worked on a native Mac uh recording um project. So when we kind of both were in at the same time, I think I think Zack, you were asking about when are we going to do a native app because we had just had uh an electron app that was sort of serving, you know, between Windows and and Mac.</p>
+</details>
+<p data-translation="zh">管理层把这看作一个机会。不如就把 Rick 和 Zach 关在一个房间里，看看他们能折腾出什么名堂来。我们确实也有一位 PM 加入，Abhinav Singh，他也是我们这个三人小团队的一员。但总的来说，这件事非常有趣，因为管理层给了我们六周时间来拿出令人信服的东西。什么样的成果能说服我们投资一个 Mac 原生应用呢？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>And leadership sort of saw that as an opportunity. Why don't we just uh put Rick and Zack in a in a in a in a room, lock them in a room, see what they come up with kind of kind of deal. Uh we did we did get a a PM join us, Abhinav uh Singh, who uh has been part of our little trio uh as well. But in general, it was it was really interesting because uh they gave us six weeks to come up with something compelling. Like what what convinced us to to invest, right, in uh a Mac app?</p>
+</details>
+<p data-translation="zh">我觉得就在第一周，大概六天左右，Zach 就拿出了第一个 DMG 安装包，你真的可以用它录制 Loom 视频了。而我当时在设计上甚至还没动笔。我心想，哇，这趟车都要开出站了，我得赶紧跟上。我甚至会把他的界面截图拖进 Figma 里，然后在 Figma 里重新画一遍，心里还琢磨着我到底有没有必要这么做。不过，这就是我们启动这个项目时的一场速成课。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>And I think it was uh only it was like a first week or maybe six days, right, that that um Zack had gotten us back our first, you know, DMG file where you could actually record to a a loom. And uh I hadn't even put pen to paper on anything design wise. So I was like, whoa, like this this train is leaving the station. I need to catch up. And I even was like taking screenshots of what he had and dropping them in Figma and then I would like be recreating them in Figma and I'm like, I don't even know if this makes sense to to like do I even need to do this uh or not. But uh yeah, that was kind of like the the crash course of like how we kind of got uh started on this.</p>
+</details>
+<p data-translation="zh">Zach，你有什么想补充的吗？或者你能说说我们当时为什么考虑放弃 Electron 吗？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>Um Zack, anything to add or maybe anything you could say about um why we were considering moving off of Electron to to serve that up?</p>
+</details>
+<p data-translation="zh" data-turn="new">好啊。我觉得大家对 Electron 各有看法，它确实适合很多应用，也很好地服务了我们，但我们的应用基本已经有八年历史了。虽然经历过几次改版，但感觉确实到了该换的时候。我用 Mac 差不多有二十年了吧，每天都在用，所以我对 Mac 应用应该怎么交互有非常强烈的想法。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, sure. I mean, I think, you know, everyone's got their opinion on Electron uh and it serves a purpose for a lot of apps and it served us well, but you know, our app was basically like eight years old. We've had some redesigns, but it was just kind of feeling like it was time. I'm like I've been using Mac for like I don't know, 20 years. Um so I was like I have very strong opinions and I'm using it all day about how Mac app should work.</p>
+</details>
+<p data-translation="zh">所以我一直想推动做原生应用，但我之前觉得这根本不可能获批。明明已经有一个能用的应用了，还要说“我们把它拆成两个平台分别重写一遍”，这很难说服别人。但幸运的是，我们分享了一些想法后，管理层看到了这个愿景，也给了我们足够的时间；而且 AI 真的是唯一能让我们做得足够快的东西。如果我们要说“这个项目得花 18 个月”，那根本连谈都不用谈。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So I was always like I wanted to push it for native, but I also didn't think that would ever get greenlit, you know? That's like let's rewrite this app separately twice for two different platforms when we have a working app is like not easy to sell. But luckily like, you know, our leadership team was could see the vision once we shared some ideas and gave us enough, you know, time and AI was really the only thing that would let us like do it fast enough. If we were like we'll start some mission 18 months, it would have been, you know, a non-starter.</p>
+</details>
+<p data-translation="zh">而且我一直算是个产品工程师，所以我能直接上手去构建，不用先做完设计。我们先按自己认为应该的样子把它做出来，然后每天快速迭代、测试和试用。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So the fact that we could build and I've always kind of been a product engineer, so I could just jump right in like we don't have to design it first. Let's just start building what we think it should work like and then we'll go back and forth quickly, you know, every day testing it and trying it out.</p>
+</details>
+<h3 id="用调试工具加速工程与设计协作" data-reading-heading="">用调试工具加速工程与设计协作</h3>
+<p data-translation="zh" data-turn="new">从软件工程的角度看，你们是怎么推进的？你们有没有发现什么技巧或窍门能让这种开发变得更轻松一些，尤其是在真正上规模的公司和团队里？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">How did you approach things from a software engineering perspective? What were there any tips or tricks that you found have made this sort of development, you know, a little bit easier, especially in, you know, companies and teams of real scale?</p>
+</details>
+<p data-translation="zh" data-turn="new">我现在会做很多调试工具，这是在 AI 出现之前我不会去做的。比如我们正在调整摄像头设置，当时我不太喜欢抠像（masking）的效果，也就是怎么把前景和背景分离开。Claude 直接帮我构建了一个完整的调试工具，让我们可以实时调整所有这些参数，然后我就能直接发给 Rick 说：“嘿，你拧一下这些旋钮，直到觉得摄像头画面好看了为止。”就是这些东西让我们能非常轻松地迭代那些非常微小的细节，否则我们大概根本不会花时间去做。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">You know, something I do is build a lot of debug tools now that I would not have done prior to AI. So we're tweaking our camera settings now and I didn't really like how the masking looked. That's like how you separate the foreground from the background. Claude built a whole debugging tool so we could tweak all these values live and then I could just send it to Rick and say, hey, just twist these knobs until the camera looks good to you. Um so these kind of things that made it super easy to iterate on really small details that we otherwise probably would just not take the time to do.</p>
+</details>
+<p data-translation="zh" data-turn="new">你展示的这个过程我很喜欢，有两点：第一，作为软件工程师，要去调那个东西，你得先搞清楚“为了做出好的抠像效果，我需要理解哪些视频图像抠像参数？”这是第一个挑战，我甚至都不知道那些参数是什么。第二，你得坐在那儿一遍又一遍地编译、调整、再试。而且归根结底，从设计角度来说，这其实并不是你该做的决定，对吧？你希望由 Rick 来决定什么样的效果才是对的。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">What I love about what you're showing is like one, to tweak that thing as a software engineer, you would have to be like, what are all the like video image masking settings I need to understand in order to make a great mask? Challenge number one, like I don't even know what those things are. Challenge number two, you'd be sitting there being like, try this thing, try this thing. Like compiling it over and over and over and then tweaking it. And then ultimately like it's not really your area, like your decision, right? You want Rick to make the decision of like this feels like the right thing from a design perspective.</p>
+</details>
+<p data-translation="zh" data-turn="new">我很喜欢 Zach 把这个工具发给我，然后我把那些拨盘调到刚刚好，再截个图通过 Slack 发给他，说：“嘿，这样看着不错。”他说：“我真不想把这些数字一个个敲进去。”我就说：“那你干嘛不直接把截图喂给 AI 呢？”他说：“有道理，我已经在弄了。”</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I liked how how Zach sent this to me and then I was like changing the dials and then I got them just right and so I just took a screenshot of it and I slacked it over to him. I was like, hey, this looks right. And he's like, I don't really want to punch all those in. Uh, why don't you? Why don't I was like, well, why don't you just have why don't you just feed this screenshot to to AI? And I was like, that's a good point. I'm already I'm already on it.</p>
+</details>
+<p data-translation="zh" data-turn="new">好吧，不过我要站出来当一回架构师，退一步想想。为什么不在这里加一个按钮，直接触发一个 Grok build 会话呢？这样你既不用截图也不用问 AI，只要点一下“把这写成代码”就行了。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I mean, okay, but I'll be I'll be the architect. I'll take a step back. Why don't you add a button in here that kicks off a Groq build session? So you neither have to screenshot nor ask AI. You just click code this.</p>
+</details>
+<p data-translation="zh" data-turn="new">“把这写成代码”。Zach，我们确实需要这个功能。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Code this. We needed clear for this, Zach.</p>
+</details>
+<p data-translation="zh" data-turn="new">我后来确实加了个复制按钮，你可以直接复制这些值，然后替换掉原来的 [笑声]，再看看 diff 是什么。我们确实已经走过了那个阶段，不过后面还有不少路要走。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I did end up adding since I did end up adding a copy, so you can just copy and then replace these values [laughter] um with the new ones and see what the diff is. So, uh yeah, we we've gone past that stage of this, but um still still a way to go.</p>
+</details>
+<p data-translation="zh" data-turn="new">你们是怎么把这种高度迭代、高度探索性的设计流程运作起来的？特别是工程和产品伙伴现在也能通过写代码来参与设计。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">How do you operationalize this like highly iterative, highly exploratory design process with engineering and product partners that are empowered to design through code?</p>
+</details>
+<p data-translation="zh" data-turn="new">确实，这一直是个挑战，我们现在也还在摸索。因为有太多人给这个应用贡献代码了，让贡献变得简单本来就是我的目标之一。你想想，以前下载我们的 Electron 应用，试着走完环境配置流程，大概到第七步你就会说“算了，不干了”。而现在是下载项目、打开、点运行，直接就能跑起来。所以第一步就是让它容易上手贡献。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, I mean, it's been a challenge, and we're figuring it out now because. we we've had so many people contribute to the app, you know, it was kind of like one of my goals is to make it easy to contribute to the app. Because so many, like, you know, you download you download our Electron app and you try to go through the setup process, you're going to, after like step seven, you're going to be like, I'm" I'm, forget it." So this is like download the extra project, open it, hit run, it works. So like making it easy to contribute.</p>
+</details>
+<p data-translation="zh">后来有 PM、也有设计师来贡献代码。但也有很多人直接扔过来 5 万行的 PR，我们只能说“这没法合入”。早期确实遇到过好几次这种情况。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>Then we've had PMs, we've had designers contribute. Um we also a lot of people drop like 50,000 line PRs and we're like, that's we're not going to merge that, you know. So we're trying to find that we're had a few of those in the early days.</p>
+</details>
+<p data-translation="zh">所以我们一直在寻找平衡点：这只是个原型吗？那就放飞自我，无所谓，只要把想法展示出来就行。还是要上生产的？那我们就得精简它，专注于能真正合入、能实际 review 的改动。很多时候我先起个头，然后 Rick 直接开 PR 去微调细节，这样他就不用</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So we're like trying to find that balance of like is this a prototype? Go nuts, who cares? Like do whatever, just show how it works. And then or is this going to production? We need to slim it down, you know, we need to focus on like something that's we can merge and actually review. So we've been trying to find that balance. A lot of times I'll start it off and then, you know, I'll just Rick will open the PR and then he can tweak things, you know, so he doesn't have to</p>
+</details>
+<p data-translation="zh" data-turn="new">没错。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yep.</p>
+</details>
+<p data-translation="zh" data-turn="new">锁死在 Figma 里，然后再跟我说“改一下这个圆角、字号、颜色或者动画时长”。他可以直接进去改，这省下了大量时间。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">lock up a Figma and then say, change this corner radius or this font size or this color or like timing values for an animation, you know, he can just go in there and do it and it just saves so much time having him be able to get in the code.</p>
+</details>
+<p data-translation="zh" data-turn="new">Rick，你能说说你、Abhinav 和 Zach 在战术层面是怎么保持同步对齐的吗？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Rick, maybe you can kind of like help clarify how are you and Avanov and Zach like like tactically getting aligned?</p>
+</details>
+<p data-translation="zh" data-turn="new">我们确实在每周二有一个固定的站会，用来同步一下进度。不过到那个阶段，项目已经正式获批，我们还有另外两位工程师在支持。所以老实说，那个会更像是大家围一圈说说各自在做什么，因为人多了之后，靠我们俩来回沟通已经有点顾不过来了。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, we did have one ritual meeting on Tuesdays just to kind of check in stand up. I think like at at that point though, we were already greenlit on the project and we had like two other engineers that were supporting. So to be honest, it was more about like kind of getting a round table of what everyone was working on as it started becoming like more than than we uh could grok just back and forth.</p>
+</details>
+<p data-translation="zh">但在最初的两个月左右，我们根本没有任何这类会议，就只有一个私密的 Slack 频道，只供干活的人用。我们在里面迭代得非常紧密。另外还有一个公开的 Slack 频道，面向 Atlassian 内部所有在试用这个应用的人，他们可以进来提反馈。我们也会在那里发通知，比如“嘿，今天周四，我们又发版了，这次包含这些内容，大家觉得怎么样？”</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>But uh in the first like two months, I would say we didn't have any anything of the sorts uh and we were just in we had just one Slack channel that was like a private one for just the builders. Um and we we just iterated super tight there, but then we had um an open Slack channel that was for anyone that was trying the app um at Atlassian and then they could come in and uh give us feedback. That's also where we would drop like, hey, it's Thursday, we're releasing again. Here's what's included. What do you think? And</p>
+</details>
+<h3 id="figma-在新工作流中的角色" data-reading-heading="">Figma 在新工作流中的角色</h3>
+<p data-translation="zh" data-turn="new">Rick，你是怎么把 Figma 用作单一事实来源（source of truth），或者用来探索应用未来形态的？你跟设计资产之间的关系发生了怎样的变化？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">And Rick, how did you use Figma or as a source of truth or exploration for what the app actually is, was going to become? Like how how did your relationship to your assets change?</p>
+</details>
+<p data-translation="zh" data-turn="new">好问题。对我来说这真的像个颠倒过来的世界，很奇怪，但我其实更喜欢这种方式：把我们已经做出来的东西记录到 Figma 里。因为不是所有人都在这个工作流里，特别是像市场团队之类的部门会说：“嘿，我们需要那个东西，去哪儿找你们的 Figma？”</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, great great question. It was really weird, like upside down world for me. Um but like one that I like is more preferential to like kind of be documenting what we've done in Figma because the thing is not everyone was in this workflow. And especially like uh groups like marketing and stuff are like, hey, we need like that thing. Where can we find your Figma?</p>
+</details>
+<p data-translation="zh">所以我有一个主文件，大概像这样组织，每个流程——比如选择区域——我都是先往里面拖截图开始的。当我不太确定某个组件的命名时，比如“这是个 alert”，我就把官方的 Apple 设计系统关联进来，然后在里面搜比如“button”，看看它是怎么组装的，可能再筛选一下 macOS 版本。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>I'm like So I have my main kind of file right here just kind of organized like this and I would start each flow like uh the selection area just by dropping like screenshots in here. When I wasn't sure about the nomenclature of like, you know, this is an alert, okay. So I just basically attached had to attach like the official Apple design system for it and then I would go in and just type something like a button here to find out like how that is kind of put together. Maybe filter down to the Mac OS 261. Yeah.</p>
+</details>
+<p data-translation="zh">然后我就把它放进来，偶尔会引用一下，比如复制链接，然后切到我们现在得叫它 Grok build 的工具里。[笑声] 我还在努力适应这个新名字，对我来说确实有点难。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So then I would just kind of drop it in here and then I would uh occasionally reference like, I don't know, something like this and just kind of copy the the link and then go into um what we shall now be calling Grok build. Uh I was I'm [laughter] trying to get used to that. That was really for me.</p>
+</details>
+<p data-translation="zh" data-turn="new">哦，他们改名了。抱歉，给还不知道的人解释一下</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Oh, they changed the name. Sorry for those that are not</p>
+</details>
+<p data-translation="zh" data-turn="new">对，它</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, it</p>
+</details>
+<p data-translation="zh" data-turn="new">跟不上潮流的朋友们，Cursor 现在很遗憾地改名叫 Grok build 了。[笑声]</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">hip, you know, hip to be square. Uh Cursor is now regretfully known as Grok build. [laughter]</p>
+</details>
+<p data-translation="zh" data-turn="new">是的。[倒吸一口气] 我这儿只是停顿了一下。这就是我正在迭代的一个流程，我可能会在这里说：“你能参考这个来做侧边窗口吗？”不好意思，我现在是在随口编个假 prompt，但实际工作中确实有很多这样的操作，我就是不停地截图、把图拖进 prompt 里。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, yeah. [gasps] I have uh I have just a weird pause. So like this is just a like a a a cycle that I'm iterating on right now, but I might come in here and say, can you reference this for the window on the side? Whatever. I'm sorry. Sorry, I'm kind of making a fake prompt right now, but it was just like a lot of that and I would just be doing tons of stuff where I'm just like screenshotting and dragging those into my prompts.</p>
+</details>
+<p data-translation="zh" data-turn="new">我很喜欢的一点是，那个设计系统背后其实有大量真实的结构，你很难直接用语言向 LLM 描述清楚。你本来得写一大堆：“我需要一个 alert，主标题是这个，副标题是那个，我要带图标的版本，不要带操作按钮的版本。”而现在你可以直接说“应用里的这一部分用这个组件”。这种机器到机器的沟通保真度非常高，而你作为人类只是在中间做个代理转发。我觉得这非常强大。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">What I like about that is there's a lot of actual structure behind that design system that would be hard for you to communicate directly into an LLM, right? You'd have to like write out a bunch of stuff like, I need an alert. The headline needs to be this. The sub headline needs to be that. I want the version with the icon, but I don't want the version with the the action. And instead you can say like this component for, you know, this part of the app. And then it gets that sort of like machine to machine communication can be very high fidelity, but you as a human can sort of like proxy it across. I think that's very powerful.</p>
+</details>
+<p data-translation="zh" data-turn="new">本期节目由 GiveDirectly 赞助，这是一家非营利组织，它把钱直接交到世界上最贫困的人手中，没有任何附加条件。[音乐] GiveDirectly 的模式意味着你不用怀疑自己的捐款去了哪里、到底有没有起到作用。他们使用移动支付技术（mobile money），这是一种在非洲普及的技术，让人们用最基础的 [音乐] 手机就能收现金。GiveDirectly 通过一条短信就能帮人注册并完成打款。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">This episode is brought to you by GiveDirectly, a nonprofit that puts money directly in the hands of the world's poorest people, no strings attached. [music] GiveDirectly's model means you don't have to wonder where your donation goes and if it does any good. They use mobile money, a technology across Africa that lets people receive cash on a basic [music] phone. GiveDirectly signs people up and pays them through a text message.</p>
+</details>
+<p data-translation="zh">而且 GiveDirectly [音乐] 还在创新性地使用 AI。在危机发生时，他们利用卫星图像和手机元数据来找出受影响最严重的人群 [音乐]，然后把应急现金直接发到他们的手机上。AI 让他们能在几分钟内筛选海量数据，把援助在 [音乐] 几小时内而不是几周内送达。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>And GiveDirectly [music] is innovating with their use of AI. During a crisis, they use satellite imagery and cell phone metadata to find the people [music] most impacted and send emergency cash straight to their phones. AI lets them sift through tons of data in a matter of minutes, getting aid out [music] in hours, not weeks.</p>
+</details>
+<p data-translation="zh">这就是我喜欢 GiveDirectly 模式的原因。它不仅简单、高效、有尊严，还利用手机技术迅速把现金送到急需帮助的人手中。[音乐] 如果你刚听说 GiveDirectly，先别急着捐款，去 givedirectly.org/howiai 了解一下它是怎么运作的。我去看过，觉得非常开眼界。地址是 givedirectly.org/howiai。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>That's what I love about GiveDirectly's model. It's not only simple, efficient, and dignified, it's building on mobile phone technology to get cash to people in need quickly. [music] If you're just hearing about GiveDirectly, don't donate yet. Just go read up on how it works at givedirectly.org/howiai. I did, and I found it really eye opening. That's givedirectly.org/howiai.</p>
+</details>
+<p data-translation="zh" data-turn="new">我很好奇，在开发流程的两端——不管是 Zach 写代码之前还是之后——你有用 Figma 做其他什么让你觉得意外的事情吗？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I'm curious, were you using Figma for anything else that you found surprising on either end of the development process? Like either before, you know, Zach coding stuff or even after?</p>
+</details>
+<p data-translation="zh" data-turn="new">有的，我最后用了很多来做市场宣传物料，以及解释各项功能。比如这个，其实是我们最早做的东西之一。Zach 当时出了最初的 DMG，然后是我经理 Stu Smith 建议说：“我挺喜欢的，但我希望能把我的摄像头小气泡吸到特定的几个象限角落里。”所以 Zach 先做了个初版，然后我在 Figma 里画了这个模型来展示它应该是什么样子。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Uh yeah, I guess I ended up using a lot of this for like marketing assets and like explaining what the features were. Like we have this This was one of the first things we did actually. Uh Zach had kind of put out the the initial DNG and it was actually my uh manager Stu uh Smith who suggested I just I I like it, but I want to be able to have my little camera bubble like kind of like sit into like a a specific quadrants. Um and so uh Zach had an initial thing and then I kind of mocked this up to show like what they should be.</p>
+</details>
+<p data-translation="zh">所以我把 Figma 看作一面反光镜（reflecting surface）。有时候我可以在这里捕捉到一个用其他方式很难解释清楚的想法。举个例子，这里展示的是：当你拖动到某个区域时，它会出现这种我一直管它叫“幽灵洞（ghost holes）”的东西，虽然说出口感觉怪怪的，但我到现在也不知道该怎么正式称呼它，总之它们会出现 [笑声]</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So I kind of see Figma as like a a reflecting surface, you know. Sometimes like I can capture an idea there that's difficult to to to explain um otherwise. So uh just to illustrate what this is actually doing, like as you drag to a certain area, it kind of gives this I kept calling them ghost holes, which felt like a weird thing to say. I still don't know what we call these, but like they like appear [laughter] and</p>
+</details>
+<p data-translation="zh" data-turn="new">不，就叫它那个吧。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">No, call them that.</p>
+</details>
+<p data-translation="zh" data-turn="new">我们这段需要剪掉吗？[笑声] 当你把它拖进那个小区域时，它就会吸附进去，这样就能完美居中或者完美贴在角落里。这个小东西就是用来向 Zach 展示我心目中的颜色、形状和位置参数应该是什么样的。我能只靠 AI 做出来吗？也许可以，但不知道为什么，自己亲手把这些细枝末节捏出来、拥有那种控制感，感觉非常好。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Do we need to edit that out? Uh [laughter] when you like drag them into a little area, then they kind of like click in so you can be like perfectly like centered or like perfectly in the corner or whatever. Um but this little thing was just me kind of like showing Zach what I thought the uh values should be um for the colors and the shapes and the positioning. So that was kind of something that like I Could I have done that like just with AI? Yeah, maybe, but I don't know. It felt good to whip this up with like the amount of control over the nitty-gritties. Um so anyway, um yeah.</p>
+</details>
+<p data-translation="zh" data-turn="new">现在我有个很重要的问题。如果你提交的 PR 里废代码（slop）太多，你会被罚到你的“幽灵洞”里去面壁思过吗？[笑声]</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Now, I have a I have an important question. If you shipped a PR with too much slop in it, were you sent to your ghost hole to think about what you [laughter] did?</p>
+</details>
+<p data-translation="zh" data-turn="new">绝对会的。这笑话太好笑了。但其实这可能是我在这里学到的最酷的一课之一。我们有另一位设计师 Mark Jenkinson，他在 Web 分享页上做了很多很棒的东西，他想给这个体验加上一个演讲者备注（speaker notes）的功能，我看了觉得：“天哪，兄弟，这太酷了。”</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, I was uh absolutely. Uh, that, that's a very funny joke. But actually, like, that's probably like one of the most I, I don't know, like the coolest thing that I've learned here is like, um, well, we had a another designer doing doing some awesome stuff on like the actual like web like share page and stuff, Mark uh Jenkinson, and he had a a feature of uh speaker notes that he wanted to add to um the experience, and uh I saw it. I was like, oh my gosh, dude, like this is so cool.</p>
+</details>
+<p data-translation="zh">里面加了各种东西，但也引入了一些我们应用里根本没在用的技术。我记得我们应用里根本没有用到 Metal（不管那是什么意思，Zach），但它把这些外部库之类的东西全拉进来了。而且从他提交请求合入到现在已经过去 30 天了，代码量实在太大。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>And it had all sorts of things, but it had pulled in things that we weren't using in the app. Uh I think we didn't have any like metal. Whatever that means, Zach, we didn't have any metal in the app or whatever. Um and it was like pulling in these like external libraries and stuff like that. And um it had been like 30 days since he had had um asked for this to be merged in and it was just so much code.</p>
+</details>
+<p data-translation="zh">我们得想办法把它拆开，这就是我学到的教训——虽然我们最后确实把它合进去了，效果也很棒——但教训就是：PR 越大，就越有可能变得陈旧过时。大家会说“这有 5 万行代码，我们现在没法 review，等以后再说吧”，结果它就和主分支彻底脱节了。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>We had to kind of like figure out how to break it up and that's the learning lesson for me was just we we did get it in and it and it's awesome. Um but uh the learning lesson for me was just like, okay, we've the bigger it is, the bigger chance it's going to it's going to end up um having to be stale and like, well, we can't there's 50,000 lines of code. We can't review that just yet. We're going to have to get to that later. And like then it becomes like irrelevant to um to the the the main um branch.</p>
+</details>
+<p data-translation="zh">还有个 Zach 可能不知道他教了我的小技巧：他跟我说“哦，你得 rebase 一下”。我就说“行”，然后在 Cursor 里敲字：“你能 rebase 一下这个分支吗？”它就弄好了，我就说：“好了，我们 rebase 完了。”这对我来说真是个不错的收获。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>And uh some some trick that um Zach may not know that he taught me was, oh, you got to rebase. So I'm like, okay. So I'm like typing in cursor. I'm like, can you rebase this branch? And then it did it and I'm like, okay, we're rebased. Uh So yeah, that that was like a nice learning for me.</p>
+</details>
+<p data-translation="zh" data-turn="new">大家注意了，设计师都已经开始 rebase 了。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Watch out everybody, the designers are rebasing.</p>
+</details>
+<p data-translation="zh" data-turn="new">我已经一年没手动解决过合并冲突了，感觉太棒了。我就直接让 Codex 去解决。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I haven't had to resolve a merge conflict in a year now, so it's been great. I just have uh codex do it.</p>
+</details>
+<h3 id="面向生产的-ai-调试与监控技能" data-reading-heading="">面向生产的 AI 调试与监控技能</h3>
+<p data-translation="zh" data-turn="new">太棒了。Zach，你的 AI 工程技术栈里还有什么？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I love it. Zach, what else is in your is your AI engineering stack?</p>
+</details>
+<p data-translation="zh" data-turn="new">我们做完整个原型后效果很棒，六周就交付了。当时我们还不知道这项目接下来会去哪儿，以为只是做个探索性的东西。结果那段时间收到反馈后，大家问：“太好了，什么时候推给客户？”我们就意识到，现在进入另一种模式了。我们要继续保持之前的开发方式，但现在有了更多内部用户，得补齐一些差距——毕竟 Atlassian 有 12,000 人可能在用这个新应用干活，而我们还在构建它。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">We did this whole prototype and that was great and we, you know, we shipped it in six weeks and we're like, we don't know whether where this is going to go. We thought we were just building something to explore and once we got the feedback after that period, people said, okay, great, when do we ship it to customers? So then we're like, oh, now we're in a different mode, you know. We're going to keep working like we have been doing, but now we have more internal users and stuff. And then we have to like kind of close the gap for like, you know, we have, you know, 12,000 people at Atlassian that may be using it and they're trying to do their work and we're trying to build this new app.</p>
+</details>
+<p data-translation="zh">所以我们又做了一些其他工具。比如在 Datadog 日志里查了几次之后，我开始构建一些 skill（技能）来帮我搞定这些事。比如我做了个“调试录制”的 skill。我这里有个故意录失败的例子。当有人说“嘿，我的录制失败了”，这是我们绝对不能容忍的，我们必须把可靠性维持在最高水平。因为用户的环境、机器、系统版本和应用版本五花八门，我就写了几个简单的 skill，让 agent 去把原因查清楚。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So we built some other stuff like, you know, after searching through Datadog logs a few times, I I started building skills just to figure all this stuff out. So something I did like debug a recording. So I have like a purposely failed recording here. And you know, somebody says, hey, I my recording failed and you know, that's something we just can't, you know, have. We we have to keep our reliability as high as possible. So once something happens to recording, because there's so many varieties of environments and machines and OS versions and app versions, made just some simple skills to let the agents figure all this out.</p>
+</details>
+<p data-translation="zh">所以一旦有人遇到录制失败，只要把 Loom 链接给我，它就能开始深挖。它运行的时候我可以展示一下这个 skill，其实很简单：就是教它怎么去查 Datadog，告诉它用 CLI 或者 MCP（看大家配了哪个），再告诉它要提取哪些字段、怎么去思考这个问题。你看，现在它正在调用 Datadog CLI，拉取所有相关日志，然后找出这次录制到底哪里出了问题。我们用这个工具用得特别多。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So somebody has a failure, they can give me the link to their loom. It can dig in and I can show this skill while that's working, but you know, it's pretty simple. Just have something that knows how to go through Datadog and just, you know, give it a few of the tell it to use the CLI or the MCP, whatever people have hook up and just tell it what fields to extract and how to think about this. You know, so now it's using the Datadog uh CLI and it will um, you know, load all the relevant logs and figure out what went wrong in this recording. So we've used this used this a ton.</p>
+</details>
+<p data-translation="zh">另外还有一些东西，比如我每天会跑一个 Sentry 报告，去检查前一天有没有崩溃，看看有什么需要担心的。我还有一个 skill，用来分诊某个特定版本的录制失败情况。比如我们在内部发了个新版本，可能就想问一句：“嘿，录制失败率上升了吗？”这就是我们在推向生产的过程中密切监控的指标：录制可靠性怎么样？大家有没有遇到失败？到底发生了什么？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>You know, some other things we have, like I have a daily century report running to go through century and find out any crashes from the previous day to see if there's anything I need to be concerned about. I have, you know, another skill to triage recording failures for a particular version. So if, you know, we ship a new version internally, we might want to say like, hey, you know, are we increasing in recording failures? Like that's the kind of thing we are monitoring closely as we ship to production is, you know, what's the recording liability? Are people hitting failures? You know, what's going on there?</p>
+</details>
+<p data-translation="zh">所以这两个 skill 帮了大忙，甚至我们正在讨论让客服支持团队也能直接跑这些 skill，他们不用去弄明白怎么看每一条日志、这行日志是什么意思、它是相关线索还是干扰项。所以随着我们进入生产阶段，这类 skill 变得非常有价值。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>So both of these skills are just tremendously helpful to let anyone, you know, we're talking about having support be able to run these two and they don't need to figure out how to look at every log and figure out what's the meaning of this line? Is it relevant or is it like a red herring? So yeah, these kind of skills have been um super valuable as we've gotten to production.</p>
+</details>
+<p data-translation="zh" data-turn="new">走到这一步之后，大家的反响怎么样？产品现在进展如何？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">On the other side of the rainbow, how was the how was the response? How's how's the product going?</p>
+</details>
+<p data-translation="zh" data-turn="new">进展非常顺利，收到了很多很棒的反馈。当然，因为我们相对旧版本做了非常大的改动，总会有一部分人不太适应，但我们也趁机做了不少全新的功能。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">No, it's been going great. Yeah, we've gotten a lot of great feedback. You know, obviously there's we made massive changes from the um from the old version, so there's always some people that are going to, you know, struggle with that and stuff, but we've been able to build some brand new features.</p>
+</details>
+<p data-translation="zh">我们并不想只是把以前的应用原封不动地照搬成原生版。所以我们几乎把每个功能都重新审视了一遍：“我们为什么有这个功能？未来还需要吗？也许它已经过时了。”同时我们也做了一些全新的功能，比如“为 agent 录屏”——你可以录制屏幕、捕捉上下文，然后直接从 Loom 发给你的 agent。这个功能反响非常好。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>You know, like we didn't want to just make a carbon copy of the previous app but have it be native. So really every feature we kind of looked at and says, why do we have this feature? Do we want this in the future? Maybe this is something that's no longer relevant. And then we also built, you know, like brand new features like being able to record for agents, so you can record your screen and capture context and send that directly, you know, to your agent from a loom. So yeah, it's been um and that's been really well received.</p>
+</details>
+<p data-translation="zh" data-turn="new">就像 Zach 说的，做原生应用我们本来可以简单地复制粘贴，把 Electron 应用做成看起来像 Mac 应用的样子。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">To build a native app like Zach said, like we could have just kind of done a little copy pasta, hey, here's the electron app and make it Macgy.</p>
+</details>
+<p data-translation="zh" data-turn="new">嗯。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Mhm.</p>
+</details>
+<p data-translation="zh" data-turn="new">但我们没这么做。这之所以可行，是因为我们能在几天而不是几周内做出第一个版本。而且这样做很棒的一点——我觉得大家也可以考虑一下——就是从零重构你的应用，思考什么该放进去、什么不该放进去。翻看以前做出来但早就没人用的功能时，我们就直接说“我们不需要那个了”。所以重新构想一个 MVP 应该是什么样，然后用数据去验证，最后决定“好，不要那个了，我们往前推进这些”，这种感觉真的很酷。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Um but we didn't do that and it was practical because we were able to build like the first version in like a number of days and not weeks. Uh but what the the awesome thing with that is, and I think maybe a good like thing to consider doing is just rebuild your app from scratch and what would you put in there? What would you not put in there? Wading through previously built features that have just been kind of dormant for a while, we were just like, we don't need that. Um so it was really cool to think about an MVP might look at at this point and then check the data on it and then, yeah, we don't need that. Let's let's go forward with this or that.</p>
+</details>
+<h3 id="快问快答" data-reading-heading="">快问快答</h3>
+<p data-translation="zh" data-turn="new">Rick、Zach，这期真的太有趣了。我想进入快问快答环节，然后就放你们俩回去，你们今天给了我们这么多时间。我的第一个问题是：有哪些事情是你以前（AI 出现之前）就在做，现在依然在做，而且你认为在你的职能里依然很重要的？Zach，在工程方面，有哪些事情是保持不变的？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Well, uh Rick, Zach, this was really, really fun. I want to get to lightning round questions and then get you two out of here. You've been so generous with your time. My first question is, what is something you're still doing now that you did pre-AI that you think is important in your function? So Zach, in engineering, like what are you still doing now that you're like it's the same?</p>
+</details>
+<p data-translation="zh" data-turn="new">目前来说，我们依然在 review 代码。PR 还是由人来 review 的，当然我们也有自动做代码审查的工具，希望能把问题提前暴露出来。但我们还是会自己去看，努力维护代码质量。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">For now, we're still reviewing code. Um you know, like PRs are getting reviewed by humans. Um you know, like we have code reviewers too that automatically do that, you know, and hopefully surface those things. Um but we're still trying to look at it, still trying to maintain code quality.</p>
+</details>
+<p data-translation="zh">我还是会去看大家提上来的各种 PR，思考我们能构建什么样的更好抽象，让 agent 用起来更顺手，不至于到处重复造轮子。Agent 特别喜欢把一个功能在代码里复制出 10 份略有不同的副本，它们不太擅长识别这种问题。所以我现在会花一些时间和 agent 一起重构那些因为很多人贡献而变得有点乱的代码。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>I'm still looking at like, you know, people putting up various PRs and seeing, you know, what better abstractions can we build for to make it easier for the agents so they're not reproducing. You know, agents would love to just take, you know, have 10 copies of the feature that are slightly different in the code, you know, so they'll, you know, not great at identifying that type of thing. So I do spend some time now just like going with agents through like let's refactor some of this stuff that's getting a little bit, you know, messy after a bunch of people are contributing to it. So yeah, that kind of thing.</p>
+</details>
+<p data-translation="zh">我依然在努力保持架构整洁、依然在 review 代码。但希望用不了多久，agent 在 code review 方面能比我们做得更好、能发现更多问题，到时候我们也许就不用自己 review 代码了。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p>I'm still trying to keep the architecture clean and still reviewing code, but you know, hopefully not before long the the agents will review code better than we can and catch more things and hopefully we can stop reviewing the code as well. So</p>
+</details>
+<p data-translation="zh" data-turn="new">Rick，你呢？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Rick, what about you?</p>
+</details>
+<p data-translation="zh" data-turn="new">刚才听 Zach 说的时候我就在想，我们依然会做设计评审（design crit）之类的事情，那非常重要。但如果要给一个答案，我觉得是一件我一直很喜欢做、而现在更有能力去做的事情：对一些事情说“不”。比如“我们不做那个”。不能因为某个东西做得快，就觉得它真的能增加整体价值。总的来说，说“不”比说“好”更难，所以这是一个很重要的技能。我挺期待直接说“这不重要，我们没必要做，拒绝掉吧，看看我们能改做什么”。我猜我就是喜欢说“不”。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, I was thinking while Zach was talking about that. Um and yeah, we still do crit, design crit and things like that, which is super important. But I think the thing that I would my answer would be um something that I've always loved doing and now I'm enabled to do it even more is say no to things. Like we're not doing that, you know? Like just because it can be quick doesn't mean it's actually going to be an overall value add. And it's like an important skill to It's harder to say no to things than it is to say yes to things in in general. So that's I look forward to being like it's it's not it's not important. We don't have to have to do that. Let's say no and look at what we could do instead. I I like saying no, I guess.</p>
+</details>
+<p data-translation="zh" data-turn="new">我太喜欢这个回答了。好，最后一个我们问每个嘉宾的问题：当 AI 不听话、没有按你想要的方式 rebase 时，你会怎么发 prompt？你是会冲它吼的那种人吗？Rick，你看着不像会冲 AI 吼的人，但我很好奇。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I I love it. Okay, very last question we ask everybody. When AI is not listening, when it's not rebaseing the way you want it to be rebased, how do you prompt? Are you a yeller? Rick, you don't strike me as a yeller, but I'm curious.</p>
+</details>
+<p data-translation="zh" data-turn="new">天哪，谢谢你。我真是个会吼的人，我吼得可凶了。我拍桌子砸得我自己都不好意思数了。不过我得说，现在吼得少多了，[笑声] 因为这些工具确实变得好太多了。我大概还是会继续吼下去，不过等我老了，可能就成“老黄狗（Old Yeller，双关：老吼人）”了。抱歉，没忍住开了个玩笑 [笑声]。但说真的，当我实在不知道怎么办的时候，我就会去找 Zach。[笑声] “Zach，这玩意儿不行了，兄弟，我该怎么办？”</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Oh, that I thank you. Oh my goodness. I am a yeller. I yell so much. I have banged my fist on this uh death more times than I care. But I will say I do it so much less now, like um [laughter] just because stuff has gotten so much better. And um the I do yell. Uh I will probably continue to to be a yeller, but um as I get old, I may be an old yeller. Sorry, couldn't resist [laughter] the joke. But truly my my thing is when I when I uh really don't know what to do, that's when I that's when I go to Zack. [laughter] Zack, this didn't work, man. What what do I do? Yeah.</p>
+</details>
+<p data-translation="zh" data-turn="new">你直接升级上报了。好吧，那 Zach 你会怎么办？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">You escalate. Okay. Well then, Zack, what do you do?</p>
+</details>
+<p data-translation="zh" data-turn="new">我就是让这些工具互相攀比。比如 Codex 说了什么，我就跟它说：“Claude 可绝不会这么对我。”然后我就切回 Claude，Claude 就会把它修好，反过来也一样。我会告诉它：“Claude 把这儿搞砸了，你能修好吗？”不过通常来说，在看到问题所在之后，开一个带新上下文的新对话、稍微换个说法重新描述一下，就能避开那个坑。但好像光是切换一下工具，问题自己就能修好。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">You know, I just I just put the tools against each other. I'm like, you know, if Codex said something, I'm like, Claude would never do this to me. I'll go back to Claude and Claude will fix it or or vice versa. And I'll tell them, you know, Claude messed this up. Can you fix it? You know, usually I think just starting a new thread with new context, I'll reword it slightly different after I've seen their problem so it'll it'll avoid it. But it seems like it fixes it just by switching tools.</p>
+</details>
+<p data-translation="zh" data-turn="new">太棒了。Rick、Zach，这次聊天超级开心。谢谢你们带我们了解了你们做过的所有事情，以及你们俩是怎么协作的，你们真是绝佳搭档。大家在哪里可以找到你们？我们能帮上什么忙？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I love it. Well, Rick, Zack, this has been super fun. Thanks for walking us through all the stuff you've done and how you two work together. You make a great pair. Where can we find you guys and how can we be helpful?</p>
+</details>
+<p data-translation="zh" data-turn="new">我就是 Rick Messer，在 Instagram 和整个互联网上都直接用我的全名，所以你们可以在那里找到我。Zach 先生呢？</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">I am just Rick Messer, just my first last name on all the things like the the Instagram and and the internet. So, you can find me there about Mr. Mr. Zack.</p>
+</details>
+<p data-translation="zh" data-turn="new">我在 Twitter 和大多数平台上叫 Zack Wall。对我来说它还是 Twitter，不是 X——就像它还是 Grok，不是 Grok build 一样。他们一直想强推这些改名，但</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, I'm I'm Zack Wall on Twitter and most things. It's still Twitter to me, not X. Like just like it's going to be Grok, not Grok build. They keep trying to push these name changes, but</p>
+</details>
+<p data-translation="zh" data-turn="new">是啊。[笑声]</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah. [laughter]</p>
+</details>
+<p data-translation="zh" data-turn="new">就是改不过来。不过确实，Twitter 是找我最好的地方，我最常待在那里。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">not going to take. Um but yeah, Twitter, that's pretty much the best place. That's where I hang out the most.</p>
+</details>
+<p data-translation="zh" data-turn="new">还有快去试试这个 Loom 原生应用吧，你们俩做得真的很漂亮。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">And and try out this uh this Loom native app. It's uh it's pretty pretty classy work, you guys.</p>
+</details>
+<p data-translation="zh" data-turn="new">谢谢，非常感谢。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Thanks. Thanks so much,</p>
+</details>
+<p data-translation="zh" data-turn="new">谢谢，很感激。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Yeah, appreciate it.</p>
+</details>
+<p data-translation="zh" data-turn="new">另外</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Also</p>
+</details>
+<p data-translation="zh" data-turn="new">再次感谢参加 How AI。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Well, thanks for joining How AI.</p>
+</details>
+<p data-translation="zh" data-turn="new">谢谢。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Thanks.</p>
+</details>
+<p data-translation="zh" data-turn="new">好的，感谢邀请我们。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">All right. Thanks for having us.</p>
+</details>
+<p data-translation="zh" data-turn="new">非常感谢收看。如果你喜欢本期节目，请在 YouTube 上点赞和订阅，或者更好的是留言分享你的想法。你也可以在 Apple Podcasts、Spotify 或你喜欢的任何播客应用中找到我们。请考虑给我们打分和写评价，这能帮助更多人发现这档节目。你可以在 How AI 的官网上查看所有往期节目并了解更多信息。我们下期见。</p>
+<details data-original="en" lang="en" data-reading="paired" data-turn-shown=""><summary>英文原文</summary>
+<p data-turn="new">Thanks so much for watching. If you enjoyed the show, please like and subscribe here on YouTube or even better, leave us a comment with your thoughts. You can also find this podcast on Apple Podcasts, Spotify, or your favorite podcast app. Please consider leaving us a rating and review, which will help others find the show. You can see all our episodes and learn more about the show at howaiapod.com. See you next time.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Zach" class="entity-link person-link">Zach</a>, <a href="/search/?q=Rick" class="entity-link person-link">Rick</a>, <a href="/search/?q=Abhinav Singh" class="entity-link person-link">Abhinav Singh</a>, <a href="/search/?q=Stu Smith" class="entity-link person-link">Stu Smith</a>, <a href="/search/?q=Mark Jenkinson" class="entity-link person-link">Mark Jenkinson</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Loom" class="entity-link company-link">Loom</a>, <a href="/search/?q=Atlassian" class="entity-link company-link">Atlassian</a>, <a href="/search/?q=Confluence" class="entity-link company-link">Confluence</a>, <a href="/search/?q=Exa" class="entity-link company-link">Exa</a>, <a href="/search/?q=GiveDirectly" class="entity-link company-link">GiveDirectly</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Cognition" class="entity-link company-link">Cognition</a>, <a href="/search/?q=Hubspot" class="entity-link company-link">Hubspot</a>, <a href="/search/?q=Revolv" class="entity-link company-link">Revolv</a>, <a href="/search/?q=Datadog" class="entity-link company-link">Datadog</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Loom" class="entity-link product-link">Loom</a>, <a href="/search/?q=Figma" class="entity-link product-link">Figma</a>, <a href="/search/?q=Claude" class="entity-link product-link">Claude</a>, <a href="/search/?q=ChatGPT" class="entity-link product-link">ChatGPT</a>, <a href="/search/?q=Grok build" class="entity-link product-link">Grok build</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>, <a href="/search/?q=Slack" class="entity-link product-link">Slack</a>, <a href="/search/?q=Datadog CLI" class="entity-link product-link">Datadog CLI</a>, <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

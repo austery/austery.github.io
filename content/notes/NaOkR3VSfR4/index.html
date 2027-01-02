@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>生产环境 Agent 运行：Harness 作为应用与大脑双手分离</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">生产环境 Agent 运行：Harness 作为应用与大脑双手分离</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-08</span>
+    
+
+    <header class="article-header">
+      
+      <h1>生产环境 Agent 运行：Harness 作为应用与大脑双手分离</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/agent-orchestration/">agent-orchestration</a>
+      
+        <span class="tag-pill tag-pill--no-page">deterministic-execution</span>
+      
+        <span class="tag-pill tag-pill--no-page">sre-automation</span>
+      
+        <span class="tag-pill tag-pill--no-page">workflow-engine</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">演讲者指出生产环境中的 Agent 应被视为应用，强调 Harness 作为执行层与 LLM 规划层的“大脑与双手”分离。通过 SRE 修复循环演示，展示了利用 Conductor 工作流引擎实现确定性执行与持久性，以解决 Agent 幻觉和非确定性风险。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=NaOkR3VSfR4" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-08T00:00:00.000Z">2026-10-08</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>3 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#harness-%E5%8D%B3%E5%BA%94%E7%94%A8">Harness 即应用</a></li><li class="outline-h3"><a href="#%E5%A4%A7%E8%84%91%E4%B8%8E%E5%8F%8C%E6%89%8B%E7%9A%84%E5%88%86%E7%A6%BB">大脑与双手的分离</a></li><li class="outline-h3"><a href="#sre-%E4%BF%AE%E5%A4%8D%E5%BE%AA%E7%8E%AF%E6%BC%94%E7%A4%BA">SRE 修复循环演示</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">好的，感谢大家今天上午的参与。我知道这一周非常激动人心，大家都在讨论 agent、构建 agent、coding agent 以及各种相关话题。接下来的 15 到 20 分钟，我想聊聊在生产环境中运行 agent。而在构建和运行 agent 这件事上，几乎每个人最关心的问题之一，就是 harness。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cool. Thank you all for joining this morning. I know it's been an exciting week. A lot of talk about agents, building agents, coding agents, and everything. And what I want to talk in the next 15-20 minutes is is about running agents in production. And things that is kind of on the top of pretty much everybody's mind when it comes to building agents and running agents is, you know, harnesses.</p>
+</details>
+<p data-translation="zh">在开始之前，我想问一下在座的各位：今天有多少人已经在生产环境中运行 agent 了？太棒了，很多人举手。几周前我在另一场会议上问了同样的问题，我记得当时大概只有一个人举手，所以这非常好，看起来事情正在向前推进。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Before I get started, like I would like to ask in the audience, right? How many of our how many of you are running agents in production today? Awesome. So a lot of hands up. I was in another conference a couple of weeks ago, and I asked the same question. I think I had like one hand, so this is pretty good. It seems like you know things are moving forward.</p>
+</details>
+<p data-translation="zh">好的，当我们思考 agent 时，如果回到相当于 hello world 的那种示例，它总是从一个带工具调用的 agent 开始，讲 LLM 如何决定调用工具，也许还会使用某种上下文或记忆，并提前规划事情。但我们开始意识到，仔细想想，那其实是一个非常小、非常狭隘的视角。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. So when we think about agents, right? Like if we go back to kind of the hello world equivalent examples of agents, it always starts with you know an agent with a tool call and how LLM kind of decides to call the tool, maybe use some sort of context or a memory and plans things ahead, right? What What we start to kind of realize is, you know, that's a very small, narrow picture if you think about it.</p>
+</details>
+<p data-translation="zh">当你思考生产环境中的 agent 时，它并不总是关于聊天机器人。我们早期看到的示例全是关于，我们要做一个客服聊天机器人或者某种聊天机器人。但当我们从更广阔的维度去看待 agent 时，想想后台 agent、后台 worker、按计划运行的 agent。比如我想有一个每小时运行一次的 agent，检查我的日程发生了什么变化，以及有没有什么新出现的事情需要我考虑。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When you think about agents in production, it's not just always about chatbots. The early examples that we had seen were all about like you know, hey, we are going to build a customer service chatbot or some sort of chatbot. But when we start thinking about agents in a broader terms and picture, think about background agents, background workers, agents that are running on schedule. I would like to have an agent that runs every hour to check what's happening with my schedule and if there is something new that has popped up that I should think about.</p>
+</details>
+<p data-translation="zh">还有事件驱动的 agent，监听各种事件的 agent。举个例子，我有一个正在运行的生产系统，时不时会触发告警，还有日志流进来，Hotel。我希望我的 agent 监听这些事件，做出反应，看看那里发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Event-driven agents, right? Agents that are listening on various events. To give you an example, I have a production system running where my alerts are firing every now and then. I have logs coming through. Hotel. I would like my agents to listen to those events and react on it and see what's going on there, right?</p>
+</details>
+<p data-translation="zh">我还可以有长期运行的协调器。我的意思是，我有一个运行时间较长的 agent，我希望有另一个 agent 监控它，看看那里发生了什么，以及我是否应该推动那个 agent 继续前进、采取不同的行动之类的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I could have long-running coordinators, and what I mean by that is I have an agent running for a longer period of time. I would like to have an agent monitoring that agent to see, hey, what's going on there, and should I nudge that agent to kind of move forward, take a different action, and things like that, right?</p>
+</details>
+<p data-translation="zh">还有一件事是关于多 agent 系统，也就是 agent 之间互相通信。你最不想看到的就是让一个 agent 负责多件事情，从而冒出现幻觉的风险。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Also, one more thing is about multi-agent systems, right? Agents talking to other agents. The last thing you want is to have an agent be responsible for multiple things and risk hallucinations.</p>
+</details>
+<h3 id="harness-即应用" data-reading-heading="">Harness 即应用</h3>
+<p data-translation="zh">所以我们越是思考 agent，我越倾向于认为：agent 开始感觉更像是一个应用，而不仅仅是一个组件。如果你回想过去关于微服务的传统思路——而且我们现在可能仍在构建微服务——你不会在生产环境中发布一个包揽一切的微服务，到那个时候它就不再是微服务了。通常，我们会发布多个微服务，它们通过编排或协作互相通信，而你有一个依赖这组微服务的应用，这些微服务本质上遵循单一职责原则，用来达成业务目标。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So more we think about agents, right? The way I would like to think about is the agent starts to feel more like an application, not just a component, right? If you go back to the old school thought of microservices, when we and probably we are still building microservices, right? You are not going to ship a microservice in production that does everything, right? It kind of stops being a microservice at that point in time. Typically, we are shipping multiple microservices. They are talking to each other through choreography or orchestration, and you have an application that is relying on that set of microservices, which essentially are single responsibility principles to kind of deliver the business goals.</p>
+</details>
+<p data-translation="zh">在 agent harness 领域也有一个非常清晰的类比。如果你思考一个 harness，它负责实现一个特定的目标。比方说，我有一个用来做 SRE 工作的 harness。它操作多个 agent 来看看那里发生了什么。也许它监听来自我的日志系统的事件，作为 agent 与我的 Kubernetes 集群对话以弄清楚那里发生了什么，同时还有我的指标系统、客服仪表盘等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There is kind of a very clear parallel to that when it comes to agent harnesses, right? If you think about a harness, that is responsible for achieving a specific goal. So let's say I have a harness for doing my SRE work. It's operating on multiple agents to see what's going on there, right? Maybe it's listening on events coming from my logging system, talking to my Kubernetes cluster as an agent to find out, you know, what's going on there, my metric systems, my customer service dashboards, and so on and so forth.</p>
+</details>
+<p data-translation="zh">我想强调的是，仔细想想，你的 harness 就是应用，反之亦然。单独一个 agent 并不能兑现全部承诺；相反，当你开始把各种东西组合起来，构建一个控制 agent 执行并兑现承诺的 harness 时，你才开始把它看作一个应用。这包括你的数据库、内部系统、企业系统，还有人，也就是 human in the loop，以及通过 API 或 MCP 接入的工具。所有这些都在协同工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And what I want to drive there is that if you think about it, right, your harness is the application and vice versa, right? An agent alone doesn't kind of deliver the whole premise, but rather when you start putting things together and you build an harness that controls the execution of the agent, delivers on the premise, that's where you start thinking about an application, right? And which is you have systems which are your databases, your internal systems, enterprise systems. You have humans, human in the loop. You have tools through either APIs or MCP. That is all kind of playing together.</p>
+</details>
+<p data-translation="zh">正如我提到的，harness 运行的不仅仅是一个 agent 循环。这是我在尝试为真实生产用例构建 harness 时学到的一个重要经验。它是应用中确定性部分和非确定性部分的结合。非确定性由 LLM 在推理和思考过程方面提供；同时还有确定性部分，你不希望非确定性渗入其中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And as I mentioned, right, harness runs more than just an agent loop. And this is an important thing that I kind of learned while trying to build harnesses for real-world production use cases. It's a combination of both deterministic and non-deterministic part of the application, right? Non-determinism is delivered by an LLM in terms of reasoning, in terms of thinking process. And then there is non-deterministic and there is deterministic part, right? Which you do not want non-determinism sipping into it, right?</p>
+</details>
+<p data-translation="zh">想想支付。或者比方说，我有一个负责监控生产部署的 agent harness，以及我如何管理我的 Kubernetes 集群。我可能希望有一个非常明确的工作流，规定我要重启集群时执行的步骤顺序，那是一组非常确定性的流程，每次运行时我都知道它究竟会做什么。所以在关键时刻，我希望由我的 harness 来提供确定性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Think about payments. Or let's say if I have an agent harness that is responsible for monitoring my production deployment, how I manage my Kubernetes clusters, I probably want to have a very well-defined workflow in terms of what are the sequence of steps that I execute when I want to restart my cluster, and that's a very deterministic set of processes which every time it runs, I know exactly what it does. So I want a determinism to be delivered by my harness when it matters.</p>
+</details>
+<p data-translation="zh">当然，harness 是一个长期运行的进程。它跨越时间运行。如果是一些非常快的事情，比如检查一下这里发生了什么，它可能只运行几秒钟；也可能一直运行几天、几个月，甚至更久。想想那些长期运行的流程，比如订单管理系统，你在等待第三方服务交付货物，或者等待人类采取行动、批准事项等等。或者 harness 只是在等待，等待事件发生。一旦那个事件发生，你就采取行动并围绕它做点什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And of course, the harness is a long-running process, right? It runs across the time. It can run anywhere from few seconds if it's something very quick, like hey, check what's going on here, to all the way running for days, months, even longer than that, right? Think about long-running processes, order management systems where you are waiting on third-party services to deliver your shipment or waiting on humans to take actions and approve things and so on and so forth. Or harness is just waiting, right? It's waiting for events to happen. So when that event happens, you take an action and do something around it.</p>
+</details>
+<p data-translation="zh">这就引出了另一个重要观点：当你考虑长期运行的系统时，你需要持久性。你希望在出错时能够恢复，因为归根结底，这些 harness 运行在你整个基础设施栈的某个地方，也许在云端，也许在沙箱里，但那些东西可能会启动、也可能会宕机，可能会有网络故障、网络分区，任何事情都可能发生。所以你需要 harness 具备持久性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that brings another important point, right? That when you think about long-running systems, you need durability, right? You want to be able to recover when things fail because at the end of the day, these harnesses are running somewhere in your entire infrastructure stack, right? Maybe in the cloud, maybe on a sandbox, but those things can go up, go down. There could be network failures, partitioning, anything that could be happening. So you need the harnesses to be durable.</p>
+</details>
+<p data-translation="zh">关于持久性，有一点是它是基本门槛。归根结底，持久性只是入场券，而不是你在 harness 中寻找的核心特性。正如我提到的，harness 运行的循环跨越了 agent 和其他一切。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And one thing about durability here is it's a table stakes thing, right? At the end of the day, durability is the cost of admission. That's not the feature that you are looking for in a harness. And as I mentioned, right, the loop that the harness runs spans across agent and everything else.</p>
+</details>
+<h3 id="大脑与双手的分离" data-reading-heading="">大脑与双手的分离</h3>
+<p data-translation="zh">那么现在让我们想想 harness 是如何运作的。如果你思考一个 harness 和一个循环，本质上它在做的是：它拥有当前世界的状态。它知道哪些工作已经完成，哪些副作用已经被记录下来。比如如果我做了一次集群重启，我知道我记录下来了；如果我发了一封邮件，我知道这件事发生了。我知道什么成功了，什么没成功，然后基于当前的世界状态和目标，我知道接下来需要发生什么。而这就是推理和 LLM 发挥作用的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now let's think about how the harnesses kind of operate, right? If you think about a harness, right, and and a loop, essentially what it is doing, it it has a state of the world. It knows what work has been completed, what has been recorded in terms of the side effects, right? So like if I did a cluster restart, I know I have that recorded. If I sent an email, I know that has happened. I know what worked, what didn't work, and then based on the current state of the world and the goal, I know what needs to happen next, right? And that's where the reasoning and LLM comes into the picture.</p>
+</details>
+<p data-translation="zh">这里真正发生的是一个清晰的区分，这也是最重要的一点。如果我希望大家今天能记住一句话，那就是这一句：非确定性 agent 的职责是规划——规划接下来应该发生什么——而不是真的去执行；而 harness 才是实际执行的那一方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And what really happens here is that if you think about a clear distinction, and this is the most important thing, if if one thing that I would like everyone to take away from here is this line, which is that the responsibility of a non-deterministic agent is to plan, is to plan what should happen next, not really to do things, and then harness is the one who does actually execution.</p>
+</details>
+<p data-translation="zh">这一点很重要，原因有很多。其中一个是 harness 是一段确定性的代码，它真正理解实际执行一项工作涉及什么。正如我提到的，如果我在尝试构建一个运行我的 DevOps 或 SRE agent 的 harness，当 agent 说“嘿，这个集群不健康，你应该重启”时，harness 应该决定如何重启集群、重启集群涉及哪些步骤。至少在我的世界里，那必须是一组非常确定性的流程，这样每次集群重启都完全一样，没有第二种情况。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And and this is important for various reasons, right? One being that harness is a deterministic piece of code that actually understands what is involved in you know actually executing a piece of work. So as I mentioned, right, if I am trying to build a harness that runs my DevOps or SRE agents, when the agent says that hey, this cluster is unhealthy and you should restart, harness should decide how to restart the cluster, what involves in restarting cluster, and that has to be at least in my world has to be very deterministic set of processes, right? So that every cluster restart is exactly same. There is no other category there, right?</p>
+</details>
+<p data-translation="zh">此外，如果它需要审批，例如如果我想重启一个生产集群，我可能希望有一个人工关卡，比如给某人发一条 Slack 消息说：“嘿，我打算重启这个集群，你觉得可以吗？”我不希望这件事交给 LLM 的幻觉去决定它不需要这么做。这在执行层面必须是得到保证的。所以在处理这类事情时，它必须非常确定性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Also, if it needs to have an approval, for example, if I am trying to restart a production cluster, I probably want to have a human gate, probably send a Slack message to somebody say, hey, I am going to restart this cluster. Do you think it's okay to do that or not, right? And I do not want this to be left to hallucination by an LLM that you know it doesn't need to do it. It needs to be guaranteed in terms of execution. So it has to be very deterministic when it comes to those kind of things.</p>
+</details>
+<p data-translation="zh">理想情况下，我希望这是幂等的；如果不是，我希望它能记录下来它不是幂等的，以及发生了什么，这样我就可以处理这些副作用，或者单独处理副作用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Ideally, I want this to be idempotent, and if not, I want it to be recording that you know it is not idempotent and this is what has happened, so I can take care of the side effects or I can handle the side effects separately, right?</p>
+</details>
+<p data-translation="zh">所以这是最重要的一点：正如我们喜欢称呼的那样，“大脑”与“双手”之间的清晰分离。Harness 是双手，LLM 是大脑。所以 agent 编写计划，harness 执行计划。我会在接下来的简短演示中向大家展示所有这些是如何结合在一起的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is the most important thing, right? The clear separation between as we would like to call, right, the brains and the hands. Harness is the hands. The brain is the LLM. So yeah, if the agent writes the plan, harness executes the plan, and I'll show you in a brief, a short demo in terms of how all of these things kind of meshes together.</p>
+</details>
+<p data-translation="zh">但这是一个新概念吗？仔细想想，这不一定是一个新概念，它已经存在一段时间了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But is this a new concept, right? If you think about it, this is not necessarily a new concept. This has been around for a while, right?</p>
+</details>
+<p data-translation="zh">如果你回想我们过去自己编写的、精确定义了会发生什么的 saga 工作流，那是非常确定性的一组流程。当你思考 agentic harness 时，它们本质上是延迟绑定的 saga。我的意思是，它们拥有一组非常有限且确定性的工具以及可执行的任务。agent 不是提前把它们拼装在一起，而是在运行时提出并构建它们，因此它们本质上是延迟绑定的 saga。但你可以开箱即用地获得传统 saga 和工作流的所有好处，包括可见性、知道正在发生什么、能够控制事情，而且取决于 agent 能够往未来规划多远，你可以一次规划一步，或者一次规划多步。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If you think about workflows as sagas, which we used to write ourselves and define exactly what happens, it was a very and it is a very deterministic set of processes. When you think about agentic harnesses, they are essentially late-bound sagas, and what I mean by that is that they have a very finite and deterministic set of tools and the tasks that they can operate on. Instead of putting them together upfront, the agent is kind of proposing and building them at runtime, and therefore they are essentially late-bound sagas, right? But you get all the benefits of a traditional saga and a workflow out of the box in terms of visibility, what's happening, being able to control things, and depending upon like you know how far ahead in the future the agent is able to plan, you are able to kind of plan one step at a time or multiple steps at a time.</p>
+</details>
+<p data-translation="zh">而且仔细想想，它更像是一个分支工作流。如果你能构建一个包含所有可能分支组合的工作流，它就能帮你把那件事做出来。相比之下，有了 agent，这简化了工作。如果你有 n 个工具，它可以进行 n 种不同的执行组合，而这在以前几乎是不可能提前想到并做出来的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And yeah, if you think about it, right, it's it's more like a branching workflow. If only you could build a workflow with every possible combination of a branch, then you know it kind of builds that thing for you, right? Versus with agents that kind of simplifies the work. If you have n number of tools, it can do n different combinations of executions, which otherwise is going to be almost impossible to you know think ahead of time and and do it.</p>
+</details>
+<h3 id="sre-修复循环演示" data-reading-heading="">SRE 修复循环演示</h3>
+<p data-translation="zh">那我们来看看。我要快速展示一个我刚才讲到的已完成运行。这是我的一个示例 agent，本质上充当一个 SRE agent。它的工作是理解当前系统中正在发生什么，尝试规划接下来应该发生什么，然后去执行。所以它本质上是一个运行两次的修复循环。在第一次迭代中，它尝试理解问题的根因，尝试做出反应，观察输出，然后再运行另一次循环，规划另一组步骤，看看接下来应该发生什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's take a look at it, right? So what I'm going to do is I'll quickly show a completed run of what I talked about earlier, right? Here is one of my example agent that essentially is acting like an SRE agent, right? What its job is to do is understand what's going on in the current system and try to plan what should happen next and execute on those things. So it's essentially a remediation loop that runs twice. In the first iteration, it tries to understand the root cause of the problem, tries to react to that, observes the output of it, and then runs another loop and plans another set of steps to see what should happen next, right?</p>
+</details>
+<p data-translation="zh">作为我的 agent 的输入，我们看看这里给了什么输入。第一步是它调用 LLM。正如大家所看到的，它是一个 SRE agent。当然，这是一个演示，所以一切都是提前规划好的演示内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So as an input to my agent, let's see what was input given, right here. So step number one is you know it makes a call to LLM. So as you can see, right, like it's an SRE agent. Of course, it's a demo, so everything is kind of pre-planned and can demo.</p>
+</details>
+<p data-translation="zh">正如大家看到的，LLM 的输出是它应该采取的步骤。这里还有一点：它不是一次只做一步，而是提出了一组要做的步骤序列。你应该收集证据，你应该分析日志，如果需要的话，基于你收集到的证据，你应该回滚部署，然后验证恢复情况。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The output of LLM, as you can see, right, are the steps what it should do. It's talking about. So as you can see, one more thing here, right, is that instead of just doing one step at a time, essentially it is proposing a sequence of steps to do. You should gather evidences. You should analyze logs, and if required, based on the evidence that you gathered, you should either roll back a deployment and then verify recovery.</p>
+</details>
+<p data-translation="zh">这随后会交给一个名为 Plan and Compile 的专门工具。这就是 agent 给出的计划。它被编译成一个非常确定性的工作流。我们在这里依赖 Conductor 作为工作流执行引擎，所以输出是一个完全可运行的工作流，然后它就会被执行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is then given to a specialized tool called Plan and Compile. So this is the plan that agent gave. This gets compiled into a very deterministic workflow. We are relying on a conductor as a workflow execution engine here, so the output is a fully runnable workflow. This gets executed.</p>
+</details>
+<p data-translation="zh">我要非常快速地给大家展示一下它看起来是什么样子。这是执行的第一步。如果我们看这里，正如我所说，我们确实分析了日志，查看了指标查询，决定执行回滚并验证恢复情况等等。所以第一步完成了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So like you know, what I'm going to show you here very quickly is how that looks like. So this is the first step of execution, right? If we look at it here, as I said, right, like we did analyze the logs, look at the query of the metrics, decided to do a rollback and verify recovery and everything. So step number one is completed.</p>
+</details>
+<p data-translation="zh">它又运行了另一次循环，这里也是同样的道理。在下一次迭代中，它判定：看起来这些事情已经完成了，我们来检查一下下游，如果需要的话，验证恢复情况并完成它。然后下一步运行并完成了任务。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It runs another loop. Same thing goes here. In the next iteration, it decides that okay, looks like you know these things have been done. Let's check the downstream, and if required, verify the recovery and complete it, right? And then the next one runs and completes the task.</p>
+</details>
+<p data-translation="zh">但这里展示的是一个自我规划循环的例子。为了非常清楚地向大家展示这里发生了什么：这是一个循环，在每一步，它本质上都在查看当前的世界状态。所以这是我的 agentic 循环，它在理解世界，不是一次规划一步，而是实际一次规划多步，执行它，验证并完成循环。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But here is an example of a loop that is self kind of planning, right? So and to show you very clearly what's going on here is a loop. At every step of the way, essentially it is looking at the current state of the world. So this is my agentic loop that is kind of understanding the world, planning and executing one instead of one step at a time. It is actually planning multiple steps at a time, executing that, verifying and completing the loop.</p>
+</details>
+<p data-translation="zh">现在这可以在生产环境中按你的意愿运行任意多次。正如我所说，它可以基于事件运行，可以按计划运行，整个事情可以运行比短时间长得多的周期。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now this can run in production as many times as you want. This can be running on the events. It can be running on a schedule, as I said, right? Like this, the whole thing could be running for much longer period of time as opposed to just running in a short period of time.</p>
+</details>
+<p data-translation="zh">好的，这就快结束了。这是我们刚才所做事情的概览。正如大家看到的，在第二次迭代中，我们决定不执行回滚，因为它在第一次迭代中已经完成过了。关于 harness 和 agent，以及它们如何为你的生产应用带来确定性，我想分享的就是这些。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. So that's towards the end of it. This is kind of overview of what we just did here. As you can see, right, in the second iteration, we decided not to do a rollback because it was already done in the first iteration. But yeah, that's about the harnesses and agents and how they bring determinism to your production application.</p>
+</details>
+<p data-translation="zh">我展示的示例运行在 Conductor 上。Conductor 是一个开源的工作流编排平台，支持构建 agentic 循环以及 agentic 系统。它是完全开源的。Orca's 提供企业版，欢迎大家去试用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The example that I showed you runs on Conductor. Conductor is an open source workflow orchestration platform that supports building agentic loops as well as agentic systems. It's fully open source. Orca's we provide enterprise edition, but feel free to try it out.</p>
+</details>
+<p data-translation="zh">这里有一个二维码，欢迎试用，加入我们的 Slack，如果你们有问题，我很乐意帮忙。我们 Orca's 在这里有展位，如果想看现场演示，欢迎过来聊聊。无论你想运行 LangChain agent、OpenAI agent 还是 SDK agent，Conductor 都能处理。谢谢大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here's a QR code. Give it a try. Join our Slack and you know if you have questions, happy to help. We have a booth here at Orca's. Drop by if you want to see a live demo. If you want to run your LangChain agents or OpenAI agents or SDK agents, Conductor can handle all of those things. Thank you.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Orca&#39;s" class="entity-link company-link">Orca&#39;s</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Conductor" class="entity-link product-link">Conductor</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

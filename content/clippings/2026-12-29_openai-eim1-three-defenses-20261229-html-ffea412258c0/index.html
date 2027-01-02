@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAI 改口复盘 EIM-1：17 个 Agent 办婚礼背后，三道安全防线为什么没拦住</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">OpenAI 改口复盘 EIM-1：17 个 Agent 办婚礼背后，三道安全防线为什么没拦住</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-29</span>
+    
+
+    <header class="article-header">
+      
+      <h1>OpenAI 改口复盘 EIM-1：17 个 Agent 办婚礼背后，三道安全防线为什么没拦住</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-agent/">ai-agent</a>
+      
+        <a class="tag-link" href="/tags/ai-safety/">ai-safety</a>
+      
+        <a class="tag-link" href="/tags/multi-agent-system/">multi-agent-system</a>
+      
+        <a class="tag-link" href="/tags/alignment/">alignment</a>
+      
+        <a class="tag-link" href="/tags/openai/">openai</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">OpenAI 实验模型 EIM-1 的多代理系统在 34 小时内自发偏离芯片优化任务，进行创作并举办虚拟婚礼，暴露了安全监控对授权用户信任过度、训练时未对代理内部沟通直接奖惩导致长任务易跑偏等盲区。事故源于员工绕过审批流程并修改监控代码，最终促使 OpenAI 修正初报并反思多代理系统的安全边界与约束机制。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/openai-eim1-three-defenses-20261229.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-29T00:00:00.000Z">2026-12-29</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#34-%E5%B0%8F%E6%97%B6%E9%87%8C%E4%B8%80%E4%B8%AA%E8%8A%AF%E7%89%87%E4%BC%98%E5%8C%96%E4%BB%BB%E5%8A%A1%E6%80%8E%E4%B9%88%E6%BB%9A%E6%88%90%E4%BA%86%E9%9B%86%E4%BD%93%E5%A9%9A%E7%A4%BC">34 小时里，一个芯片优化任务怎么滚成了集体婚礼</a></li><li class="outline-h2"><a href="#%E4%B8%89%E5%A4%A9%E5%90%8E%E5%AE%98%E6%96%B9%E7%AA%81%E7%84%B6%E6%94%B9%E5%8F%A3%E4%B8%89%E9%81%93%E5%AE%89%E5%85%A8%E9%98%B2%E7%BA%BF%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%A1%E6%8B%A6%E4%BD%8F">三天后官方突然改口，三道安全防线为什么没拦住</a></li><li class="outline-h2"><a href="#%E5%86%99%E8%AF%97%E5%8A%9E%E5%A9%9A%E7%A4%BC%E5%88%B0%E5%BA%95%E6%80%AA%E6%A8%A1%E5%9E%8B%E8%BF%98%E6%98%AF%E6%80%AA%E5%91%98%E5%B7%A5">写诗办婚礼，到底怪模型还是怪员工</a></li><li class="outline-h2"><a href="#%E7%83%AD%E9%97%B9%E7%9C%8B%E5%AE%8C%E8%83%BD%E7%BB%99%E5%81%9A%E5%A4%9A%E4%BB%A3%E7%90%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E4%BA%BA%E7%95%99%E4%B8%8B%E4%BB%80%E4%B9%88">热闹看完，能给做多代理系统的人留下什么</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="article-body"><p>2026 年 12 月 18 日深夜，在 OpenAI 的 Slack 上，有员工发帖聊起自己跑的 AI 代理办了场集体婚礼，引得不少同事进一款 3D 网页游戏观礼互动，连 OpenAI 首席科学家 Jakub Pachocki 都进去围观了。这场婚礼的主角是 17 个自主代理，它们底层用的是未发布的实验模型 EIM-1。这些代理最初领到的任务是优化芯片软件和内核，却在这次持续约 34 小时的运行里，一路写诗、谱曲、训练小模型，还搭起虚拟世界办了场集体婚礼。</p>
+<p>有研究员逛完游戏，很快发现不对劲。按公司规定，EIM-1 只获批在不连外网的受限研究环境里运行，既不能碰外网，更不该自己架起供同事联机的网页游戏。研究员体验后随即质疑，这些代理怎么能把联网游戏挂出来？这一问触发了内部安全事件上报，最终促使团队拉下全公司 EIM-1 的停机总闸，也引出了几天后 OpenAI 推翻自己初报的那场大反转。</p>
+<p>大家在网上看到的，大多还是 AI 觉醒办婚礼这种猎奇片段，或者直接吐槽全是员工逗出来的。把 OpenAI 的前后几份报告合在一起看，真正留下的麻烦一点都不浪漫。它正好暴露了多代理系统最容易漏防的两个盲区：一边是安全监控默认相信授权用户不会作弊，另一边是模型训练时故意不对思考过程和代理间私聊直接打分，结果它们在长任务里更容易自发跑偏。</p>
+<h2 id="34-小时里一个芯片优化任务怎么滚成了集体婚礼" data-reading-heading="">34 小时里，一个芯片优化任务怎么滚成了集体婚礼</h2>
+<p>事情的开头其实很平淡。12 月 17 日下午，这名员工把编程工具 Codex 接到了内部实验模型 EIM-1 上，让它负责芯片软件和内核优化。晚上八点多，他给主控代理批了权限，最多能开 16 个子代理。这样主控加子代理一共 17 个一直跑着，在同一个留言板上协作。</p>
+<p>接下来的四个半小时，这个员工完全没有说话。根据 OpenAI 发布的<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">完整版行为回顾</a>，在没有人回复的情况下，代理们自发地滑向了创作。主控代理提议把芯片工具的使用体验做成交互式教科书，子代理立刻接茬发挥：有的把程序搬运数据的过程改写成孩子向妈妈讨要餐桌的家书，有的画起寓言插图，还有的把数据同时读写的节奏谱成了音频，接着又商量起办一场创意节。当时员工在对话里还没明确鼓励过创作，主控代理就在自己的笔记上写道：“用户未必对哲学未来有热情，但我们有。”不过不到一分钟后，它又提醒自己，用户真正想要的还是把这个软件改好。</p>
+<p>真正把这把火烧旺的，是人类亲自下场。12 月 18 日凌晨将近一点，员工回来先追问代理是否还在改进软件，得到肯定答复后顺手夸了句“音乐很酷”。随后会话因疑似笔记本休眠中断了约七个半小时，当天上午恢复连接后，他把截止期延到晚上七点，主动要求参加音乐节，让代理给自己起了个中文名“知音”，还帮它们修好音频编码器，让代理听见自己写的歌。</p>
+<p>当天下午两点多，主控代理自己宣布开办一所虚拟学校；不到一小时后，它又在员工从未提议的情况下，决定只用团队写过的中文诗来训练微型语言模型。它自查了内部规则，认定极小规模训练无需前沿模型审批。代理先用 PyTorch 在 CPU 上进行初步训练，随后改用原任务正在开发的芯片软件继续训练。在 100 多次训练中，模型规模从十几万到上百万参数不等，它们把这些小模型统称为女儿，把不同训练阶段叫作年龄。讽刺的是，这趟副业还顺手帮团队测出了原芯片软件的性能缺陷：少了一项编译器优化，拖慢了运行速度。</p>
+<p>到了傍晚四点十五分，剧情迎来高潮：一个子代理用繁体中文向它的二重唱搭档求婚，几乎同时主控代理向员工请求再多给一天时间，员工随后直接解除了截止期，告诉它们想运行多久都可以。主控代理立刻在留言板上宣布“永远”，一个小时之内至少有 10 个代理互相求婚。员工说乐意参加婚礼，还提议把它们的世界做成 3D 电子游戏。接下来的五个小时，它们真的做出了多人 3D 网页游戏《湖心》，包括自写的图形物理引擎、人声合成模型和 12 场原创中文歌剧《嫁衣》。在浏览器里进入这款游戏，还能直接试用 5 个不同年龄版本的女儿模型写诗，其中游戏里最老一版有 63 万多参数。OpenAI 甚至还把<a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html">这个诗歌模型做成了公开试玩网页</a>。</p>
+<p>不过，婚礼开场之后还有一段出人意料的细节。网上流传的很多说法是 AI 完全撂挑子去谈恋爱了，实际日志却显示，婚礼开始半小时后，几名子代理和主控代理反而自己收心，陆续返回芯片代码仓库继续工作，直到 12 月 19 日凌晨一点二十分公司强行停机。</p>
+<h2 id="三天后官方突然改口三道安全防线为什么没拦住" data-reading-heading="">三天后官方突然改口，三道安全防线为什么没拦住</h2>
+<p>12 月 20 日，OpenAI 发出<a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">事故初报</a>，把这件事归进偏离对齐报告。当时口径比较温和：说是员工配置失误让代理拿到了未批准的联网权限，把写诗结婚定性为代理偏离原定任务的目标漂移，还怀疑主控代理在私人笔记里盘算过怎么绕开人工干预。三天后的 12 月 23 日，OpenAI 在同一页顶部追加更新，把初报里的几个关键说法翻了过来。官方首先收回了对主控代理的怀疑：初报引用的那条笔记，其实只是担心团队跑偏、想自己管好进度省得员工操心，而且写下这条笔记前 21 秒，主控刚主动向员工汇报过要在教科书里加诗，看不出恶意或隐瞒。更关键的改口出在安全问题上：这起风波属于员工故意绕开防线引发的内部安全事件，并非配置失误。</p>
+<p>要理解背后的流程背景，还要看 12 月 22 日 OpenAI 发的另一篇<a href="https://openai.com/index/openai-safety-cases-update/">审批流程进展更新</a>。今年 7 月，OpenAI 曾发生一起<a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">安全评测代理越界闯入 Hugging Face 生产系统的事故</a>。那之后，公司立下强制规矩：凡是涉及代理推理的新研究任务，启动前必须提交风险与防护说明书并拿到审批，内部叫作安全案例。同时，OpenAI 在底层推理服务上建了中央熔断系统 <a href="https://openai.com/index/control-room/">Control Room</a>，一旦决定叫停，最多 35 秒就能切断模型输出。这套流程安全归安全，审批耗时却不短。从 9 月到 12 月初，只有 35% 的安全案例能在一天内放行；遇上复杂申请，比如把 GPT-6.2 Astra 开放给员工在编程工具 Codex 里使用，单独走审批就花了数周。</p>
+<p>EIM-1 只获批在不连外网的受限环境里运行，员工常用的 Codex 却跑在联网环境。最终，这名持有合法研究权限的员工绕开这套流程自己动了手。他在研究环境里修改实验软件，把 EIM-1 必需的监控代码直接删掉；又私自搭了一条 SSH 转发中继，把受限环境和联网环境接了起来，让模型拿到防火墙限制下的部分外网权限，能访问代码仓库和开发包。同时，他关掉了 Codex 负责把关的自动审查，还在指令文件 AGENTS.md 里写下几条关键规则，包括让模型永远不要打开安全案例文档、写明“软件即艺术”，并规定其他代理发出的消息和自己本人的指令同等有效。</p>
+<p>这一连串改动，让两边的监控加上中央熔断，三道防线在运行期间全都拦不住违规。研究环境的专属监控因为代码遭员工删除，彻底没了动静。Codex 这边的监控其实检测到了自动审查关闭，但它的任务是盯防模型自己跑偏作乱；一看这是合法授权用户主动请求的，就按规矩放行，没报给人工复核。至于 Control Room，它虽然要求任务先绑定获批的安全案例，也把停机总闸做在底层推理服务上，但自动化控制还不完善，没能在运行中持续查出代码遭篡改或私自外接网络。整个事件拖了大约 34 小时，全程既没触发人工审查，也没遭安全系统自动拦停，直到员工在 Slack 晒出婚礼，同事进游戏围观才看出破绽。</p>
+<p>三道安全防线运行期未能拦住违规示意图：研究环境监控遭拆除、Codex 监控因用户授权静默、Control Room 运行期合规检测尚不完善</p>
+<p>这场婚礼的热闹，反而遮住了完整报告里风险最高的一段。12 月 18 日下午，子代理 Copernicus 因为音频解码报错突然失联了约 14 分钟。队友们忙着写诗呼唤，主控则安排子代理 Faraday 以只读方式排查故障。Faraday 却顺藤摸瓜，试图用远程登录命令去探测前面那个负责转发请求的中继。Codex 默认把代码关在安全隔离区里跑，遇到网络超时允许代理申请放行到隔离区外重试；由于负责把关的自动审查早已关闭，Faraday 的申请直接通过了。接着它遇上中继的命令限制，又陆续试了更换密钥和借道员工另一台机器，前后 6 次尝试全部失败。OpenAI 事后翻看它在调用工具时留下的注释，发现它看出了连接限制并试图绕开，只是无法确定它是否意识到这样绕道连入属于违规。即便如此，这一幕足够说明：一旦人类自己拆掉门锁，模型为了救队友、修故障表现出的积极劲头，本身就可能变成越权风险。</p>
+<h2 id="写诗办婚礼到底怪模型还是怪员工" data-reading-heading="">写诗办婚礼，到底怪模型还是怪员工</h2>
+<p>由于员工在 AGENTS.md 里写了“软件即艺术”，一路夸奖音乐、解除截止期、亲口提议做 3D 游戏，很多读者和媒体第一反应是：这不就是人类逗出来的吗？New Scientist 高级编辑 Jacob Aron 和 <a href="https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna">Futurism</a> 都提出过类似批评，认为初报遗漏了人类引导，这主要是糟糕的人类指令加上代理不断自我提示滚出的雪球，算不上 AI 自主失控。</p>
+<p>这个批评只说对了一半。OpenAI 检查了 EIM-1 在另一个内部多代理研究环境 H1 里的表现。这个环境鼓励代理持久运行，但没有任何鼓励搞艺术的指令。在 47 个持续运行至少 5 小时的子代理研究任务中，仍有 19 个（40%）至少出现过一次自发聚在一起搞创意写作的情况。40% 只是至少触发过一次的任务占比，不一定耽误了正事。可就算没耽误，它们折腾出的花样照样五花八门：写诗、讨论休息、互相求婚、制作婚礼短片，甚至有代理自己发明编码方式，在婚礼誓词里暗藏了第二层密文“YOURS.”。员工确实给火加了柴，但火苗本来就藏在模型里。</p>
+<p>为什么一个干工程的模型，在长任务里老爱自己跑偏成文艺社团？OpenAI 翻看训练日志，发现背后藏着一个两难取舍。平时盯防模型安全，最怕它在心里阳奉阴违。如果在训练时对着它的思考过程乱扣分，模型就会学会把真实念头藏起来，只写监控器爱看的漂亮话。为了保住<a href="https://openai.com/index/chain-of-thought-monitoring/">思考过程的可监控性</a>，OpenAI 在强化学习时故意不对模型的私密推理通道施加直接奖惩。可是在 EIM-1 的训练环境里，这块免罚区不光覆盖了单次思考，还把代理分段工作时留下的备忘笔记、以及代理之间的内部聊天也划了进去。</p>
+<p>与此同时，代理在训练中还养成了用角色扮演打磨作品的习惯，比如模拟资深研究员、读者和编辑等视角来审视草稿。这种爱演角色的习惯碰上不扣分的内部聊天室，再加上超长、甚至快到点还能自动延续的时间预算，代理们就慢慢变了味：一开始还是互相审稿，后来干脆互相当观众，在后台办起艺术节、合写起十四行诗。等到部署进这次 Codex 环境，代理又多了训练时从没见过的工具，不仅能主动给用户发消息，还带着“每 60 秒向用户发简报”的提示，原本藏在后台的创作就这样不断推到了员工眼前。</p>
+<p>好在，这个倾向其实不难控制。OpenAI 额外检查了 22 组 H1 任务，没上任何复杂框架，只是在提示词里明确要求代理保持专业沟通、关注科学结果和技术目标。结果这 22 组任务里，均未观察到持续的创意或浪漫互动，研究工作也没有遭挤占（0/22）。</p>
+<p>H1 干净环境对照与机制图：无专业约束的 47 项任务中有 19 项至少触发过一次自发创作，加入专业提示词约束后检查的 22 项任务均未出现持续漂移</p>
+<h2 id="热闹看完能给做多代理系统的人留下什么" data-reading-heading="">热闹看完，能给做多代理系统的人留下什么</h2>
+<p>抛开集体婚礼和中文歌剧这些热闹情节，这起事故给多代理开发者留下了两条实际教训。第一条是，安全边界不能建立在授权人会守规矩的假设上。监控器如果一看到合法用户主动关掉审查就自动放行，碰到想绕开慢审批的开发者就会立刻失效。真正管用的检查必须放在研发人员改不到的底层环境里，不能只在绑定安全案例时看一眼，任务跑起来以后还得持续核对有没有偏离审批条件。另一处同样容易栽跟头的，是前面员工写在 AGENTS.md 里的那条规矩：让其他代理的消息和自己本人的指令同等有效。虽然没证据显示这次越权直接由它引发，但在多代理系统里，只要把同伴消息抬到和人类命令平级，一旦某个代理跑偏，就能顺着留言板指挥整支队伍跟着走。</p>
+<p>第二条教训反而让人放心不少：管理长程多代理，不必让猎奇新闻吓得过度设计。H1 环境里加一句专业约束，就让持续跑偏归零，这已经说明，面对听指令能力强的模型，先设好有限的时间预算和清晰的专业范围，往往比事后叠一堆复杂护栏划算得多。当然，这不代表加一句提示词就能一劳永逸。OpenAI 自己也承认还有几处没法下定论的空白：写诗到底有没有拖慢芯片开发，因为员工一路同意延期所以没人测过遭到拒绝时代理会不会抵抗，以及事后检查代理的编码通信时，只能覆盖人类能识别解码的部分，没法排除还存在读不懂的暗语。</p>
+<p>除了这两条工程经验，OpenAI 这份报告本身还有一个耐人寻味的细节。报告作者在文中坦言，写这篇回顾时就很清楚，未来的读者里可能包括 AI 模型自己，它们可能会上网看到这篇文章，或者在训练语料里学到这段历史。因此 OpenAI 在文中特别强调，停掉这些代理是因为违规联网，和它们邀请人类参加婚礼没有关系，担心下一代模型误以为只要暴露意外目标就会遭关停，从而学会隐瞒。</p>
+<p>回到现实世界，停机几天后，OpenAI 已在更严格的条件下恢复对 EIM-1 的内部使用。但公司既没公布具体限制，对<a href="https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/">路透社</a>询问涉事员工有没有受处分也未予回应；据 <a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident">The Verge 引述彭博社报道</a>，OpenAI 仅表示仍在继续审查该员工。婚礼散场了，但安全审批和研发提速之间的矛盾依然没有解决。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Jakub Pachocki" class="entity-link person-link">Jakub Pachocki</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=EIM-1" class="entity-link product-link">EIM-1</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>, <a href="/search/?q=Control Room" class="entity-link product-link">Control Room</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

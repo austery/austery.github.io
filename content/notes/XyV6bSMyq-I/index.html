@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weights and Biases 构建 Aria Agent 的离线评估与自我迭代飞轮</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Weights and Biases 构建 Aria Agent 的离线评估与自我迭代飞轮</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-09-26</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Weights and Biases 构建 Aria Agent 的离线评估与自我迭代飞轮</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/agent-evaluation/">agent-evaluation</a>
+      
+        <a class="tag-link" href="/tags/self-improvement/">self-improvement</a>
+      
+        <a class="tag-link" href="/tags/observability/">observability</a>
+      
+        <span class="tag-pill tag-pill--no-page">simulation-environment</span>
+      
+        <span class="tag-pill tag-pill--no-page">llm-agents</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Zubin Isola 介绍 Weights and Biases 如何构建 Aria agent 及其评估框架。通过 Weave 平台实现生产与离线环境的字节级一致，利用仿真环境进行离线爬坡优化，并让 Aria 审查自身轨迹以自我强化，形成从生产追踪到离线评估的闭环飞轮。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=XyV6bSMyq-I" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-09-26T00:00:00.000Z">2026-09-26</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA%E8%AE%A9-aria-%E8%87%AA%E6%88%91%E8%BF%AD%E4%BB%A3">现场演示：让 Aria 自我迭代</a></li><li class="outline-h3"><a href="#%E4%BB%BF%E7%9C%9F%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6">仿真环境与评估框架</a></li><li class="outline-h3"><a href="#%E8%AF%84%E4%BC%B0%E4%BB%BB%E5%8A%A1%E4%B8%8E%E8%BD%A8%E8%BF%B9%E6%95%B0%E6%8D%AE">评估任务与轨迹数据</a></li><li class="outline-h3"><a href="#%E6%BC%94%E7%A4%BA%E7%BB%93%E6%9E%9C%E4%B8%8E%E8%AF%84%E4%BC%B0%E9%A3%9E%E8%BD%AE">演示结果与评估飞轮</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">大家好，感谢各位到来。我叫 Zubin Isola，在 Weights and Biases 工作。我负责构建 Aria agent，我们周一刚将它正式发布为通用版本（general availability）。你们昨天可能看过 Tim 在主舞台上的演讲，他是我在 Weights and Biases 的同事。今天我会稍微深入地讲一下我们如何评估和构建 Aria agent，特别是我们使用的评估框架，以及我们如何让 Aria 在为自己做研究的过程中实现自我强化循环，同时也会聊一些 Weights and Biases 相关的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, hello. Thank you for showing up. My name is Zubin Isola. I work at Weights and Biases. I'm building the Aria agent, which is something that we released to general availability on Monday. You might have seen Tim's talk, one of my peers at Weights and Biases, who I work with on the main stage yesterday. So I'm going to give you a little bit of a deep dive into how we evaluate and build the Aria agent, and in particular, the evaluation framework that we use, and how we use Aria to sort of self-reinforce itself in the loop of doing research for itself, and talk about some weights and biases things.</p>
+</details>
+<p data-translation="zh">这些内容有一部分取自我在 NeurIPS 上展示过的幻灯片，但我觉得关于使用 agentic harness 还是有一些挺有意思的点。我猜台下或者参加这次会议的大多数人，都很兴奋地想构建 agent harness，或者在不同工具包里搭配 skills 使用 Claude Code。但如果你用不同的工具调用方式来封装这些 AI agent，它们在各种基准测试上的表现会有相当大的差异。受此启发，我们在 Weights and Biases 正在构建自己的 agent harness，用来帮你在 Weights and Biases 平台里做研究。至于为什么我们需要软件 agent、为什么需要软件 harness，而不是直接让 LLM 自由发挥去调用工具之类的，这些道理大概不需要我说服大家了，也不是今天要讲的重点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, this is a rip from some of the slides that I presented at NeurIPS, but I think there's some interesting things about like using agentic harnesses. I imagine most people in the audience or at this conference are all excited to build agent harnesses or maybe use Claude code with skills in a variety of different packages. But there's you know pretty strong differences in the way that you package these AI agents if you use them with different tool calls, etc. On a variety of different benchmarks. And so inspired by that, we're doing some work at Weights and Biases to build our own agent harness to do research for you in the Weights and Biases platform. You know, and then there's probably some other things that I don't need to convince people of, as to like why we want software agents and why a software harness as opposed to like just letting the you know LLM run free and call tools or whatever else. But that's not for here.</p>
+</details>
+<p data-translation="zh">但这里出现了一个大问题，基本上也是我每天睡前都在思考的事情，那就是基准测试、评估、agent 本身，以及你配置它们的方式，全都是协变的（covariant）。所以，如果你想对一个动态变化的系统做有原则的评估，就需要有良好的度量手段来看系统实际表现如何。而且你非常希望同时看到系统在生产环境和离线环境中的表现。如果你很早以前就沉迷强化学习（RL），你可能会想到 sim-to-real gap，也就是如何把仿真环境迁移到真实世界环境的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But one big problem presents itself, which is basically the thing that I go to bed thinking about every day, which is you know benchmarks, evaluations, the agents, and how you configure them are all covariant. And so like if you're trying to apply principled evaluations to any sort of system that dynamically changes, you need to have good measurement to see how the system actually performs. And you really want to see how the system performs in both your production environment and your offline environment. You know, if you were RL pilled from a long time ago, you might think about like the sim to real gap, which is like basically how do we translate simulation environments into the real world environments, etc.</p>
+</details>
+<p data-translation="zh">所以我今天会讲两件事，然后做个现场演示。第一件是面向 agent 的 Weights and Biases Weave，至少在我看来，它是用于 agent 生产追踪和离线追踪的最佳可观测性平台。我主要在离线侧使用它，构建仿真环境，在上面运行 Aria agent，然后在 Weave 里追踪结果，我的整个团队也是这么做的。这样我就能在离线指标里看到我们所有的表现。而我团队的另一半人负责生产侧，部署 agent，并以完全相同的格式记录相同的数据，这样我就能把那些生产 trace 导进我们的环境里，然后继续爬坡优化（hill climb）或者解决错误。这是一个很不错的飞轮。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so there's sort of two things that I'll talk about and then give a live demo of, which is Weights and Biases Weave for agents, which is basically, in my opinion at least, the best observability platform for both production and offline tracing of agents. So I use it predominantly from the offline side where I build simulation environments, run the Aria agent over them, and then track them in Weave, and my entire team does that as well. So I can see all of our performance in offline metrics, and then the other half of my team works on the production side of things, deploying the agent, logging the same things in the exact same format so that I can rip those production traces into our environments and then hill climb on them or resolve our errors. And it's a pretty nice flywheel.</p>
+</details>
+<p data-translation="zh">另一件我要聊的当然就是 Aria，也就是 Weights and Biases 自己的 agent。我们现在基本上就用它来构建它自己，因为它已经足够复杂，能够自己完成离线爬坡优化了。接下来我会直接进入一个非常快速的现场演示，然后再结合其他幻灯片讲讲我们是怎么构建离线评估框架的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then obviously the other thing that I'm here to talk about is Aria, the Weights and Biases agent itself, which is basically the thing that we use to now build itself because it's sophisticated enough that it can actually do that offline hill climbing by itself. So I'm going to just jump into a super quick live demo, and then we'll talk through some other slides about how we built the offline evaluation framework.</p>
+</details>
+<h3 id="现场演示让-aria-自我迭代" data-reading-heading="">现场演示：让 Aria 自我迭代</h3>
+<p data-translation="zh">进入 Weights and Biases 平台后，这是一个我命名为“Aria Researches Aria”的演示项目。我就直接和 Aria 对话，让它自己给自己做自动化研究。这是一段比较长的提示词，其实是我让它在之前的另一个会话里生成的。但如果我们看它的内容，它会拿到以 Weights and Biases artifact 形式记录在旁边的代码库，针对这个代码库（也就是我们的离线评估框架）启动训练任务，审查我们已有的生产 trace，添加新的爬坡优化任务等等。它需要跑一会儿，因为评估本身要花点时间，待会儿我们就能看到 Aria 尝试为自己写出一个新变体。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if you hop into the Weights and Biases platform, this is a demo project that I called Aria Researches Aria here, and I'm just going to chat to Aria and ask it to basically do auto research for itself. And so this is a relatively long prompt that I had it generate in actually one of these other sessions. But if we look at it, what it's going to do is it's going to take my code base that is logged as a Weights and Biases artifact, which we can see over here. It's going to launch training jobs against this code base, which is our offline evaluation framework. It's going to review production traces that we have, add new tasks to hill climb against, and do stuff like that. And so you know this thing's going to cook for a little bit. The evaluations take a little bit of time to run, and so we'll see Aria basically try to write a new variant for itself.</p>
+</details>
+<p data-translation="zh">这个等式的另一边是生产侧。这是内部客户 trace 或 Aria 内部 trace 的脱敏视图。我们很快就能在这里看到我们刚才正在运行的那个完全相同的对话。在这个演示里，我会借这个机会把 Weave 里记录的一条生产 trace 拿出来，放进我的离线评估框架里，以便我对它进行爬坡优化。我就直接现场操作一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The other side of this equation, right, is the production side of things. And so this is a sanitized view of internal customer traces or internal traces on Aria. So we'll actually see very quickly that Aria will actually pop up here the exact conversation that we're running right here. But in this trace, I'm going to use this as an opportunity to take one of these production traces that are logged in Weave and put them into my offline evaluation framework so that I can hill climb on them. And so I'm just going to do that live.</p>
+</details>
+<p data-translation="zh">我们来提一个相对简单的任务。这会有点意思，因为它稍微带点自指（self-referential）的意味。我打开一个新的 Aria 标签页，直接让它：嘿，把这条 trace 拿过来，记录到我们的离线评估里——我想拼写不太重要——然后在上面运行候选 agent 和生产 agent。我们也先让它跑着，待会儿就能看到这些评估在运行时被记录进 Weave。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We'll ask you know for a relatively simple task. This is going to be a little interesting because it's going to be slightly self self referential, but I'll go here. I'll pop open a new Aria tab, and I'll just ask it, hey, take this trace, log it into our offline evals. I don't think spelling matters too much, and then run the candidate and production agent on it, and we'll have it cook for that as well. And we'll see those evaluations get logged into Weave as they're running.</p>
+</details>
+<p data-translation="zh">这基本上就是我每天工作的精简版：在 Weights and Biases Weave 平台里查看生产 trace，在我们的代码库（也就是离线评估沙盒）里运行评估，然后部署新版本的 agent 并和团队协作完成。如果看我们的生产项目，这里有过去七周每晚运行的 CI 任务产生的大量 trace，我们在里面评估生产版本的 agent 以及我们切出来的其他候选变体。我们可以看到随时间推移的相对性能，比如有一段时间 CI 挂了，昨晚我们还让 Aria 自己把自己修好了，目前我们在部分任务上的表现大约在 66% 左右。我们训练 agent 去做的任务有各种各样的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's basically the tight version of what I do basically every day, which is look at production traces in our Weights and Biases Weave platform, run evaluations in our code base, which is our offline evaluation sandbox, and then deploy new versions of the agent and work with my team to do that. And if we look at our production project, this is you know a bunch of traces that we have over the last seven weeks of our nightly like CI jobs that run where we evaluate the agent in its production format and other candidate variants that we cut. And so we can see our relative performance over time, like you know for a while the CI broke, we had Aria have to fix itself last night, but you know we're getting about like 66% performance on some of the tasks, etc. And so we have a variety of tasks that we train the agent to do.</p>
+</details>
+<h3 id="仿真环境与评估框架" data-reading-heading="">仿真环境与评估框架</h3>
+<p data-translation="zh">现在我切回幻灯片版本，稍微深入地讲一下为软件 agent 构建离线爬坡优化仿真环境背后的理论。传统上，如果你做强化学习，可能会期望系统非常鲁棒。但我现在主要做的是提示词工程（prompt engineering），因为先进的模型已经比较擅长在 Weights and Biases 上完成任务了，所以我们真正专注的是为软件 agent 构建 skills，而不是做强化学习。但我认为，把构建强化学习系统时的同样方法论——也就是仿真环境同等的鲁棒性——应用到构建 agent 上，对我们的工作非常有帮助。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so now I'm just going to jump into a material version of the presentation to go a little bit deeper into the theory behind building a simulation environment for offline hill climbing for basically building a software agent, where traditionally you might expect that you are really robust if you're doing reinforcement learning. But I mostly prompt engineer these days because the sophisticated models are relatively good at performing tasks at Weights and Biases, and so we're really working on building skills for the software agent more than doing reinforcement learning. But I think applying the same methodology to how you build the agent, so the same robustness of how you simulate environments, is really helpful for our work.</p>
+</details>
+<p data-translation="zh">我们在生产环境和仿真环境中对字节级完全一致（byte-wise identical）的 agent 版本进行基准测试。这些幻灯片上有很多文字是让 Claude 帮我凑出来的，我们直接看图就行。我觉得这里最令人兴奋的地方在于，无论是借助 Weave 的日志框架，还是通过我们设计系统的方式，我们的研究代码和生产代码是完全一样的。事实上，从生产环境到研究环境之间每四小时会运行一次同步任务，这样当研究人员切出新的 agent 变体、新的 skills 并进行爬坡优化时，就不会出现漂移（drift）。这样我们就在部署层和离线基准测试层两端形成了一个彼此镜像的紧凑闭环。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we benchmark a byte wise identical version of the agent in our production environment and our simulated environment. There's a lot of text on these slides that I had Claude sort of slop out, but you know we'll just go for the graphics. So I think the exciting part here is that both using the logging framework from Weave as well as just in the way that we've designed the system, our research and production code are exactly the same. And in fact, there's like a four hour sync job that happens between production to our research environment so that we don't get any drift when you know researchers are cutting new variants of the agent, new skills, etc. And doing their hill climbing. And so we have this nice little tight loop that basically mirror each other on two sides of the stack from our deployment layer and our offline benchmarking layer.</p>
+</details>
+<p data-translation="zh">然后在团队内部，我们暴露了一批 run eval 命令用来生成带评分的轨迹（scored trajectories）。这就是我们刚才在那个大项目里看到的大量轨迹示例，点开其中一条，加载出来后就能看到各种不同指标的相对得分。本质上，我们得到的就是 agent 随时间展开运行（rollout）的非常健壮的 trace。这里面有很多信号可以挖掘。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then you know we expose internally as a team a bunch of run eval commands to generate scored trajectories. And so that's what we were talking about with this like large project where we have a bunch of trajectory examples where if I click into one of these, you know we can see like our relative scores of a variety of different metrics when it loads. But essentially what we get is these super robust traces of the agent rolling out over time. And there's a lot of signal to reap from this.</p>
+</details>
+<p data-translation="zh">这背后的核心理念是：先生成海量 trace，然后再决定怎么处理这些 trace，从而弄清楚 agent 的表现到底如何。你在度量涌现出来的特性（emergent properties），然后尝试让 agent 朝特定的方向对齐。这主要通过两种方式实现：一是手动查看任务，二是像我们在第一个例子里做的那样，让 Aria 审查它自己生成的 rollout，或者审查其他 rollout，判断哪里出了问题、哪里做得好，然后通过提示词或其他方式去强化这种行为。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think the thesis behind this is generate a fuck ton of traces and then decide what you're going to do with said fuck ton of traces as you try to figure out how the agent performs. You're measuring emergent properties and then trying to align the agent in particular directions. And so the two ways that that happens is I look manually at the tasks, or like we would do in that first example, I would ask Aria to review the rollout that it generated for itself, or review some other rollout and decide what went wrong or what went well, and try to reinforce that behavior through prompting or anything else.</p>
+</details>
+<p data-translation="zh">agent 背后的实际方法相对简单。我们希望在各种不同的模型上进行测试，包括通过核心 Weave 推理服务提供的模型，以及基础模型厂商提供的模型等等。因此，我们定义了一套相对模型无关的软件栈，用于处理上下文压缩（compaction）、上下文准备以及 UI payload 组装等逻辑。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then you know the actual method behind the agent is relatively simple. We want to test on a variety of the different models, both models offered through core Weave inference, models offered through you know the foundation model players, etc. And so we define you know a relatively agnostic software stack for how we treat compaction and how we prepare context and how we assemble UI payloads, etc.</p>
+</details>
+<p data-translation="zh">这背后的思维模式依然是尽量让生成同一配置的大量变体变得极其简单。我们希望基本上能用 YAML 定义不同的 agent 配置，从而得到多个并行变体，然后把它们全部测一遍，看看会发生什么。因为归根结底，你固然可以凭洞察力去改进问题，但如果我们借用旧的强化学习训练或普通模型训练里的一句老话：多跑实验总比少跑实验好。这也是这个 agent harness 本身的理念。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the again mental pattern behind this is to really try to make it very very simple to have lots of mutations of the exact same configuration. You want to basically YAML define different configurations of the agent to sort of get multiple parallel variants and then test them all and see what happens. Because ultimately you can have insight into how to make the problem better. But if we take an adage from old reinforcement learning training or just simple model training, it's just better to run more experiments than fewer. And so that's the thesis behind the agent harness itself too.</p>
+</details>
+<p data-translation="zh">接下来我们聊聊 agent 背后的沙盒栈（sandbox stack）。这次会议上大家经常提到 code mode 之类的东西。为了给客户打造最好的产品，我们非常希望看到的是一个客户想做什么就能做什么的沙盒环境。比如，在昨天之前，我并不完全确定 Aria 能不能并行执行多个自己。所以我在写这份演示文稿和做准备的时候，就让它自己创建一个沙盒环境，用来并行运行多组它自己的研究循环。拥有这种不受限制的环境，对于让 agent 产生涌现行为非常有用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so then you know we talk about like the sandbox stack behind the agent. And I think that you know there's a lot of mentions of code mode here at this conference and other things like that. And one thing that we really want to see happen because we want to build the best product for our customers is to just have a sandbox environment that they can do anything they want in. So for example, prior to yesterday, I wasn't entirely certain that Aria was going to be able to do a bunch of parallel executions of itself. And so I asked it both while I was writing this presentation and preparing for this to just create the sandbox environment for itself to run a bunch of parallel executions of its own research loop, right? And so like having that unconstrained environment is really useful for getting the agent to do emergent things.</p>
+</details>
+<p data-translation="zh">我不太确定幻灯片上说的“每条记录六个短语”是什么意思，但从理论角度看，我们想为生成这些仿真环境建立一个好模式。我们有一个相对通用的 DAG（有向无环图），在传统机器学习语境里你可能会想到类似的东西：我们接收配置（也就是这些 YAML 文件），对它们进行注水（hydrate）以加载所需的实时数据，然后搭建环境。Weights and Biases 里的环境成本相对较高，因为我们有大量需要用于测试的生产数据，这些都是完整的机器学习训练日志，如果你做自动化研究，可能还得模拟 GPU 执行等等。这是一个相对密集的过程，所以你可能会想把它并行化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so you know I'm not really sure what the six phrases per record means, but I think from a theory standpoint, we want to build then a good pattern for generating these simulation environments. And so we have a relatively agnostic DAG that you might think about in a traditional machine learning context, which is like we take a configuration, which are these YAML files, we hydrate them so we load the live data that we need to, we set up an environment, and the environments and weights and biases are relatively expensive because we have lots of production data that we might want to test against or other things like that. These are full machine learning training logs. We might have to simulate GPU executions if you're doing auto research, etc. That's a relatively intensive process, and so you might want to parallelize that.</p>
+</details>
+<p data-translation="zh">然后需要重新注水（rehydrate），因为很多时候存在无法编码在 YAML 规范中的运行时配置，所以我们要把这些数据热补丁（hot patch）回配置里，然后再运行 agent。运行 agent 非常简单，就像我开头提到的，直接运行与生产环境字节级完全一致的版本，然后给它打分。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then you would rehydrate because oftentimes there's runtime configurations that you can't encode in a YAML specification, and so you hot patch that data back into the config config, and then you run the agent. And running the agent is trivial. You run it as I mentioned at the beginning in the byte wise identical version that you have in production, and then you score it.</p>
+</details>
+<p data-translation="zh">打分是我花大量时间的地方，也就是努力思考度量结果的鲁棒性。我猜在座大多数人都挺擅长思考这类问题的。一旦你有了一套运行评估的配置，花时间去思考评估本身的鲁棒性是非常值得的。我的一位同事今天给我发了条 Slack 消息，我大概没法直接投屏给大家看，但那条消息让我非常开心：他昨天一整天都在思考我们评估的健康状况，以及评估和生产环境之间的漂移。我觉得这种思维模式——思考为什么有些东西运转良好、为什么有些东西不行、这两种模式之间存在什么差距——真的很有用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And scoring is where I spend a lot of my time, which is basically trying to think about the robustness of how you measure results. And I imagine most people here are pretty good at thinking about things like that. And I think it's really worth spending the time once you have a configuration of how to run evaluations, thinking about the robustness of our evals. A Slack message that I probably can't show live on the screen that I got from one of my teammates today made me very happy, where he basically just spent all of yesterday thinking about the health of our evaluations and the drift between our evaluations and production. And I think that kind of mental model of like you know why are things working well, why are things not working well, what are the gaps that we see in these two patterns is really useful.</p>
+</details>
+<p data-translation="zh">就我们而言，Weights and Biases 的 Aria 用两种模式给自己打分：一种是规范性评分（normatively），基本上就是判断我们是否通过了任务；另一种是相对性评分（relativistically），比如我们可以设定风格，一个变体会向用户提问，另一个变体不向用户提问，然后通过相对评分看看哪一个表现更好。从强化学习的角度来看，这是一个很传统的公式。当然，如果你在并行运行这些任务，跑完之后得清理销毁环境（tear down），因为你要重新启动，而且不想把同事的工作给覆盖掉。我们待会儿看看这个项目里会发生什么，因为我现在有一堆同事正在跑评估，正好看看 Aria 表现如何。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In our case, Weights and Biases Aria scores itself in two patterns, which is normatively, which gives us basically did we pass a task or not, and then relativistically where we can set styles based on one variant where it asks questions to the user and one variant where it doesn't ask questions to the user, and we can sort of see which one behaves better with a relative scoring. So a pretty traditional formulation from a reinforcement learning standpoint. And then of course, if you're running this in parallel, you got to tear it down because you want to start it again and you don't want to clobber your teammates' work, etc. And so we'll see what happens in this project because a bunch of my teammates are running evals right now, and so we'll see how Aria performs.</p>
+</details>
+<h3 id="评估任务与轨迹数据" data-reading-heading="">评估任务与轨迹数据</h3>
+<p data-translation="zh">更传统地说，在任务层面，评估任务其实就是 YAML 规范，我们用它来定义环境的起始条件、一批用户配置，以及我们最终想要达到的结束条件。在我们的场景里，任务是来自用户的流程，所以我们用三种方式来模拟它们。第一种是简单的纯文本，比如“嘿，这是给 Aria 的一条指令”。你可以想象，刚才在这边聊天窗口里生成的任务——把生产中的一条特定 trace 记录进我们的本地框架——其实就是我问它的一个简单问题，让它自己去做自动化研究。我们可以直接让它继续，那个任务就只是对它的一个单轮提问。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then you know more traditionally on tasks, I think the eval tasks are just YAML specifications that we define as a starting condition of an environment with a bunch of user configurations, as well as then an ending condition that we sort of want to get to. In our case, tasks are flows from users, so we simulate them in three ways. We do just simple text, which is like hey, here's an instruction to Aria. You might imagine that the task that it generates in this chat over here, where it's logging a specific trace from production into our local framework, actually looks like you know just a simple question that I asked it basically, which was that question of Aria doing auto research itself. We can just ask it to continue. As it does that, and that task is just a single question to it.</p>
+</details>
+<p data-translation="zh">还有其他类型的任务变体：我们模拟一个带有用户画像（persona）的语言模型，然后让它“假装你是这个用户，按特定顺序问某些问题”，这样我们就能模拟多轮环境以及与 agent 的交互。然后就是大量地跑这些任务。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There's other variants of the tasks that exist as well, where we simulate a language model that has a persona from a user, and we ask it, hey, pretend to be this user, ask certain questions in a particular order so that we can simulate multi-turn environments and interactions with our agent. And then you just run a bunch of these.</p>
+</details>
+<p data-translation="zh">我们一共有 886 个任务。我们按级别对它们进行分类，开放给产品团队，让他们判断这些任务是否足够好，或者是否反映了我们基准测试所关心的内容，然后我们就反复运行这些任务。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we have 886 tasks. We categorize them by levels. We expose them to our product team so that they can decide whether or not the tasks are good enough or they reflect things that we care about from our benchmarks, etc. And then we just run them a bunch of times.</p>
+</details>
+<p data-translation="zh">归根结底，轨迹（trajectories）才是核心，是我每天打交道的数据。我查看线上流量里存在的生产 trace 和离线 trace，努力从这两者中挖掘行为模式。我们自己构建工具来理解 trace，比如在生产和离线两端都在运行的这个行为 trace 项目。这就是评估飞轮。本质上，生产环境里的每一次失误——以及每一次出色的表现，因为我觉得朝正向爬坡优化也很有用——都会变成我们 agent 框架里的一个任务，我们用它来定义 agent 并让它变得更好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah, and then you know the ultimate thing here is that the trajectories like the meat and the data that I live behind. And so I look at our production traces that exist in our traffic and our offline traces that exist, and I really try to exploit the behavior patterns from both of those. And so we build tooling ourselves to understand our traces. We have like this behavior trace project, etc. That we run in both prod and offline. And yeah, that's the eval flywheel. So you know fundamentally every production miss or every production goodness as well, because I think it's useful to hill climb in a positive direction becomes a task for our agent framework, and so we use that to sort of define the agent and make it better.</p>
+</details>
+<p data-translation="zh">这些都是直接来自 Weave 的真实分数。我们有很多不同的衡量类别。我觉得 agent 在概念指导方面非常出色，我们希望它在项目错误分析方面做得更好。我们尽量把任务出得越难越好，真正考验这东西的成色。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And these are you know our real scores straight from Weave. So we have a bunch of different categories that we measure ourselves on. I think the agent is really good at conceptually guiding you. We want to make it better at doing some error analysis for projects. You know we try to make these as difficult as possible for the agent to really test the metal of how this thing performs.</p>
+</details>
+<h3 id="演示结果与评估飞轮" data-reading-heading="">演示结果与评估飞轮</h3>
+<p data-translation="zh">现在我切回 Aria。大概还剩五分钟，我们演示一下它实际在做什么。现在它正在跑一堆代码，试图把这条生产 trace 提取出来并记录到框架里。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so I'll hop back to Aria now. There's sort of five minutes left with sort of a demo of what it's actually doing. So right now it's going to run a bunch of code as it's trying to rip this production trace and log it into the framework.</p>
+</details>
+<p data-translation="zh">如果我切到刚才用那段长提示词触发的现场演示，Aria 会告诉我它跑过的研究任务，我们可以点开其中一些链接。我让它用 Weights and Biases Reports 把刚才的运行结果写成一份报告。往下翻一下，可以看到这就是它刚刚记录的最新的生产 trace。它给自己写了一个新任务，运行了它，然后打了分。这就是生产变体在我们的特定任务上接受基准测试的结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If I hop into this live demo that I just triggered with that nice long prompt, you know Aria is going to tell me the research runs that it did, so we can click through some of these links. I asked it to write a report using Weights and Biases reports from the run that it just had. If we scrub this, we can see that this is the most recent production trace that it just logged. It wrote itself a new task, ran it, and then scored it. And so this is like the production variant getting benchmarked on our specific task.</p>
+</details>
+<p data-translation="zh">看看它生成的报告，这就是我让它做的演示。它拿了一条真实的 WB agent trace，把它转成了一个 WBf 回归任务。WBf 是我构建的工厂，即 Weights and Biases agent factory，这是我们离线基准测试的核心机制。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If we look at the report that it generated, this is the demo that I asked it to do. So you know it ran a real WB agent trace, turned it into a WBf regression task. WBf is the factory that I build, which is the Weights and Biases agent factory. That's the principle behind our offline benchmarking.</p>
+</details>
+<p data-translation="zh">它识别出问题在于我们没有在沙盒里正确调用我们的一个 SDK 方法 Weave log。它复现了源 trace（我们可以点进去看），然后运行了 agent 的多个变体，看看怎么让自己变得更好。它还添加了一个爬坡优化目标，基本上就是说明该怎么修复它。跑完 trace 后，我们就能看到它最后给出的解释，说明生产变体和候选变体的表现到底如何。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>It identified that the problem was that we weren't calling Weave log one of our SDK calls properly in the sandbox. It replicates the source trace, which we can click into here, and then runs a bunch of variants of the agent to see how it makes itself better. And so you know it added a hill climb target, which was basically here's what to do to fix it. Ran the trace, and then we can see if it gives us a little explanation of exactly what happened at the end. How did the prod versus candidate variant perform?</p>
+</details>
+<p data-translation="zh">这就是我现在的日常工作环境。我觉得这个飞轮对我来说特别有吸引力：我不需要回到 Claude Code 里去写离线基准测试、费尽心思去想希望 agent 做什么，而是直接在这个平台里工作，在生产追踪项目和离线评估项目之间切换——一边看着 Aria 自我构建时不断涌入的生产 trace，一边切回离线评估项目看团队在做什么、我在做什么，以及我们要对生产 skill 或 agent 变体做什么修改。看着它跑起来，我觉得我们面临的一个大挑战是：对于这类任务，很容易进入所谓的“自动模式”（auto mode），只想看 agent 把所有事情都干了。我大概有八个月没写过一行代码了，因为我都是让 Claude 帮我写的。这确实是个好模式，但它并不能免除我们思考如何改进的责任。我觉得用这些工具来改进它们自己非常有价值，因为你可以把更多时间花在灰色地带里，真正去思考怎么让这个系统变得更好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And you know this is now what I live in. And so I think the flywheel here is exceptionally compelling for me, where instead of going back to my Claude code and writing offline benchmarks and trying to think about what I want the agent to do, I'm just going to live in this platform instead and hop between my production tracing project where I'm looking at traces roll in as they come through over time, where Aria is you know building itself, and then hop back into my offline evaluation project to sort of see what my team is doing, what I'm doing, and what changes I want to make. What change did we make to the prod skill or to the agent variant, etc. And you know to sort of like watch this thing roll out, I think a big challenge that we have is it's really easy to go like auto mode for some of these tasks where you want to just see the agent do everything, and I haven't written a line of code in maybe eight months because I just tell Claude to write all my code for me, and that's a really nice pattern, but it doesn't absolve yourself of the thought behind how we want to make improvements. And I think using these tools to improve themselves is very valuable because you get to spend more of your time in the gray of actually trying to think how we make this system better, right?</p>
+</details>
+<p data-translation="zh">所以如果你正在构建 agent，我强烈建议你用 Weights and Biases 来追踪它。我们还有一个非常出色的模型追踪平台。我们在这里展示的其他一些演示，还包括 Aria 在核心 Weave 基础设施上的 H200 上训练机器学习模型，以及为 Karpathy 的 NanoChat 之类的项目或全规模生产项目做自动化研究。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And so if you're building an agent, I implore you to use Weights and Biases to both track that agent, etc. We have a really excellent model tracking platform as well. So some of the other demos that we've shown here are Aria training machine learning models on H200s running on core Weave infrastructure and doing auto research for Carpathy's NanoChat, etc. Or full scale production projects.</p>
+</details>
+<p data-translation="zh">但在这个例子里，最让我兴奋的是我现在不需要离开这个平台就能完成工作了。我有生产侧的完整可观测性，也有离线侧的完整可观测性。看 Aria 说的话，它正在代表我运行大量评估来改进自己。我刚才提到的那种自动模式真的很让人兴奋，因为现在我可以把所有时间都花在思考如何让这个系统更好地自我强化、怎么给它加上紧凑的护栏（guardrails），让它成为对你们所有人、也自然对我自己更有用的工具。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But I think the exciting thing in this case for me is that I don't need to leave this platform in order to do my job now, right? I have full observability from a production standpoint. I have full observability from an offline standpoint. And if we look at you know the things that Aria is saying, it's running lots of evaluations on my behalf to improve itself. And that auto mode that I just mentioned is really exciting because now I get to spend all of my time thinking about how I can make this system reinforce itself better. The tight little guardrails that I can put around it to make it a more useful tool for all of you and then inherently for me.</p>
+</details>
+<p data-translation="zh">这就是一个快速的演示。我们可以看一下 Aria 刚才生成的生产调用 trace，这是它刚刚运行的评估。如果点进实际的 trace，可以看到 Aria 做了很多工作，运行了 predict 和 score 列，执行了一批工具调用。切回聊天窗口，就能看到它实际运行的变体。看起来候选变体只是往系统提示词或某个 skill 里注入了一段简短的提示词，用来解决并缓解那个具体的 SDK 错误。这种从生产到仿真、再由 agent 自己定义改进方向的复现模式，就是我最希望大家带走的收获。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But yeah, that's a that's a quick demo. We can we can look at the production call trace that we have here from Aria. This is the evaluation that it just ran. So if we look into like the actual trace, we'll see that you know Aria did a bunch of work. It ran this predict and score column. We have a bunch of tool calls that ran, and you know if we hop back into the chat, we'll see the actual variant that it ran. It looks like the candidate variant just had a tight little prompt that we injected into the system prompt or in one of the skills to sort of solve that exact SDK error and mitigate it, and that kind of replication from production to simulation to agent then defining the improvement pattern is the thing that I really would like to leave everybody with.</p>
+</details>
+<p data-translation="zh">这就是核心的 Weave Aria，欢迎来到 Weights and Biases。希望今天的分享有意思，讲清楚了我们如何决定构建离线评估指标、如何从生产环境提取数据、构建这些 agent 的飞轮，以及我每天都在思考的事情。好了，我们开始吧，非常感谢大家。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's core Weave Aria. Welcome to Weights and Biases. I hope that was an interesting talk and sort of how we decide to build our offline evaluation metrics, how we reap data from production, and the flywheel of trying to build these agents and the things that I think about on a day to day basis. And yeah, let's get started. Thank you all so much.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Zubin Isola" class="entity-link person-link">Zubin Isola</a>, <a href="/search/?q=Tim" class="entity-link person-link">Tim</a>, <a href="/search/?q=Karpathy" class="entity-link person-link">Karpathy</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Weights and Biases" class="entity-link company-link">Weights and Biases</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Aria" class="entity-link product-link">Aria</a>, <a href="/search/?q=Weave" class="entity-link product-link">Weave</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=NanoChat" class="entity-link product-link">NanoChat</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

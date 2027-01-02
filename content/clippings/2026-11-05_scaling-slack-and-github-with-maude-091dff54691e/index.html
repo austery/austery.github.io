@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>与 Maude Lemaire 探讨 Slack 和 GitHub 的扩展之道</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">与 Maude Lemaire 探讨 Slack 和 GitHub 的扩展之道</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-05</span>
+    
+
+    <header class="article-header">
+      
+      <h1>与 Maude Lemaire 探讨 Slack 和 GitHub 的扩展之道</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">scaling</span>
+      
+        <a class="tag-link" href="/tags/system-architecture/">system-architecture</a>
+      
+        <span class="tag-pill tag-pill--no-page">slack</span>
+      
+        <span class="tag-pill tag-pill--no-page">github</span>
+      
+        <a class="tag-link" href="/tags/performance/">performance</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文通过 Slack 和 GitHub 的扩展案例，探讨了大规模软件系统的工程挑战。Maude Lemaire 分享了在 Slack 通过限制自定义表情和构建专用工具解决“惊群效应”及 WebSocket 负载测试问题的经验，以及在 GitHub 处理 Rails 单体应用和数据库分片限制（如散列查询问题）的教训。此外，文章还讨论了在 AI 时代保持人类工程判断力的重要性，以及平台工程师与产品工程师轮岗的建议。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/scaling-slack-and-github-with-maude" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-05T00:00:00.000Z">2026-11-05</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>6 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E8%8A%82%E7%9B%AE%E7%94%B1%E4%BB%A5%E4%B8%8B%E8%B5%9E%E5%8A%A9%E5%95%86%E6%8F%90%E4%BE%9B%E6%94%AF%E6%8C%81brought-to-you-by">本期节目由以下赞助商提供支持（Brought to You by）</a></li><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E5%86%85%E5%AE%B9in-this-episode">本期内容（In this episode）</a></li><li class="outline-h3"><a href="#%E4%B8%8E-maude-%E5%AF%B9%E8%AF%9D%E7%9A%84%E6%A0%B8%E5%BF%83%E8%A6%81%E7%82%B9takeaways-from-the-conversation-with-maude">与 Maude 对话的核心要点（Takeaways from the conversation with Maude）</a></li><li class="outline-h3"><a href="#%E4%B8%8E%E6%9C%AC%E6%9C%9F%E8%8A%82%E7%9B%AE%E7%9B%B8%E5%85%B3%E7%9A%84the-pragmatic-engineer%E6%B7%B1%E5%BA%A6%E6%96%87%E7%AB%A0the-pragmatic-engineer-deepdives-relevant-for-this-episode">与本期节目相关的《The Pragmatic Engineer》深度文章（The Pragmatic Engineer deepdives relevant for this episode）</a></li><li class="outline-h3"><a href="#%E6%97%B6%E9%97%B4%E6%88%B3timestamps">时间戳（Timestamps）</a></li><li class="outline-h3"><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99references">参考资料（References）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">Maude Lemaire 分享了扩展 Slack 和 GitHub、提升 Cursor 性能的经验教训，以及如何在利用 AI 的同时将工程判断力掌握在人类手中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Maude Lemaire shares lessons from scaling Slack and GitHub, improving performance at Cursor, and using AI while keeping engineering judgment in human hands.</p>
+</details>
+<p data-translation="zh">立即在 <a href="https://youtu.be/x6WqD4qHxSc">YouTube</a>、<a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a> 和 <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a> 上收听和观看。本期节目的文字实录位于本页顶部，时间戳位于底部。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Listen and watch now on <a href="https://youtu.be/x6WqD4qHxSc">YouTube</a>, <a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a>, and <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a>. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+</details>
+<h3 id="本期节目由以下赞助商提供支持brought-to-you-by" data-reading-heading="">本期节目由以下赞助商提供支持（Brought to You by）</h3>
+<p><img src="https://substackcdn.com/image/fetch/$s_!AlJu!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e3d3c6f-6a37-411e-aa1a-dfcefc979af3_1600x140.png" alt=""></p>
+<p data-translation="zh">• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – tpuf 工程团队正在从第一性原理出发，彻底重新设计他们的存储架构。而且他们把整个过程都记录了下来！他们取得了惊人的进展；快来看看：<a href="http://turbopuffer.com/v3">turbopuffer.com/v3</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – The tpuf eng team is completely redesigning their storage architecture from first principles. And they’re documenting all of it! They made epic progress; take a look: <a href="http://turbopuffer.com/v3">turbopuffer.com/v3</a></p>
+</details>
+<p data-translation="zh">• <a href="https://antithesis.com/pragmatic">Antithesis</a> – 放心让 AI agent 处理关键系统，无需担心正确性。Antithesis 会在恶劣环境中运行你的完整系统，分析其行为，并完美复现每一个问题。<a href="https://antithesis.com/pragmatic">了解更多</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://antithesis.com/pragmatic">Antithesis</a> – use AI agents to work on critical systems without worrying about correctness. Antithesis runs your complete system in a hostile environment, analyzes its behavior, and reproduces every issue perfectly. <a href="https://antithesis.com/pragmatic">Learn more</a></p>
+</details>
+<p data-translation="zh">• <a href="https://entire.io/pragmatic">Entire</a> – Entire <a href="https://entire.com/about?utm_source=pragmatic#code-hosting">推出了</a>自己的 Git 托管平台，发布了 <a href="https://entire.com/about?utm_source=pragmatic#continuous-memory">Continuous Memory</a>，并重新发明了 pull request（称为 <a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a>）。当 agent 在根据反馈迭代并不断推送新改动时，Trails 是一种自然得多的工作流——而且你对改动何时准备好合并拥有更多的上下文和控制权。<a href="https://entire.com/pragmatic">去看看吧</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://entire.io/pragmatic">Entire</a> – Entire <a href="https://entire.com/about?utm_source=pragmatic#code-hosting">launched</a> its own Git forge, shipped <a href="https://entire.com/about?utm_source=pragmatic#continuous-memory">Continuous Memory</a>, and reinvented the pull request (called <a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a>). Trails are a much more natural workflow when agents keep pushing new changes, after iterating on feedback – and you have more context and control on when a change is ready to merge. <a href="https://entire.com/pragmatic">Check it out</a></p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!Patg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2711f84-e939-4315-a4b4-4462f1e45735_2360x1338.png"><img src="https://substackcdn.com/image/fetch/$s_!Patg!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc2711f84-e939-4315-a4b4-4462f1e45735_2360x1338.png" alt=""></a></p>
+<p data-translation="zh">面向 agentic 开发的重新构想的 pull request 概念：Entire 将其称为“<a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a>”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The reimagined concept of the pull request for agentic development: Entire calls them ‘<a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a>’</p>
+</details>
+<h3 id="本期内容in-this-episode" data-reading-heading="">本期内容（In this episode）</h3>
+<p data-translation="zh">在 Slack 和 GitHub 这样的公司，扩展大型热门产品需要做些什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What is involved in scaling up large, popular products at places like Slack and GitHub?</p>
+</details>
+<p data-translation="zh">我们从首席工程师、<a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523/">《</a><a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523/">Refactoring at Scale: Regaining Control of Your Codebase</a>》的作者 <a href="https://www.linkedin.com/in/lemairemaude">Maude Lemaire</a> 那里获得了内部视角。她在 Slack 工作了近八年，领导后端性能基础设施团队，之后加入 GitHub 解决数据库扩展挑战。最近，她在 Cursor 致力于提升性能——包括首字延迟（time to first token）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We get an insider’s view on this from <a href="https://www.linkedin.com/in/lemairemaude">Maude Lemaire</a>, a principal engineer and author of <a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523/">‘</a><a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523/">Refactoring at Scale: Regaining Control of Your Codebase</a>.’ She spent nearly eight years at Slack, where she led the backend performance infrastructure team, before joining GitHub to tackle database scaling challenges. Most recently, she worked on improving performance at Cursor – including time to first token.</p>
+</details>
+<p data-translation="zh">在本期《The Pragmatic Engineer》中，Maude 和我深入探讨了扩展全球一些最大型软件产品的挑战。我们探讨了 Slack 如何应对不断增长的企业客户数量，它如何演进负载测试方法，以及 Maude 在扩展 Slack 基础设施近八年期间学到的经验教训。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In this episode of The Pragmatic Engineer, Maude and I dig into the challenges of scaling some of the world’s largest software products. We explore how Slack handled growing numbers of enterprise customers, how it evolved its approach to load testing, and the lessons Maude learned during nearly eight years of scaling Slack’s infrastructure.</p>
+</details>
+<p data-translation="zh">她还告诉我们 2024 年 Copilot 刚起飞时加入 GitHub 是什么感觉，处理 GitHub 庞大的 Rails 单体应用的挑战，以及 Maude 如何在工作中使用 AI——同时将判断和决策牢牢掌握在自己手中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>She also tells us what it was like joining GitHub in 2024 when Copilot was taking off, the challenges of working with GitHub’s gigantic Rails monolith, and how Maude uses AI in her work – while keeping judgment calls and decision-making firmly in her own hands.</p>
+</details>
+<h3 id="与-maude-对话的核心要点takeaways-from-the-conversation-with-maude" data-reading-heading="">与 Maude 对话的核心要点（Takeaways from the conversation with Maude）</h3>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc">https://www.youtube.com/watch?v=x6WqD4qHxSc</a></p>
+<p data-translation="zh">以下是我们讨论中的八个有趣观点：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here are eight interesting points from our discussion:</p>
+</details>
+<ol data-translation="zh">
+<li>即使没有竞争，性能也应该重要。2015 年，由于网站上的一张高分辨率首图，Rent the Runway 的主页完全加载最多需要 10 秒。Maude 被告知这不是问题，因为没有竞争对手需要担心。她不这么认为：“最好的竞争是与自己的竞争，知道自己可以做得更好，知道自己可以带来更好的体验，”她说。Maude 没有征求许可，就花了一些空闲时间加快了网站速度，因为这是正确的决定。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol>
+<li>Performance should matter even if there’s no competition. In 2015, the homepage of Rent the Runway took up to 10 seconds to fully load due to a high-resolution hero image on the site. Maude was told it wasn’t an issue because there were no competitors to worry about. She thought differently: “The best competition is competition with yourself, knowing that you can do better, knowing that you can drive a better experience, ” she said. Maude spent some free time on speeding up the website without asking for permission to do so because it was the right call.</li>
+</ol>
+</details>
+<ol start="2" data-translation="zh">
+<li>Slack 将自定义表情符号限制为 23 个，以避免惊群效应。这里有一个<a href="https://en.wikipedia.org/wiki/Thundering_herd_problem">惊群效应</a>的例子：一个有 10 万名成员的 Slack 频道的 CEO 发布了一条消息：“周五全体放假！”作为回应，人们开始发送自定义表情符号——几百个。问题是，每一个自定义表情符号都必须扇出（fan out）给所有 10 万名用户。10 个自定义表情符号就是 100 万次扇出，100 个就是 1000 万次；网络负载非常巨大！Slack 将自定义表情符号限制为 23 个，以避免这个问题。实际上，少了第 24 个自定义表情符号也不会有人想念。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="2">
+<li>Slack limits custom emojis to 23 to avoid thundering herds. Here’s an example of a <a href="https://en.wikipedia.org/wiki/Thundering_herd_problem">thundering herd</a>: the CEO of a 100,000-member Slack channel posts “everyone gets Friday off!” In response, people start posting custom emojis – hundreds of them. The problem is that every single custom emoji has to fan out to all 100,000 users. With 10 custom emojis, that’s 1,000,000 fan-outs, with 100 it’s 10,000,000; a lot of network load! Slack limits custom emojis to 23 to avoid this problem. In reality, the absent 24th custom emoji is not missed.</li>
+</ol>
+</details>
+<ol start="3" data-translation="zh">
+<li>事件洪泛可能会拖垮 Slack 重度用户的机器。事件洪泛是惊群效应的表亲：当单个客户端被通过其自身 WebSocket 传入的事件淹没时，就会发生这种情况。例如，当一名 IT 员工登录了许多繁忙的频道，而这些频道都收到了“周五全体放假！”的消息——以及所有相关的自定义表情符号和消息。这位“重度用户”会突然收到大量没有去重的消息，机器就会不堪重负。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="3">
+<li>Event floods can cripple the machines of Slack’s power users. Event floods are the cousin of thundering herds: they occur when a single client is overwhelmed by events coming through its own WebSocket. For example, when an IT worker is logged into lots of busy channels and they all receive the “everyone gets Friday off!” message – along with all the associated custom emojis and messages. This “power user” gets a sudden influx of messages with no deduplication and they struggle.</li>
+</ol>
+</details>
+<ol start="4" data-translation="zh">
+<li>用简单的方法对 50 万个 WebSocket 连接进行负载测试，每次运行需要花费 15 万美元。一位拥有 50 万用户的新客户即将签约 Slack，Maude 需要运行负载测试以确认服务能够承受负载。最初，她计划启动无头 Chrome 实例——每个实例运行一个 Slack 会话，每台实例每五小时会话的费用为 0.37 美元。总价会贵得离谱。相反，Maude 构建了一个名为 <a href="https://slack.engineering/load-testing-with-koi-pond/">Koi Pond</a> 的工具，用 Go 编写，用于启动精简版的 Slack（“Koi”）来建立 WebSocket 连接。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="4">
+<li>Load testing 500,000 WebSocket connections the simple way would have cost $150,000 per run. A new customer with 500,000 users was about to sign up to Slack, and Maude needed to run a load test to confirm the service could handle the load. Initially, she planned to spin up headless Chrome instances – each instance running a Slack session, and that would have cost $0.37 per five-hour session, per instance. The total price would’ve been crazily expensive. Instead, Maude built a tool called <a href="https://slack.engineering/load-testing-with-koi-pond/">Koi Pond</a> that spins up slimmed-down versions of Slack (‘Koi’), written in Go to establish the WebSocket connections.</li>
+</ol>
+</details>
+<ol start="5" data-translation="zh">
+<li>Active Record 的缺点：数据库负载过高！GitHub 过去是一个 Ruby on Rails 单体应用，使用 <a href="https://guides.rubyonrails.org/active_record_basics.html">Active Record</a> 作为数据库抽象层。这导致了意想不到的负载：GitHub 的主页在大多数重新加载时都会从数据库获取实时数据，加载主页通常会跨三个数据库集群触发 100 条 SQL 查询。这向 Maude 揭示了像 Active Record 这样的抽象的缺点：当开发者使用它时，他们不知道也不关心自己在为正在开发的功能获取数据时，无意中给数据库增加了多少额外负载。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="5">
+<li>Active Record downside: too much database load! GitHub used to be a Ruby on Rails monolith, which used <a href="https://guides.rubyonrails.org/active_record_basics.html">Active Record</a> as a database abstraction layer. This caused unexpected load: GitHub’s home page fetched live data from the database for most reloads, and loading the home page regularly triggered 100 SQL queries across three database clusters. This revealed a downside of abstractions like Active Record to Maude: when devs used it, they didn’t know or care about the additional load they unwittingly placed on the database while fetching data for whatever they were working on.</li>
+</ol>
+</details>
+<ol start="6" data-translation="zh">
+<li>由于分散查询（scatter query）问题，GitHub 无法添加超过 16 个数据库分片。分散查询是指没有主键（分片键）的查询，它需要在所有<a href="https://en.wikipedia.org/wiki/Shard_%28database_architecture%29">分片实例</a>上运行。但分片越多，这类查询就越慢。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="6">
+<li>GitHub could not add more than 16 database shards because of scatter query problems. A scatter query is one without a primary key (a sharding key), and it needs to be run across all <a href="https://en.wikipedia.org/wiki/Shard_%28database_architecture%29">shard instances</a>. But more shards make such queries slower.</li>
+</ol>
+</details>
+<p data-translation="zh">当年在 GitHub，许多通过 Active Record 发出的查询（其中很多在主页上）都是分散查询。这个限制阻止了 GitHub 添加超过 16 个分片。我觉得这个细节非常迷人：它说明了为什么一个对开发者友好的抽象（Active Record）实际上可能在基础设施层面造成严重痛苦！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Back in the day at GitHub, lots of queries made through Active Record (many on the homepage) were scatter queries. This limitation prevented GitHub from adding more than 16 shards. I find this detail fascinating: it shows why a developer-friendly abstraction (Active Record) can actually cause severe pain at the infra level!</p>
+</details>
+<ol start="7" data-translation="zh">
+<li>对于平台工作，Maude 会亲自验证她从 LLM 获得的每一项内容。在做基础性工作时，Maude 非常注重验证 LLM 的输出，因为她相信宏伟的建筑只能建立在稳固的基础之上。将“基础性”和“非基础性”工作分开，以便对前者（最关键的类型）给予更多关注，这是一个很有趣的方法。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="7">
+<li>For platform work, Maude personally verifies everything she gets from an LLM. When doing foundational work, Maude pays close attention to verifying the output of LLMs because she believes that ambitious structures can only be built on stable foundations. It’s an interesting approach to separate “foundational” and “non-foundational” work in order to give more attention to the former, most critical, type.</li>
+</ol>
+</details>
+<ol start="8" data-translation="zh">
+<li>平台工程师和产品工程师应该更多地轮岗。Maude 共事过的最好的平台工程师，都是那些曾多次重新实现类似功能、对重复性繁琐工作感到厌倦，于是构建工具一劳永逸地消除它们的产品工程师。但当平台工程师与产品开发脱节、远离工程师使用产品的体验时，问题就会出现。为了解决这个问题，Maude 建议实行轮岗周期：让平台工程师加入产品团队去构建功能，让产品工程师加入平台团队。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="8">
+<li>Platform and product engineers should rotate more. The best platform engineers Maude has worked with are product engineers who reimplemented similar features a few times, grew frustrated with the repetitive toil, and so built tools to remove it once and for all. But an issue arises when platform engineers become detached from product development and drift away from engineers’ experience of using the product. To remedy this, Maude suggests rotation cycles where a platform engineer joins a product team to build a feature, and a product engineer joins the platform team.</li>
+</ol>
+</details>
+<h3 id="与本期节目相关的the-pragmatic-engineer深度文章the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">与本期节目相关的《The Pragmatic Engineer》深度文章（The Pragmatic Engineer deepdives relevant for this episode）</h3>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/cursor">真实世界的工程挑战：构建 Cursor</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/cursor">Real-world engineering challenges: building Cursor</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/pushing-software-engineering-limits">用“餐巾纸数学”突破软件工程极限</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/pushing-software-engineering-limits">Pushing software engineering limits with “napkin math”</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">代码审查正在发生什么变化？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">What is happening with code reviews?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/why-reliability-is-hard-at-scale">为什么大规模下的可靠性很难：基础设施故障的经验教训</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/why-reliability-is-hard-at-scale">Why reliability is hard at scale: learnings from infrastructure outages</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/reliability-engineering">什么是可靠性工程？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/reliability-engineering">What is Reliability Engineering?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/migrations">做得好的迁移</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/migrations">Migrations Done Well</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/shipping-to-production">发布到生产环境</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/shipping-to-production">Shipping to Production</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/program-platform-split-uber">Uber 的平台与项目团队拆分</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/program-platform-split-uber">The Platform and Program Split at Uber</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/github">GitHub 的现在、过去和未来</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/github">The present, past and future of GitHub</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/why-performant-code-matters-but-gets">为什么高性能代码很重要（但却被广泛忽视），与 Casey Muratori 对谈</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/why-performant-code-matters-but-gets">Why performant code matters (but gets widely ignored), with Casey Muratori</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/designing-data-intensive-applications">与 Martin Kleppmann 探讨《数据密集型应用系统设计》</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/designing-data-intensive-applications">Designing Data-intensive Applications with Martin Kleppmann</a></p>
+</details>
+<h3 id="时间戳timestamps" data-reading-heading="">时间戳（Timestamps）</h3>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc">00:00</a> 开场</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc">00:00</a> Intro</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=195s">03:15</a> 早年经历与走上软件工程之路</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=195s">03:15</a> Early years and path to software engineering</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=452s">07:32</a> 在 Rent the Runway 的第一份工作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=452s">07:32</a> First job at Rent the Runway</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=557s">09:17</a> HipChat 数据泄露事件</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=557s">09:17</a> The HipChat data leak</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=654s">10:54</a> 加入 Slack 以及扩展的挑战</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=654s">10:54</a> Joining Slack and the challenges of scaling</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=1590s&amp;pp=0gcJCWMAwfN6Pr3D">26:30</a> 负载测试与惊群效应</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=1590s&amp;pp=0gcJCWMAwfN6Pr3D">26:30</a> Load testing and thundering herds</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=1949s">32:29</a> 事件洪泛</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=1949s">32:29</a> Event floods</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=2310s">38:30</a> Slack 负载测试的演进</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=2310s">38:30</a> Evolving load testing at Slack</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=2918s">48:38</a> 2024 年加入 GitHub</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=2918s">48:38</a> Joining GitHub in 2024</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=3412s">56:52</a> Rails 单体应用的挑战</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=3412s">56:52</a> The challenges of the Rails monolith</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=3746s">1:02:26</a> Maude 如何使用 AI</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=3746s">1:02:26</a> How Maude uses AI</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=4360s">1:12:40</a> 给对产品/平台工作感兴趣的工程师的建议</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=x6WqD4qHxSc&amp;t=4360s">1:12:40</a> Advice for engineers interested in product/platform work</p>
+</details>
+<h3 id="参考资料references" data-reading-heading="">参考资料（References）</h3>
+<p data-translation="zh">在哪里可以找到 Maude Lemaire：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Where to find Maude Lemaire:</p>
+</details>
+<p>• X: <a href="https://x.com/QcMaude">https://x.com/QcMaude</a></p>
+<p>• LinkedIn: <a href="https://www.linkedin.com/in/lemairemaude">https://www.linkedin.com/in/lemairemaude</a></p>
+<p data-translation="zh">• 网站：<a href="https://maudethecodetoad.com/">https://maudethecodetoad.com</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Website: <a href="https://maudethecodetoad.com/">https://maudethecodetoad.com</a></p>
+</details>
+<p>节目中提到的内容：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Mentions during the episode:</p>
+</details>
+<p>• The Manager’s Path: A Guide for Tech Leaders Navigating Growth and Change: <a href="https://www.amazon.com/dp/1491973897">https://www.amazon.com/dp/1491973897</a></p>
+<p data-translation="zh">• Building Koi Pond: Simulating Millions of Slack Clients：<a href="https://www.thestrangeloop.com/2023/building-koi-pond-simulating-millions-of-slack-clients.html">Strange Loop</a>、<a href="https://leaddev.com/technical-direction/building-koi-pond-simulating-millions-slack-clients">LeadDev</a>、<a href="https://leaddev.com/wp-content/uploads/2022/12/Building-Koi-Pond-Simulating-Millions-of-Slack-Users.pdf">演示文稿 PDF</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Building Koi Pond: Simulating Millions of Slack Clients: <a href="https://www.thestrangeloop.com/2023/building-koi-pond-simulating-millions-of-slack-clients.html">Strange Loop</a>, <a href="https://leaddev.com/technical-direction/building-koi-pond-simulating-millions-slack-clients">LeadDev</a>, <a href="https://leaddev.com/wp-content/uploads/2022/12/Building-Koi-Pond-Simulating-Millions-of-Slack-Users.pdf">Presentation PDF</a></p>
+</details>
+<p data-translation="zh">• 使用 Koi Pond 进行负载测试：<a href="https://slack.engineering/load-testing-with-koi-pond/">https://slack.engineering/load-testing-with-koi-pond/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Load Testing with Koi Pond: <a href="https://slack.engineering/load-testing-with-koi-pond/">https://slack.engineering/load-testing-with-koi-pond/</a></p>
+</details>
+<p data-translation="zh">• 惊群效应（Thundering herd problem）：<a href="https://en.wikipedia.org/wiki/Thundering_herd_problem">https://en.wikipedia.org/wiki/Thundering_herd_problem</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Thundering herd problem: <a href="https://en.wikipedia.org/wiki/Thundering_herd_problem">https://en.wikipedia.org/wiki/Thundering_herd_problem</a></p>
+</details>
+<p>• Flamework: <a href="https://github.com/exflickr/flamework">https://github.com/exflickr/flamework</a></p>
+<p>• Vitess: <a href="https://vitess.io/">https://vitess.io/</a></p>
+<p>• Prisma: <a href="https://www.prisma.io/">https://www.prisma.io/</a></p>
+<p>• Uchat: <a href="https://www.uber.com/us/en/blog/uchat/">https://www.uber.com/us/en/blog/uchat/</a></p>
+<p>• Mattermost: <a href="https://mattermost.com/">https://mattermost.com/</a></p>
+<p>• Rent the Runway: <a href="https://www.renttherunway.com/">https://www.renttherunway.com/</a></p>
+<p data-translation="zh">• 2038 年问题：<a href="https://en.wikipedia.org/wiki/Year_2038_problem">https://en.wikipedia.org/wiki/Year_2038_problem</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Year 2038 problem: <a href="https://en.wikipedia.org/wiki/Year_2038_problem">https://en.wikipedia.org/wiki/Year_2038_problem</a></p>
+</details>
+<p>• HipChat: <a href="https://en.wikipedia.org/wiki/HipChat">https://en.wikipedia.org/wiki/HipChat</a></p>
+<p data-translation="zh">• 大规模重构：重新掌控你的代码库：<a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523">https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Refactoring at Scale: Regaining control of your codebase: <a href="https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523">https://www.oreilly.com/library/view/refactoring-at-scale/9781492075523</a></p>
+</details>
+<p data-translation="zh">• X 上关于构建 uChat 的讨论串：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Thread about building uChat on X:</p>
+</details>
+<p><a href="https://x.com/GergelyOrosz/status/2032840848979755012"><img src="https://substackcdn.com/image/fetch/$s_!iuo8!,w_40,h_40,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F673095429748350976%2Fei5eeouV.png" alt="X avatar for @GergelyOrosz">  Gergely Orosz@GergelyOrosz       哦，HipChat 甚至在更早之前就在 Uber 崩溃过（顺便说一句，Atlassian 真的把 HipChat 搞砸了——它本可以成为今天的 Slack，当时势头正盛！结果它就……死了，Atlassian 彻底关停了它）       <img src="https://substackcdn.com/image/fetch/$s_!sSjD!,w_20,h_20,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F1391859107204902916%2Fzw423dgj.jpg" alt="X avatar for @benjaminbooth">  Benjamin Booth @benjaminbooth  @GergelyOrosz 到 10 月时，我们离任何可发布的东西都还差得远。别提安全性、上 App Store、测试之类的了。万圣节过去是、现在可能仍然是 Uber 的关键之夜，因为会有醉酒狂欢的人群。再一次，由于 HipChat 不可用，Uber 遭遇了代价高昂的故障。我们的重点是 2017 年跨年夜。    2026年3月14日 下午3:26 · 1.07万次查看    1 条回复 · 28 个赞</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p><a href="https://x.com/GergelyOrosz/status/2032840848979755012"><img src="https://substackcdn.com/image/fetch/$s_!iuo8!,w_40,h_40,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F673095429748350976%2Fei5eeouV.png" alt="X avatar for @GergelyOrosz">  Gergely Orosz@GergelyOrosz       Oh, HipChat broke down for Uber even before (Atlassian btw really fumbled HipChat - it could have become what Slack is today, it had the momentum! And then it just... died, and Atlassian retired it for good)       <img src="https://substackcdn.com/image/fetch/$s_!sSjD!,w_20,h_20,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F1391859107204902916%2Fzw423dgj.jpg" alt="X avatar for @benjaminbooth">  Benjamin Booth @benjaminbooth  @GergelyOrosz By Oct, we weren’t close to anything releasable. Forget secure, on the App Store, tested, etc. Halloween was and may still be a critical night for Uber, due the drunken revelree. Again, Uber had expensive outages exacerbated by unavailable HipChat. 2017 NYE was our focus.    3:26 PM · Mar 14, 2026 · 10.7K Views    1 Reply · 28 Likes</a></p>
+</details>
+<p data-translation="zh">• Cal Henderson 的 X：<a href="https://x.com/iamcal">https://x.com/iamcal</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Cal Henderson on X: <a href="https://x.com/iamcal">https://x.com/iamcal</a></p>
+</details>
+<p>• GitHub: <a href="https://github.com/">https://github.com</a></p>
+<p data-translation="zh">• GitHub 的现在、过去与未来：<a href="https://newsletter.pragmaticengineer.com/p/github">https://newsletter.pragmaticengineer.com/p/github</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The present, past and future of GitHub: <a href="https://newsletter.pragmaticengineer.com/p/github">https://newsletter.pragmaticengineer.com/p/github</a></p>
+</details>
+<p>• Azure: <a href="https://azure.microsoft.com/">https://azure.microsoft.com</a></p>
+<p>• Cursor: <a href="https://cursor.com/">https://cursor.com</a></p>
+<p data-translation="zh">• 真实世界的工程挑战：构建 Cursor：<a href="https://newsletter.pragmaticengineer.com/p/cursor">https://newsletter.pragmaticengineer.com/p/cursor</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Real-world engineering challenges: building Cursor: <a href="https://newsletter.pragmaticengineer.com/p/cursor">https://newsletter.pragmaticengineer.com/p/cursor</a></p>
+</details>
+<p data-translation="zh">—</p>
+<p data-translation="zh">制作与营销：<a href="https://penname.co/">Pen Name</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Production and marketing by <a href="https://penname.co/">Pen Name</a>.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Maude Lemaire" class="entity-link person-link">Maude Lemaire</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Slack" class="entity-link company-link">Slack</a>, <a href="/search/?q=GitHub" class="entity-link company-link">GitHub</a>, <a href="/search/?q=Cursor" class="entity-link company-link">Cursor</a>, <a href="/search/?q=Rent the Runway" class="entity-link company-link">Rent the Runway</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Koi Pond" class="entity-link product-link">Koi Pond</a>, <a href="/search/?q=Active Record" class="entity-link product-link">Active Record</a>, <a href="/search/?q=Copilot" class="entity-link product-link">Copilot</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

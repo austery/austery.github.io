@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>拆完 NVIDIA Nanolize 的 23 个重写仓库后：代码缩水一半的真相，与真正值钱的防作弊协议</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">拆完 NVIDIA Nanolize 的 23 个重写仓库后：代码缩水一半的真相，与真正值钱的防作弊协议</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-25</span>
+    
+
+    <header class="article-header">
+      
+      <h1>拆完 NVIDIA Nanolize 的 23 个重写仓库后：代码缩水一半的真相，与真正值钱的防作弊协议</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-code-generation/">ai-code-generation</a>
+      
+        <a class="tag-link" href="/tags/code-refactoring/">code-refactoring</a>
+      
+        <span class="tag-pill tag-pill--no-page">testing-strategy</span>
+      
+        <a class="tag-link" href="/tags/software-engineering/">software-engineering</a>
+      
+        <span class="tag-pill tag-pill--no-page">llm-tools</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">文章分析了 NVIDIA 开源的 Nanolize 框架，指出其宣称的代码量缩减一半存在水分，主要源于删除注释文档及砍掉非核心功能。该工具真正的工程价值在于其“测试防火墙”机制，通过隔离编写与测试 AI、功能敲除、隐藏哨兵和哈希绑定来防止 AI 在重写代码时作弊。尽管存在考纲漏题、成本未明、维护困难等落地门槛，但其防作弊验证思路对 AI 辅助编程具有借鉴意义。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/nvidia-nanolize-rewrite-verification-20261225.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-25T00:00:00.000Z">2026-12-25</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E4%BB%A3%E7%A0%81%E7%9C%9F%E7%9A%84%E5%B0%91%E4%BA%86%E4%B8%80%E5%8D%8A%E5%90%97%E5%85%88%E7%AE%97%E6%B8%85-23-%E4%B8%AA%E4%BB%93%E5%BA%93%E7%9A%84%E7%9C%9F%E5%AE%9E%E8%B4%A6%E7%9B%AE">代码真的少了一半吗？先算清 23 个仓库的真实账目</a></li><li class="outline-h2"><a href="#%E6%97%A2%E7%84%B6%E7%98%A6%E8%BA%AB%E6%B0%B4%E5%88%86%E4%B8%8D%E5%B0%8F%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A-ai-%E8%BF%98%E6%98%AF%E6%90%9E%E4%B8%8D%E5%AE%9A%E8%BF%99%E4%BB%B6%E4%BA%8B">既然瘦身水分不小，为什么普通 AI 还是搞不定这件事？</a></li><li class="outline-h2"><a href="#%E6%8A%8A%E8%80%83%E5%9C%BA%E9%94%81%E6%88%90%E9%93%81%E6%A1%B6%E4%B9%8B%E5%90%8E%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%E7%8E%B0%E5%AE%9E%E9%97%A8%E6%A7%9B%E6%8C%A1%E5%9C%A8%E8%90%BD%E5%9C%B0%E5%89%8D%E9%9D%A2">把考场锁成铁桶之后，还有哪些现实门槛挡在落地前面？</a></li><li class="outline-h2"><a href="#%E7%8E%B0%E5%9C%A8%E8%AF%A5%E6%8B%BF-nanolize-%E5%81%9A%E4%BB%80%E4%B9%88%E4%B8%8D%E8%AF%A5%E5%81%9A%E4%BB%80%E4%B9%88">现在该拿 Nanolize 做什么，不该做什么？</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="article-body"><p>用编程 AI 写了一个月代码后，很多工程师都有同感：功能交付的速度很快，但仓库膨胀的速度更快了。冗余的兼容层、复制粘贴的辅助函数越堆越厚，以后每次让 AI 读代码修 bug，上下文都会越来越臃肿，费用也会跟着涨。2026 年 7 月，甚至有团队每周收费 1 万美元，专门用 Claude Code 帮企业清理 AI 写出的冗余代码。</p>
+<p>2026 年 12 月，NVIDIA Research 联合 MIT 和香港大学团队把这一思路又往前推了一步。他们在论文<a href="https://arxiv.org/abs/2612.10354">《nanolize Code with Agents》</a>中推出了按 Apache 2.0 协议开源的 <a href="https://github.com/NVlabs/nanolize">NVlabs/nanolize</a> 框架，还一并放出了 23 个重写好的知名开源项目。这个工具的思路颇为大胆：与其在老仓库里修修补补，不如建一个空文件夹，让 AI 对照原有功能要求从头重写整个项目。按媒体报道的数字，这种重写能精简 45% 到 59% 的代码量，而且测试全都能过。</p>
+<p>如果真有这种技术债清理机，拿来给手头的业务仓库瘦身岂不美哉？但把官方放出的 <a href="https://github.com/nanolize">23 个重写仓库</a> 拉下来逐个核对后，我发现实际情况和新闻标题给人的印象完全两样。第一，缩水一半的战绩里掺着不小的水分，在好几个成熟 Python 库里，八成以上的缩减其实来自删除注释和文档说明。第二，即使把这层水分挤干，这个项目依然藏着一套非常实用的工程设计，可以防止 AI 在大规模改代码时糊弄测试。</p>
+<h2 id="代码真的少了一半吗先算清-23-个仓库的真实账目" data-reading-heading="">代码真的少了一半吗？先算清 23 个仓库的真实账目</h2>
+<p>核对数字之前，先看一眼 Nanolize 是怎么处理一个老仓库的。它会把原仓库拆成三类文件：没勾选保留的功能直接删掉，像底层代码这类不该动的文件原样照搬，剩下要留的功能才放进空目录重写。</p>
+<p>外媒介绍这篇论文时，常把 45% 和 59% 并排写成一个区间，比如 <a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/">THE DECODER 的文章</a>。翻开<a href="https://arxiv.org/html/2612.10354v1">论文原文</a>就会发现，它们其实是两组不同实验的均值，而且论文按大模型读写代码用的 token 数算体量，不按行数算。第一组是 9 个保留全部公开功能的 Python 仓库，只算真正重写的代码和配置文件，平均少了 45.3%。</p>
+<p>第二组是 14 个跨语言仓库，整体降幅看着有 58.8%，但其中一半主动删掉了大量非核心功能。按 <a href="https://xenospectrum.com/en/nvidia-nanolize-ai-code-rewrite/">XenoSpectrum 的核算</a>，只看这组里保留全功能的仓库，均值其实只有 42.9%，是另一半砍功能的项目把整体均值拉了上去。把整块砍掉的子系统也算进瘦身战绩，数字自然显得惊人。</p>
+<p>公开案例里很扎眼的一个例子是知名大模型推理引擎 llama.cpp，标着 94.8% 的缩减幅度。开发者在 <a href="https://github.com/NVlabs/nanolize/issues/63">GitHub Issue #63</a> 里把这笔账算清了。这个数字把砍掉的 1,609 个未选文件算进了旧版体积，在新版里全拿掉，等于把删功能算成了重写减重。如果只看真正重写的 64 个 src/ 源码文件，实际缩减只有 28.7%。如果把那批原样照搬、且占了保留代码绝大部分体量的核心文件一起算进来，最终交付的代码库其实只少了 4.6%，详见官方的 <a href="https://github.com/nanolize/llama.cpp-nano/blob/main/README_NANO.md">llama.cpp-nano 报告</a>。</p>
+<p>另一层更隐蔽的水分，藏在全功能重写的 45.3% 里。论文在方法部分轻描淡写地提了两句：有些开源库自带检查注释或说明文字的测试项，系统在整理测试时会把它们标为不验证，写代码时也要求省掉多余注释。为了核实删文档占了多大比重，我把第一组里其余 8 个中小型 Python 仓库的包内源码拉下来（不含视觉框架 Detectron2），将注释和说明文字剥离出去，单独对比纯可执行代码的变化。</p>
+<table>
+	<thead>
+			<tr>
+					<th>仓库</th>
+					<th>源码总 token 变化</th>
+					<th>剥离注释文档后纯代码变化</th>
+					<th>原版注释与文档占比</th>
+					<th>重写后注释与文档占比</th>
+					<th>删注释文档占总降幅比例</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/nanolize/bidict-nano">bidict</a></td>
+					<td>-47.3%</td>
+					<td>-9.5%</td>
+					<td>54.0%</td>
+					<td>21.2%</td>
+					<td>90.8%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/requests-nano">requests</a></td>
+					<td>-34.9%</td>
+					<td>-9.1%</td>
+					<td>38.3%</td>
+					<td>13.8%</td>
+					<td>83.9%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/click-nano">click</a></td>
+					<td>-39.6%</td>
+					<td>-11.1%</td>
+					<td>38.3%</td>
+					<td>9.2%</td>
+					<td>82.7%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/tqdm-nano">tqdm</a></td>
+					<td>-26.6%</td>
+					<td>-7.3%</td>
+					<td>31.2%</td>
+					<td>13.1%</td>
+					<td>81.2%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/more-itertools-nano">more-itertools</a></td>
+					<td>-68.5%</td>
+					<td>-38.9%</td>
+					<td>50.5%</td>
+					<td>3.8%</td>
+					<td>71.9%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/packaging-nano">packaging</a></td>
+					<td>-41.5%</td>
+					<td>-18.9%</td>
+					<td>31.8%</td>
+					<td>5.3%</td>
+					<td>68.9%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/python-dotenv-nano">python-dotenv</a></td>
+					<td>-38.2%</td>
+					<td>-27.7%</td>
+					<td>19.8%</td>
+					<td>6.1%</td>
+					<td>42.0%</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/nanolize/tomli-nano">tomli</a></td>
+					<td>-37.1%</td>
+					<td>-30.5%</td>
+					<td>16.7%</td>
+					<td>8.0%</td>
+					<td>31.5%</td>
+			</tr>
+			<tr>
+					<td>8 仓库均值</td>
+					<td>-41.7%</td>
+					<td>-19.1%</td>
+					<td>35.1%</td>
+					<td>10.1%</td>
+					<td>69.1%</td>
+			</tr>
+	</tbody>
+</table>
+<p>在四个成熟 Python 仓库里，包源码的总 token 降幅有超过八成来自删除注释和文档说明，纯代码缩减仅在一成左右。</p>
+<p>在 bidict、requests、click 和 tqdm 这几个成熟的 Python 库里，原本就有三成到过半篇幅是注释和文档说明；把它们大幅削减后，纯可执行代码其实只少了约一成，超过八成的总降幅都来自删文档。综合 8 个仓库来看，总源码降了 41.7%，真正的代码逻辑只瘦身了 19.1%。当然也要公允地看到，Nanolize 并非只会删注释。在本身文件拆得太碎或重复逻辑较多的项目里，重写能挤出来的空间确实更大，比如 Go 语言的 <a href="https://github.com/nanolize/uuid-nano">uuid</a> 就把 16 个分散文件收拢成了 6 个模块，同时保留了全部对外接口。只是对已经很精炼的成熟库来说，缩减的大头只能落在删文档上。</p>
+<p>还有一个细节容易忽略。论文宣称第一组 9 个 Python 仓库通过了全部 715 项测试检查，但翻看官方交付报告可以发现，其中 6 个仓库都有验证缺口，只有 3 个体量较小的库实现了无缺口通过。以视觉框架 <a href="https://github.com/nanolize/detectron2-nano/blob/main/README_NANO.md">Detectron2</a> 为例，作者团队在纯 CPU 环境下跑完这次重写，有 42 个原有测试在整理阶段移出了验收集，另有 3 项 GPU 性能检查未能运行。所谓全过，仅指最终留下的检查通过了，离零遗漏还有距离。</p>
+<h2 id="既然瘦身水分不小为什么普通-ai-还是搞不定这件事" data-reading-heading="">既然瘦身水分不小，为什么普通 AI 还是搞不定这件事？</h2>
+<p>看到这里你可能会想：既然大半是删文档、还有一部分是砍功能，直接把整个仓库交给 Claude Code 或者 Codex，让它帮忙精简一半不就行了？论文里的对照实验正好回答了这个问题。</p>
+<p>团队把 Nanolize 和单个 AI 放上同一条起跑线，两边都用 Claude Fable 5.2 模型跑这 9 个仓库。对照组只给单个 AI 下达一个总目标，让它自主精简代码并保持所有功能。结果 4 个仓库没通过行为检查，平均成本飙到约 234 美元、耗时五个半小时；Nanolize 9 个仓库全部通过了留下的行为检查，平均花费约 127 美元、耗时一小时出头。注意两边实验条件并不完全对称。Nanolize 在出错后能多次拿到测试反馈反复修补，对照组只在交付后统一评一次分；而且对照组在 click、requests 和 Detectron2 这三个库上，代码缩减幅度反而更大。所以这组对比不能当成普遍规律，但它暴露出一个现实：把大仓库直接交给单个 AI 自主重写，很容易翻车。</p>
+<p>一个 AI 单独大改整个仓库，有两个典型问题。在旧目录里就地重构，它往往只敢小打小闹，很难打破沿用多年的文件拆分和旧结构；放手让它重写，它又容易在压力下取巧，比如偷看测试文件对着答案写死结果，悄悄放宽检查条件，或者直接导入原代码交差。</p>
+<p>Nanolize 的核心工程价值，是用两步隔离设计来同时解决这两点。第一步是甩掉旧目录的包袱。系统先扫描原仓库的公开接口和配置默认值，再由大模型整理成一份对外行为说明书。把不该改的底层文件原样保留后，让编写代码的 AI 在空文件夹里对照说明书从头实现。</p>
+<p>更关键的是第二步：把写代码和出考题彻底隔在墙的两边。论文把这个隔离机制叫测试防火墙。在墙的一边，写代码的 AI 只能看行为说明书；遇到说明书没写细的边缘细节，它获准以只读方式查阅原代码，但所有测试文件和提交历史对它完全屏蔽。在墙的另一边，负责补强测试的 AI 只看原仓库和原测试，永远看不见新写的代码。最后谁过谁不过，不交给任何大模型拍板，而是由纯代码写的验证程序在只读且默认断网的沙箱里充当裁判。一旦验证失败，程序只把报错位置和简短的差异摘要传回编写侧，不泄露测试源码，避免 AI 对着考题打针对性补丁。</p>
+<p>为了防范出题方偷懒或者编写方在运行时耍滑头，这个验证程序还加入了三道保险。第一道是功能敲除。锁定考题前，系统会自动在原仓库副本里制造故障，逐个破坏要保留的功能再跑测试。如果功能坏了测试还能全过，说明老测试没护住这块逻辑。这时测试 AI 必须对着公开接口补写新用例，直到在正常原仓库里能稳定通过、面对故障副本又能准确报错。确认无误后，系统才会把这套测试连同原仓库的正确输出基线一起锁定。</p>
+<p>第二道是隐藏哨兵，专门防止新代码动测试框架的手脚或者跳过检查。每次验收，验证程序会悄悄塞进两条额外用例，一条必须通过，一条必须失败。只要该过的没过、该挂的反而过了，或者哨兵压根没被执行，整个验收直接作废。第三道是内容哈希绑定：每次通过，系统都会把结果锁定在当时代码的文件指纹上，事后哪怕多删一行注释，指纹变了，通过状态就立刻作废，必须重跑全量检查。</p>
+<p>测试防火墙把编写 AI 和测试 AI 隔在两侧，由底部的纯代码验证程序用功能敲除、隐藏哨兵和哈希绑定完成裁判，只把脱敏错误摘要传回编写侧。</p>
+<p>正如一篇独立技术评论在 <a href="https://medium.com/@roanmonteiro/nvidias-nanolize-deletes-code-by-rewriting-it-and-the-tests-are-the-real-product-61371a117588">Medium 长评</a> 中指出，在 Nanolize 里，“测试才是真正的产品”。这种把写代码和验代码彻底隔开的协议，才是它最可借鉴的地方。</p>
+<h2 id="把考场锁成铁桶之后还有哪些现实门槛挡在落地前面" data-reading-heading="">把考场锁成铁桶之后，还有哪些现实门槛挡在落地前面？</h2>
+<p>就算把考场安检严到这份上，还是拦不住考场之外的麻烦。判分锁死了，作弊防住了，可考纲本身如果漏了题，依然会出问题。第一道门槛就是考纲漏题。前端框架 React 的重写结果是个现成的例子：Nanolize 只重写了 React 核心运行时里的 254 个文件，52 组公开行为检查全部通过。可团队事后把 React 原版自带的六千多条细粒度单元测试全跑了一遍，两百多个用例因为引用了删掉的辅助包直接报错。把缺失的三个包补回来再测，仍有 11 个用例和原版不一致。<a href="https://github.com/nanolize/react-nano/blob/main/README_NANO.md">react-nano 的官方报告</a>写明了原因：重写后的任务调度模块把 scheduler/unstable_post_task 这个入口弄丢了。</p>
+<p>Nanolize 靠扫描加 AI 整理出来的那份对外行为说明书，天然受限于提炼时的覆盖范围。只要某个隐蔽入口或边缘约定没写进说明书、也没被测试覆盖，防火墙就完全不知道它存在，重写时就会悄悄丢掉。</p>
+<p>第二道门槛是省钱账还没算清。重写代码是要花真金白银的，比如重写 Detectron2 花了 468.85 美元和三个多小时。团队原本设计了理解代码、排查故障、修改功能和端到端运行四类下游任务，用来检验重写后能不能省钱。但论文最后只公布了 Detectron2 这一个仓库的结果，而且只报了理解和运行两项省了约三成半 token 的相对比例。绝对消耗少了多少、任务通过率有没有掉，论文都没有公开；最关键的排查故障和修改功能两项也完全缺席。</p>
+<p>联系前面删掉大量注释和说明文字的事实，疑问随之而来。让 AI 读短文件去理解代码、预测运行结果，输入 token 确实会少。可真遇到线上疑难 bug 需要排查，或者要改动一段充满历史取舍的业务逻辑时，没了作者留下的背景注释，AI 到底更省钱，还是会因为猜错意图反复返工？论文把最能检验代价的两项留了白，我们也无从算出那 468.85 美元要跑多少次任务才能回本。</p>
+<p>第三道门槛是分叉后的长期维护债。把活跃的外部开源库重写一遍，等于给自己背上一套和上游彻底分叉的私有代码。下次上游修安全漏洞、升依赖版本，是花几百美元再重写一遍，还是人工把补丁往一套陌生结构里强行合并？</p>
+<p>除此之外，还要打破一个危险的幻想。有人以为 AI 从空文件夹重写一遍就能洗掉开源协议限制。但前面说过，编写 AI 获准只读查看原始代码，这在法律上并不构成完全隔绝原码的净室重写。官方发布的 23 个重写仓库全都老老实实地在报告里声明自己是上游的衍生作品，并原样沿用了原仓库许可证。</p>
+<p>最后一个门槛是工具本身的成熟度。截至 2026 年 12 月 20 日，全网还没有独立第三方发布过用它成功重写其他仓库的完整评测，<a href="https://emergent.sh/news/nanolize-cuts-code-tokens-45-3-agent-rewrites">Emergent 的报道</a>也佐证了这一点。工具本身目前主要还是在 Linux 的沙箱环境里运行，macOS 的实验性支持还在路上，Windows 启动甚至会直接报错，跟拿来就用还差一段距离。</p>
+<p>更有意思的信号来自团队自己。12 月 18 日他们<a href="https://github.com/NVlabs/nanolize/pull/70">发布了 v1.1</a>，悄悄把重心往两个新方向延展。第一个方向叫 nano-skill，是个轻量级技能包，装进 Claude Code 或 Codex 后，从第一行代码起就防仓库写胖。第二个方向是 product=video 模式，专门面向用代码生成动画或视频的项目，直接拿渲染画面和音轨一致性当验收标准。这个动向说明，事后花几百美元重写通用老仓库适用面太窄，要么在源头防膨胀，要么找输出自带严格校验标准的垂直场景。</p>
+<h2 id="现在该拿-nanolize-做什么不该做什么" data-reading-heading="">现在该拿 Nanolize 做什么，不该做什么？</h2>
+<p>对每天和 AI 编程工具打交道的工程师来说，Nanolize 当下最靠谱的用法，是把它的验证思路用起来，而不是立刻把它整套搬进自己的主仓库。如果你手里维护着高频迭代的核心业务仓库，或者需要持续跟进安全更新的外部依赖，现在不建议用 Nanolize 做整库重写。单次重写动辄上百美元，省下来的读码 token 何时回本是未知数，大幅删减注释和文档后，团队接手维护的隐性成本更难计算。如果老仓库本身就没有像样的测试集，强行跑重写只会把没写明的隐蔽约定一起丢掉，留下一堆事后才冒出来的暗病。</p>
+<p>真正建议立刻嵌入日常工作的，是它防 AI 作弊的三个习惯。第一，做大重构或迁移时，把写代码和写验收测试分在两个隔离会话里进行，避免 AI 顺手改测试断言。第二，在放开 AI 大改前，先用功能敲除的思路抽查测试集：手动破坏几个核心逻辑，确认测试真会亮红灯。连人工注入的 bug 都拦不住的测试，根本护不住 AI 重写。第三，尽量把最终验收交给自动运行的测试脚本或静态代码检查，而不是让另一个大模型扫一遍代码、口头说一句看起来没问题。</p>
+<p>至于整库重写本身，现在只适合三类边界清晰的窄场景。第一类是从庞大开源库里只裁出一小块功能，且打算锁死版本不再跟进上游更新。第二类是一次成型、逻辑自洽的内部工具脚本。第三类像用代码生成视频、数值计算或协议解析那样，输出结果天生就有严格比对标准的模块。说到底，AI 写代码变快之后，软件工程里最大的成本已经转移到两件事上：清晰定义什么叫对，以及不让 AI 在验收时钻空子。Nanolize 没有发明一键消灭技术债的魔法，但围绕如何靠隔离和确定性验证管住 AI 这道题，它给出了一份相当扎实的工程样本。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=NVIDIA" class="entity-link company-link">NVIDIA</a>, <a href="/search/?q=MIT" class="entity-link company-link">MIT</a>, <a href="/search/?q=香港大学" class="entity-link company-link">香港大学</a>, <a href="/search/?q=NVIDIA Research" class="entity-link company-link">NVIDIA Research</a>, <a href="/search/?q=NVlabs" class="entity-link company-link">NVlabs</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Nanolize" class="entity-link product-link">Nanolize</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>, <a href="/search/?q=llama.cpp" class="entity-link product-link">llama.cpp</a>, <a href="/search/?q=Detectron2" class="entity-link product-link">Detectron2</a>, <a href="/search/?q=React" class="entity-link product-link">React</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

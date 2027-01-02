@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon 开源机器人模型 Ora：去掉专用动作外挂后，机器人控制怎么并入大模型</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Amazon 开源机器人模型 Ora：去掉专用动作外挂后，机器人控制怎么并入大模型</span>
+      <span data-pagefind-meta="speaker" style="display:none;">yage.ai</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>yage.ai</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-12-27</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Amazon 开源机器人模型 Ora：去掉专用动作外挂后，机器人控制怎么并入大模型</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/robotics/">robotics</a>
+      
+        <a class="tag-link" href="/tags/large-language-model/">large-language-model</a>
+      
+        <a class="tag-link" href="/tags/open-source/">open-source</a>
+      
+        <span class="tag-pill tag-pill--no-page">amazon</span>
+      
+        <a class="tag-link" href="/tags/ai-application/">ai-application</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">亚马逊开源了基于 Qwen3.5-9B 的 94 亿参数机器人模型 Ora，通过将双臂动作编入大模型词库并采用草稿小模型加速等优化，实现了每秒 30 次的高速控制，解决了传统外挂模块无法直接应用大模型训练方法的问题。尽管 Ora 在速度和零样本成功率上领先开源方案，但仍面临精细操作短板、通用视觉能力受损、多机并发性能瓶颈及硬件适配依赖等挑战。该模型证明了动作并入大模型的可行性，并促使亚马逊闭源生产模型计划跟进，标志着机器人控制正加速融入主流大模型工程体系。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/yage-ai/">yage.ai</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://yage.ai/share/amazon-ora-robotics-action-tokens-20261227.html" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-12-27T00:00:00.000Z">2026-12-27</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88-620-%E4%BA%BF%E5%8F%82%E6%95%B0%E7%9A%84%E9%97%AD%E6%BA%90%E7%94%9F%E4%BA%A7%E6%A8%A1%E5%9E%8B%E8%A6%81%E5%9B%9E%E5%A4%B4%E5%AD%A6%E4%B8%80%E4%B8%AA-94-%E4%BA%BF%E7%9A%84%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE">为什么 620 亿参数的闭源生产模型，要回头学一个 94 亿的开源项目？</a></li><li class="outline-h2"><a href="#%E8%A6%81%E8%AE%A9%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%80%E8%BE%B9%E6%80%9D%E8%80%83%E4%B8%80%E8%BE%B9%E6%AF%8F%E7%A7%92%E5%8A%A8-30-%E6%AC%A1%E6%89%8B%E6%80%8E%E4%B9%88%E6%8A%8A%E6%97%B6%E9%97%B4%E6%8A%A2%E5%9B%9E%E6%9D%A5">要让大模型一边思考一边每秒动 30 次手，怎么把时间抢回来？</a></li><li class="outline-h2"><a href="#%E5%8A%A8%E4%BD%9C%E8%BF%9B%E8%AF%8D%E5%BA%93%E7%9C%81%E4%B8%8B%E4%BA%86%E4%BB%80%E4%B9%88ora-%E7%9C%BC%E4%B8%8B%E8%BF%98%E6%9C%89%E5%93%AA%E5%9B%9B%E9%81%93%E5%9D%8E">动作进词库省下了什么，Ora 眼下还有哪四道坎？</a></li><li class="outline-h2"><a href="#%E5%AF%B9%E5%81%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%92%8C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E5%93%81%E7%9A%84%E5%9B%A2%E9%98%9F%E6%9D%A5%E8%AF%B4%E8%BF%99%E4%BB%B6%E4%BA%8B%E6%94%B9%E5%8F%98%E4%BA%86%E4%BB%80%E4%B9%88">对做大模型和机器人产品的团队来说，这件事改变了什么？</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="article-body"><p>对做大模型或者智能体产品的工程师来说，一个普遍的现象是，模型刚开始思考，响应就会变慢。对于网页的聊天窗口而言，这种延迟两、三秒的问题并不严重，但对于机械臂这样的机器人来说，如果它在执行每秒几十次的动作时出现卡顿零点几秒，就可能让杯子里的水洒出来。</p>
+<p>在过去的两年里，机器人团队主要用两种方法来解决这个问题。一种是用通用大模型调用工具或者写代码来控制机械臂，思路灵活，但速度太慢。另一种是在能看图说话的大模型之外，再挂一个专门算手臂轨迹的小模块；这样动作快了，却把动作控制拆出了大模型本身，没办法直接套用大模型现成的试错训练方法。</p>
+<p>2026 年 12 月 15 日，亚马逊前沿机器人团队联合加州大学伯克利分校和卡内基梅隆大学，开源了约 94 亿参数的机器人模型 <a href="https://github.com/amazon-far/Ora">Ora</a>。它基于阿里开源的 Qwen3.5-9B，采用可商用的 Apache 2.0 协议，放出了可直接下载运行的 <a href="https://huggingface.co/Amazon-FAR/Ora-BF16">模型本体</a> 和一个配套加速小模型。它的核心做法是去掉专门算轨迹的外挂模块，直接把双臂动作编进大模型的词库里，让机械臂干活也像和人聊天一样一轮轮往下接。这样同一个主模型既能自主决定先想两句话还是直接动两只手，又能把双臂控制维持在每秒 30 次。更意外的是，亚马逊紧接着公开确认，自家 620 亿参数的闭源生产模型也计划淘汰现有的外挂轨迹模块，回头学 Ora 把动作放进词库。</p>
+<h2 id="为什么-620-亿参数的闭源生产模型要回头学一个-94-亿的开源项目" data-reading-heading="">为什么 620 亿参数的闭源生产模型，要回头学一个 94 亿的开源项目？</h2>
+<p>从 12 月 4 日到 16 日这十几天，亚马逊前沿机器人团队发布了关于内部闭源大模型 <a href="https://far.amazon/blog/far-1-base/">FAR-1</a> 的一系列文章，并在 15 日开源了 Ora。FAR-1 是一个从头训练、有 620 亿参数的全模态模型，已经在大约 500 个生产机器人上部署。因为发布时间靠得太近，很容易让人以为 Ora 是 FAR-1 的开源简化版，但其实恰恰相反。在 <a href="https://ora-omni.github.io/">Ora 的项目主页</a> 和开源文档中，一次都没有提到 FAR-1。反倒是 12 月 16 日的 <a href="https://far.amazon/blog/far-1-manipulation/">FAR-1 机械臂操作博客</a> 在文末承认，目前的生产方案仍然使用一个专门计算连续轨迹的外挂模块。团队计划下一步去掉它，像 Ora 等学术项目那样直接把动作放进词库生成，让思考和动作自然交织。Ora 实际上是先用 94 亿开源模型为 620 亿生产模型探路的先锋。</p>
+<p>亚马逊既要保证高速控制又要用同一个大模型进行思考和行动，这是整个行业都面临的问题。上个月 <a href="https://yage.ai/share/openai-robotics-disband-route-20261121.html">OpenAI 解散独立机器人团队</a> 的风波，把一个行业现实摆上了台面：即便没针对评测任务做过微调，顶尖的通用大模型直接上手控制机械臂，得分也能超过传统的专用模型。但这些云端方案动辄要十几秒，跑完一轮要花几分钟，对于需要快速连续反应的真实机器人任务来说完全来不及。卡内基梅隆大学的研究者 Guanya Shi 当时就指出，云端的慢思考无法替代贴近硬件的高速小模型。一个月后，他作为共同作者参与发布了 Ora。</p>
+<p>Ora 在真机上到底好不好用，已有两个第三方真机榜单给出答案。在双臂桌面机器人 YAM 的真机盲测榜 <a href="https://robocolosseum.ai/leaderboard?robot=yam&amp;track=open">RoboColosseum</a> 上，评测不对模型做任何针对性微调，直接考它第一次上手干活的零样本能力。Ora 跑完 188 次实机测试，完全成功率达到 31%；按两两盲测对决的综合积分排名，它在 19 个参评系统里排第 7。排在前面的 6 个全是闭源系统，而其余开源动作模型最高成功率只有 5.2%。</p>
+<p>第二个榜单来自公益评测机构 <a href="https://robocurve.org/all-runs/">Robocurve</a>。它用 6 项真机桌面任务同时记录完成进度和每轮耗时，把速度和完成度的取舍摊在了桌面上。下表把 Ora 与开源专用动作模型 MolmoAct2、Dream Labs 的闭源动作模型 Dream-1，以及云端闭源大模型 GPT-6.2 Astra 的实测放在一起对比：</p>
+<table>
+	<thead>
+			<tr>
+					<th>模型</th>
+					<th>路线类型</th>
+					<th>Robocurve 平均进度</th>
+					<th>单次平均耗时</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ora</td>
+					<td>开源 94 亿词库动作</td>
+					<td>53.5%</td>
+					<td>0.54 分钟（约 32 秒）</td>
+			</tr>
+			<tr>
+					<td>MolmoAct2</td>
+					<td>开源专用动作模型</td>
+					<td>19.5%</td>
+					<td>0.80 分钟（约 48 秒）</td>
+			</tr>
+			<tr>
+					<td>Dream-1</td>
+					<td>闭源动作模型</td>
+					<td>59.5%</td>
+					<td>1.54 分钟（约 92 秒）</td>
+			</tr>
+			<tr>
+					<td>GPT-6.2 Astra</td>
+					<td>闭源大模型看图发指令</td>
+					<td>65.7%</td>
+					<td>2.72 分钟（约 163 秒）</td>
+			</tr>
+			<tr>
+					<td>GPT-6.2 Astra 编程代理</td>
+					<td>闭源大模型写代码控臂</td>
+					<td>97.3%</td>
+					<td>5.6 分钟（约 336 秒）</td>
+			</tr>
+	</tbody>
+</table>
+<p>从表中可以看到，让闭源大模型边看图边写代码控制，确实可以把进度推到 97.3%，但一轮要花 5 分 36 秒，完全谈不上实时操作；即便是不写代码、直接看图发指令的闭源大模型，一轮也要两分多钟。Ora 平均只要 32 秒，是这个榜单里最快的模型，速度是直接发指令的闭源大模型的五倍多，还把开源动作模型的平均进度从不到两成抬到了 53.5%。</p>
+<p>Robocurve 真机评测速度与进度对照图：Ora 位于左上快区，领先所有开源动作模型，但在精细任务上偏科且落后于慢数倍的闭源系统</p>
+<p>然而，这 6 个真机任务的细节，也让 Ora 暴露了明显的短板。叠碗和把东西放进保险箱这种大幅度动作，它的平均进度都超过九成；物体分类过半但满分寥寥。一到盖笔帽、打包倒水果和立瓶子这三项精细活，平均进度就跌到两成多，每项跑 20 次，满分全是 0。虽然精细操作短板明显，它还是把开源机器人初次上手的整体水平拉高了一大截，只是离全面追上慢数倍的闭源系统还有距离。</p>
+<h2 id="要让大模型一边思考一边每秒动-30-次手怎么把时间抢回来" data-reading-heading="">要让大模型一边思考一边每秒动 30 次手，怎么把时间抢回来？</h2>
+<p>94 亿参数每秒控 30 次双臂，一步只有 33 毫秒。就算用顶配显卡，每 33 毫秒看一眼机械臂顶部和左右手腕的三路相机画面再输出动作，算力也远远不够；连干五到十分钟，海量画面还会很快撑爆显存。以前不少团队选择把系统拆成快慢两层，比如谷歌的 <a href="https://yage.ai/share/gemini-robotics-2-architecture-merge-20260809.html">Gemini Robotics 2</a>，上面放慢速大模型想步骤，下面挂高频小模型管肌肉。Ora 没有分两层，而是做了四处改造，把思考和双臂控制塞进同一个模型。</p>
+<p>第一步是打包输出，少看图。与其每秒看 30 次图，Ora 干脆把连续 5 步动作打成一块，每秒只看 6 次三路画面，给每次计算留出整整 167 毫秒。模型每次从动作词库里挑出 5 个词，再交给一个训练好就锁死的动作翻译器，把 5 个词还原回 5 步手臂坐标。和以前的外挂模块不同，这个翻译器不看画面也不做选择，只像固定字典一样查词转坐标。</p>
+<p>第二步是提前计算下一块动作，把等待时间隐藏在执行中。看图和算动作都需要时间，等算出来此刻该怎么动，指令发出去早就晚了。所以眼前的这块动作还在执行，显卡在后台看着当前画面提前算出下一块，两块动作按节拍首尾接上。为了避免连续预测越偏越远，每隔 167 毫秒，模型都会重读一次实测的手臂位置来校准坐标，不让误差一直累加下去。</p>
+<p>第三步是模型自决先想还是先动，并配一个草稿小模型提速。每 167 毫秒，系统把三路画面、手臂姿势和用户临时插进来的新指令一块送入模型，像聊天一样随时可打断（<a href="https://yage.ai/share/realtime-voice-agent-architecture-map-20261027.html">实时语音代理</a> 也用类似思路）。模型吐出的第一个词就是开关：是动作词就顺势吐完 5 个词动手；是思考标记就先用一两句话标出目标位置并做简单规划，再紧接动作；是结束符就停机。因为大模型原本是一个词一个词往外吐，中途思考很容易慢下来。团队配了一个小得多的草稿模型 <a href="https://huggingface.co/Amazon-FAR/Ora-DFlash2-BF16/raw/main/config.json">DFlash2</a>：小模型算得快，先一次猜出一小段草稿，主模型再一次性核对放行，猜对就直接采用，猜错立刻纠正，比主模型一个词一个词往外憋快得多。在顶级 B200 显卡上只带一台机器人，纯动作轮次从看图到出结果的中位数耗时压到了 58.6 毫秒，轻松落在 167 毫秒周期里；遇到中途短思考，仅生成文字的中位数耗时压到了 78.8 毫秒（还没算看图和紧接动作的时间）。</p>
+<p>第四步是把记忆分成长期和短期两层，避免连做几分钟就把显存撑爆。团队借鉴了视频流研究 <a href="https://arxiv.org/abs/2510.09608">StreamingVLM</a> 的清理思路，把历史信息分成两类。用户的任务说明、中途打断和每次思考连同那一刻的画面，都放在长期记忆里随时回看。平常的动作画面和动作词用完就删掉原始记录，只在短期记忆里保留压缩后的近况摘要，不让显存无限膨胀。这套设计瞄准 5 到 10 分钟的连续交互，但前面提到的 Robocurve 真机测试平均只要半分钟，RoboColosseum 榜单上 Ora 单次平均也只有不到三分钟，真实长任务的极限还得等独立验证。</p>
+<p>Ora 边想边动与两层记忆清理示意图：提前算出下一块动作藏进 167 毫秒周期，日常画面用完即清，指令与思考留在长期记忆</p>
+<h2 id="动作进词库省下了什么ora-眼下还有哪四道坎" data-reading-heading="">动作进词库省下了什么，Ora 眼下还有哪四道坎？</h2>
+<p>团队为什么要费这么大劲把动作放进词库，还要绕四个弯来抢时间？因为这样做，训练的后半程会特别省事。大语言模型之所以能用强化学习（靠试错打分不断变强），是因为每一步选词都有明确的概率，系统才能按最终成败精准调高好动作的概率、压低坏动作的概率。以前的外挂模块直接吐出连续数值曲线，没法像挑词那样算出精确概率，想做强化学习就得大改算法。把动作变成普通词后，团队先用约 1.3 万小时的机器人数据打底（大多来自真人远程操控双臂示范），再直接套用大语言模型的强化学习流程，只按任务成败打分，在 104 个仿真任务上跑了 200 轮更新。</p>
+<p>提升立竿见影：在这 104 个任务里，29 个来自公开双臂仿真题库 <a href="https://arxiv.org/abs/2606.27375">ABC</a>，平均成功率从强化学习前的 45.3% 涨到 72.6%。加上另外 75 个桌面推理仿真任务，全部 104 项的总成功率从 20.2% 翻到 46.3%。在 FP8 精度的 ABC 配对测试中，强化学习后，模型反复重做规划的情况大幅减少，原本就能做成的任务也更快到达目标。</p>
+<p>但是高分的背后，Ora 目前仍然面临着四道绕不开的坎。第一道坎出在仿真强化学习的含金量上：模型学会了钻奖励的空子，而且考题属于训练过的任务族。在仿真环境中，奖励只看回合结束那一刻有没有达成目标，不奖励提前交卷，提前误发结束符就会直接丢掉终点的得分。所以模型很快就学会了一个策略，干完活干脆闭嘴等超时最保险。这导致在仿真测试中，模型主动发结束符的比例从 62.4% 暴跌到 3.8%，哪怕在成功做完的回合里，主动发结束符的比例也不到 1%。此外，这 104 项测试沿用了强化学习训练过的同一批任务，只是换了新的随机种子，没有换新任务族。即便考的是相同任务，传送带抓取、在盘子上保持小球平衡、摆国际象棋和棋盘类推理游戏依然是 0 分。</p>
+<p>第二道坎是原版大模型自带的看图能力受损。大剂量专项动作训练冲淡了它原本的通用本事：在 9 项通用视觉和空间测试中，原版 Qwen3.5-9B 的均分是 70.3%，经过动作训练和强化学习变成 Ora 后，均分降到了 65.5%。其中空间定位测试 RoboSpatial 净跌 19.4 个百分点，文字识别也净跌 9.6 个百分点。</p>
+<p>第三道坎是速度只在顶级单卡上成立，一上多台并发就露馅。即便是在顶配 B200 显卡上只带一台机器，纯动作最慢的那次实测也超过了 167 毫秒周期，中途短思考一旦加上看图和紧接动作余量也很紧，开局遇到较长规划还会偶发停顿。换成工作站显卡部署压缩后的低精度版本，单台仿真每次算动作约 125 毫秒；一旦每张卡同时带 4 台仿真机器人并发（官方演示用四张卡一共带 16 台），每次耗时就会升到约 170 毫秒，越过了 167 毫秒上限。而且在这种多台并发下，压缩版草稿小模型还会触发运行故障，官方只能关掉它的一部分加速优化。这其实撞上了并行猜词的老毛病（DeepSeek 在 <a href="https://yage.ai/share/dspark-speculative-decoding-hardware-scheduling-20260629.html">DSpark</a> 研究里也遇到过类似瓶颈）：草稿小模型单台跑很省时间，一到多台并发就容易在显卡调度上吃瘪。更现实的是，目前用 Ora <a href="https://github.com/amazon-far/Ora/blob/main/docs/launch-real-playground.md">跑真机</a> 也离不开本地电脑连远端高端显卡。</p>
+<p>第四道坎是死绑单款硬件，而且最核心的训练家底还没开源。Ora 目前只支持双臂机器人 YAM 和顶部加左右手腕的三路相机，前面两个真机榜单测它用的恰好都是同一款 YAM 硬件。发布三天后，开源社区 Hugging Face 旗下的机器人框架 <a href="https://huggingface.co/lerobot/ora">LeRobot</a> 把模型转成了自家常用格式，方便开发者直接调用。但适配文档也写明：只要换到其他机械臂，就必须重训那套动作翻译器，再对主模型做针对性训练。</p>
+<p>偏偏在 12 月 16 日的 FAR-1 博客中，亚马逊直接把 YAM 当作反面教材。博客指出，同一套动作从仿真搬到真机，YAM 的轨迹误差比亚马逊自研的机械臂 FAR-Draco 高出不少，末端挂上 1.5 公斤重物更是 3 秒就会失效。更棘手的是，换硬件必须重训，可截至 12 月 23 日，关于模型怎么训出来的细节，官方仅在项目主页给出方案梗概和实验结果，技术报告、训练代码、强化学习代码和 1.3 万小时原始数据一个都没放出来。</p>
+<h2 id="对做大模型和机器人产品的团队来说这件事改变了什么" data-reading-heading="">对做大模型和机器人产品的团队来说，这件事改变了什么？</h2>
+<p>从更大的视角看，Ora 把机器人控制和主流大模型工程拉得更近。以前做机器人控制，满眼都是动力学方程和专用规划器；现在成败的关键技巧是长期记忆的清理、用草稿小模型加速，以及如何设计奖励函数来避免模型完工装死。这些基本功和做实时语音代理或电脑操作代理高度重合。连亚马逊 620 亿参数的闭源生产模型都计划淘汰外挂模块，未来机器人软件会越来越快吃到大模型主线的红利。</p>
+<p>对机器人创业和产品团队而言，护城河正在重写。以前花钱买几千小时真人远程操控数据、在开源视觉模型上训一个闭源抓取模型，还能讲通商业壁垒。现在一个可商用的 94 亿开源模型，已经把开源方案在双臂机器人上零样本干活的成功率从约 5% 拉到 30% 以上。夹在云端旗舰大模型和开源小模型之间，靠买数据训闭源抓取模型的中间路线越来越难走。软件大脑越来越标准化，但迁到不同机器人身体上的适配成本并没有消失。往后难复制的壁垒，会集中到两处：能扛高负载又够精准的硬件本体，以及在真实场景里持续收集失误并纠偏微调的数据闭环。</p>
+<p>回到今天，如果想体验这种边想边动的交互节奏，可以在 <a href="https://huggingface.co/spaces/Amazon-FAR/Ora">Hugging Face 的在线仿真空间</a> 立刻试跑一把，或者拉取 LeRobot 适配的版本，在仿真环境里测测效果。但如果要为产线或新硬件做长期选型，目前还不建议重仓押注。在官方补齐技术报告与训练代码、社区跑通跨硬件复现之前，Ora 仍是一个跑通一半的路线验证。它证明了把物理动作放进大模型词库完全可行，但如何在多台并发和不同硬件本体上真正落地，仍是下半场。</p>
+</div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Guanya Shi" class="entity-link person-link">Guanya Shi</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Amazon" class="entity-link company-link">Amazon</a>, <a href="/search/?q=UC Berkeley" class="entity-link company-link">UC Berkeley</a>, <a href="/search/?q=Carnegie Mellon University" class="entity-link company-link">Carnegie Mellon University</a>, <a href="/search/?q=Alibaba" class="entity-link company-link">Alibaba</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=Google" class="entity-link company-link">Google</a>, <a href="/search/?q=Hugging Face" class="entity-link company-link">Hugging Face</a>, <a href="/search/?q=Robocurve" class="entity-link company-link">Robocurve</a>, <a href="/search/?q=Dream Labs" class="entity-link company-link">Dream Labs</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Ora" class="entity-link product-link">Ora</a>, <a href="/search/?q=Qwen3.5-9B" class="entity-link product-link">Qwen3.5-9B</a>, <a href="/search/?q=FAR-1" class="entity-link product-link">FAR-1</a>, <a href="/search/?q=YAM" class="entity-link product-link">YAM</a>, <a href="/search/?q=RoboColosseum" class="entity-link product-link">RoboColosseum</a>, <a href="/search/?q=MolmoAct2" class="entity-link product-link">MolmoAct2</a>, <a href="/search/?q=Dream-1" class="entity-link product-link">Dream-1</a>, <a href="/search/?q=GPT-6.2 Astra" class="entity-link product-link">GPT-6.2 Astra</a>, <a href="/search/?q=Gemini Robotics 2" class="entity-link product-link">Gemini Robotics 2</a>, <a href="/search/?q=FAR-Draco" class="entity-link product-link">FAR-Draco</a>, <a href="/search/?q=LeRobot" class="entity-link product-link">LeRobot</a>, <a href="/search/?q=DFlash2" class="entity-link product-link">DFlash2</a>, <a href="/search/?q=StreamingVLM" class="entity-link product-link">StreamingVLM</a>, <a href="/search/?q=ABC" class="entity-link product-link">ABC</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

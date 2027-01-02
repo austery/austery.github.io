@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>面向软件工程师的推理工程</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">面向软件工程师的推理工程</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-17</span>
+    
+
+    <header class="article-header">
+      
+      <h1>面向软件工程师的推理工程</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">inference-engineering</span>
+      
+        <span class="tag-pill tag-pill--no-page">llm-cost-optimization</span>
+      
+        <span class="tag-pill tag-pill--no-page">open-source-llms</span>
+      
+        <span class="tag-pill tag-pill--no-page">gpu-infrastructure</span>
+      
+        <a class="tag-link" href="/tags/model-deployment/">model-deployment</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文深入探讨了软件工程师如何从前沿AI实验室的API转向使用开源模型以降低推理成本并提升控制力。文章介绍了推理提供商（如Modal、Fireworks AI、Baseten）与AI实验室的区别，分析了切换时机（成本、延迟控制、微调需求），并提供了选择模型、提供商及部署策略（多租户API到专用GPU）的实用指南，重点讨论了多租户环境下的延迟、缓存问题及向专用GPU迁移的路径。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/inference-engineering-for-software-engineers" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-17T00:00:00.000Z">2026-11-17</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>13 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#1-%E4%BB%80%E4%B9%88%E6%98%AF%E6%8E%A8%E7%90%86%E4%BE%9B%E5%BA%94%E5%95%86%E5%AE%83%E4%BB%AC%E4%B8%8E-ai-%E5%AE%9E%E9%AA%8C%E5%AE%A4%E6%9C%89%E4%BD%95%E4%B8%8D%E5%90%8C1-what-are-inference-providers--how-do-they-differ-from-ai-labs">1. 什么是推理供应商？它们与 AI 实验室有何不同？（1. What are inference providers &amp; how do they differ from AI labs?）</a></li><li class="outline-h2"><a href="#2-%E4%BD%95%E6%97%B6%E4%BB%8E%E5%89%8D%E6%B2%BF%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%88%87%E6%8D%A2%E5%87%BA%E6%9D%A52-when-to-switch-from-frontier-labs">2. 何时从前沿实验室切换出来？（2. When to switch from frontier labs?）</a><ol><li class="outline-h3"><a href="#%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%8E%9F%E5%9B%A0%E6%88%90%E6%9C%ACmost-common-reason-cost">最常见的原因：成本（Most common reason: cost）</a></li><li class="outline-h3"><a href="#%E6%9B%B4%E5%A5%BD%E5%9C%B0%E6%8E%A7%E5%88%B6%E5%BB%B6%E8%BF%9Fmore-control-over-latency">更好地控制延迟（More control over latency）</a></li><li class="outline-h3"><a href="#%E5%BE%AE%E8%B0%83%E6%A8%A1%E5%9E%8B%E8%B4%A8%E9%87%8F%E5%AE%9A%E5%88%B6%E5%8C%96fine-tuning-model-quality-customization">微调模型质量：定制化（Fine-tuning model quality: customization）</a></li></ol></li><li class="outline-h2"><a href="#3-%E9%80%89%E6%8B%A9%E6%A8%A1%E5%9E%8B%E4%BE%9B%E5%BA%94%E5%95%86%E5%92%8C%E9%83%A8%E7%BD%B2%E7%AD%96%E7%95%A53-choosing-a-model-provider-and-deployment-strategy">3. 选择模型、供应商和部署策略（3. Choosing a model, provider, and deployment strategy）</a><ol><li class="outline-h3"><a href="#%E9%80%89%E6%8B%A9%E6%A8%A1%E5%9E%8Bchoosing-a-model">选择模型（Choosing a model）</a></li><li class="outline-h3"><a href="#%E9%80%89%E6%8B%A9%E4%BE%9B%E5%BA%94%E5%95%86choosing-a-provider">选择供应商（Choosing a provider）</a></li><li class="outline-h3"><a href="#%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F%E5%A4%9A%E7%A7%9F%E6%88%B7%E8%BF%98%E6%98%AF%E4%B8%93%E7%94%A8deployment-model-multi-tenant-or-dedicated">部署模式：多租户还是专用？（Deployment model: multi-tenant or dedicated?）</a></li><li class="outline-h3"><a href="#%E4%BB%8E%E5%A4%9A%E7%A7%9F%E6%88%B7-api-%E5%88%B0%E4%B8%93%E7%94%A8-gpu-%E7%9A%84%E5%85%B8%E5%9E%8B%E8%BF%9B%E9%98%B6%E8%B7%AF%E5%BE%84typical-graduation-path-from-multi-tenant-api-to-dedicated-gpus">从多租户 API 到专用 GPU 的典型进阶路径（Typical graduation path from multi-tenant API to dedicated GPUs）</a></li></ol></li><li class="outline-h2"><a href="#4-%E9%98%B6%E6%AE%B5-1%E4%BD%BF%E7%94%A8%E5%A4%9A%E7%A7%9F%E6%88%B7%E6%8E%A8%E7%90%86%E6%9E%B6%E6%9E%84%E8%BF%9B%E8%A1%8C-api-%E6%9B%BF%E6%8D%A24-stage-1-api-replacement-using-a-multi-tenant-inference-setup">4. 阶段 #1：使用多租户推理架构进行 API 替换（4. Stage #1: API replacement, using a multi-tenant inference setup）</a><ol><li class="outline-h3"><a href="#%E5%BB%B6%E8%BF%9F%E9%97%AE%E9%A2%98ttft%E6%8E%A8%E7%90%86%E6%97%B6%E9%97%B4%E7%94%A8%E6%88%B7%E4%BD%93%E9%AA%8C%E5%BB%B6%E8%BF%9Flatency-problems-ttft-inference-time-user-experienced-latency">延迟问题：TTFT、推理时间、用户体验延迟（Latency problems: TTFT, inference time, user-experienced latency）</a></li><li class="outline-h3"><a href="#%E7%BC%93%E5%AD%98%E9%97%AE%E9%A2%98%E6%88%90%E6%9C%AC%E4%B8%8E%E5%BB%B6%E8%BF%9Fcaching-issues-cost-and-latency">缓存问题：成本与延迟（Caching issues: cost and latency）</a></li></ol></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">什么时候该放弃前沿 AI 实验室提供的 API？模型与供应商选择、缓存、专用 GPU、KV cache 考量等内容又该如何处理？一篇实用深度解析</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When is the right time to drop APIs provided by the frontier AI labs, and what about choosing models &amp; providers, caching, dedicated GPUs, KV cache concerns, and more? A practical deepdive</p>
+</details>
+<p data-translation="zh">我们最近报道的一个趋势是<a href="https://newsletter.pragmaticengineer.com/p/the-pulse-tech-companies-move-to">科技公司转向开源模型</a>以控制 AI 开支：Uber 将每 token 成本降低了 50%，Pinterest 降低了 90%，甚至 AT&amp;T 也实现了 56% 的降幅。但如何从前沿实验室的 API 迁移到开源模型呢？有两种选择：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A recent trend we’ve covered is of <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-tech-companies-move-to">tech companies moving to open models</a> to rein in AI spend: Uber cut its per-token costs by 50%, Pinterest by 90%, and even AT&amp;T has achieved a 56% decrease. But how do you move from a frontier lab’s APIs to using open models? There are two options:</p>
+</details>
+<p data-translation="zh">“裸金属”：如果有充足的时间和资金，你可以选择“裸金属”，采购几十块 NVIDIA GPU 并使用这些 AI 超级计算机，就像 Revolut <a href="https://ai.engineer/nyc/2026/talks/revolut">所做的那样</a>：自行运行 56 台独立的 B200 来满足其推理需求。前期搭建工作量很大，但之后运维成本可以降到最低。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“Bare metal:” With plenty of time and money, you can go “bare metal” and purchase a few dozen NVIDIA GPUs and use those AI supercomputers, like Revolut <a href="https://ai.engineer/nyc/2026/talks/revolut">has done</a>: running 56 separate B200 units itself to serve its inference needs. This is a lot of work to set it up, but after that, operational costs are as cheap as it gets.</p>
+</details>
+<p data-translation="zh">推理供应商：大多数公司会与运营大规模 GPU 集群的推理供应商签约，让客户能够快速接入并开始使用开源模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inference provider: most companies contract with an inference provider that operates large fleets of GPUs, and makes it easy for customers to onboard and start using open models fast.</p>
+</details>
+<p data-translation="zh">接入推理供应商来运行 LLM 工作负载会面临一些挑战，比如处理尾延迟、担心缓存命中率、速率限制等。我们认为，推理工程是一套越来越值得软件工程师熟悉的工程实践。为了深入了解这一领域，我们与三家领先的推理供应商进行了交流：<a href="https://modal.com/">Modal</a>、<a href="https://fireworks.ai/">Fireworks AI</a> 和 <a href="https://www.baseten.co/">Baseten</a>。今天，我们将涵盖以下内容：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Onboarding to an inference provider to run LLM workloads comes with challenges, such as dealing with tail latencies, worrying about cache hit rates, rate limits, and more. Inference engineering is a set of engineering practices that we believe is increasingly beneficial for software engineers to familiarize themselves with. To go deeper into this area, we’ve talked with three leading inference providers to learn more: <a href="https://modal.com/">Modal</a>, <a href="https://fireworks.ai/">Fireworks AI</a>, and <a href="https://www.baseten.co/">Baseten</a>. Today, we cover:</p>
+</details>
+<p data-translation="zh">什么是推理供应商？它们与 AI 实验室有何不同？它们拥有与前沿实验室类似的 GPU 基础设施，不训练自己的前沿模型，专精于托管开源模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What are inference providers &amp; how do they differ from AI labs? They have GPU infrastructure similar to frontier labs, don’t train their own frontier models and are experts at hosting open models.</p>
+</details>
+<p data-translation="zh">何时从前沿实验室切换出来？最常见的原因是降低成本、更好地控制延迟，以及对 AI 模型进行微调。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When to switch from frontier labs? The most common reasons are to reduce costs, have more control over latency, and to fine-tune AI models.</p>
+</details>
+<p data-translation="zh">选择模型、供应商和部署策略。使用评估集为你的用例找到合适的开源模型，评估供应商，并在多租户 API 和专用 GPU 之间做出选择。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Choosing a model, provider, and deployment strategy. Use evals to find the right open model for your use case, evaluate vendors, and decide between multi-tenant API usage and dedicated GPUs.</p>
+</details>
+<p data-translation="zh">阶段 #1：使用多租户推理架构进行 API 替换。接入推理供应商最简单的方法是将前沿实验室的 API “替换”为推理供应商的 API。但在高负载下可能会出现延迟问题和缓存问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Stage #1: API replacement using a multi-tenant inference setup. The easiest way to onboard to an inference provider is to “swap” the API of a frontier lab to an API of an inference provider. But there may be latency problems and caching issues at high loads.</p>
+</details>
+<p data-translation="zh">表明你已超出多租户推理 API 承载能力的迹象。触及速率限制、性能一致性问题以及为用量多付费用，都表明可能是时候采用专用 GPU 了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Signs you’ve outgrown multi-tenant inference APIs. Hitting rate limits, performance consistency problems, and overpaying for usage are signs that it might be time to adopt dedicated GPUs.</p>
+</details>
+<p data-translation="zh">阶段 #2：配置专用 GPU 节点。使用专用 GPU 时，你需要深入处理各种细节：模型大小、交互性与吞吐量的权衡、KV cache 大小设定、故障转移选项等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Stage #2: Configuring dedicated GPU nodes. With dedicated GPUs, you’ll need to get into the details: size of the model, interactivity versus throughput, KV cache sizing, failover options, and more.</p>
+</details>
+<p data-translation="zh">投机解码。如果在解码阶段还有未使用的算力，你可以考虑使用 Speculator 来进一步提升推理性能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Speculative decoding. If there’s unused compute during the decode phase, you might consider a Speculator to further boost inference performance.</p>
+</details>
+<p data-translation="zh">一如既往，我们与本文提到的供应商没有任何关联，也未因提及任何公司而收取费用。特别感谢 Richard Gong（Modal 推理负责人）、Dmytro Dzhulgakov（Fireworks 联合创始人兼 CTO）和 Philip Kiely（Baseten 特别项目）分享关于推理工程挑战的细节。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>As usual, we have no affiliation with vendors mentioned in this article, and have not been paid to mention any company. Special thanks to Richard Gong (Inference lead, Modal), Dmytro Dzhulgakov (cofounder and CTO, Fireworks), and Philip Kiely (Special Projects at Baseten) for sharing details about inference engineering challenges.</p>
+</details>
+<h2 id="1-什么是推理供应商它们与-ai-实验室有何不同1-what-are-inference-providers--how-do-they-differ-from-ai-labs" data-reading-heading="">1. 什么是推理供应商？它们与 AI 实验室有何不同？（1. What are inference providers &amp; how do they differ from AI labs?）</h2>
+<p data-translation="zh">推理供应商是出售 LLM 访问权限并代用户运行这些模型的公司。从外部看，这与 OpenAI 和 Anthropic 提供的服务没有太大区别：一个 API 端点、流式输出 token 的能力，以及按 token 用量付费。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inference providers are companies that sell access to LLMs which they run on users’ behalf. From the outside, this isn’t so different to what OpenAI and Anthropic offer: an API endpoint, ability to stream tokens, and pay based on token usage.</p>
+</details>
+<p data-translation="zh">但让推理供应商与前沿实验室不同的，是端点背后运行的模型：推理供应商运行开源权重模型，而前沿实验室训练自己的模型。在这个领域，Modal、Fireworks 和 Baseten 各自采取了略有不同的策略：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But what makes inference providers different from frontier labs is the models running behind the endpoint: inference providers run open-weight models, whereas frontier labs train their own models. In this field, Modal, Fireworks, and Baseten each operate slightly different strategies:</p>
+</details>
+<p data-translation="zh"><a href="https://modal.com/">Modal</a> 将自己定位为云基础设施供应商，专注于通过其 SDK 让产品具备可编程性。它通过 SDK 原生支持推理服务，但在高效运行推理工作负载方面高度依赖开源生态。对其技术栈的性能调优会合并回上游。用 Modal 推理负责人 Richard Gong 的话说：“当你在 Modal 上运行代码时，你应该能看到所有正在运行的代码。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://modal.com/">Modal</a> sees itself as a cloud infrastructure provider that focuses on making its offering programmable via its SDKs. It natively supports inference services through its SDKs, but leans heavily on the open source ecosystem for running its inference workloads efficiently. Performance tweaks to its stack are merged upstream. In the words of Richard Gong, Inference Lead at Modal: “when you run code on Modal, you should be able to see all the code that’s running.”</p>
+</details>
+<p data-translation="zh"><a href="https://fireworks.ai/">Fireworks</a> 将自己定位为专用 AI 工作负载的供应商。其大部分业务是专用部署，通常包括微调和提供延迟保证。许多微调和后训练功能都支持自助服务。Fireworks 还提供前线部署研究员，帮助对自定义模型或组件进行后训练。Fireworks 的 CTO Dmytro Dzhulgakov 表示：“我们的口号是专用智能，这意味着我们会针对你的特定用例，从模型到基础设施进行全面调优。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://fireworks.ai/">Fireworks</a> positions itself as a provider for specialized AI workloads. Most of its business is in dedicated deployments, which often include fine-tuning and provision of latency guarantees. Much fine-tuning and post-training is available for self-service. Fireworks also offers forward-deployed researchers that can help with post-training custom models or components. Dmytro Dzhulgakov, Fireworks’ CTO, says: “our tagline is specialized intelligence, which means we will tune everything from model to infrastructure for your particular use case.”</p>
+</details>
+<p data-translation="zh"><a href="https://www.baseten.co/">Baseten</a> 将自己描述为构建 agent 的一站式平台。它从具备正常运行时间保证、灵活商务条款且无供应商锁定的基础基础设施层起步。Baseten 在其推理平台之上构建了用于 agent 工作负载的额外层级，包括沙箱、治理服务以及自助式后训练功能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.baseten.co/">Baseten</a> describes itself as an all-in-one place to build agents. It starts with the basic infrastructure layer with uptime guarantees, flexible commercial terms, without vendor lock-in. Baseten builds additional layers for building agentic workloads on top of its inference platform. These additional layers include sandboxes, governance services, and self-serving, post-training functionality.</p>
+</details>
+<p data-translation="zh">对客户而言，推理供应商提供的 LLM API 可以作为前沿实验室 API 的直接替代品。不过，如上所述，推理供应商并非千篇一律：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>To customers, inference providers offer LLM APIs that can be used as drop-in replacements for frontier labs’ APIs. However, inference providers are not the same, as suggested above:</p>
+</details>
+<p data-translation="zh">推理供应商不预训练自己的基础模型。前沿级 LLM 的单次预训练可能需要数百万美元，只有超大规模云厂商和专业的前沿实验室才能负担得起。推理供应商会对开源权重模型进行后训练，因为这便宜得多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inference providers don’t pre-train their own foundational models. A single pre-training run for frontier-level LLMs can cost millions of dollars, and only hyperscalers and specialized frontier labs can afford it. Inference providers run post-training on open-weight models because it’s significantly cheaper.</p>
+</details>
+<p data-translation="zh">有竞争力的定价。推理供应商的主要业务是以有竞争力的价格提供开源权重模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Competitive pricing. The main business of inference providers is offering open-weight models at competitive rates.</p>
+</details>
+<p data-translation="zh">专用硬件。推理供应商很大一部分吸引力在于能够提供专用硬件，让用户可以在基础设施层与供应商协作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Dedicated hardware. A big part of the appeal of inference providers is the ability to have dedicated hardware for users to interact with vendors on the infrastructure layer.</p>
+</details>
+<p data-translation="zh">效率与定制化。推理供应商提供类似且同质化的开源模型，并在效率和定制化服务上展开激烈竞争。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Efficiency &amp; customization. Inference providers offer similar commoditized open models, and compete heavily on efficiency and customization services.</p>
+</details>
+<p data-translation="zh">作为效率方面的例子，Fireworks 在 2026 年 9 月<a href="https://fireworks.ai/blog/ember-1">宣布</a>了其 Ember-1 模型，该模型基于 Kimi K3 基座进行后训练，在提供相近质量水平的同时，推理 token 消耗减少了 40%。消耗少得多的推理 token，让 Fireworks 相比原版 Kimi K3 模型具备了成本优势。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>As an example of efficiency, Fireworks <a href="https://fireworks.ai/blog/ember-1">announced</a> its Ember-1 model in September 2026, that is post-trained on the Kimi K3 foundation, delivering a similar quality level but with 40% fewer reasoning tokens consumed. Consuming far fewer reasoning tokens gives Fireworks an edge on cost compared to a vanilla Kimi K3 model.</p>
+</details>
+<p data-translation="zh">总体而言，前沿实验室的正常运行时间表现不佳，这帮助推理供应商赢得了市场份额。前沿实验室提供的 API 正常运行时间未达到现代云供应商应有的水平：目前，<a href="https://status.claude.com/">Anthropic</a> 自称的正常运行时间为 99.5%，而 <a href="https://status.openai.com/">OpenAI</a> 的 API 为 99.97%，ChatGPT 为 99.2%。这些数字远低于云供应商应达到的四个九（99.99%+）正常运行时间——这是 AWS 等供应商以<a href="https://health.aws.amazon.com/health/status">坚守</a>而闻名的标准。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In general, frontier labs have poor uptime, and this helps inference vendors win market share. API Uptime provided by frontier labs isn’t at the levels expected of modern cloud providers: currently, the self-declared uptime of <a href="https://status.claude.com/">Anthropic</a> is 99.5%, and for <a href="https://status.openai.com/">OpenAI</a> it’s 99.97% for API, and 99.2% for ChatGPT. These numbers are well below the four nines (99.99%+) uptime expected of cloud providers – which is something that a vendor like AWS is known to <a href="https://health.aws.amazon.com/health/status">uphold</a>.</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!NM0p!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1f77dffc-a1a0-4e40-9f5c-858c394a7a0e_1309x583.png"><img src="https://substackcdn.com/image/fetch/$s_!NM0p!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1f77dffc-a1a0-4e40-9f5c-858c394a7a0e_1309x583.png" alt=""></a></p>
+<p data-translation="zh">前沿实验室的 API 正常运行时间。来源：<a href="https://status.openai.com/">OpenAI</a>、<a href="https://status.claude.com/">Anthropic</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Frontier labs’ API uptime. Sources: <a href="https://status.openai.com/">OpenAI</a>, <a href="https://status.claude.com/">Anthropic</a>.</p>
+</details>
+<p data-translation="zh">想象一下，你是一名开发者，目标是为你的应用提供 99.99% 的正常运行时间保证；你无法在服务的关键路径上依赖单一的前沿 LLM 供应商。但在上面的图表中，性能降级时段并未计入停机时间。由于所有这些 API 都是多租户的，性能降级自然会影响到部分租户——而且既无从察觉降级，也无法采取任何措施。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Imagine you’re a developer aiming to provide a 99.99% uptime guarantee for your application; you can’t rely on a single frontier LLM provider for the service’s critical path. But in the graphs above, degraded performance slots aren’t counted as downtime. As all these APIs are multi-tenant, it means that performance degradations will naturally hit some tenants – with no way to be aware of the degradation, or do anything about it.</p>
+</details>
+<p data-translation="zh">无论是前沿供应商还是推理供应商的 LLM，可靠性都是一个持续存在的问题。尽管许多推理供应商提供比前沿模型更高的可靠性保证，但推理供应商也可能会宕机。对于使用推理供应商的公司来说，常见做法是使用带有回退逻辑的 LLM 网关，回退到另一家供应商——或者前沿 API。我们在与 <a href="https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect">Ramp</a> 的深度解析中探讨过这一点，他们的 LLM 路由器项目正是从这个问题陈述开始的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Reliability is an ongoing concern with the LLMs of frontier providers and inference providers. Even though many inference vendors offer higher reliability guarantees than frontier models, inference providers can also go down, too. For companies that use inference providers, it’s common to use an LLM gateway with fallback logic to another provider – or to a frontier API. We explored this in a deepdive with <a href="https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect">Ramp</a>, whose LLM router project started with this exact problem statement.</p>
+</details>
+<h2 id="2-何时从前沿实验室切换出来2-when-to-switch-from-frontier-labs" data-reading-heading="">2. 何时从前沿实验室切换出来？（2. When to switch from frontier labs?）</h2>
+<p data-translation="zh">从前沿 AI 实验室转向独立推理供应商通常由三个因素驱动：成本、控制力以及对更多定制化的需求。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Moving from frontier AI labs to an independent inference provider is often driven by three factors: cost, control, and the need for more customization.</p>
+</details>
+<h3 id="最常见的原因成本most-common-reason-cost" data-reading-heading="">最常见的原因：成本（Most common reason: cost）</h3>
+<p data-translation="zh">许多公司开始考虑推理供应商是因为面临紧迫的成本压力。在很多情况下，对于大多数请求来说前沿模型的能力过剩了，这意味着一个“没那么聪明”的模型在较简单的任务上表现同样好——而且没人会注意到区别！在这种情况下，工程团队选择将部分请求路由到推理供应商托管的更便宜的模型，是“理所当然”的决定。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Many companies start considering inference providers because they have pressing cost concerns. In many cases, a frontier model is more capable than necessary for most requests, meaning a “dumber” model is just as good for simpler tasks – and nobody would notice the difference! In such cases, it’s a “no-brainer” for an engineering team to choose to route some requests to a cheaper model hosted by an inference provider.</p>
+</details>
+<p data-translation="zh">“智能路由”是降低成本的显而易见的方法。LLM 路由器——即“智能路由器”——能够感知提示词，并将 LLM 请求路由到最具成本效益且能够解决该请求的供应商。正是这种方法推动了 Uber 在<a href="https://blog.pragmaticengineer.com/the-pulse-tech-companies-move-to-open-ai-models/">今年夏天</a>将每 token 成本降低了约 50%。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“Smart routing” is an obvious way to cut costs. An LLM router – the “smart router” – is prompt-aware and can route an LLM request to the most cost-efficient provider that can solve the request. This is an approach that fuelled Uber’s ~50% cut in per-token costs <a href="https://blog.pragmaticengineer.com/the-pulse-tech-companies-move-to-open-ai-models/">this summer</a>.</p>
+</details>
+<p data-translation="zh">供应商提供兼容 OpenAI/Anthropic 的 API 端点，因此切换供应商非常简单。你只需要将应用指向由“智能路由器”运营的新端点即可。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Providers offer OpenAI/Anthropic-compatible API endpoints, so switching providers is trivial. All that is needed is to point your app at the new endpoint operated by a “smart router.”</p>
+</details>
+<p data-translation="zh">但如何决定使用哪个模型呢？通用基准测试往往不够用，因为它们通常不能完全代表团队的流量模式。大多数推理供应商会要求客户提供提示词样本或 <a href="https://newsletter.pragmaticengineer.com/p/evals">eval</a> 集，以判断哪个模型最适合客户的用例。使用新 LLM 端点的体验与使用前沿实验室提供的 API 类似，API 调用仍按 token 计费，且通常没有响应时间 SLA。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But how to decide which model to serve? Generic benchmarks are often insufficient because they usually do not fully represent a team’s traffic patterns. Most inference providers ask for prompt samples or <a href="https://newsletter.pragmaticengineer.com/p/evals">eval</a> sets in order to gauge which model best serves a customer’s use case. The experience of using a new LLM endpoint resembles using APIs provided by frontier labs, while API calls are still charged per token, and response time SLAs generally don’t exist.</p>
+</details>
+<h3 id="更好地控制延迟more-control-over-latency" data-reading-heading="">更好地控制延迟（More control over latency）</h3>
+<p data-translation="zh">当你使用前沿实验室的端点时，对响应延迟和模型可用性等运维问题几乎没有控制力。选择推理供应商的专用部署可以让你对这两者拥有完全控制权：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When you use a frontier lab’s endpoint, there is little control over operational issues like response latency and model availability. Opting for a dedicated setup with an inference provider offers full control over both:</p>
+</details>
+<p data-translation="zh">延迟：模型响应时间更具可预测性，因为应用拥有可根据用量扩展的专用容量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Latency: model response times are more predictable because the app has dedicated capacity that can scale by usage.</p>
+</details>
+<p data-translation="zh">模型可用性：工程师可以在自己的专用 GPU 上运行自选的模型，并根据需要持续运行，避免前沿实验室随时更换模型的风险。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Model availability: Engineers can run the model of their choosing on their dedicated GPUs and keep operating it as long as needed, avoiding the risk of a frontier lab changing models from one day to the next.</p>
+</details>
+<h3 id="微调模型质量定制化fine-tuning-model-quality-customization" data-reading-heading="">微调模型质量：定制化（Fine-tuning model quality: customization）</h3>
+<p data-translation="zh">当推理技术栈运行在搭载开源模型的专用硬件上时，可以与推理供应商合作按需微调模型质量，从而优化延迟或吞吐量性能。Modal 的 Richard Gong 表示，大约 10% 的客户会做到这一步，说明定制化主要是面向“高阶用户”的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When an inference stack runs on dedicated hardware with open source models, it’s possible to work with inference providers to finetune a model’s quality as required, which optimizes latency or throughput performance. Richard Gong of Modal says that around 10% of their customers go this far, suggesting that customization is for “power users”.</p>
+</details>
+<p data-translation="zh">微调模型质量通常出现在以下两种场景中：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Fine-tuning a model’s quality is typical in two scenarios:</p>
+</details>
+<p data-translation="zh">调整更小的模型：用参数量更少、体积更小的模型达到相近的质量水平。这种性能提升是通过现成模型无法实现的性能调优获得的。推理供应商允许你针对特定用例对更小的模型进行后训练。经过后训练的小模型随后可以在这些专用场景中超越原版模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Tweaking a smaller model: achieving a similar level of quality with a smaller model, with fewer parameters. This performance gain is achieved via performance tweaks not possible with off-the-shelf models. Inference providers allow you to post-train a smaller model for your specific use case. A post-trained small model can then outperform the original model in those specialized scenarios.</p>
+</details>
+<p data-translation="zh">针对细分用例进行微调。当通用模型表现不够好时提升质量，这通常是因为相关数据并不公开。据 Fireworks 团队介绍，例如法律和医疗领域的项目往往会从中受益。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Fine tuning for niche use cases. Improving quality when general purpose models aren’t good enough, often because the data isn’t publicly available. For example, projects in the legal and medical sectors tend to benefit from this, according to the Fireworks team.</p>
+</details>
+<h2 id="3-选择模型供应商和部署策略3-choosing-a-model-provider-and-deployment-strategy" data-reading-heading="">3. 选择模型、供应商和部署策略（3. Choosing a model, provider, and deployment strategy）</h2>
+<p data-translation="zh">大多数推理供应商提供完全相同的模型供运行，差异在于模型性能和质量。例如，模型质量可能因默认上下文长度而异，一些供应商会将其上限设定为低于模型本身支持的水平。此外还需要考虑<a href="https://developer.nvidia.com/blog/model-quantization-concepts-methods-and-why-it-matters/">量化</a>（将模型权重压缩到更低的数值精度），或默认 <a href="https://aiwiki.ai/wiki/temperature">temperature</a>（即控制输出的随机程度）。以下是选择供应商的实用方法：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Most inference providers offer the exact same models to run, and the differences lie in model performance and quality. For example, model quality can differ by default context length, and some providers cap this to below what the model supports. There’s also <a href="https://developer.nvidia.com/blog/model-quantization-concepts-methods-and-why-it-matters/">quantization</a> to consider, where a model’s weights are compressed to a lower numerical precision, or default <a href="https://aiwiki.ai/wiki/temperature">temperature</a> aka controlling how random the output is. Here’s a practical approach for selecting a provider:</p>
+</details>
+<p data-translation="zh">模型：选择要切换过去的 AI 模型</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Model: Choose an AI model to switch to</p>
+</details>
+<p data-translation="zh">供应商：根据模型质量、性能和成本，挑选托管该模型的推理供应商</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Provider: pick an inference provider to host the model, based on model quality, performance, and cost</p>
+</details>
+<p data-translation="zh">部署模式：决定是使用多租户服务，还是迁移到专用 GPU 节点</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Deployment model: decide whether to use a multi-tenant service, or to move to dedicated GPU nodes</p>
+</details>
+<h3 id="选择模型choosing-a-model" data-reading-heading="">选择模型（Choosing a model）</h3>
+<p data-translation="zh">决定使用哪个模型最直接的方法，是用一个评估集跑一遍各个候选模型。在最新一期 The Pragmatic Engineer 播客中，微软 CEO Satya Nadella <a href="https://newsletter.pragmaticengineer.com/p/software-engineering-after-code-becomes">认为</a>，私有评估集未来将成为科技公司知识产权（IP）的重要组成部分。他说：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The most obvious way to decide which model to use is to run an eval set against the various model options. In the latest episode of The Pragmatic Engineer Podcast, Microsoft’s CEO Satya Nadella <a href="https://newsletter.pragmaticengineer.com/p/software-engineering-after-code-becomes">argues</a> that private evals shall be a big component of tech companies’ intellectual property (IP) in the future. He says:</p>
+</details>
+<blockquote data-translation="zh">
+<p>“公开基准测试很棒，但你的私有评估集更重要：你需要针对你关心的结果建立自己的评估集。然后观察所有这些模型的表现并持续优化。
+我们的客户先从一个前沿模型开始，然后会说：‘我已经有了所有这些追踪记录。这是一个确定性的工作流，所以我不需要下一个重磅模型发布。我想优化成本。’他们换入[另一个]模型，用追踪记录对它进行微调——然后就成了。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“Public benchmarks are great, but your private evals will matter more: you need your own eval for the outcome that matters to you. Then you look at performance across all these models and continuously optimize.
+Our customers start with a frontier model, then say: ‘I’ve got all those traces. This is a deterministic workflow, so I don’t need the next big model drop. I want to optimize the cost.’ They drop in [another] model, use the traces to fine-tune it – and there you have it.”</p>
+</blockquote>
+</details>
+<p data-translation="zh">公开基准测试的一个例子是 <a href="https://artificialanalysis.ai/">Artificial Analysis</a>，它维护了一个评估集，用于比较不同模型在通用任务上的成本。以下是按模型拆分的每任务平均成本：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An example of public benchmarks is from <a href="https://artificialanalysis.ai/">Artificial Analysis</a> that maintains an eval set to compare costs for generic tasks across different models. Here are the average costs per task, broken down by model:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!BU3E!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc807c016-cd3a-475e-985f-1b9d82f35cc3_2048x838.png"><img src="https://substackcdn.com/image/fetch/$s_!BU3E!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc807c016-cd3a-475e-985f-1b9d82f35cc3_2048x838.png" alt=""></a></p>
+<p data-translation="zh">Artificial Analysis 智能指数每任务成本。来源：<a href="https://artificialanalysis.ai/models/kimi-k3#price-cost">Artificial Analysis</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Artificial Analysis Cost Per Intelligence Index Task. Source: <a href="https://artificialanalysis.ai/models/kimi-k3#price-cost">Artificial Analysis</a></p>
+</details>
+<p data-translation="zh">假设你基于 Anthropic 的 Sonnet 5.5 模型构建了一个应用，在该指数中平均每任务成本为 5.46 美元。如果 Kimi K3 对这个用例已经够用，那么运行该模型的成本大约便宜 60%，每任务仅需 2.00 美元。请注意，这里的成本比较是按任务计算，而不是按 token 计算。这很合理，因为不同模型完成一项任务所需的 token 数量不同，如果没有自己的私有评估集，就很难比较模型成本！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Let’s say you build an app on top of Anthropic’s Sonnet 5.5 model, costing $5.46 on average per task in the index. If Kimi K3 is sufficient for this use case, then that model is ~60% cheaper to run at only $2.00 per task. Note that the cost comparison here is per-task, not per-token. This makes sense because different models require different numbers of tokens to complete a task, which makes it harder to compare model costs without your own private evals!</p>
+</details>
+<p data-translation="zh">话虽如此，判断一个模型是否够好，不能只看公开基准测试结果。理想情况下，应该有一个 <a href="https://newsletter.pragmaticengineer.com/p/evals">eval set</a> 来比较模型。如果没有，运行 A/B 实验也是个不错的替代方案。例如，如果你想把 agent 编程工作流切换到推理供应商，可以直接让部分工程师使用新模型并对结果提供反馈。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Having said that, deciding whether a model is good enough requires more than just looking at public benchmark results. Ideally, there’s an <a href="https://newsletter.pragmaticengineer.com/p/evals">eval set</a> to compare models with. In the absence of that, running an A/B experiment is a good alternative. For example, if you want to switch agentic coding workflows to an inference provider, you could simply let some engineers use the new model and give feedback on the results.</p>
+</details>
+<h3 id="选择供应商choosing-a-provider" data-reading-heading="">选择供应商（Choosing a provider）</h3>
+<p data-translation="zh">所有供应商都会对开源模型进行调优，以在不明显降低质量的前提下压榨出更多性能。因此，不同供应商的模型输出和质量会有所差异。比较各供应商模型准确度的一个有用工具是 Artificial Analysis 的端点准确度指数。这是一个将各个推理供应商的结果与其自托管版本进行基准对比的分数。指数值为 100% 意味着该供应商的结果与 Artificial Analysis 自己托管的模型一致。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All providers tweak open models to squeeze out more performance without degrading quality too much. Therefore, model outputs and quality vary among providers. A useful tool for comparing providers’ model accuracy is Artificial Analysis’ endpoint accuracy index. This is a score that benchmarks results from various inference providers against its own, self-hosted version. An index value of 100% means the provider’s results are the same as Artificial Analysis’ own hosted model.</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!CD_w!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F879947d8-a8ff-4928-9ef1-7b2198a00b81_1834x733.png"><img src="https://substackcdn.com/image/fetch/$s_!CD_w!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F879947d8-a8ff-4928-9ef1-7b2198a00b81_1834x733.png" alt=""></a></p>
+<p data-translation="zh">各供应商的 Kimi K3 端点准确度。来源：<a href="https://artificialanalysis.ai/models/kimi-k3/providers#endpoint-accuracy-tabs">Artificial Analysis</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Kimi K3 endpoint accuracy across various providers. Source: <a href="https://artificialanalysis.ai/models/kimi-k3/providers#endpoint-accuracy-tabs">Artificial Analysis</a></p>
+</details>
+<p data-translation="zh">端点准确度总体相近，各供应商的得分在 93% 到 102% 之间。差异来源于推理供应商对其开源模型版本所做的性能和质量调优。由于 LLM 是非确定性的，这项测量具有 95% 的<a href="https://en.wikipedia.org/wiki/Confidence_interval">置信区间</a>——这为评估增加了另一层复杂性。微小的分数差异被视为与 Artificial Analysis 的参考模型处于同一水平，因此从技术上讲低于 100% 的柱状图也会标为绿色。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Endpoint accuracy is broadly similar and the scores of providers range from 93% to 102%. The variance comes from performance and quality tweaks that inference providers make to their versions of open models. Since LLMs are non-deterministic, this measurement has a 95% <a href="https://en.wikipedia.org/wiki/Confidence_interval">confidence interval</a> – which adds another layer of complexity to evaluation. Minor score differences are considered within the same level as Artificial Analysis’ reference model, hence the green coloring of bars that are technically below 100%.</p>
+</details>
+<h3 id="部署模式多租户还是专用deployment-model-multi-tenant-or-dedicated" data-reading-heading="">部署模式：多租户还是专用？（Deployment model: multi-tenant or dedicated?）</h3>
+<p data-translation="zh">所有供应商的产品都同时包含多租户 API 以及用于运行 LLM 的专用 GPU。这种部署演进通常是一条进阶路径：大多数部署最初是作为前沿实验室 API 的直接替代品，随着用量增长，再开始转向专用基础设施。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All providers’ offerings include a multi-tenant API, as well as dedicated GPUs to run LLMs. This deployment progression is typically a graduation path: most deployments start as drop-in API replacements of frontier labs’ APIs, and as usage grows they start switching to dedicated infrastructure.</p>
+</details>
+<p data-translation="zh">切换到推理供应商托管的开源模型时，每 token 成本会下降。不过，你仍然运行在多租户环境中，这会带来与使用前沿模型 API 端点相似的性能瓶颈。不同之处在于，使用推理供应商时，你可以迁移到专用托管环境，从而完全掌控部署性能。拥有自己的部署（与推理供应商一同控制 GPU）还让你可以通过后训练等技术对模型质量进行微调。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When switching to an open model hosted by an inference provider, the per-token cost decreases. However, you are still running in a multi-tenant environment, which comes with similar performance bottlenecks, like when using the API endpoint of a frontier model. The difference is that with an inference provider, you can migrate to a dedicated hosting environment and have full control over a deployment’s performance. Having your own deployment (controlling the GPUs with the inference provider) makes it possible to fine-tune a model’s quality with techniques such as post-training.</p>
+</details>
+<h3 id="从多租户-api-到专用-gpu-的典型进阶路径typical-graduation-path-from-multi-tenant-api-to-dedicated-gpus" data-reading-heading="">从多租户 API 到专用 GPU 的典型进阶路径（Typical graduation path from multi-tenant API to dedicated GPUs）</h3>
+<p data-translation="zh">使用 LLM 的初创公司最典型的路径：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The most typical path for a startup using LLMs:</p>
+</details>
+<p data-translation="zh">使用前沿实验室的 API 端点</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Use a frontier lab’s API endpoints</p>
+</details>
+<p data-translation="zh">改用开源模型，使用推理供应商的 API 端点</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Move over to using an open model, using the API endpoint of an inference provider</p>
+</details>
+<p data-translation="zh">向推理供应商租用专用 GPU</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Rent dedicated GPUs from the inference provider</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!k1yV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8fecea03-44c9-44ef-8f85-fc46e4e4f69a_910x1062.png"><img src="https://substackcdn.com/image/fetch/$s_!k1yV!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8fecea03-44c9-44ef-8f85-fc46e4e4f69a_910x1062.png" alt=""></a></p>
+<p data-translation="zh">推理供应商用户的三阶段进阶路径</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Three-stage graduation path for inference provider users</p>
+</details>
+<p data-translation="zh">转向推理供应商通常伴随着实现某种程度的产品市场契合。我们交谈过的所有三家推理供应商都告诉我们，当客户签约进入“阶段 1”（见下文）时，他们的产品已经在市场上获得了关注。只有在用户活跃度达到一定规模后，每 token 成本才会变得重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Moving to an inference provider is usually coupled with achieving some kind of product-market fit. All three inference providers we spoke with told us that by the time a customer signs up by getting to “stage 1” (see below), their product has gained traction in the market. Per-token costs only become important with non-trivial levels of user activity.</p>
+</details>
+<p data-translation="zh">使用专用 GPU 的“阶段 2”意味着重大的预算承诺、更成熟的产品以及大规模的使用量。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“Stage 2” with dedicated GPUs is a level that implies significant budget commitments, a more mature product, and large-scale usage.</p>
+</details>
+<p data-translation="zh">获取推理算力：考虑到全球 GPU 短缺，这可能会很棘手！我们此前报道过<a href="https://newsletter.pragmaticengineer.com/p/the-pulse-a-new-trend-of-cpu-shortages">云供应商内部存在 CPU 短缺</a>——因此存在更紧迫的 GPU 短缺也就不足为奇了。即使是大型推理供应商也很难获取所需的所有 GPU。我们交谈过的推理供应商都运行在多个云供应商之上——此外有些还管理着自己的裸金属——正是为了尽可能获取更多算力。能够获取更多 GPU，足以抵消在多云环境中运行所带来的额外运维复杂性。能够快速接入拥有富余算力的新云供应商，正在成为行业内的关键差异化优势。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Getting inference capacity: this can be tricky, given the global GPU shortage! We previously covered how there’s a <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-a-new-trend-of-cpu-shortages">CPU shortage inside cloud providers</a> – and so there should be no surprise that there’s an even more pressing GPU shortage. Even large inference providers are having a hard time getting all the GPUs they need. The inference providers we talked with all run on top of several cloud providers – plus some also manage their own bare metal – exactly to get as much capacity as they can. Getting access to more GPUs justifies the added operational complexity from running in multiple clouds. Being able to quickly onboard new cloud providers that have spare capacity is becoming a key differentiator in the industry.</p>
+</details>
+<p data-translation="zh">如果你需要专用 GPU，要知道它可能会很昂贵。算力稀缺是获取专用部署通常需要提前做出长期预算承诺的原因之一。简单来说：你需要支付更大的金额，并承诺在更长的时间段内为这些 GPU 付费。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If you need dedicated GPUs, know that it will probably be expensive. Scarce capacity is one of the reasons why getting a dedicated setup typically requires long-term budget commitments upfront. To put it simply: you’ll need to pay a larger amount, and commit for paying for those GPUs on a longer timeframe.</p>
+</details>
+<h2 id="4-阶段-1使用多租户推理架构进行-api-替换4-stage-1-api-replacement-using-a-multi-tenant-inference-setup" data-reading-heading="">4. 阶段 #1：使用多租户推理架构进行 API 替换（4. Stage #1: API replacement, using a multi-tenant inference setup）</h2>
+<p data-translation="zh">对于 LLM 账单高昂的团队来说，降低成本最简单的方法是在 Claude Code、Codex、OpenCode 中用前沿级开源模型替换前沿实验室的模型。从 <a href="https://opencode.ai/data/">OpenCode</a> 和 <a href="https://openrouter.ai/rankings#top-models">OpenRouter</a> 的数据来看，目前工程团队最热门的选择包括 DeepSeek 4.1 Flash、GLM 5.3 以及 Kimi K3.1 Pro 等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For teams with hefty LLM bills, the easiest way to decrease cost is to replace frontier labs’ models in Claude Code, Codex, OpenCode, with a frontier-level open model. Looking at data from <a href="https://opencode.ai/data/">OpenCode</a> and <a href="https://openrouter.ai/rankings#top-models">OpenRouter</a>, the current most popular choices of engineering teams for this include DeepSeek 4.1 Flash, GLM 5.3, and others including Kimi K3.1 Pro.</p>
+</details>
+<p data-translation="zh">执行替换最简单的方法是将应用指向推理供应商提供的 API。实际上，这意味着使用多租户 API，其他客户也会访问同一个端点，类似于使用前沿实验室的 API 端点。一开始一切都会很顺利，但随后你可能会遇到首 token 延迟（TTFT）、与缓存相关的成本以及延迟问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The easiest way to carry out a replacement is to point an application to an API provided by the inference provider. In practice, this means using a multi-tenant API where other customers will be hitting the same endpoint, similar to using an API endpoint from a frontier lab. At first, everything will be great, but then you may come across problems of time-to-first-token (TTFT) latency, caching-related costs, and latency issues.</p>
+</details>
+<p data-translation="zh">这些也是使用前沿实验室 API 时会遇到的问题，区别在于使用推理供应商时，你可以通过迁移到专用部署来解决其中大部分问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>These are also problems of using APIs from frontier labs, the difference being that with inference providers, there’s the option of solving most of them by moving over to a dedicated deployment.</p>
+</details>
+<h3 id="延迟问题ttft推理时间用户体验延迟latency-problems-ttft-inference-time-user-experienced-latency" data-reading-heading="">延迟问题：TTFT、推理时间、用户体验延迟（Latency problems: TTFT, inference time, user-experienced latency）</h3>
+<p data-translation="zh">首 token 延迟（TTFT）衡量的是从请求到达 LLM API 到客户端开始接收到第一个 token 所花费的时间。TTFT 延迟的分布具有长尾特征：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Time-to-first-token is a measure of how long it takes from the moment a request hits the LLM API, to when the client starts receiving the first tokens. The distribution of TTFT latencies has a long tail:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!w2zL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa34d68dc-c2e3-4640-9f02-89b68c0b6bd0_1999x1404.png"><img src="https://substackcdn.com/image/fetch/$s_!w2zL!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa34d68dc-c2e3-4640-9f02-89b68c0b6bd0_1999x1404.png" alt=""></a></p>
+<p data-translation="zh">TTFT 延迟分布的示意形状。来源：<a href="https://www.baseten.co/inference-engineering/book/01-prerequisites/measuring-latency-and-throughput">Baseten</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Illustrative shape of TTFT latency distribution. Source: <a href="https://www.baseten.co/inference-engineering/book/01-prerequisites/measuring-latency-and-throughput">Baseten</a>.</p>
+</details>
+<p data-translation="zh">较长的右尾意味着相当一部分请求的延迟是中位数的两倍甚至更长。因此，在衡量延迟时，p95/p99 延迟与 p50 延迟同样重要。TTFT 可以在两个位置测量：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A long right tail means that a significant proportion of requests have double the median latency or longer. So, when measuring latencies, the p95/p99 latencies are just as important as p50 latencies. TTFT can be measured in two places:</p>
+</details>
+<p data-translation="zh">推理时间：供应商侧埋点测得的 TTFT 显示的是纯推理时间。部分供应商会在仪表盘上向客户公开这一指标，有些则会将其包含在响应中。前沿实验室通常两者都不提供。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Inference time: provider-instrumented TTFT shows the pure inference time. Some providers expose this metric to customers on dashboards, while some include it in their responses. Frontier labs typically do neither.</p>
+</details>
+<p data-translation="zh">用户体验延迟：客户端侧埋点测得的 TTFT 显示的是完整的用户体验延迟，包括网络传输或 TLS 握手等耗时。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>User-experienced latency: client-instrumented TTFT shows the full user-experienced latency, including things like network transport, or the TLS handshake.</p>
+</details>
+<p data-translation="zh">服务端推理只是应用用户等待响应的总时间的一部分。为了在用户延迟上实现真正快速的 p95 表现，最好在 LLM API 消费端考虑<a href="https://en.wikipedia.org/wiki/Connection_pool">连接池</a>等优化措施。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Server-side inference is just one part of the overall time that an app’s user spends awaiting a response. To achieve truly fast p95 times for user latency, it’s best to consider optimizations like <a href="https://en.wikipedia.org/wiki/Connection_pool">connection pooling</a> on the LLM API consumer side.</p>
+</details>
+<p data-translation="zh">在共享基础设施上提供 LLM API 服务时，推理供应商会运行多个 LLM 推理引擎副本以处理客户请求。单个推理引擎可以并发处理多个请求。当并发请求数超过当前副本容量时，就会创建新副本。副本的扩缩容是纯推理 TTFT 延迟波动如此之大的原因之一。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When serving LLM APIs on shared infrastructure, inference providers run many copies of the LLM inference engine that serves customer requests. A single inference engine can serve multiple requests concurrently. A new replica is created when the number of concurrent requests exceeds the current replica capacity. Scaling of replicas is one reason why inference-only TTFT latencies vary so much.</p>
+</details>
+<p data-translation="zh">导致 TTFT 波动的其他原因：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Other reasons why TTFT can vary:</p>
+</details>
+<p data-translation="zh">“噪声邻居”效应：某个请求与另一个处理成本更高的请求被分到同一批次中，因此其耗时比与相似请求分批处理时更长。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>‘Noisy neighbour’ effects: a request is batched with another request that’s more expensive to process, so it takes longer than if the request was in a batch with a similar request.</p>
+</details>
+<p data-translation="zh">冷启动：当现有副本没有可用容量时，请求会在队列中等待。推理供应商正在创建新副本，但这并非瞬时完成，因此请求必须等待新副本变为可用（直到新副本从“冷”的离线状态启动起来）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cold start: happens when a request is waiting in a queue because there is no capacity in existing replicas. The inference provider is creating new replicas but this isn’t instantaneous, so a request has to wait until the new replica becomes available (until the new replica starts up, from a “cold”, offline state).</p>
+</details>
+<p data-translation="zh">冷缓存：首次发送大请求时，它可能会落到一个尚未加载相关 KV cache 的副本上（此时缓存是“冷”的——与 KV cache 已经填充好的“热缓存”相对）。推理供应商通常会尽量让请求保持粘性，路由到同一个副本，因为这样可以保持副本的 KV cache 处于热状态。有时这无法做到，因为你的缓存已过期，或者请求落到了没有相关 KV cache 的副本上。此时 KV cache 必须从冷存储中复制（如果可用），否则就必须在生成第一个 token 之前完成完整处理。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cold cache: when sending a large request for the first time, it may end up on a replica without the relevant KV cache loaded (the cache is “cold” – which is the opposite of “hot cache” when the KV cache is already populated). An inference provider will typically try to keep requests sticky to the same replica because that keeps replica’s KV cache hot. Sometimes, this isn’t possible because your cache expired, or it landed on the replica that doesn’t have the relevant KV cache. KV cache then has to either be copied from cold storage if available, or if it’s not, fully processed before the first token can be generated.</p>
+</details>
+<p data-translation="zh">构建 LLM API 应用的工程师可以观察并利用提示词缓存利用率。你可以从 <a href="https://developers.openai.com/api/reference/resources/completions#%28resource%29%20completions%20%3E%20%28model%29%20completion_usage%20%3E%20%28schema%29">OpenAI completions API</a> 的响应中获取提示词缓存利用率指标。构建能够有效利用提示词缓存的应用是提升应用性能的关键技巧，因此值得仔细研究。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Prompt cache utilization is observable and actionable by engineers building on LLM APIs. You can get prompt cache utilization metrics from the response of the <a href="https://developers.openai.com/api/reference/resources/completions#%28resource%29%20completions%20%3E%20%28model%29%20completion_usage%20%3E%20%28schema%29">OpenAI completions API</a>. Building your apps to effectively exploit prompt cache is a key technique in improving app performance, so it’s worth taking a closer look.</p>
+</details>
+<h3 id="缓存问题成本与延迟caching-issues-cost-and-latency" data-reading-heading="">缓存问题：成本与延迟（Caching issues: cost and latency）</h3>
+<p data-translation="zh">如今大多数主要的 LLM API 端点都是无状态的 REST API，受 OpenAI 聊天补全 API 的启发。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Most major LLM API endpoints today are stateless REST APIs, inspired by OpenAI’s chat completions API.</p>
+</details>
+<p data-translation="zh">LLM 端点是无状态的，这带来了问题，因为大多数 LLM 用例都是有状态的。Fireworks 联合创始人兼 CTO Dmytro Dzhulgakov 将把 API 设计为无状态的决定称为“原罪”，因为客户端应用表现得像是在与无状态 API 通信，却把在分布式环境中确保高效缓存机制的负担留给了供应商。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>LLM endpoints are stateless, which creates problems because most LLM use cases are stateful. Dmytro Dzhulgakov, cofounder and CTO at Fireworks calls the decision to make the API stateless “the original sin” because while the client app behaves like it’s talking to a stateless API, the burden is on the provider to ensure efficient caching mechanisms in a distributed environment.</p>
+</details>
+<p data-translation="zh">下面通过一个例子说明无状态 API 带来的问题：一个包含用户输入、LLM 提示词和 agent 上下文层的应用：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here’s an example to illustrate the problems that stateless APIs cause: an app with user’s inputs, LLM prompts, and the agentic context layer:</p>
+</details>
+<p data-translation="zh">本文仅限付费订阅者阅读</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This post is for paid subscribers</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>, <a href="/search/?q=Ivan Klaric" class="entity-link person-link">Ivan Klaric</a>, <a href="/search/?q=Richard Gong" class="entity-link person-link">Richard Gong</a>, <a href="/search/?q=Dmytro Dzhulgakov" class="entity-link person-link">Dmytro Dzhulgakov</a>, <a href="/search/?q=Philip Kiely" class="entity-link person-link">Philip Kiely</a>, <a href="/search/?q=Satya Nadella" class="entity-link person-link">Satya Nadella</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=The Pragmatic Engineer" class="entity-link company-link">The Pragmatic Engineer</a>, <a href="/search/?q=Uber" class="entity-link company-link">Uber</a>, <a href="/search/?q=Pinterest" class="entity-link company-link">Pinterest</a>, <a href="/search/?q=AT&amp;T" class="entity-link company-link">AT&amp;T</a>, <a href="/search/?q=Revolut" class="entity-link company-link">Revolut</a>, <a href="/search/?q=Modal" class="entity-link company-link">Modal</a>, <a href="/search/?q=Fireworks AI" class="entity-link company-link">Fireworks AI</a>, <a href="/search/?q=Baseten" class="entity-link company-link">Baseten</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=AWS" class="entity-link company-link">AWS</a>, <a href="/search/?q=Ramp" class="entity-link company-link">Ramp</a>, <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>, <a href="/search/?q=Artificial Analysis" class="entity-link company-link">Artificial Analysis</a>, <a href="/search/?q=OpenRouter" class="entity-link company-link">OpenRouter</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Kimi K3" class="entity-link product-link">Kimi K3</a>, <a href="/search/?q=Ember-1" class="entity-link product-link">Ember-1</a>, <a href="/search/?q=Sonnet 5.5" class="entity-link product-link">Sonnet 5.5</a>, <a href="/search/?q=DeepSeek 4.1 Flash" class="entity-link product-link">DeepSeek 4.1 Flash</a>, <a href="/search/?q=GLM 5.3" class="entity-link product-link">GLM 5.3</a>, <a href="/search/?q=Kimi K3.1 Pro" class="entity-link product-link">Kimi K3.1 Pro</a>, <a href="/search/?q=NVIDIA B200" class="entity-link product-link">NVIDIA B200</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

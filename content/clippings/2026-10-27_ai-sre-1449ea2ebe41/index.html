@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI SRE：它是什么，如何改变 on-call——它真的管用吗？</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">AI SRE：它是什么，如何改变 on-call——它真的管用吗？</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-27</span>
+    
+
+    <header class="article-header">
+      
+      <h1>AI SRE：它是什么，如何改变 on-call——它真的管用吗？</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <span class="tag-pill tag-pill--no-page">ai-sre</span>
+      
+        <span class="tag-pill tag-pill--no-page">incident-management</span>
+      
+        <span class="tag-pill tag-pill--no-page">on-call</span>
+      
+        <span class="tag-pill tag-pill--no-page">reliability</span>
+      
+        <a class="tag-link" href="/tags/agent-orchestration/">agent-orchestration</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">文章探讨了AI SRE（站点可靠性工程）这一趋势，指出其兴起的主要驱动力是AI辅助编码导致部署频率增加，进而引发更多生产事故。AI SRE工具目前主要聚焦于加速故障调查阶段，通过多智能体协作、知识图谱和记忆层在Slack等渠道辅助工程师，而非完全自主修复。尽管厂商演示了高度自动化的场景，但现实中完全自主的AI SRE尚未实现，且存在数据隐私信任问题和工程师技能退化风险。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/ai-sre" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-27T00:00:00.000Z">2026-10-27</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>8 节</summary><nav aria-label="本文章节"><ol><li class="outline-h2"><a href="#1-ai-sre-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E7%81%AB1-why-is-ai-sre-hot">1. AI SRE 为什么这么“火”？（1. Why is AI SRE “hot”?）</a></li><li class="outline-h2"><a href="#2-ai-sre%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D2-what-does-ai-sre-mean">2. “AI SRE”是什么意思？（2. What does “AI SRE” mean?）</a></li><li class="outline-h2"><a href="#3-%E6%9E%84%E5%BB%BA%E6%8E%92%E6%9F%A5-agent3-building-an-investigation-agent">3. 构建排查 agent（3. Building an investigation agent）</a><ol><li class="outline-h3"><a href="#%E4%B8%80%E6%AC%A1%E5%85%B8%E5%9E%8B%E7%9A%84%E6%8E%92%E6%9F%A5a-typical-investigation">一次典型的排查（A typical investigation）</a></li><li class="outline-h3"><a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8E%E8%AE%B0%E5%BF%86context-layer-knowledge-graphs-memory">上下文层、知识图谱与记忆（Context layer, knowledge graphs, memory）</a></li><li class="outline-h3"><a href="#slack-%E9%A2%91%E9%81%93%E9%87%8C%E7%9A%84-agentagents-in-the-slack-channel">Slack 频道里的 agent（Agents in the Slack channel）</a></li><li class="outline-h3"><a href="#%E5%86%85%E9%83%A8%E5%9B%A2%E9%98%9F%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA-ai-srehow-in-house-teams-build-ai-sres">内部团队如何构建 AI SRE（How in-house teams build AI SREs）</a></li></ol></li><li class="outline-h2"><a href="#4-%E8%AE%A9-agent-%E6%9B%B4%E5%87%86%E7%A1%AE4-making-agents-accurate">4. 让 agent 更准确（4. Making agents accurate）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">“AI SRE”正迅速成为一个由厂商炫酷演示助推的热门词，但工程师睡觉时，AI SRE 真的值过班吗？深度解析</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“AI SRE” is fast becoming a trending term fueled by flashy demos from vendors, but has an AI SRE ever really been on-call while engineers slept? Deepdive</p>
+</details>
+<p data-translation="zh">2025 年 5 月，在微软年度 BUILD 大会上，这家科技巨头<a href="https://techcommunity.microsoft.com/blog/azurepaasblog/introducing-azure-sre-agent/4414569">推出了</a>“Azure SRE Agent”，并在台上演示了一个场景：告警触发后，AI SRE Agent 开始定位根因，然后上线了修复补丁，整个过程无需叫醒值班的人类开发者。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In May 2025 at Microsoft’s annual BUILD conference, the tech giant <a href="https://techcommunity.microsoft.com/blog/azurepaasblog/introducing-azure-sre-agent/4414569">introduced</a> “Azure SRE Agent” with an onstage demo in which an alert fired and the AI SRE Agent went to work on identifying the root cause, and then shipped a fix, all without having to wake up a human dev oncall.</p>
+</details>
+<p data-translation="zh">看这个演示时，我觉得整件事太假了，根本无法想象微软——或者其他任何地方！——的工程团队会允许 AI 在没有人类监督的情况下做生产环境决策，毕竟那可能会引发更严重的故障。果不其然，去年 BUILD 大会之后，我在微软或其他地方就再也没听说过“SRE agent”了——直到最近。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Watching this demo, the whole thing felt artificial to me, and I failed to imagine any engineering team at Microsoft – or anywhere else! – letting an AI make production decisions with no human oversight that could potentially cause a worse outage. And sure enough, after last year’s BUILD I heard no more about “SRE agents” at Microsoft or elsewhere – until recently, that is.</p>
+</details>
+<p data-translation="zh">现在，我又开始听到人们提起它了：OpenAI <a href="https://newsletter.pragmaticengineer.com/i/215812293/3-openais-agentic-software-factory">构建了</a>一个名为 Sevbot 的 AI SRE 机器人；上个月，ING 银行的一名工程师告诉我，他们正在打造自己的内部 AI SRE。同样明显的是，在我参加的技术大会上，AI SRE 厂商的展台越来越多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, I do hear it being mentioned: OpenAI <a href="https://newsletter.pragmaticengineer.com/i/215812293/3-openais-agentic-software-factory">built</a> an AI SRE bot called Sevbot, and last month, an engineer at ING bank told me they’re working on their own, in-house AI SRE. Just as visibly, at tech conferences I’ve attended, AI SRE vendors’ stands have been popping up in numbers.</p>
+</details>
+<p data-translation="zh">为了弄清到底发生了什么，我和 Jessica 联系了三家最受欢迎的 AI SRE 初创公司 / AI 事件平台，直接听取他们的看法：<a href="https://rootly.com/">Rootly</a>、<a href="http://incident.io/">incident.io</a> 和 <a href="https://resolve.ai/">ResolveAI</a>（注：我是 <a href="http://incident.io/">incident.io</a> 的<a href="https://blog.pragmaticengineer.com/investing/">投资人</a>）。感谢所有人的分享！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>To find out what’s going on, we reached out with Jessica to three of the most popular AI SRE startups/AI incident platforms to hear directly from them: <a href="https://rootly.com/">Rootly</a>, <a href="http://incident.io/">incident.io</a>, and <a href="https://resolve.ai/">ResolveAI</a> (note: I’m <a href="https://blog.pragmaticengineer.com/investing/">an investor</a> in <a href="http://incident.io/">incident.io</a>). Thanks for all the input!</p>
+</details>
+<p data-translation="zh">今天，我们将涵盖以下内容：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Today, we cover:</p>
+</details>
+<p data-translation="zh">AI SRE 为什么这么“火”？由于 AI agent 加快了向生产环境发布代码的速度，故障和告警（page）数量呈上升趋势。投资更好的 on-call 工具是顺理成章的事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Why is AI SRE “hot”? Incidents and pages are trending upward, thanks to AI agents speeding up at shipping code to production. It only makes sense to invest in better oncall tooling.</p>
+</details>
+<p data-translation="zh">“AI SRE”是什么意思？它主要关乎在 Slack 里更快地完成故障排查。至于“AI SRE”是否应该修改代码，目前仍有争议。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What does “AI SRE” mean? It’s mostly about doing incident investigation much faster, and inside of Slack. Whether “AI SREs” should make code changes is debated.</p>
+</details>
+<p data-translation="zh">构建排查 agent。扇出（fan out）多个 agent 很常见，工程师在 Slack 或 Teams 中引导它们也是常见做法。包含知识图谱和记忆（memory）的“上下文层”能带来更好的排查效果。几家科技公司没有依赖厂商，而是自己构建了排查 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Building an investigation agent. Fanning out multiple agents is common, as is the practise of engineers steering them in Slack or Teams. A “context layer” with a knowledge graph and memory is used for better investigation outcomes. Several tech companies built their own investigation agents instead of relying on vendors.</p>
+</details>
+<p data-translation="zh">让 agent 更准确。有效的做法包括使用对抗性 agent 和多模型组合来验证故障假设，以及运行评测（eval）和回测（backtesting）。然而，衡量 AI SRE 的“准确率”很棘手，而且高度依赖于每家公司甚至每个工程团队的具体情况。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Making agents accurate. Helpful approaches include verifying incident hypotheses with adversarial agents and a mix of models, as well as running evals and backtesting. However, measuring “accuracy” of AI SREs is tricky and highly specific to each company, and even engineering team.</p>
+</details>
+<p data-translation="zh">让 agent 又快又省钱。每个人都想要快速、便宜又准确的 AI SRE，但这需要权衡。模型路由、精简提示词以及跟踪缓存命中率，都是针对你的约束条件做出合适权衡的工程手段。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Making agents fast &amp; affordable. Everyone wants fast, cheap, and accurate AI SREs, but there are tradeoffs. Model routing, lean prompts, and tracking cache hit rate are ways to engineer a system with the right tradeoffs for your constraints.</p>
+</details>
+<p data-translation="zh">距离完全自治的 agent 还有多远？大会舞台上演示的那种完全自治的 agent 尚未成为现实，但用 AI agent 对告警呼叫进行分诊——并静默不重要的告警——正变得越来越普遍。有趣的是，与两年前 Meta 用 AI 运维自家系统的方式相比，这一领域并没有太大变化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>How long until autonomous agents? The fully autonomous agents demoed on conference stages are still not a reality, but AI agents triaging pager calls – and silencing unimportant ones – is becoming more common. Interestingly, there’s not been much change in this area from how Meta operated its own systems with AI two years ago.</p>
+</details>
+<p data-translation="zh">on-call 工程师正在面临哪些变化？一种与 AI 相关的新故障类别正在出现，工程师最终收到的告警应该会变少，但真正传到工程师面前的故障会很难处理。存在技能退化的风险，用类似 <a href="https://www.uptimelabs.io/">Uptime Labs</a> 提供的故障响应模拟来训练 on-call 工程师可能会很明智。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What’s changing for on-call engineers? A new category of AI-related outages is appearing, and engineers should eventually get hit with fewer pages, but the incidents that do reach engineers will be hard. There’s a deskilling risk, and it could be smart to train oncall with incident response simulations like those from <a href="https://www.uptimelabs.io/">Uptime Labs</a>.</p>
+</details>
+<p data-translation="zh">像往常一样，除了上文提到的我对 incident.io 的<a href="https://blog.pragmaticengineer.com/investing/">投资</a>外，我与本文提到的厂商没有任何关联，也没有收取任何公司的费用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>As usual, I have no affiliation with vendors mentioned in this article except for my <a href="https://blog.pragmaticengineer.com/investing/">investment</a> in incident.io – mentioned above. I have not been paid to mention any company.</p>
+</details>
+<h2 id="1-ai-sre-为什么这么火1-why-is-ai-sre-hot" data-reading-heading="">1. AI SRE 为什么这么“火”？（1. Why is AI SRE “hot”?）</h2>
+<p data-translation="zh">一年前，几乎没人讨论 AI SRE，但这一切都在改变。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A year back, there was little to no buzz about AI SREs, but that’s all been changing.</p>
+</details>
+<p data-translation="zh">主要驱动力似乎是代码部署量大增。由于 AI agent 的使用，几乎所有科技公司的 <a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">PR 频率在一年内都翻了一倍</a>。我们来算一笔简单的“可靠性数学题”：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The main driver seems to be that there’s a lot more code deploys. Almost all tech companies have seen their <a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">PR frequency double in a year</a> due to AI agents. Let’s do some basic “reliability math”:</p>
+</details>
+<blockquote data-translation="zh">
+<p>i = c x p：
+故障率 = [变更率] x [概率]
+C = 单位时间内的变更次数
+P = 单次变更引入故障的概率</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>i = c x p:
+Incident rate = [Change rate] x [Probability]
+C = number of changes per unit time
+P = probability a single change introduces failure</p>
+</blockquote>
+</details>
+<p data-translation="zh">这意味着，如果我们部署很少（变更率低），并且对每次部署能正常工作非常有把握（故障概率低），系统就会相当稳定。但有了 AI agent 后，大多数公司的部署频率上升了，故障率也随之增加。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This says that if we have few deployments (low change rate) and high confidence that each deploy works (low probability of failure), then that is a pretty stable system. But with AI agents, deploy frequency is up and the incident rate is likewise increasing at most companies.</p>
+</details>
+<p data-translation="zh">我们知道，许多公司的 C（给定时间段内的变更次数）比去年<a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">增长了两倍或更多</a>，而且可能还会继续攀升。来自 Rootly 的数据显示，告警数量也比一年前有所上升，非工作时间的告警几乎翻了一倍：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We know that C (the number of changes in a given timeframe) <a href="https://newsletter.pragmaticengineer.com/p/whats-the-roi-of-software-engineers">is up twofold or more</a> on last year at many companies, and will probably climb higher. Data from Rootly shows that pages are also up from a year ago, and outside-business-hours pages have nearly doubled:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!y-4O!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6a2be186-4144-46d9-8613-0b315716a5be_2048x777.png"><img src="https://substackcdn.com/image/fetch/$s_!y-4O!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6a2be186-4144-46d9-8613-0b315716a5be_2048x777.png" alt=""></a></p>
+<p data-translation="zh">告警上升：更高的部署频率是主因。来源：Rootly</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Pages up: Higher deploy frequency responsible. Source: Rootly</p>
+</details>
+<p data-translation="zh">大致有两种方法可以降低 P（故障失败率概率）：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Broadly, there’s two approaches to lowering P (incident failure rate probability):</p>
+</details>
+<p data-translation="zh">更好的部署前验证：更多的测试和验证循环</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Better pre-deploy verification: more testing &amp; verification loops</p>
+</details>
+<p data-translation="zh">从故障中学习：让系统更具韧性</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Learn from incidents: make the system more resilient</p>
+</details>
+<p data-translation="zh">大多数 AI SRE 厂商都处于从故障中学习并采取行动的有利位置。例如，以下是 Rootly 提高系统韧性的高层策略：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Most AI SRE vendors are well placed to learn from incidents and act upon them. For example, here’s Rootly’s high-level strategy for more resilient systems:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!Z0Xr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fda2f6881-574c-4977-95c9-7f26add722d8_2048x1012.png"><img src="https://substackcdn.com/image/fetch/$s_!Z0Xr!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fda2f6881-574c-4977-95c9-7f26add722d8_2048x1012.png" alt=""></a></p>
+<p data-translation="zh">降低 P：Rootly 降低故障率的方法</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Less of P: Rootly’s approach for a lower incident rate</p>
+</details>
+<h2 id="2-ai-sre是什么意思2-what-does-ai-sre-mean" data-reading-heading="">2. “AI SRE”是什么意思？（2. What does “AI SRE” mean?）</h2>
+<p data-translation="zh">“AI SRE”似乎正在成为 AI 增强型 on-call 工具的公认术语，尽管我们没有遇到过一个喜欢这个词的人——我们自己也不喜欢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“AI SRE” looks on its way to becoming the agreed term for AI-augmented oncall tooling, even though we’ve not spoken to a single person who likes it – and we agree.</p>
+</details>
+<p data-translation="zh">AI SRE 厂商自己也不喜欢它。我们为这篇文章与 incident.io、Resolve 和 Rootly 交流时，他们的回答是，遗憾的是，他们还没想出更好的词，所以这个名字就固定下来了。其他不那么容易引起误解的名字反而没能流行起来，比如“自治可靠性 agent”、“自动化修复 agent”和“自动化故障排查 agent”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SRE vendors themselves don’t like it. When we talked with incident.io, Resolve, and Rootly for this article, the reply was that, unfortunately, they’ve not come up with anything better and so this name has come to stick instead. Alternative names proved less sticky even though they’re less inaccurate, like “autonomous reliability agents”, “automated remediation agents”, and “automated incident investigation agents.”</p>
+</details>
+<p data-translation="zh">“AI SRE”这个名字不够理想，原因很简单：站点可靠性工程师（SRE）的工作远不止处理 on-call 告警！他们致力于提升整个系统的可靠性，其中很大一部分工作发生在故障之前和之后。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A reason “AI SRE” is less than ideal is as simple as the fact that a site reliability engineer (SRE) does a lot more than just deal with oncall alerts! They work on making a system more reliable in its entirety and a good chunk of that work happens before and after outages.</p>
+</details>
+<p data-translation="zh">尽管如此，这篇文章还是随大流，使用“AI SRE”这个词，因为也没什么别的选择，同时我们讨论的是 AI 增强 / AI 驱动的 on-call 与故障处理工具。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Despite all that, this article is going with the flow and using “AI SRE” because there’s not much choice, while covering oncall and incident handling tools that are AI-augmented/AI-powered.</p>
+</details>
+<p data-translation="zh">关于 SRE 职业和可靠性工程的更多内容，我们在<a href="https://newsletter.pragmaticengineer.com/p/reliability-engineering">与 Dave Connor 的深度解析中</a>做过介绍，“SRE”一词诞生时他正在 Google 工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We cover more on the SRE profession and reliability engineering <a href="https://newsletter.pragmaticengineer.com/p/reliability-engineering">in a deepdive with Dave Connor,</a> who worked at Google when the term ‘SRE’ was coined.</p>
+</details>
+<p data-translation="zh">AI SRE 工具主要在故障的排查阶段发挥作用。像 Rootly、incident.io 和 ResolveAI 这样的工具，在告警触发、工程师开始排查之后最为有用。在 AI 出现之前，排查阶段通常包括：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SRE tools mostly help with the investigation phase of incidents. Tools like Rootly, incident.io, and ResolveAI are most helpful after an alert has fired and an engineer starts investigating. Pre-AI, this investigation phase involved:</p>
+</details>
+<p data-translation="zh">告警详情：检查告警内容，试图弄清它的含义</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Alert details: inspect the alert and try to figure out what it means</p>
+</details>
+<p data-translation="zh">仪表盘（Dashboard）：查看自定义仪表盘，确认是否真的有告警、哪些系统受到影响，以及如果是的话，应该从哪里开始排查根因</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Dashboards: check custom dashboards to confirm whether there’s an alert, which systems are impacted, and where the root cause investigation should start, if so</p>
+</details>
+<p data-translation="zh">操作手册（Runbook）：查阅操作手册，如果是常见问题，就按步骤修复</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Runbooks: consult runbooks and follow the steps to remedy the issue, if it’s a common one</p>
+</details>
+<p data-translation="zh">日志 / 可观测性：翻阅 Datadog、Sentry、Honeycomb 等可观测性系统的日志</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Logs/observability: look through the logs of observability systems like Datadog, Sentry, Honeycomb, etc</p>
+</details>
+<p data-translation="zh">如今，只要有足够的数据访问权限，AI 工具已经相当擅长所有这些任务了。在我们聊过的三家厂商中，它们全都使用 AI 进行排查。如果要自建内部 AI SRE 工具，从排查阶段切入是毫无疑问的选择：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>These days, AI tools have gotten pretty good at all these tasks if they have sufficient data access. Of the three vendors we talked with, all do their investigations with AI. When building in-house AI SRE tools, starting at the investigation phase is a no-brainer:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!v-ox!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fa0f8f5-2796-4db4-91f1-7ab4b45fb8fd_1350x970.png"><img src="https://substackcdn.com/image/fetch/$s_!v-ox!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fa0f8f5-2796-4db4-91f1-7ab4b45fb8fd_1350x970.png" alt=""></a></p>
+<p data-translation="zh">排查优先：工程师做关键决策，工具只负责更快地提供上下文</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Investigations first: engineers make the key decisions &amp; the tool just supplies context faster</p>
+</details>
+<p data-translation="zh">大多数 AI SRE 工具都会加快故障排查速度。incident.io 的 agent 编排器做的事情，类似于 on-call 工程师打开八个标签页去查看哪些系统可能出了问题：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Most AI SRE tools speed up the investigation of an incident. incident.io’s agent orchestrator does something similar to when an oncall engineer opens eight tabs to look through what systems might have issues:</p>
+</details>
+<p data-translation="zh">编排（Orchestration）：主 agent 决定启动排查</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Orchestration: the main agent decides to kick off an investigation</p>
+</details>
+<p data-translation="zh">子 agent（Subagents）：将排查工作扇出给多个子 agent，由它们汇报进度</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Subagents: it fans out investigation work to subagents which report on progress</p>
+</details>
+<p data-translation="zh">启发式方法（Heuristics）：编排 agent 可以进行推测性调用，然后利用启发式规则决定在哪里深入排查</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Heuristics: the orchestrating agent can make speculative calls, then use heuristics to decide where to go deeper</p>
+</details>
+<p data-translation="zh">想象一下，告警触发大约五分钟后，on-call 工程师加入故障频道，就能看到 AI agent 整理好的排查摘要，这非常有价值。它能让值班开发者大致了解可能发生了什么，而不必亲自去做所有“打杂”的脏活累活。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There’s a lot of value in having an oncall engineer join the incident channel roughly five minutes after an alert fires, and to have a summary of investigations by AI agents. It gives the oncall dev a sense of what might be happening, instead of having to do all the “shovel work.”</p>
+</details>
+<p data-translation="zh">AI SRE 通常在 Slack 中与开发者交互。在使用 Slack 沟通的初创公司里，Slack 也是协调故障处理的地方；即使在 AI 出现之前，为故障专门开一个 Slack 频道也很常见。大多数 AI SRE 工具都会在故障频道里放一个 Slack 机器人；incident.io 的机器人会全程待在故障频道里，接受工程师的引导指令（查看某个特定系统的状态、让它去查特定日志等）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SREs typically interact with devs in Slack. At startups that use Slack for comms, Slack is also the place to coordinate incidents; even pre-AI, it was common to open a dedicated Slack channel for an incident. Most AI SRE tools have a Slack bot in the incident channel; incident.io’s bot sits in the incident channel the whole time and takes steering instructions from engineers (look at the status of a specific system, ask it to dig up specific logs, etc.)</p>
+</details>
+<p data-translation="zh">AI SRE 工具需要极高的信任度，这也是选择自建的原因之一。为了让这些 agent 发挥作用，它们需要访问遥测数据、可观测性系统、日志，甚至版本控制系统，因为它们能访问的数据越多，效果就越好。正如 Sam Newman 在《Building Resilient Distributed Systems》一书中所写：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SRE tools require a high level of trust, which is a reason to build in-house. For these agents to be effective, they need access to telemetry, observability, logs, even the version control system because the more data they can access, the more effective they are. As Sam Newman writes in his book, ‘Building Resilient Distributed Systems’:</p>
+</details>
+<blockquote data-translation="zh">
+<p>“像 incident.io 的 AI SRE 这样的工具要发挥作用，就需要访问信息。这意味着，如果你想让它们有效，就必须给予它们对大量有价值数据的广泛访问权限。如果 agent 看不到你的遥测数据，就无法为你切片分析这些数据；如果看不到你的源代码仓库，就无法发现可能引发问题的近期提交。这确实意味着你需要高度信任开发并运行该 agent 的厂商。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“For tools like incident.io’s AI SRE to work, they need access to information. This means that they will need broad access to a lot of valuable data if you want them to be effective. If the agent can’t see your telemetry data, then it can’t slice and dice that data for you. If it can’t look at your source code repository, then it can’t spot recent commits that may have caused the issue. This does mean that you need a high degree of trust in the vendor creating and running the agent.”</p>
+</blockquote>
+</details>
+<p data-translation="zh">但你有多信任一家第三方厂商，愿意把所有数据——甚至可能是脱敏后的生产数据库只读副本（这在某些排查中可能很管用）——都交给它？公司规模越大，就越不太可能批准对高度敏感数据的访问。信任问题是许多中型及以上规模公司选择自建 AI SRE 工具的主要原因。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But how much do you trust a third-party vendor with all your data; potentially even a readonly version of your sanitized production database, which could come in handy for some investigations? The larger the company, the less likely that access to highly sensitive data will be granted. The trust issue is a major driver in why many mid-size-and-above companies build their own AI SRE tools.</p>
+</details>
+<p data-translation="zh">即使厂商提供零数据留存（ZDR），其系统仍存在被攻破并泄露信息的风险。此外，与可以利用数据训练的内部 AI SRE 工具相比，提供 ZDR 的厂商在改进系统时可能会处于劣势。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Even if a vendor offers zero data retention (ZDR), there’s still a risk that its system could be compromised and leak information. Also, a vendor offering ZDR could be at a disadvantage when improving the system, compared to an in-house AI SRE tool that it’s possible to train on the data.</p>
+</details>
+<p data-translation="zh">我们的看法是，AI SRE 厂商最终可能会比自建方案更强大，因为 AI SRE 初创公司全职痴迷于打造更好的工具，它们的成功取决于此。而在大公司里，AI SRE 工具更像是一个新奇的副项目；工程师一开始很兴奋，但很快就会转向更新的项目。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Our take is that AI SRE vendors are likely to become more capable than home-grown solutions because AI SRE startups obsess about better tooling fulltime; success depends on it. At larger companies, an AI SRE tool is more of a novel side project; engineers initially get excited but then move on to newer projects.</p>
+</details>
+<p data-translation="zh">AI SRE 应该只做缓解（mitigate），还是也做修复（remediate）？故障的根因分析完成后，AI SRE agent 也帮忙缓解了问题，工作就算结束了吗？一方面，AI SRE 工具通常也能访问代码库，所以应该能够提出代码修复建议。另一方面，在 AI 出现之前，你几乎从未见过 SRE 团队提 PR 去修复故障根因，因为他们缺乏别人构建的系统所需的上下文和专业知识。但有了 AI 后，上下文可以传递，编写代码的专业能力对 AI agent 来说也相当普遍。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Should AI SREs only mitigate, or also remediate? Once the root cause analysis of an outage is done, and the AI SRE agent has helped to mitigate it, is the work complete? On one hand, the AI SRE tool typically also has access to the codebase, so should be able to come up with code-fix suggestions. On the other hand, pre-AI, you hardly ever saw an SRE team raise pull requests to fix the root causes of outages because they didn’t have the context or expertise for systems someone else built. But with AI, context can be passed on and expertise in writing code is pretty common for AI agents.</p>
+</details>
+<p data-translation="zh">我们问了这三家 AI SRE 初创公司，它们在故障后如何处理编写代码修复根因的问题。它们的做法各不相同：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We asked the three AI SRE startups how they approach writing code to fix root causes, post-incident. They have different ways:</p>
+</details>
+<p data-translation="zh">将 PR 交给编码 agent。incident.io 专注于把故障上下文传递给工程师现有的编码 agent。该公司在去年的年度大会上构建并演示了自动创建 PR 的功能，但联合创始人 Chris Evans 告诉我们，客户通常更喜欢使用自己的编码工具。因此，重点在于为 agent 提供它们所需的上下文，帮助工程师实现修复。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Handing off PRs to coding agents. incident.io is focused on passing incident context to engineers’ existing coding agents. The company built and demoed autonomous PR creation at its annual conference last year, but cofounder Chris Evans told us that customers generally prefer to use their own coding setups. The focus is therefore on giving agents the context they need to help engineers implement a fix.</p>
+</details>
+<p data-translation="zh">ResolveAI 的混合方案。该工具会自己编写简单的 PR，把更大的改动交给客户的编码 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A hybrid approach at ResolveAI. The tool writes simple PRs itself and hands over larger changes to the customer’s coding agents.</p>
+</details>
+<p data-translation="zh">Rootly 打算让 agent 自动合并 PR。他们的愿景是做到这样一个阶段：一个 agent 起草 PR，另一个 agent 判断合并是否安全；如果认为安全，就自动合并。如果认为有风险，依然会叫醒 on-call 工程师。目前，所有提出的 PR 仍需人工批准后才会合并。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Intend for agents to autonomously merge PRs at Rootly. Their vision is to get to a point where their agent drafts a PR, and another agent judges whether it’s safe to merge, and when deemed safe, the merge happens automatically. If the merge is deemed risky, the oncall engineer still gets woken up. As yet, all PRs raised happen after a human has approved them.</p>
+</details>
+<h2 id="3-构建排查-agent3-building-an-investigation-agent" data-reading-heading="">3. 构建排查 agent（3. Building an investigation agent）</h2>
+<p data-translation="zh">我们聊过的三家厂商都至少重构过一次排查 agent，因为将 AI 集成到 on-call 中看起来简单，但实际上并非如此。例如，ResolveAI 在两年内构建了三种不同的架构：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All three vendors we talked to have rebuilt their investigation agent at least once because integrating AI into oncall looks simple, but that’s not the case. For example, ResolveAI built three different architectures in two years:</p>
+</details>
+<p data-translation="zh">脚本化工作流。2024 年，模型还无法可靠地串联工具调用。这家初创公司构建了一条由特定提示词组成的流水线，比如：“对告警分类” → “收集日志和指标” → “提取洞察” → “对假设排序”。这条流水线能很好地处理常见故障，但遇到不“按剧本走”的故障时表现就很差。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Scripted workflow. In 2024, models could not yet reliably chain tool calls. The startup built a pipeline of specific prompts like: “classify the alert“ → “gather logs+metrics“ → “extract insights” → “rank hypotheses.” This pipeline handled common incidents well, but did poorly when incidents did not “fit the script”.</p>
+</details>
+<p data-translation="zh">带知识图谱的单 agent。2025 年，当 AI agent 的工具调用变得可靠时，一个主 agent 会接收告警 → 查看由服务 / 依赖关系 / 操作手册 / 部署组成的图谱 → 决定下一步做什么。总体而言，准确率有所提高，但新问题也随之出现：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Single agent with a knowledge graph. In 2025 when tool calling with AI agents became reliable, a primary agent took the alert → looked at a graph of services/dependencies/runbooks/deployments → decided what to do next. Overall, the accuracy improved but new problems appeared:</p>
+</details>
+<p data-translation="zh">上下文腐化（Context rot）：对于持续时间长、涉及多个服务的故障，agent 会遇到上下文饱和（即与 Dex Horthy 的那期 <a href="https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy">Pragmatic Engineer 播客</a>中讨论过的“变笨区（dumb zone）”）。它开始请求自己已经拥有的数据，并推翻自己先前的结论。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Context rot: for long, multi-service incidents, the agent ran into context saturation (the “dumb zone” as discussed <a href="https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy">on the Pragmatic Engineer podcast episode</a> with Dex Horthy). It started to request data it already had and to contradict its own conclusions.</p>
+</details>
+<p data-translation="zh">自我确认（Self-confirmation）：agent 被要求给自己提出的故障原因假设打分。结果它几乎总是确认自己的第一个怀疑，而不会去审视自己的结论。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Self-confirmation: the agent was tasked to grade hypotheses it came up for likely causes of incidents. The agent almost always confirmed its first suspicion and didn’t examine its conclusion.</p>
+</details>
+<p data-translation="zh">缺乏“记忆”：过往排查的经验教训无法延续到新的排查中。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Lack of ‘memory’: lessons from past investigations didn’t carry over to new ones.</p>
+</details>
+<p data-translation="zh">多 agent 系统。2026 年，该团队设计了三种不同的 agent 角色：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Multi-agent system. In 2026, the team came up with three different agent roles:</p>
+</details>
+<p data-translation="zh">排查者（Investigator）：逐一追查各个假设</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Investigator: chases one hypothesis after another</p>
+</details>
+<p data-translation="zh">验证者（Verifier）：挑战排查者的结论。它在结构上独立于排查者，以避免自我确认</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Verifier: challenges the conclusions of investigators. It’s structurally independent of investigators to avoid self-confirmation</p>
+</details>
+<p data-translation="zh">沟通者（Communicator）：负责向利益相关者同步进展的 agent</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Communicator: agent updates stakeholders</p>
+</details>
+<p data-translation="zh">Resolve 团队告诉我们，他们发现这个系统在故障排查中最可靠、也最具韧性。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The Resolve team told us they find this system to be the most reliable and resilient in incident investigations.</p>
+</details>
+<h3 id="一次典型的排查a-typical-investigation" data-reading-heading="">一次典型的排查（A typical investigation）</h3>
+<p data-translation="zh">从高层来看，这三家 AI SRE 初创公司处理排查的步骤都差不多：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>At a high level, all three AI SRE startups follow similar steps for dealing with investigations:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!dQyk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fdc179f-d96e-437e-85a3-bb0693a817b6_885x970.png"><img src="https://substackcdn.com/image/fetch/$s_!dQyk!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fdc179f-d96e-437e-85a3-bb0693a817b6_885x970.png" alt=""></a></p>
+<p data-translation="zh">AI SRE 排查的典型步骤</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The typical steps of an AI SRE investigation</p>
+</details>
+<p data-translation="zh">触发（Trigger）：告警触发或工程师宣布发生故障</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Trigger: an alert fires or an engineer declares an incident</p>
+</details>
+<p data-translation="zh">定位（Orientation）：拉取遥测和日志等相关数据，找出最近发生了什么变化，比如部署和功能开关</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Orientation: pull in relevant data like telemetry and logs to find out what’s changed recently, like deployment and feature flags</p>
+</details>
+<p data-translation="zh">扇出（Fan out）：并行启动多个排查 agent</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Fan out: kick off parallel investigative agents.</p>
+</details>
+<p data-translation="zh">验证（Verify）：挑战排查 agent 的结论</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Verify: challenge the conclusions of investigative agents</p>
+</details>
+<p data-translation="zh">汇报（Report）：更新 Slack 和其他沟通渠道</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Report: update Slack and other communication channels</p>
+</details>
+<p data-translation="zh">引导（Steer）：工程师通常通过 Slack 给 agent 输入指令。这会触发更多“扇出”排查</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Steer: engineers give input to the agent, usually via Slack. This spawns more “fan out” investigations</p>
+</details>
+<p data-translation="zh">交接（Hand off）：工程师或编码 agent 接手建议的缓解措施，比如修改代码、重启系统等</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Hand off: an engineer or coding agent takes on suggested mitigation actions, like making a code change, restarting a system, etc.</p>
+</details>
+<p data-translation="zh">每个步骤的具体实现都有很多细节差异：我们采访的三家厂商往往各有不同的做法！以下是各个步骤的策略：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>There’s plenty of nuance in how to implement each step: our three vendors often do so in distinct ways! Here are tactics for each step:</p>
+</details>
+<p data-translation="zh">触发：如何对告警进行分类？是给 agent 设定固定的分类（例如“需要人工关注”、“可以等到工作时间处理”、“噪音”），还是让 agent 在呼叫人工之前先提出原因假设？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Trigger: how do you categorize alerts: do you give fixed buckets for the agent (e.g. “needs human attention”, “can wait for business hours”, “noise”), or have the agent come up with a hypothesis for the cause before paging a human?</p>
+</details>
+<p data-translation="zh">定位：是否要衡量告警的潜在影响（这可能会增加延迟）？是否根据受影响的服务遵循不同规则？还是拉取更大的上下文图谱？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Orient: do you measure the potential impact of the page (which can add latency), follow different rules based on the service impacted, or pull in a larger context graph?</p>
+</details>
+<p data-translation="zh">扇出：是按假设 / 潜在故障类型扇出，还是尽可能多地启动 agent？对于长时间运行的 agent 怎么办？是等待它们，还是限制工具调用深度，或者限制一次排查 agent 运行的成本？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Fan out: do you fan out by hypothesis/potential failure type, or with as many agents as makes sense? What about long-running agents; do you wait for them, or limit tool-calling depth, or the cost of an investigation agent run?</p>
+</details>
+<p data-translation="zh">……其他步骤也是如此。你需要在延迟、准确率和成本之间做出权衡。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>… and so on for other steps. You’ll want to decide on tradeoffs between latency, accuracy, and cost.</p>
+</details>
+<h3 id="上下文层知识图谱与记忆context-layer-knowledge-graphs-memory" data-reading-heading="">上下文层、知识图谱与记忆（Context layer, knowledge graphs, memory）</h3>
+<p data-translation="zh">AI SRE 工具需要某种方式来理解生产系统的全貌：系统之间如何连接、依赖关系是什么，以及以前是什么导致了宕机。这三家 AI SRE 工具都构建了某种“上下文层”，以帮助 agent 更快地找出故障根因：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SRE tools need some kind of understanding of what the production system looks like: how systems are connected, the dependencies, and what caused things to go down previously. All three AI SRE tools build some kind of “context layer” to help the agent figure out root causes of an incident faster:</p>
+</details>
+<p data-translation="zh">Rootly 称其为 <a href="https://docs.rootly.com/ai/atlas/overview">Atlas</a>：结合了知识图谱、记忆和 AI 连接器</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Rootly calls its <a href="https://docs.rootly.com/ai/atlas/overview">Atlas</a>: a combination of a knowledge graph, memory, and AI connectors</p>
+</details>
+<p data-translation="zh">incident.io 称其为 <a href="https://docs.incident.io/nexus/overview">Nexus</a>：结合了服务目录、代码、遥测数据和过往故障</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>incident.io calls its <a href="https://docs.incident.io/nexus/overview">Nexus</a>: a combination of catalog, code, telemetry, and past incidents</p>
+</details>
+<p data-translation="zh">Resolve 称其为 <a href="https://resolve.ai/product/overview">HiveMind</a>：结合了上下文、排查技能、记忆和操作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Resolve calls its <a href="https://resolve.ai/product/overview">HiveMind</a>: a combination of context, investigation skills, memory, and actions</p>
+</details>
+<p data-translation="zh">概括来说，这三个上下文层都由知识图谱、记忆和工具组成。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Generalizing a bit, all three of these context layers are made up of a knowledge graph, memory, and tools.</p>
+</details>
+<h4 id="知识图谱knowledge-graph">知识图谱（Knowledge graph）</h4>
+<p data-translation="zh">这是一张包含以下内容的图谱：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is a graph of:</p>
+</details>
+<p data-translation="zh">服务</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Services</p>
+</details>
+<p data-translation="zh">数据存储</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Data stores</p>
+</details>
+<p data-translation="zh">云资源</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cloud resources</p>
+</details>
+<p data-translation="zh">部署</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Deployments</p>
+</details>
+<p data-translation="zh">操作手册</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Runbooks</p>
+</details>
+<p data-translation="zh">过往故障</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Past incidents</p>
+</details>
+<p data-translation="zh">……以及其他相关资源或信息来源</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>… and other relevant resources or sources of information</p>
+</details>
+<p data-translation="zh">这并不是只有厂商才会做的事情；几乎任何构建 AI 工具的团队都可以自己做出来。例如，Uber 构建了一个非常棒的内部知识图谱，供他们的大多数 AI 系统使用，我们在播客《<a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">Uber’s AI infra from the inside</a>》中介绍过。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is not something that only vendors build; practically any team building AI tools can come up with it. For example, Uber built a neat in-house knowledge graph that’s used by most of their AI systems, which we cover in the podcast episode ‘<a href="https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside">Uber’s AI infra from the inside</a>.’</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!LKSM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd9062c54-e6f1-451d-8d24-cb18a7a42cec_2048x1077.png"><img src="https://substackcdn.com/image/fetch/$s_!LKSM!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd9062c54-e6f1-451d-8d24-cb18a7a42cec_2048x1077.png" alt=""></a></p>
+<p data-translation="zh">Uber 的可视化知识图谱，名为 Context Graph。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Uber’s visual knowledge graph, called Context Graph.</p>
+</details>
+<h4 id="记忆memory">记忆（Memory）</h4>
+<p data-translation="zh">记忆是用于存储过往排查信息的系统。agent 可以利用这一层来引导当前排查，记忆会提供类似这样的信息：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Memory is the system for storing information from past investigations. Agents can use this layer to steer the current investigation and memory provides information like:</p>
+</details>
+<p data-translation="zh">“当支付系统延迟飙升时，根因往往出在连接池上”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“When latency spikes on payments, the root cause is more often than not with the connection pool”</p>
+</details>
+<p data-translation="zh">“这个特定告警在某个服务部署后的第一个小时内通常是噪音”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“This specific alert is typically noise the first hour after a deploy from a specific service”</p>
+</details>
+<p data-translation="zh">等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>etc.</p>
+</details>
+<p data-translation="zh">这三家 AI SRE 初创公司都有自己的记忆层，但实现方式略有不同。例如，Rootly 有以下概念：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All three AI SRE startups have their own memory layers, but each implements it slightly differently. For example, Rootly has the concepts of:</p>
+</details>
+<p data-translation="zh">“激活”的记忆笔记：一条笔记在一次故障中发挥了作用，或者被某人手动激活后，就会升级为更重要的记忆笔记</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“Activated” memory notes: a note earns its spot in a more important memory note after playing a useful role in an incident, or someone activates it manually</p>
+</details>
+<p data-translation="zh">“隔离”的记忆笔记：如果一条笔记被证伪，它就会被隔离，今后不再使用。系统在不断变化，这是避免向 agent 灌输过时信息的一种方法</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>“Quarantined” memory notes: if a note is contradicted, it gets quarantined to not be used in the future. Systems keep changing, and this is one way to not feed stale information to the agent</p>
+</details>
+<p data-translation="zh">汇总客户的故障数据是个好主意吗？AI SRE 厂商的优势在于它们能通过客户观察到更多、种类也各不相同的故障。在我们采访的三家厂商中，Rootly 是唯一一家允许客户选择加入数据汇总计划、以期获得更强大 agent 的公司。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Is it a good idea to pool customers’ incident data? AI SRE vendors have the advantage that they observe more incidents – and very different ones – via customers. Among our three vendors, Rootly is the only one that allows customers to opt into pooling their data in return for getting a hopefully improved agent.</p>
+</details>
+<p data-translation="zh">Rootly 的想法是在内部打造一种“AI SRE 版的 Stack Overflow”。其理念是，A 公司剔除了敏感细节的故障复盘，或许能帮助 B 公司更快地解决故障。联合创始人 JJ Tang 说：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Rootly’s idea is to build a kind of “Stack Overflow for AI SREs” internally. The idea is that Company A’s retrospective – scrubbed of sensitive details – might help Company B resolve an incident faster. Cofounder JJ Tang:</p>
+</details>
+<blockquote data-translation="zh">
+<p>“我们这个领域的大多数厂商都承诺你的数据会永远隔离。我们认为对于运维数据来说，这是错误的默认选项。例如，由错误的 Redis 配置引发的故障并不是商业机密。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“Most vendors in our space promise your data stays siloed forever. We think that’s the wrong default for operational data. For example, an outage caused by a bad Redis config isn’t a trade secret.”</p>
+</blockquote>
+</details>
+<p data-translation="zh">共享机密数据是一个棘手的话题。Rootly 表示，他们让客户能够精细控制哪些内容共享、哪些排除，并可以访问和删除已共享的记录。脱敏代码目前尚未开源，但公司计划改变这一点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Sharing of confidential data is a tricky topic. Rootly says it gives customers granular control over what is shared and excluded, and can access shared records and remove them. The scrubbing code is not currently open-sourced, which the company plans to change.</p>
+</details>
+<p data-translation="zh">我们的看法是，从“知识库”中受益很有前景，但向更广泛的厂商知识库贡献数据需要谨慎行事。负责任的厂商会让数据贡献变得简单且透明。只要确保在贡献数据之前，先剔除所有机密信息即可。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Our take is that benefiting from a “knowledge base” is promising, but contributing to a broader vendor knowledge base needs to be done carefully. Responsible vendors will make contributions easy and transparent. Just ensure that when contributing data, anything confidential is scrubbed first.</p>
+</details>
+<h4 id="工具tools">工具（Tools）</h4>
+<p data-translation="zh">在排查过程中，agent 使用工具、连接器、插件和 AI 技能来连接数据源。这与任何 AI 厂商通过合适的连接器集成到公司内部的方式非常相似。不用说，所有 AI 厂商都暴露了 MCP 接口，并提供 Claude Code / Codex 插件，以便轻松与其他内部服务集成。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Agents use tools, connectors, plugins, and AI skills to connect to data sources during an investigation. This is pretty similar to how any AI vendor is integrated into a company with the right connectors. Needless to say, all AI vendors expose MCP interfaces, and offer Claude Code/Codex plugins for easy integration with other internal services.</p>
+</details>
+<h3 id="slack-频道里的-agentagents-in-the-slack-channel" data-reading-heading="">Slack 频道里的 agent（Agents in the Slack channel）</h3>
+<p data-translation="zh">故障期间，AI SRE 通常在 Slack 中与开发者交互。三家 AI SRE 初创公司也都支持 Teams，Rootly 还支持 GChat，但大多数初创公司都在用 Slack。有趣的是，Slack 正成为大多数科技公司进行人与 agent 沟通的首选工具。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>AI SREs typically interact with devs in Slack during an incident. Teams is also supported by all three AI SRE startups, and Rootly also supports GChat, but most startups are on Slack. It’s interesting that Slack is becoming the preferred choice for human-to-agent communication of most tech companies.</p>
+</details>
+<p>这些工具需要解决几个挑战：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>There are a few challenges these tools need to solve:</p>
+</details>
+<p data-translation="zh">消息长度。AI SRE 工具的同步消息应该多简洁或多详细？incident.io 在这方面做了很多尝试：他们发现，太简洁会让开发者不信任 agent（细节太少），而太冗长又会让人烦躁。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Length of updates. How concise or verbose should updates by the AI SRE tool be? incident.io played a lot with getting this right: they learned that being too concise makes devs not trust the agent (too few details), whereas being too lengthy can be annoying</p>
+</details>
+<p data-translation="zh">何时发言？Rootly 将其 agent 设计为大部分时间保持安静，只在以下情况下发言：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When to speak up? Rootly designed its agent to be predominantly quiet and to only post when:</p>
+</details>
+<p data-translation="zh">频道中的某个问题无人回答</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>a question in the channel goes unanswered</p>
+</details>
+<p data-translation="zh">利益相关者在缺乏上下文的情况下加入</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>a stakeholder joins without context</p>
+</details>
+<p data-translation="zh">有人在没有证据的情况下宣布“已缓解”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>someone declares “mitigated” without proof</p>
+</details>
+<p data-translation="zh">有人宣布了一项高风险操作，却没有回滚计划</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>a risky action is announced with no rollback plan</p>
+</details>
+<h3 id="内部团队如何构建-ai-srehow-in-house-teams-build-ai-sres" data-reading-heading="">内部团队如何构建 AI SRE（How in-house teams build AI SREs）</h3>
+<p data-translation="zh">许多中型和大型科技公司都会自建 AI SRE，最大的好处是它们可以比面向厂商时更自由地向 agent 开放内部上下文。我的感觉是，不同公司构建的 AI SRE，在能力和结构上最终都与厂商构建的相当相似。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Lots of medium-sized and larger tech companies build AI SREs in-house, and the big benefit is that they can expose internal context a lot more freely to their agent than to a vendor. My sense is that the AI SREs built by different companies end up being pretty similar in capabilities and structure to those that vendors build.</p>
+</details>
+<p data-translation="zh">Monzo 的 AI SRE 是其云端 agent 的一个子集，他们将云端编码 agent 称为“<a href="https://monzo.com/blog/building-agent-chip">Project Chip</a>”。以下是其高层架构：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The AI SRE is a subset of Monzo’s cloud agent, which calls its cloud coding agent ‘<a href="https://monzo.com/blog/building-agent-chip">Project Chip</a>’. This is the high-level architecture:</p>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!wuAY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa804a190-d722-4d9b-a899-8360833951af_1428x1500.png"><img src="https://substackcdn.com/image/fetch/$s_!wuAY!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa804a190-d722-4d9b-a899-8360833951af_1428x1500.png" alt=""></a></p>
+<p data-translation="zh">Project Chip 是如何构建的。来源：<a href="https://monzo.com/blog/building-agent-chip">Monzo</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>How Project Chip is built. Source: <a href="https://monzo.com/blog/building-agent-chip">Monzo</a></p>
+</details>
+<p data-translation="zh">Agent Chip 是一个通用的内部工程 agent，可以从 Slack、Linear、GitHub 和其他内部系统触发。当故障发生时，会调用 Agent Chip 的“Agent Chip Incident Mode”，它会汇总跨系统的上下文，指出可能的原因，并可以起草修复方案。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Agent Chip is a general, in-house, engineering agent that can be triggered from Slack, Linear, GitHub, and other internal systems. When an incident occurs, Agent Chip has ‘Agent Chip Incident Mode’ invoked and it pulls together context from across systems, surfaces possible causes, and can draft a fix.</p>
+</details>
+<p data-translation="zh">其他地方也有自建的 AI SRE：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Other places have in-house AI SREs:</p>
+</details>
+<p data-translation="zh">OpenAI：它的工具是“<a href="https://newsletter.pragmaticengineer.com/i/215812293/3-openais-agentic-software-factory">Sevbot</a>”。它负责收集细节、确定可能的缓解措施（但从不自己执行）、在 Slack 频道中回答开发者的问题，并可以在收到指令时应用缓解措施</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>OpenAI: its tool is ‘<a href="https://newsletter.pragmaticengineer.com/i/215812293/3-openais-agentic-software-factory">Sevbot</a>’. It collects details, determines possible mitigations (but never executes any), answers devs’ questions in a Slack channel, and can apply mitigations when instructed</p>
+</details>
+<p data-translation="zh">Stripe：<a href="https://www.honeycomb.io/resources/conference-talks/building-an-ai-observability-agent-lessons-from-the-trenches-stripe-o11ycon-2026">构建了</a>自己的故障排查 agent，每次宕机都会运行。一次较简单的运行（倾向于收集排查故障所需的必要信号）平均耗时三分钟。一次更彻底的深度排查平均耗时 14 分钟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Stripe: <a href="https://www.honeycomb.io/resources/conference-talks/building-an-ai-observability-agent-lessons-from-the-trenches-stripe-o11ycon-2026">built</a> its own incident investigation agent that runs on each outage. A simpler run (that tends to collect necessary signals to investigate the outage) takes three minutes, on average. A more thorough deep investigation is 14 minutes long, on average.</p>
+</details>
+<p data-translation="zh">Google：SRE 在 Gemini CLI 中使用“ProdAgent”（Google 内部的 agent 化故障管理框架）。它提供诸如 get_incident_details、causal_analysis、timeseries_correlation、log_analysis 等功能。ProdAgent 不生成代码，它只建议使用通过 MCP 暴露的工具，比如 borg_task_restart（Borg 是 Google 的<a href="https://newsletter.pragmaticengineer.com/i/174937901/borg-and-related-systems">基础设施管理平台</a>）。ProdAgent 具有策略强制执行和审计追踪功能。它看起来不那么精致，但构建它的目的是最大限度地降低搞砸生产环境的风险：更多的脚本，更少的 LLM 确定性！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Google: SREs use ‘ProdAgent’ (Google’s internal agentic incident management framework) within Gemini CLI. It functions like get_incident_details, causal_analysis, timeseries_correlation, log_analysis and others. ProdAgent doesn’t generate code, it only suggests using tools exposed via MCP, like borg_task_restart (Borg being Google’s <a href="https://newsletter.pragmaticengineer.com/i/174937901/borg-and-related-systems">infra management platform</a>). ProdAgent has policy enforcement and audit trails. It seems less polished, but is built to minimize the risk of messing up production: more scripts, less LLM determinism!</p>
+</details>
+<h2 id="4-让-agent-更准确4-making-agents-accurate" data-reading-heading="">4. 让 agent 更准确（4. Making agents accurate）</h2>
+<p data-translation="zh">构建 AI SRE 工具的一个工程挑战是，即便底层模型容易产生幻觉且经常变动，它们也需要大部分时间都是正确的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An engineering challenge of building AI SRE tools is that they need to be right most of the time, even when built on models prone to confabulation and which change often.</p>
+</details>
+<p data-translation="zh">本文仅限付费订阅者阅读</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This post is for paid subscribers</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>, <a href="/search/?q=Jessica Salmon" class="entity-link person-link">Jessica Salmon</a>, <a href="/search/?q=Sam Newman" class="entity-link person-link">Sam Newman</a>, <a href="/search/?q=Chris Evans" class="entity-link person-link">Chris Evans</a>, <a href="/search/?q=JJ Tang" class="entity-link person-link">JJ Tang</a>, <a href="/search/?q=Dex Horthy" class="entity-link person-link">Dex Horthy</a>, <a href="/search/?q=Dave Connor" class="entity-link person-link">Dave Connor</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>, <a href="/search/?q=OpenAI" class="entity-link company-link">OpenAI</a>, <a href="/search/?q=ING bank" class="entity-link company-link">ING bank</a>, <a href="/search/?q=Rootly" class="entity-link company-link">Rootly</a>, <a href="/search/?q=incident.io" class="entity-link company-link">incident.io</a>, <a href="/search/?q=ResolveAI" class="entity-link company-link">ResolveAI</a>, <a href="/search/?q=Meta" class="entity-link company-link">Meta</a>, <a href="/search/?q=Uber" class="entity-link company-link">Uber</a>, <a href="/search/?q=Monzo" class="entity-link company-link">Monzo</a>, <a href="/search/?q=Stripe" class="entity-link company-link">Stripe</a>, <a href="/search/?q=Google" class="entity-link company-link">Google</a>, <a href="/search/?q=Uptime Labs" class="entity-link company-link">Uptime Labs</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Azure SRE Agent" class="entity-link product-link">Azure SRE Agent</a>, <a href="/search/?q=Sevbot" class="entity-link product-link">Sevbot</a>, <a href="/search/?q=Atlas" class="entity-link product-link">Atlas</a>, <a href="/search/?q=Nexus" class="entity-link product-link">Nexus</a>, <a href="/search/?q=HiveMind" class="entity-link product-link">HiveMind</a>, <a href="/search/?q=Project Chip" class="entity-link product-link">Project Chip</a>, <a href="/search/?q=ProdAgent" class="entity-link product-link">ProdAgent</a>, <a href="/search/?q=MCP" class="entity-link product-link">MCP</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>, <a href="/search/?q=Gemini CLI" class="entity-link product-link">Gemini CLI</a>, <a href="/search/?q=Borg" class="entity-link product-link">Borg</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

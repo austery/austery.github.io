@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resolve AI 分享：构建生产环境 Agentic Harness 的六大支柱与失效模式</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">Resolve AI 分享：构建生产环境 Agentic Harness 的六大支柱与失效模式</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-06</span>
+    
+
+    <header class="article-header">
+      
+      <h1>Resolve AI 分享：构建生产环境 Agentic Harness 的六大支柱与失效模式</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/agentic-ai/">agentic-ai</a>
+      
+        <span class="tag-pill tag-pill--no-page">llm-orchestration</span>
+      
+        <span class="tag-pill tag-pill--no-page">causal-reasoning</span>
+      
+        <span class="tag-pill tag-pill--no-page">production-ops</span>
+      
+        <span class="tag-pill tag-pill--no-page">ai-guardrails</span>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">Resolve AI 团队探讨生产运维中 AI 应用的挑战，指出直接调用大模型存在锚定偏差、上下文窗口限制等五类失效模式。为此提出构建 Agentic Harness 的六大支柱：模型编排、上下文工程、因果推理、受控操作、学习系统及评估，并通过现场演示展示其在故障排查中的应用。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=eXA2tjRZIbY" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-06T00:00:00.000Z">2026-10-06</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>4 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%9F%E4%BA%A7%E8%BF%90%E7%BB%B4%E6%AF%94%E5%86%99%E4%BB%A3%E7%A0%81%E6%9B%B4%E9%9A%BE">为什么生产运维比写代码更难</a></li><li class="outline-h3"><a href="#%E7%9B%B4%E6%8E%A5%E4%B8%8A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%BA%94%E7%B1%BB%E5%A4%B1%E6%95%88%E6%A8%A1%E5%BC%8F">直接上大模型的五类失效模式</a></li><li class="outline-h3"><a href="#agentic-harness-%E7%9A%84%E5%85%AD%E5%A4%A7%E6%94%AF%E6%9F%B1">agentic harness 的六大支柱</a></li><li class="outline-h3"><a href="#resolve-ai-%E7%8E%B0%E5%9C%BA%E6%BC%94%E7%A4%BA">Resolve AI 现场演示</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">大家能听到我说话吗？好的，太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Can everyone hear me? Okay. Awesome.</p>
+</details>
+<p data-translation="zh">非常感谢大家参加这次分享。我叫 Varun，来自 Resolve AI 团队。我们正在打造面向生产环境的 AI。简单来说，我们正在构建用来运行和修复软件的 agent。因此在这次分享中，我们将探讨在一个用于修复和运行软件的系统里，agentic harness 所需要的六大支柱是什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Thank you so much for attending this session. My name is Varun. I'm part of the team at Resolve AI. We are building AI for prod. Basically, we're building agents to run and fix your software. So in this session, we'll cover what are the six pillars of an agentic harness that you'll need in a system that is there to fix and run your software.</p>
+</details>
+<p data-translation="zh">在正式开始之前，先快速举个手，让我了解一下在座的各位。我假设大家大多是工程师。有多少人之前值过 on-call？快速举个手。太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Before I get into the session, just a quick show of hands, just to understand, for me to understand who's there in the audience. I'm assuming most of your engineers. How many of you have been on call before? Quick show of hands. Awesome.</p>
+</details>
+<p data-translation="zh">你们有没有试过用 AI 来帮忙处理 on-call？举个手。太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Have you tried to use AI to help you with your on call? Show of hands. Awesome.</p>
+</details>
+<p data-translation="zh">对于刚刚举手的朋友，你们能不能说自己 90% 的 on-call 工作是由 AI 完成的？能很自信地这么说吗？太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For the people who raise their hands, can you tell me that 90% of your on call work is being done by AI? Can you comfortably say that? Awesome.</p>
+</details>
+<p data-translation="zh">是的，我们创立公司时也意识到了这一点。这是一个非常难解决的问题。因此在这次分享中，我想和大家分享我们的历程、我们经历的演进，以及我们的一些心得，特别是关于构建这样一个 agentic harness 的经验。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yes, that's what we realized when we started the company as well. This is a really hard problem to solve. So, and in this session, I want to share like our journey, what is the evolution we went through, what are some of the learnings we had, specifically in building such an agentic harness.</p>
+</details>
+<h3 id="为什么生产运维比写代码更难" data-reading-heading="">为什么生产运维比写代码更难</h3>
+<p data-translation="zh">在深入讲解之前，我想先介绍一下我们当下所处的背景。第一波 AI 浪潮确实集中在编程领域，说实话，我觉得对我们大多数人而言，写代码的方式已经从根本上改变了。我也想分享一下为什么会这样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Before I get in, I want to set context on what we are experiencing today. So the first wave of AI really was focused on coding, and truthfully, I think most of the most for most of us, the way we code has fundamentally changed. And I also wanted to share context on why that is the case.</p>
+</details>
+<p data-translation="zh">首先，代码本身是自文档化的。AI 很容易解析并理解现有内容，从而帮你完成下一步。其次，代码天生高度模块化，因此 AI 很容易把它拆分成块、定位到下一步，并且帮你在这个基础上继续扩展和构建。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Firstly, code in itself is self-documenting. It's easy for AI to actually parse and understand what's there to help you out with the next step. Second, inherently, code is very modular, so it's easy for for AI to actually break it down as chunks and navigate to the next step, and also help you extend and build and beyond build beyond it.</p>
+</details>
+<p data-translation="zh">第三，也是最重要的一点，代码是单一领域的。你不需要教 AI 多个领域的知识来跨领域推理。它能轻松地推进到下一步，这也是为什么我们能有如此清晰的基准测试。你可以客观地评估 AI 在帮你解决这个问题方面表现得有多好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Third, and the most important thing is, code is single domain. You do not need to teach AI multiple domains to reason across them. It's easily able to navigate to the next step, and that is one of the reasons why we have such defined benchmarks as well. You can objectively assess how good is AI in solving this problem for you.</p>
+</details>
+<p data-translation="zh">但在现实中，工程团队 70% 的时间都花在另一侧，不是生成新软件，而是在生产系统中运行和修复软件。这涉及非常广泛的问题，对吧？比如运维和运行软件。通常你可以把它分成三大类。用医疗健康来打个比方，这也是我觉得最容易理解的方式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But in reality, for engineering, 70% of our time is spent on the other side, not generating new software, but rather in in production systems, basically running and fixing software. And this ranges through a broad range of issues as well, right? Like operating and running software. Typically, you can actually put it in three broad buckets. Like one is think of the healthcare analogy. That's the easiest way I like to think about it as well.</p>
+</details>
+<p data-translation="zh">第一类是日常的 on-call 和维护。你可以把它想象成日常遇到的各种小问题。也许你有点疼，需要吃片泰诺（Tylenol），或者吃片布洛芬（Advil）。这些就是你需要处理的常规 on-call 告警。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>One is the regular on call and maintenance. Think of this as regular small problems that are coming your way. Maybe you need a Tylenol for some for some pain that you have. Maybe you need an Advil. So these are the regular on call style alerts that you need to deal with.</p>
+</details>
+<p data-translation="zh">第二类是需要全员上阵的事故，相当于做手术。系统正在宕机，你需要所有相关或负责的人都进来把它修好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Second category is the incidents where you need all hands on deck. It's equivalent to a surgery. Systems are shutting down. You need everyone's attention who's who's involved or responsible to come in and fix it.</p>
+</details>
+<p data-translation="zh">第三类更像是每天吃的维生素。你需要定期做很多事情来维持系统的健康，比如检查基础设施、关注成本，或者为了扩展规模而做的一些平台工程工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the third category is more like your daily vitamins. So you need to do a lot of things on a regular basis to keep to maintain the health of your system going on. So be things like taking a look at your infrastructure, taking a look at your costs, or maybe some platform engineering work that you do to scale.</p>
+</details>
+<p data-translation="zh">这些事情之所以从根本上很难，是因为它们并不像写代码那样。它们横跨多个不同的领域、多个不同的工具，而随着 AI 最初的狂热开始退去，我们正开始看到由此带来的连锁反应。这也是大家现在在新闻里看到的。现在有越来越多的讨论提到 AI 生成的代码可能在生产环境中引发了不少问题，也在讨论应该用什么样的框架来处理代码中的这些问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So these things are fundamentally hard because they're not exactly like code. They cut across multiple different domains, multiple different tools, and that is the repercussions that we are starting to see when the euphoria of initial initial euphoria of AI is starting to settle in. And that's what you're seeing in the news right now. So there's a lot more talk about the number of issues, maybe AI generated code is starting to create in production, and there is talk around what are the right frameworks to deal with these issues in code.</p>
+</details>
+<p data-translation="zh">其次，无底洞式的 AI 时代已经结束了。那种无限制使用 AI 的情况不再存在。你会看到越来越多关于 token、token 优化、token 效率的讨论。你该如何改进那些严谨的工程架构，以便高效且精准地使用 AI？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Second, the era of bottomless AI is over. Like the unlimited AI is no longer there. You can increasingly see conversations about tokens, token optimization, token efficiency. How do you basically improve those architectures, those rigorous engineering architectures that you need to efficiently and precisely use AI?</p>
+</details>
+<p data-translation="zh">第三，这是微软 CEO Satya Nadella 可能带火的一个话题，他开始谈论任何特定领域的 AI 要想奏效，在常规模型之上还需要什么样的架构。这里有一个大致的分类：当你看生成类任务时，你心中并没有一个唯一的输出或结果。你并没有向 AI 精确指定一张图片、一篇博客或一个网站应该长什么样。所以这就是让人产生狂热的地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And third, this is the conversation that is probably made popular by Satya Nadella, who's the CEO of Microsoft, where he started talking about the architecture you need on top of your regular models for any domain-specific AI to work. So there is a broad classification, right? Like whenever you look at a generation tasks, you don't have an output or an outcome in mind. You don't want. You're not specifying to AI exactly how an image should look like, how a blog should look like, or how a website should look like. So that's where the euphoria sets in.</p>
+</details>
+<p data-translation="zh">但当你反过来思考另一类任务，也就是你希望 AI 得到唯一正确答案的任务时，失望感就会开始出现。在大多数情况下，人们称之为“最后一公里”。但那是你用 AI 必须跑完的最长的一公里。这就是为什么你需要这些架构，让你能够专注于某个特定问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But when you think of a flip side of a task where you have a single correct answer that you want AI to get to, that is when the disappointment starts to set in. Which in most cases, most people dub it as the last mile. But that is the single longest mile that you have to run with AI. That is why you you need these architectures for you to focus on a specific problem.</p>
+</details>
+<p data-translation="zh">除此之外，运维生产系统还是一个多人协作、多系统协同的问题。你不是一个人在战斗，随着时间推移，你需要拉入不同团队的领域专家。我们各自专精于不同的工程类别，被分在不同的团队里。我们需要相互沟通，才能解决跨生产系统的任何问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now, beyond all this, operating production systems is also a multiplayer and a multi-system problem. You're not just doing it on your own. You need to pull in SMEs for for different teams over time. All of us have specialized in different categories of engineering. We are put in different teams. We need to talk to to solve to resolve any issues across AI. So sorry, across your production systems.</p>
+</details>
+<p data-translation="zh">总而言之，我们公司 Resolve AI 创立于一个核心理念。我们真心相信，你在生产系统上做的所有这些工作——比如修复问题、日常运行软件——大部分都应该由 agent 来完成。这也是我刚才为什么问，你能不能自信地说自己 90% 或更多的工作是由 agent 完成的？工程师只需要去调度那些负责修复和运行软件的 agent 就够了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All in all, our company Resolve AI started with a single thesis. So we genuinely believe that all of this all of this work that you do on production systems, like fixing issues or like running your software on a day to day basis, should be done by agents in most part. That's one of the reasons why I was asking. Can you confidently tell 90% of your work or more is being done by agents? And engineers should just be running those agents where agents take care of like fixing and running your software.</p>
+</details>
+<p data-translation="zh">因此，我们在 Resolve AI 中构建了三类 agent。有负责修复日常软件问题的 on-call agent；有帮助你推进事故频道、把复杂事故一步步追查到根因并修复的事故 agent；最后还有常驻后台的 ambient background agent，帮助你处理生产任务，无论是部署监控、需要运行的各种分析，还是在特定条件触发时你想发起的专项调查。所有这些的底层都是同一套 Resolve AI agent 架构。这就是我们今天要聊的内容，以及构建这套架构需要什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's why we've built Resolve AI as three categories of agents. There are on call agents to fix your software issues that come in on a daily basis, and there are incidents agents that will help you drive incident channels and get you get you from a complex incident to a root cause and fix. And lastly, there are ambient background agents that will help you with your production tasks, be it things like deployment monitoring or any of the analysis that you have to run or any of the conditions that you trigger where you want a specific investigation to happen. Underneath all this is the same Resolve AI agent architecture. That is what we'll be talking about today, and what it takes to get there to build it.</p>
+</details>
+<h3 id="直接上大模型的五类失效模式" data-reading-heading="">直接上大模型的五类失效模式</h3>
+<p data-translation="zh">我们先从一个问题开始：为什么我们甚至需要这些？为什么不能直接把最大的模型指向生产数据呢？模型当然在变得越来越好，修复软件问题的推理能力也在变强，做演示的时候确实效果很好。每当你聚焦在某个特定用例上，在它上面搭个 harness，它就能做出一个非常漂亮的演示。但慢慢地，当你开始跨用例、跨团队进行扩展时，一些非常熟悉的裂缝就开始在系统里显现出来。那么，我们在产品规模化推进的过程中，究竟看到了哪些裂缝呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's start with a question. So why is this even required, right? Like why can't we just point the biggest model at production data? Models are of course getting better. The reasoning capacity is getting better to fix your software issues. It it genuinely demos well. Whenever you focus on a particular use case and you build your harness on top of it, it shows up with a very good demo. But slowly, as you start to scale across use cases and teams, that is where some that is where very familiar cracks start to appear in the system. So what are the kind of cracks that we've seen as you start to scale in the product along the way, right?</p>
+</details>
+<p data-translation="zh">首先你会注意到，模型当然存在锚定偏差（anchoring bias）。这是你在 harness 本身中必须应对的一个非常棘手的问题。模型被设计成要给你一个自洽的答案。而且随着具有更强推理能力的新模型不断推出，你也得一直跟上这个跑步机式的迭代节奏：首先要评估哪个模型适合当前任务，还要为你的用例持续更新到合适的模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>First thing you'll notice that of course models have anchoring bias. This is a very strong thing that you have to deal in your harnesses itself. They they're designed to give you like a coherent answer. And first as in as in when new models start to come out with better reasoning capabilities, you also need to maintain the treadmill. You also need to continuously change which evaluate firstly evaluate which model is suitable for the task and also update the right model for your use case.</p>
+</details>
+<p data-translation="zh">第二点，也是有点被忽视的一点：我们总是把一个模型和一个工作流或结果绑定在一起，但每个工作流里其实有几百种不同类型的任务。有推理任务，有你要走的确定性步骤，还有图像通用推理、跨图像推理、跨 SQL 推理或者日志推理之类的任务。现在你能看到的每一个前沿模型，各自都擅长某一种或某一类特定任务。所以你所能想象的、用来在工作流中跨模型调度的编排引擎，首先必须跟上模型的演进速度，其次必须能够把最合适的模型匹配给最合适的任务。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And second, and a little bit of an overlooked item. So we always associate a model to a workflow or an outcome, but every workflow has hundreds of different types of tasks. So there are reasoning tasks. There are deterministic tasks that you go through. There are things like image general image reasoning or your reasoning across images, your reasoning across SQL or things like logs. Now all the models, frontier models that you see around, each of them is good at a specific or a specific kind of task. So the orchestration engine that you need to imagine for moving across these models for a workflow, first of all, needs to keep pace with how models are evolving, and second, it needs to be able to marry the best model for the best task.</p>
+</details>
+<p data-translation="zh">第二个大的失效模式当然是上下文窗口。我知道上下文窗口在不断扩大，但对于解决这类复杂问题而言，上下文窗口并不是唯一的问题。另一部分在于，如果你提供的上下文足够大，模型就会开始过度探索。它会开始提出根本不存在的假设，有时甚至根本得不到正确的答案。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And second failure mode is of course the context windows. I know the context windows are expanding, but context windows context windows are not just the problem for for solving for for solving a complex problem like this. The second part is if you provide large enough context, models start to over explore. It'll start to come up with hypotheses that don't even exist or sometimes might not even get you to the right answer.</p>
+</details>
+<p data-translation="zh">而如果你提供的上下文非常有限，它当然就会探索不足。它无法看清还有哪些其他路径，或者在解决问题时可能还存在哪些潜在假设，尤其是在生产事故中。这会成为一个巨大的问题，因为遥测数据简直是无穷无尽的。你想生成多少日志行、多少指标都可以，而当你开始把这些数据和代码、基础设施结合起来时，系统真正的裂缝就会显现出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now if you supply very limited context, of course they under explore. They won't be able to get to. They won't actually have visibility into what other pathways exist or probably what other potential hypotheses can exist in solving a problem, especially for production incidents. This becomes a huge issue because telemetry is literally infinite. You can start to create as many log lines as you want, as many metrics as you want, and now when you start to marry that with your code and infrastructure, that is when real real cracks in system starts to appear.</p>
+</details>
+<p data-translation="zh">第三个，也是我最喜欢的一点，是定义因果推理。模型是设计来讨好你的。我的意思是，我们都遇到过这种情况：只要你逼得够紧，模型就会开始顺着你往任何方向点头。模型是专门设计来给你自洽的答案，而不是因果关系的。但在生产事故中，你唯一寻找的是一条像侦探一样环环相扣的因果证据链——究竟发生了哪些步骤才导致了这次特定事故，这样你才能真正修好问题，而不是打个补丁。因此，特别是在解决生产推理这种难题时，你需要在系统里内置因果推理能力，而不仅仅是让它给出自洽的答案。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Third and my and my most favorite one is defining causal reasoning. So models are there to please you. I mean, we've all come across these use cases where you push the model hard enough, it'll start to agree with you in every different direction. So models are specifically designed to give you coherent answers, but not causality. But production incidents, the only thing you're looking for is a causal chain of evidence, like a detective. What are the steps that took place that led to a particular incident so that you can actually fix the right issue instead of creating a patch. So especially when you're solving a hard problem like production reasoning, you need causal reasoning built into the model built into the system, not just coherent answers.</p>
+</details>
+<p data-translation="zh">接下来当然是护栏（guardrails）。这个话题我就不多唠叨了，但我们都读到过类似的新闻，比如 AI 跑去删掉了某个文件系统或者数据库。从某种角度看，这是一个特性，不是 bug。AI 可能判断最干净的修复方式就是直接删掉那段代码。你不能怪它，你只需要在系统周围建立护栏，让它按正确的方式工作：在任何给定场景下，AI 能够以什么样的最小权限来运行？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And the next one is of course guardrails. I won't harp on this topic too much, but all of us have read some news or the other where let's say AI is going and deleting a particular file system or like a database. So AI it's also this is a feature, right? Not a bug. AI might have determined that the cleanest possible fix is just deletion of that particular code snippet. You can't fault it for it. You just have to build guardrails around the system so that it works in the right fashion. What is the least privilege access that AI can operate with in any given scenario?</p>
+</details>
+<p data-translation="zh">最后是学习闭环。你构建的任何系统，在最理想的情况下都应该能够在你的团队乃至整个组织内扩展。每次你在生产事故中使用 AI 时，就像我开头说的，这是一个多人协作的问题。你会涉及多个不同团队，比如 SRE、平台团队、后端工程师或服务工程师。所有这些人都应该参与进来，更重要的是，所有这些人都应该拥有相同的上下文。而当你再叠加时间维度的讨论——比如你的 AI 系统在第 100 次调查时应该拥有之前调查的上下文，否则你就是在每一次都重新造轮子。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And lastly, learning loops. Any system that you build should be scalable across your team or your organization in the best case. Every time you're using AI for production incidents, like I said at the starting, it is a multiplayer problem. You have multiple different teams, like SREs, platform teams, backend engineers, or service engineers. All of these people should be involved, and most importantly, all of these people should have the same context. Now when you add temporal discussions on top of it, like your AI system should have the same context of a previous investigation in the hundredth investigation, or else you're starting the wheel from the same time again.</p>
+</details>
+<h3 id="agentic-harness-的六大支柱" data-reading-heading="">agentic harness 的六大支柱</h3>
+<p data-translation="zh">以上就是我们看到裂缝出现的失效模式。也正因如此，我们构建了一套精确回应这些问题的 agent 架构。对于任何需要在特定领域工作的 AI 架构，都有六个主要组成部分。我之所以强调“特定领域”，是因为模型本身是为通用推理设计的。而当你想要约束这些模型去得出一个特定答案时，你就需要照顾到六个不同的支柱。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So these are the failure modes where we've seen the cracks appear. So that's why we've actually built an agent architecture that answers these same questions exactly. So there are six major parts for any AI architecture that has to work in a specific domain. The reason I'm mentioning it as a specific domain is models are there for general purpose reasoning. Now when you want to harness these models into a specific answer, you need to take care of six different pillars.</p>
+</details>
+<p data-translation="zh">第一个是模型编排（model orchestration）。就像我提到的，模型编排有两层：第一，你怎么跟上最新模型不断迭代的跑步机节奏？第二，你怎么为任务匹配最好的模型？是让 Gemini 做图像相关的推理，还是让 OpenAI 做确定性步骤，还是让 Claude 做开放式调查？你需要不断评估在那个时间点上，哪个模型最适合这项任务。这是我们非常早就率先构建起来的一个引擎。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The first one is model orchestration. Like I mentioned, model orchestration is two layers. One, how do you keep up with the model treadmill with the latest models? And second, how do you match the best model for the task? Is it Gemini for image image specific reasoning, or is it OpenAI for deterministic steps, or is it Claude for open ended investigations? You need to constantly keep evaluating what is the best possible model for the task at that point in time. So this is an engine that we built up front very early.</p>
+</details>
+<p data-translation="zh">第二个是上下文工程（context engineering）。现在上下文工程常常被简化成数据库或某种执行方案——“哦，你们是在用 graph RAG 吗？还是知识图谱？还是在用 X、Y、Z？”那些都只是实现细节。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Second is context engineering. Now context engineering is often minimized to like the database or an execution solution. Oh, are you using a graph rag? Are you using a knowledge graph? Are you using X, Y, and Z? Those are all implementation details.</p>
+</details>
+<p data-translation="zh">但真正重要的目标是：AI 解决那个特定问题究竟需要多精准的上下文？而且大多数时候，这是多种技术的组合。你可能需要用类似 graph RAG 的方案来让 AI 启动调查；而当你继续往下推进时，你需要定义非常精准的工具调用，这样你在进行日志查询、指标或仪表盘查询、代码查询等多次工具调用时，才不会飞快地烧光 token。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But what matters as a goal is what is the precise amount of context AI needs to solve that specific problem. And more often than most often than not, it's a combination of techniques. You might have to use a graph rag kind of a solution for AI to start investigations. And when you actually further go into the next steps, you need to determine you need to define very precise tool calls so that you don't burn through tokens very quickly when you're making multiple tool calls in in form of log queries, in form in form of metrics or dashboards or code queries, etc.</p>
+</details>
+<p data-translation="zh">第三个是因果推理（causal reasoning）。就像我提到的，这是我们在 Resolve AI 系统中内置的第一性原则之一：根因始终基于一条因果证据链。导致这个特定问题发生的精确步骤究竟是什么？如果你无法建立那条证据链，我们就必须以低置信度给出该信息，并把用户引导向另一个方向。这对任何特定领域的 AI 都是如此，对 Resolve AI 也是如此——如果在某个节点之后看不到数据，我们就会指引你往别的方向查。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The third one is causal reasoning. Like I mentioned, so this is one of the first principles that we built into our system at Resolve AI, where the evidence the root cause is always based on a causal chain of evidence. What are the exact or precise steps that happened that led to this particular issue? If you are not able to establish that chain of evidence, we have to give out that information with a low confidence level and point the user in a different direction. This is true for any domain-specific AI, and this is true for Resolve AI as well, where we are pointing you in a different direction if we don't see the if we don't see the data beyond a particular point.</p>
+</details>
+<p data-translation="zh">下一个是受控操作（governed actions）。这很直观，取决于每个团队、每个不同的组织，取决于你的访问级别、限制条件以及你所在的行业。你需要为 AI 定义哪些具体的护栏来约束它的运行？是只读？还是可写？如果可写，写入的具体条件又是什么，等等。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The next one, like I said, is governed actions. This is quite straightforward. It depends upon every team, every different organization, depending on depending on the access levels or probably the restrictions that you have or the industry you operate in. What are the specific guardrails that you need to define for AI to operate under? Is it read? Is it write? And under write, what are the specific conditions for write, etc. Etc.</p>
+</details>
+<p data-translation="zh">接下来是一个学习系统（learning system）。你可以这样理解：你与 AI 系统的每一次交互，都是一次学习的机会。所以 AI 系统不仅要从它正在进行的调查中学习，还要从用户与它交互的方式中学习。比如，我是在给你正向强化吗？这会变成一个正向评估（eval）吗？我是在给你负向强化吗？我是在引导你或把调查转向某个特定方向吗？这些都是不同种类的评估。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And lastly, a learning system. So think of it like this: every interaction that you're doing with an AI system is an opportunity for learning. So AI system has to learn not just from an investigation it is going through, but from how from how a user is actually interacting with it. Like, am I giving you positive reinforcement? So is this turning into a positive eval? Am I giving you some negative reinforcement? Am I am I guiding you or steering the investigation in a specific direction? Those are different kinds of evals.</p>
+</details>
+<p data-translation="zh">这就引出了最后一部分，也就是评估（evals），它同样是极其关键的一步。这是任何 agent 架构的起点和终点。我们是分五个不同的层次来看待评估的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that leads into the last piece, which where evals is also a very critical step. So this is the starting point and ending point for any agent architecture. So the way we think about evals is in five different levels.</p>
+</details>
+<p data-translation="zh">就像我提到的，你能给出什么样的正向强化？能给出什么样的负向强化？我们能不能追踪你的路径，看看你是怎么得出这个方案的？我们能不能像评价工程师一样据此给你打分——最优秀的工程师会怎么开展这次调查，你跟他们比起来怎么样？除此之外，作为 AI，你该如何校准自己？你该如何给出那个置信度？所有这些都是你构建在同一个平台里的系统化评估，每当有新模型、新用例或架构变更时，你都必须不断用它们来检验这套架构。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Like I mentioned, what is the positive reinforcement you can give? What is the negative reinforcement you can give? And can we trace your path? How did you come up with this solution? Can we score you like an engineer based on that? How would the how would a best engineer perform this investigation, and how do you compare against it? And on top of it, how are you calibrating yourself as as AI? How are you giving out that confidence level? So all these are systematic eval evals that you build into one platform that you constantly have to push the architecture against whenever there's a new model, whenever there's a new use case, or whenever there's an architecture change.</p>
+</details>
+<h3 id="resolve-ai-现场演示" data-reading-heading="">Resolve AI 现场演示</h3>
+<p data-translation="zh">好了，说得够多了。让我实际演示一下这套机制在 Resolve 里是怎么运行的。就像我提到的，我们的平台就是为此而生的。我们有两类主要交互的 agent，一个是 on-call agent，一个是事故 agent，当然还有后台 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Cool. There's enough talking. So let me actually show you this in action on how it works in Resolve. Like I mentioned, our platform is specifically there. So there are two categories of agents that we work with. One is an on call agent. One is an incidents agent, and of course the background agent.</p>
+</details>
+<p data-translation="zh">因为在座大多是工程师，大家可能对这类系统很熟悉。当然，大部分遥测或可观测性告警都会发送到协作工具里，比如 Slack、Microsoft Teams 或你们在用的其他工具。在这个例子里，我们看到 Grafana 把告警发到了我们的公共 Slack 频道。Resolve 会自动抓取这些告警并启动调查。这里你可以看到它报了一个关于日志规模（log scale）的错误，并且开始给出针对该告警查到的根因，以及其他相关因素或它排除掉的其他假设。它快速给出了根因、证据和建议。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So since like I've since most of you are engineers over here, you might be familiar with the system. Of course, most of your telemetry or observability alerts are firing into a collaboration tool like Slack or Microsoft Teams or whatever you might be using. In this case, what we are seeing is Grafana fire firing alerts into our common Slack channel. So Resolve automatically picks up those alerts and kickstarts an investigation. What you see here is it is throwing an error about a log scale and it starts to provide what is the what are the what is the root cause that it found for the alert that came in and also the other contributing factors or other theories it rejected. It gave a quick root cause and evidence and recommendations.</p>
+</details>
+<p data-translation="zh">不过我们再深入看一看。就像我说的，大多数时候这应该是一种多人协作的体验。所以我们点进 UI 里，看看幕后到底发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But let's actually deep dive. So in most cases, like I said, this should be a multiplayer experience. So let's actually go into the UI and see what's happening here behind the scenes.</p>
+</details>
+<p data-translation="zh">Resolve AI 的工作是从把传入的告警本身当作一条 prompt 开始的。它接收这条 prompt，然后启动一群不同的 agent——实际上是两类不同的 agent 来完成工作。第一类 agent 基本是调查员（investigators）。它们被训练得就像工程师一样推进调查：首先弄清楚问题是什么，从指标和链路追踪（traces）等地方收集更多信息，通过追踪和日志定位问题发生在哪里，然后开始将其与变更事件、可能刚上线的新部署、代码以及基础设施关联起来。它主要是在四类数据源之间做这种转换或推理：代码、基础设施、知识库和可观测性平台。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the work starts off from Resolve AI when it treats the alert that's coming in as a prompt in itself. So it takes the prompt and it spins up a bunch of different agents, actually two different categories of agents to get the work done. So first category of agents are basically investigators. So they are trained to actually go through the investigation just like how an engineer would. Firstly, find out what is the issue, gather more information from metrics and traces, etc. And figure out where the issue is happening from traces, logs, and now start to correlate that with things like change events or any of the new deployments that would have gone in and your code and your infrastructure. So primarily, it's doing this translation or reasoning across four types of data sources: your code, your infrastructure, your knowledge bases, and your observability platforms.</p>
+</details>
+<p data-translation="zh">基于所有这些，它开始给出这个根因。我们看到的是，有一个日志规模组件正经历高失败率，它一路把问题追踪到系统里一些仍然在线的陈旧集成（stale integrations）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Based on all that, it starts to give out this root cause or this root cause. What we've seen, there are so one of the log scale is actually experiencing high high failure rate. It traced the issue all the way down to some stale integrations that are still live in the system.</p>
+</details>
+<p data-translation="zh">有意思的是，它还列出了一些通常我们会作为调查起点的、但已被排除的理论。在同一时间恰好发生了一次 GCP 宕机，所以这看上去也是一个完美的相关性，对吧？回到我们刚才说的，AI 被设计来给你自洽的答案：GCP 宕机发生在同一时间，所以这看起来当然可能就是问题所在；或者它还遇到了没有缺失集成的其他流量激增，那就会是你要顺着去查的另一条线索。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The interesting part is it's also showing out some other ruled out theories where generally we would start an investigation. At the same time, there was a GCP outage, so you would actually this this would be a perfect correlation as well, right? Going back to AI that is designed to give you coherent answers. So a GCP outage happened at the same time. So of course this might be the issue that we are seeing, or there are other traffic spikes that it is experiencing without missing integration. So that would be the other thread that you would start to pull on.</p>
+</details>
+<p data-translation="zh">假设我是一个刚介入的新工程师，好，Resolve 给出了这个根因。当然我们也将其设计为按“最小信任原则”运行。所以我可以选中并高亮某部分内容，系统会把我拉进来，让我能进一步追问。在这个例子里，我们来问问 Resolve：“这和 GCP 宕机有关吗？”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So let's say if I'm a new engineer, if I'm starting in, okay, Resolve gave this as a root cause. Of course, it's we have also designed to go operate with the least trust policy. So let's say if I I can start to highlight and it'll start to it'll pull me in so that I can interrogate this further. In this case, let's say let's ask Resolve, is this related to GCP outage?</p>
+</details>
+<p data-translation="zh">它在这里给出了答案，但我还跑了另一个更精准的问题想分享给大家。同一时间还发生了其他部署错误，我就顺着这一点去追问 Resolve。回到我刚才提到的，如果你把 AI 逼得够紧，它就会开始顺着你说话。我们把系统设计成反其道而行之：它只会基于自己建立起来的因果证据链来回答问题，正因为能建立起这条证据链，它才能给出一个非常自洽的答案。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it's giving out the answer here, but there is other other precise questions that I ran. I want to share with you. So there was other deployment errors that happened at the same time. So that is what I was pushing Resolve on. Going back to what I mentioned, if you push an AI hard enough, it'll start to agree with you. We've designed the system to go against it. It'll only base its answers based on the causal causal chain of evidence that it created since it is able to establish that it's able to give out a very coherent answer.</p>
+</details>
+<p data-translation="zh">这个界面也允许我直接拉入队友，让它真正成为一种多人协作体验。比如我可以在这里拉入 Anvir：“你能帮忙看一下这个吗？”这可以直接从 Slack 把我的队友拉进来，让我们在这个虚拟作战室（virtual war room）里一起协作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this also lets me actually pull in my teammates so that this truly becomes like a multiplayer experience. Let's say if I give one, I can pull in Anvir. Can you take a look at this? This can pull in my teammate directly from Slack so that we can collaborate on this virtual war room experience.</p>
+</details>
+<p data-translation="zh">这就是一个快速演示。就像我说的，我今天讲的内容目前还只是架构的一个维度。还有架构的另一个维度，那就是你需要把 AI 产品化。如果你想把它放到任何用户或客户面前，你得确保它运行在一个健壮的平台上。这些都是你必须想清楚的其他方面，不过那些也是我们一直都很熟悉的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This was a quick demo. Like I said, the currently, and what I talked about today is just one axis of the architecture, right? Like now there is the other axis of the architecture where you just need to productize an AI. Like if you want to put this in in front of any user or a customer, you need to make sure it runs on a robust platform. Those are the other aspects that you have to think through. But this is something that we are always familiar with.</p>
+</details>
+<p data-translation="zh">我的时间就到这里了。如果大家想了解更多关于 Resolve AI 的信息，以及目前有哪些客户在使用我们、他们是怎么用的，欢迎到好像是 L28 展位来找我们。对了，离开之前别忘了拿外面那些很酷的袋子。非常感谢大家！</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So that's been my time. And if you're interested to learn more about about Resolve AI and which customers are currently using us and how are they using it, please check us out at the booth L twenty eight, I believe. And by the way, before you leave, take out those cool bags that are right outside. Thank you so much.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Varun" class="entity-link person-link">Varun</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Resolve AI" class="entity-link company-link">Resolve AI</a>, <a href="/search/?q=Microsoft" class="entity-link company-link">Microsoft</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Grafana" class="entity-link product-link">Grafana</a>, <a href="/search/?q=Slack" class="entity-link product-link">Slack</a>, <a href="/search/?q=Microsoft Teams" class="entity-link product-link">Microsoft Teams</a>, <a href="/search/?q=Gemini" class="entity-link product-link">Gemini</a>, <a href="/search/?q=OpenAI" class="entity-link product-link">OpenAI</a>, <a href="/search/?q=Claude" class="entity-link product-link">Claude</a>, <a href="/search/?q=GCP" class="entity-link product-link">GCP</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

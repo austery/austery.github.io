@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI生产力悖论、开发者工具链演进与企业级AI应用实践</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">AI生产力悖论、开发者工具链演进与企业级AI应用实践</span>
+      <span data-pagefind-meta="speaker" style="display:none;">AI Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>AI Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-09-23</span>
+    
+
+    <header class="article-header">
+      
+      <h1>AI生产力悖论、开发者工具链演进与企业级AI应用实践</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/ai-productivity/">ai-productivity</a>
+      
+        <a class="tag-link" href="/tags/ai-tooling/">ai-tooling</a>
+      
+        <a class="tag-link" href="/tags/agent-security/">agent-security</a>
+      
+        <a class="tag-link" href="/tags/enterprise-ai/">enterprise-ai</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">文章结合工业革命历史分析AI生产力提升的滞后性与通用技术属性，探讨基础设施投资热潮；随后分享个人开发者从氛围编程向工程化转型的工具链实践，包括负载均衡、技能管理与沙箱隔离；最后介绍Mistral在企业级Agent安全、主权数据中心及垂直模型方面的产品布局。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/ai-engineer/">AI Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://www.youtube.com/watch?v=CGq9KRSb9Kc" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-09-23T00:00:00.000Z">2026-09-23</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore><summary>17 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#ai-%E7%94%9F%E4%BA%A7%E5%8A%9B%E6%82%96%E8%AE%BA%E4%B8%8E%E5%B7%A5%E4%B8%9A%E9%9D%A9%E5%91%BD">AI 生产力悖论与工业革命</a></li><li class="outline-h3"><a href="#%E8%92%B8%E6%B1%BD%E6%9C%BA%E4%B8%8E%E7%94%B5%E6%B0%94%E5%8C%96%E7%9A%84%E5%8E%86%E5%8F%B2%E5%90%AF%E7%A4%BA">蒸汽机与电气化的历史启示</a></li><li class="outline-h3"><a href="#%E8%B5%84%E6%9C%AC%E5%B8%82%E5%9C%BA%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E6%8A%95%E8%B5%84%E7%83%AD%E6%BD%AE">资本市场与基础设施投资热潮</a></li><li class="outline-h3"><a href="#%E4%BB%8E%E6%B0%9B%E5%9B%B4%E7%BC%96%E7%A8%8B%E5%88%B0%E8%BD%AF%E4%BB%B6%E5%B7%A5%E5%8E%82">从氛围编程到软件工厂</a></li><li class="outline-h3"><a href="#%E6%A1%8C%E9%9D%A2%E7%AB%AF%E4%B8%8E-cli-%E7%9A%84%E9%98%B5%E8%90%A5%E4%B9%8B%E4%BA%89">桌面端与 CLI 的阵营之争</a></li><li class="outline-h3"><a href="#%E9%87%8D%E5%9B%9E%E7%BB%88%E7%AB%AF%E4%B8%8E-herder">重回终端与 Herder</a></li><li class="outline-h3"><a href="#%E8%BF%9C%E7%A8%8B%E7%BC%96%E7%A8%8B%E4%B8%8E-proxmox-%E8%99%9A%E6%8B%9F%E5%8C%96">远程编程与 Proxmox 虚拟化</a></li><li class="outline-h3"><a href="#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E4%B8%8E%E5%A4%9A%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1">负载均衡与多模型路由</a></li><li class="outline-h3"><a href="#executor-%E4%B8%8E-skillbox">Executor 与 Skillbox</a></li><li class="outline-h3"><a href="#%E4%BB%8E-worktree-%E5%88%B0-orbs-%E6%B2%99%E7%AE%B1">从 worktree 到 Orbs 沙箱</a></li><li class="outline-h3"><a href="#%E7%A1%AC%E6%80%A7%E6%8A%A4%E6%A0%8F%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5">硬性护栏与代码审查</a></li><li class="outline-h3"><a href="#%E6%BC%94%E7%A4%BA%E8%87%AA%E5%BB%BA%E5%B7%A5%E5%8E%82-bench">演示自建工厂 Bench</a></li><li class="outline-h3"><a href="#mistral-%E7%9A%84%E8%BF%91%E5%86%B5%E4%B8%8E%E8%BF%91%E6%9C%9F%E6%94%B6%E8%B4%AD">Mistral 的近况与近期收购</a></li><li class="outline-h3"><a href="#%E6%9C%AA%E6%9D%A5%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F%E4%B8%8E%E7%BB%9F%E4%B8%80%E4%BA%A7%E5%93%81%E5%A5%97%E4%BB%B6">未来工作方式与统一产品套件</a></li><li class="outline-h3"><a href="#agent-%E5%AE%89%E5%85%A8%E4%B8%8E%E6%9D%83%E9%99%90%E7%AE%A1%E6%8E%A7">Agent 安全与权限管控</a></li><li class="outline-h3"><a href="#ai-%E4%B8%BB%E6%9D%83%E4%B8%8E%E8%87%AA%E6%9C%89%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83">AI 主权与自有数据中心</a></li><li class="outline-h3"><a href="#%E9%80%9A%E7%94%A8%E6%A8%A1%E5%9E%8B%E4%B8%8E%E4%B8%93%E7%B2%BE%E6%A8%A1%E5%9E%8B">通用模型与专精模型</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><h3 id="ai-生产力悖论与工业革命" data-reading-heading="">AI 生产力悖论与工业革命</h3>
+<p data-translation="zh">……给经济带来劳动力，因为我们可以给经济中的工人增加资本，或者因为我们变得更擅长将这种劳动力和资本转化为经济产出，这就是经济学中所说的生产力提升。从长远来看，经济增长的主要驱动力正是这些生产力进步，而这些进步本质上是技术以及与之密切相关的组织进步的改进。这就是我想切入的地方，我想引入真实的历史，来与我开头提到的 AI 生产力悖论进行类比。例如，我认为我们完全可以将 AI 与历史上技术革命的典型代表——工业革命——进行比较。正如我提到的，工业革命开启了现代经济增长，但我们在它身上也观察到了某种相似且有趣的模式：作为其核心底层技术的蒸汽机，在发明后的许多许多十年里，对生产力提升的贡献几乎为零；实际上，在它发明一个多世纪之后，我们才在数据中看到生产力和经济增长的显现。好的，关于经济史上的技术，这里有一张简短的幻灯片。通常有一类技术被称为通用技术（general purpose technologies），在经济史上有趣的是它们也被称为 GPT，和这场演讲的主题</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Labor to the economy because we can add capital to the workers that are in the economy or because we become better at turning this labor and capital into economic output and that's what we would call productivity increases in economics and in the long run the main driver of economic growth are these productivity advances and those in turn are basically improvements in technology and also in organizational progress which is closely related and this is where I want to start and to bring in actual history to to draw parallels to the AI productivity puzzle that I was alluding to at the start we can for example I think very well compare AI to the prime example of a technological revolution in history which is the industrial revolution the industrial revolution as I mentioned kickstarted modern economic growth yet we observe a somewhat similar and interesting pattern for it too the steam engine its main underlying technology contributed close to nothing to productivity gains for many many decades after it was invented and it took actually over a century until we see productivity and economic growth showing up in the data after the invention happened all right a brief slide on technologies in economic history there's generally a class of technologies that's described as general purpose technologies which are high in economic history funnily enough referred to as GPTs and nice coincidence for this</p>
+</details>
+<p data-translation="zh">真是巧合。但通用技术通常有三个属性：它们具有普遍性，意味着它们基本上适用于经济的所有部门；这项技术可以在很长一段时间内不断改进；第三点非常有趣，因为它们具有互补性，这意味着随着应用领域的改进，该技术会提高这些应用的回报，而随着应用领域的改进，这反过来又会提高最初催生它们的技术的价值。换句话说，通用技术可以在很长一段时间内持续为经济带来回报。而历史或未来将给出的一个重要问题是，我们的 AI 工程 GPT 最终是否会成为一种能够做到这一点的 GPT。虽然没有官方清单，但通常被认为是通用技术的包括水车、蒸汽机、铁路、电力或计算机。还有第二个想法我想简要提一下，大家可以在心里记着：还有其他类型的技术，它们的发明是为了帮助我们改进未来进行研发的方式，所以这些创新本质上可以帮助我们推动未来的生产力增长。其中包括印刷术、显微镜、企业或大学研究实验室的发明，我们</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>talk but general purpose technologies generally have three attributes they are pervasive that means they apply across basically all sectors of the economy the technology can be improved over a long period of time and the third point is pretty interesting because it means that they have complementarities and that means the technology raises the returns in its applications as they improve and as the applications improve that in turn raises the value of the initial technology that helped bring them to life in other words general purpose technologies can keep on giving for a really long time for the economy and an important question that history or future will tell is whether our AI engineering GPT turns out to be a GPT that can achieve this well there's no official list technologies that are often considered to be general purpose technologies are for example the water wheel steam engine the railways electricity or the computer and there's a second idea that I just want to briefly mention and keep in the back of your mind and that's that there's other kinds of technologies that are invented that help us improve how we do research and development going forward so these innovations can basically help us drive productivity growth going forward and among these are for example innovations such as the printing press a microscope the invention of the corporate or the university research lab which we</p>
+</details>
+<p data-translation="zh">显然在 AI 领域也能经常看到这些，或者机器学习技术。我认为 AI 很有理由同时成为这两类技术：它既是一种不太可能很快饱和、能长期推动经济增长的普遍性技术，又是一种可以用来改进发明过程本身的技术。我认为特别是最近几周，我们已经在数学等领域看到了这一点。我认为这对于提升生活水平来说非常令人兴奋，因为正如你在幻灯片上的这张图中看到的，在过去 150 年里，美国经济基本以每年 2% 的稳定速度增长（按人均计算）。你可以看到那条趋势线拟合得非常好。有些时期增长较快，有些时期增长较慢，有繁荣也有萧条等等，但 150 年来的平均增速非常稳定地保持在每年 2%。这是一个对数图，Y 轴是对数刻度，所以每一个线性变化基本意味着翻倍。每年 2% 的增长听起来不多，如果你去投资并获得每年 2% 的回报，你可能不会太兴奋，但经过长时间的复利积累，它的威力巨大。所以在图中这 150 年——准确说是 140 年——里，经通胀调整后的人均收入大约增长了 10 倍。对我来说，要实现 2% 的增长所付出的代价相当惊人。那是 1880 年到 2020 年的时代，</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>also obviously see in AI a lot right now or machine learning technology I think AI has a good claim to be both of these kinds of technologies at the same time both a pervasive technology that is unlikely unlikely to saturate quickly and can add economic growth for a long time but also a technology that can be used to improve the process of invention itself and I think over recent weeks especially we've seen that in in mathematics for example and I think that's very exciting for what it can do for living standards because as you can see on this graph on the slide for the past 150 years this is the US economy has basically grown at a stable 2% per year and per capita terms you see that trend line fits very well there's periods where growth is faster there's periods where growth is slower booms and busts etc but on average over 150 years pretty remarkably stable two years or 2% this is a log yeah that y axis is a log so every linear change basically means a doubling 2% a year growth doesn't sound like a lot if you were going to invest your money and get 2% a year you'd probably not be terribly excited but it does a lot when it compounds over a long time so over the 150 years on this graph 140 years on this graph we roughly see income per person adjusted for inflation etc grow by a factor of 10 and to me it's pretty astounding what it takes to achieve 2% of growth this was an era 1880 to 2020</p>
+</details>
+<p data-translation="zh">一个充满惊人创新的时代。我们今天所惊叹的几乎所有现代技术都是在那时发明的：汽车、航空、太空旅行、生物技术、互联网，仅举几例，其他的大家可以自行补充。最终，所有这些加在一起，才为美国经济带来了每年平均 2% 的增长。现在，AI 可能会做两件事：首先，它可能会支撑这一趋势，使其能够持续更长时间，我认为这本身就已经是一项了不起的成就，因为我们可以看到仅维持每年 2% 的增长需要多高水平的技术创新；但更令人兴奋的是，它也可能加速这一趋势。目前经济学家对于这张图未来的增长幅度还没有真正的共识，估计范围从每年在趋势之上仅增加 0.1 个百分点开始，但也有一些经济学家的模型考虑了递归自我改进，即 AI 中的某种智能爆炸，从而得出了图中增速可能增加高个位数百分点的结论。而且随着生活水平随时间复利增长，正如你在这里看到的，未来几年我们最终进入哪种新的增长体制，确实会对生活水平产生难以置信的影响。好的，现在让我们回到历史，从工业</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>of amazing innovation basically all modern technologies that we marvel at today were were invented then the automobile aviation space travel biotechnologies the internet just to name a few and I think you can fill in the gaps and in the end all of this comes together to giving us an average growth in the economy in the US economy of 2% per year now AI might do two things firstly it might support this trend so that it can keep going for a longer time and I think that's already a great achievement because we can see what level of technological innovation it takes to just sustain 2% per year but and excitingly it might also accelerate this there is not really consensus right now in economists of the magnitude of what we might expect this graph to look like going forward and estimates range from as little as a 0.1 percentage point increase of additional GPT above trend per year but there's also models of economists that take into account recursive self improvement some sort of intelligence explosion in AI that arrive at the possibility of high single digit percentage point increases to what you can see on this chart and as living standards compound over time as you can see here what new regime of growth we end up in over the next couple of years is really going to make an incredible difference to to living standards all right now let's turn back into the history and start with the industrial</p>
+</details>
+<h3 id="蒸汽机与电气化的历史启示" data-reading-heading="">蒸汽机与电气化的历史启示</h3>
+<p data-translation="zh">革命开始，谈论技术就必须从这里开始。蒸汽机是工业革命的典型技术创新。原则上，它帮助将机械动力的产生与肌肉和河流分离开来，使我们能够以一定规模提供动力，而且在选址上比以前更加独立。它最初由 Thomas Newcomen 于 1712 年发明，后来在本世纪晚些时候由至少大家都知道名字的 James Watt 进行了实质性改进。但这项技术确实花了很长时间，直到进入 19 世纪才持续改进并在经济、工业和工厂中得到广泛采用。只有当高压蒸汽机普及、动力价格下降了许多个数量级时，我们才能在统计数据中真正看到生产力和 GDP 的起飞。所以蒸汽机在能够大规模部署之前，真的必须经历一段很长很长的时间来成为一种截然不同的更好技术，然后还需要发明和部署它的互补品——新的机床、铁路、汽船、具备新技能的劳动力——直到围绕它基本上发展出一个完整的经济体系，我们所熟知的工业革命以及在数字中看到的变革性变化才真正开始轰鸣运转，并为人们带来改变。我认为这带来了一个有趣的观察：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>revolution where it all has to start when talking about technology the steam engine is the canonical technological innovation of the industrial revolution in principle it helped divorce the creation of mechanical power from muscles and rivers and made it possible to provide power at some scale and also much more location independent than we were able to do so before it was first invented by Thomas Newcomen in 1712 and then materially improved by James Watt whose name at least everyone knows later in the century but the technology really took well into the 19th century to continue to improve before it was widely adopted in the economy in industry and factories and only when high pressure steam engines spread and the price of power came down by many orders of magnitude we can actually see productivity and GDP take up in the statistics so the steam engine really had to become a radically better technology for a long long period of time because we could start to deploy it at any scale and then it took the invention and also deployment of its complements new machine tools railways steamships a newly skilled labour force until an entire economic system could basically develop around it and the industrial revolution as we know it and the transformative change that we see in the numbers starts really humming and making a difference for people right I think this carries an interesting observation</p>
+</details>
+<p data-translation="zh">一项技术可能在它扩散并围绕它发展出经济体系之前很久很久就已经出现了。以 1712 年首次发明的蒸汽机为例，生产力进步最早要到 1830 年代才真正显现，也就是说真的花了 100 多年我们才看到它的显现。另一个例子是美国的电气化。Thomas Edison 于 1882 年（原文口误为 1812）在纽约珍珠街电站（原文为 Pearl Street Station）安装了第一座发电厂，但大约过了 30 到 40 年，我们才看到美国工厂出现任何有意义的电气化。这一次不是技术本身需要改进，而是真正需要重新设计工厂——作为消耗动力而非产生动力的地方。工厂以前依靠蒸汽机运行，布局是为了使用单一动力源。你可以在右下角那张我其实用 Grokbot 做的图上大致看到：有一个单一动力源，通过皮带和轴连接到工厂里的所有机器，基本上驱动所有机器，这意味着你必须按照传输动力的方式来布局工厂，而且工厂通常是垂直分布在多层楼里的。虽然你确实可以很快用电动机替换蒸汽机，但这并不是利用电力的最佳方式来布置工厂。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>a technology can arrive a very very long time before it diffuses and an economic system develops around it in the case of the steam engine first invented in 1712 productivity advances really showing are in the 1830s at the earliest so more than 100 years really until we see that show up another example is the electrification of the United States Thomas Edison installed the first power plant in New York Post Street Station in 1812 but it took about 30 40 years for us to see any meaningful electrification of factories in the United States and this time it wasn't the technology that needed to improve but it was really a redesign of the factory that was required as the place where power is consumed and not created factories had previously run on steam engines and were laid out to use one power source and you can kind of see that on the picture on the bottom right that I made with Grokbot actually and there was one power source that basically ran all machines in the factory so one power source connected with belts and shafts to all machines in the factory which basically meant that you had to lay out the factory in a way to accord with how you transmit power in it and also factories were often laid out vertically over multiple stories while you could really quickly actually replace the steam engine with an electrical motor this wasn't really the best way to set up a factory that had electricity</p>
+</details>
+<p data-translation="zh">只有当你能够利用电力的独特优势时，它才能真正释放最大的收益。而电力的独特优势在于，你可以在与消耗地点不同的地方发电。这使得所谓的单元驱动系统得以普及，基本上意味着工厂里的每台机器都有一个独立的动力源。我认为它的优势很快就会变得清晰：因为现在你可以只关闭一台机器。在成组驱动系统中，如果你关掉蒸汽机，整个工厂都会停止运转；如果你关掉某台机器的电动机，只需要关掉这一台机器。所以你可以开始根据你的工作流程来布局工厂，而不是根据皮带和轴需要走向哪里。你可以轻松扩展它、改造它、开始生产不同的东西。但这是一个缓慢且昂贵的过程，需要改造整个工厂。50 年后，工厂消耗的动力中有 80% 来自电力。现在我们把时间拉近一点，从经济学家 Robert Solow 的一句名言开始，他写道：“你到处都可以看到计算机时代，唯独在生产力统计数据中看不到。”他说这句话是在 1987 年，当时个人计算机已经随处可见，计算技术也在经济中得到了相当广泛的采用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>available to it and electricity really unfolded its biggest gains when you could use its unique advantage and the unique advantage of electricity is that you can generate it at a different point than the place where you consume it and this allowed for the so-called unit drive system to take hold which basically meant every machine in the factory has one power source and I think the advantages become clear very quickly because now if you you can turn off just one machine in the group drive system if you turn off the steam engine the entire factory starts running if you turn off one motor electrical motor for a machine only this one machine needs to needs to be turned off so you can start laying out the factory according to your workflow and not according to where the belts and shafts need to go you can expand it easily you can retool it you can start producing something different but this is a slow and expensive process requires retooling of the entire factory and not consumed in factories and after 50 years 80% of power consumed in factories came from electricity we'll move a bit closer to our own time right now and starting with a famous quote from the economist Robert Solow where he wrote that you can see the computer age everywhere but in the productivity statistics and he said that in 1987 where personal computers were already all over the place and computing quite widely adopted in</p>
+</details>
+<p data-translation="zh">我想大家普遍都知道，在 20 世纪下半叶，我们看到了计算、个人计算机、互联网等领域真正惊人的创新，我认为这些信息技术共同急剧降低了处理、存储和传输信息的成本。但直到 1990 年代中后期，生产力才真正对此做出反应。同样，经济需要一些变革，而这一次主要是组织层面的：公司和工人需要改变他们的流程、培养技能、采用合适的互补技术，才能真正从计算机技术中获益。这一次，它涉及的事情包括：其他公司必须开发企业软件、数据库技术，供应链需要重新设计以真正适应数字化的货物核算方式，当然也意味着向经济中的工人推广和部署许许多多独立的硬件和软件。事实上，与仅仅发明计算机技术相比，这是一种慢得多的组织转型，但它最终帮助我们以一种对经济真正有意义的方式利用了这项技术。我们在那里看到的这种关系或发展方式，有时被描述为 J 曲线关系：最初为采用该技术而所需的投资</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>the economy and I think in general very well known second half of the 20th century we saw really amazing innovation in computing personal computing internet I think altogether information technology that drove down the cost of processing storing communicating communicating information precipitously but it took until the mid to late 1990s for productivity to actually respond here and again the economy needed some changes and this time these were mostly organizational so firms and workers need to change their processes develop the skills adopt the right complements to really gain from computer technology and this time around that was things like developing well other firms had to develop enterprise software database technology supply chains needed to be redesigned to actually work with digital ways of accounting for for for for goods and of course also it meant the adoption and rollout of many many many individual pieces of hardware and software to workers in the economy and this is actually a much slower transformation of the organization that was required rather than the invention just of the computer technology that ultimately helped us take advantage of this technology in a really meaningful way for the economy and this relationship or this kind of development that we saw there is sometimes described as a J curve relationship where the investment required initially to adopt the technology</p>
+</details>
+<h3 id="资本市场与基础设施投资热潮" data-reading-heading="">资本市场与基础设施投资热潮</h3>
+<p data-translation="zh">——比如开始学习新流程、购买新硬件等等——实际上会在后期促使其加速之前，先放缓生产力增长。我还想非常简要地谈谈技术可能与另一个因素不同步的地方，那就是资本市场。在历史上，突破性技术的真正前景总是能够在我们实际知道一项技术将如何以及何时在经济中产生增长之前，就早早调动起大量资金和资源。我想把两个历史事件放在 AI 建设热潮旁边，至少在规模上做一点比较。在 1840 年代的英国，议会授权修建数百条新铁路线，这基本上是同时发生的。一股廉价资本的疯狂涌入、货运（尤其是煤炭）需求的上升，以及相信每个城镇和全国各地都需要接入铁路才能参与经济的信念，导致了一场疯狂的投资热潮，在历史上几乎没有可比之物，是有史以来规模最大的热潮之一。在 1840 年代，铁路投资在单一年份内达到了 GDP 的 5% 到 7%。另一个更接近数字技术的例子来自 1990 年代末的计算机和互联网。1990 年代末，商业互联网起飞，一场部署长途光纤的竞赛随之开始，基本是为了让人们获得宽带接入。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>to start learning new processes buy new hardware etc etc actually slows down productivity growth before it enables it to accelerate later in the process and I want to very briefly touch on another place where technology can be out of sync with another factor and that's in capital markets in history the real promise of groundbreaking technologies has always been able to marshal significant money and resources early on before we actually know how and when a technology is going to produce growth in the economy and I want to put two historical episodes next to AI spilled out and compare it a little bit at least in magnitude in the 1840s in Britain Parliament authorized hundreds of new railway lines that they could be built and this was basically happened all at once and a sort of mad rush of cheap capital rising demand for freight especially coal and the belief that every town and everywhere in the country needs to have a railway connection to to participate in the economy led to a crazy investment boom that has not many many comparables in history it's one of the largest of all time and railway investment reached 5 to 7% of GDP in a single year in the 1840s and another example closer to digital technologies from the late 1990s the computer and the internet in the late 1990s commercial internet takes off and a race to deploy long haul fiber started to basically enable people broadband access</p>
+</details>
+<p data-translation="zh">美国出现了大量放松管制，新运营商、新公司都在铺设光纤，人们对数据需求和传输将永无止境地增长的预期，导致了光纤技术的严重过度建设。这场热潮在 1999 年大约占 GDP 的 1% 到 1.5%。而今天，如果我们将这些规模与 AI 进行比较，今年 AI 基础设施投资已经达到美国 GDP 的约 1.8%，所以已经超过了光纤热潮，并且预计到 2028 年将达到美国 GDP 的约 3%。换句话说，AI 基础设施已经跻身我们有史以来见过的最大规模投资热潮之列。我不打算真的去评论它是不是泡沫，我真的不知道。但我认为历史有一个有趣的观察：无论投资者最终从这项基础设施投资中获得什么样的私人回报，即使存在泡沫，建成的这些基础设施也可以存留下来，并在日后证明是具有生产力的。铁路是如此——过度建设而铺设的多余铁轨；互联网泡沫时代的所谓“暗光纤”也是如此，它后来促成了便宜得多的传输，以及流媒体、移动时代等事物在经济中以便宜得多的基础设施实现。好的，我希望我已经传达了一个强烈的模式：技术可以按两个时钟运行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>and there's a lot of deregulation in the US new carriers new companies that are laying fiber and expectations that demand and transmission of data was going to to grow insatiable led to basically a way overbuild out of of fiber technology this boom was around 1 to 1.5% of GDP in 1999 and today if we compare these magnitudes to AI AI infrastructure investment is already at about 1.8% of US GDP this year so already bigger than fiber and forecasted to reach about 3% of US GDP by 2028 so in other words AI infrastructure has already up there with some of the largest investment booms that we've seen in history of all time I'm not going to really be drawn out to to comment on whether it's a bubble or not I really don't know but I think there's an interesting observation from history that no matter what the the private returns for investors end up being from investment in this infrastructure the infrastructure that's built out can outlast and turn out to be productive later on even if there's a bubble so this is the case with railways surplus railway tracks that were laid and overbuild or it's also called dark fiber in the dot com era that later enabled much cheaper transportation and things like streaming the mobile era to to happen with much much cheaper infrastructure available to the economy all right a strong pattern that I've hopefully driven home is that technology can move at two clocks</p>
+</details>
+<p data-translation="zh">一个是技术创新和原型的较快时钟，此时一项变革性技术刚刚出现；第二个是实际部署它的较慢时钟，此时一项技术被深度整合、编织进公司和整个经济的结构中。对于蒸汽机来说，那是核心技术上的额外技术创新；对于电力来说，那是需要设计新工厂来配合新技术；而对于计算机来说，那基本是大规模的组织变革、新技能、新的工作方式，当然还有硬件和软件的部署。如果愿意这么算，我们现在已经进入生成式 AI 时代的第四年了，我想邀请大家思考：最终需要什么，AI 才能开始为每个人提高生产力和经济增长？是基础模型核心技术的改进吗？是在目前尚未真正触及的其他经济部门的采用吗？是应用层的互补品吗？还是对劳动力进行技能再培训？我其实没有带着答案来，但我很期待在接下来的两天里和每一位想找我聊这个的人交流。好的，最后总结一下，我希望我已经阐明了这一点：发明最初创造了可能性，但要将这种可能性转化为增长，还需要更多东西——扩散、投资以及互补品、组织变革，</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>one is the faster clock of technological innovation and prototypes when a transformative technology emerges and the second is the slower clock of actually deploying it when a technology gets deeply integrated embroidered into the fabric of the firm and and the economy as a whole for steam that was additional technological innovation in the core technology and for electricity it was a new factory that needed to be designed to complement the new technology and for computers it was basically large scale organizational organizational change new skills new ways of working and also the deployment of course of hardware and software we're now four years into the generative AI era if you will and I would like to invite you to think about what it will take for AI to ultimately start to raise productivity and economic growth for everyone is that the core technology improvements in foundation models is it adoption across other sectors of the economy that are currently not really touched is it complements the application layer is it reskilling the workforce I don't really have the answer with me but I'm excited to speak with everyone that wants to approach me over the next two days about this all right to wrap up I hope I've made the point that invention creates possibility as a start but to create turn this possibility into growth more is needed diffusion investment and complements organizational change</p>
+</details>
+<p data-translation="zh">这些都可以决定其中有多少能真正转化为生产力，并最终转化为每个人生活水平的提升。将 AI 引入公司、重塑工作的完成方式、培训并改变其他人的工作方式，以及用新想法从头创办新公司来做这件事，我认为这正是让这项技术真正落地的方式。作为演讲的结尾，这对在座的各位来说感觉是一个非常鼓舞人心的信息，因为我认为我们大多数人每天都在致力于为这项新技术重塑经济。非常感谢大家的时间，祝大家会议愉快。让我们再次把掌声送给 Clemens！哇，我总是很喜欢看我们如何推断过去发生的事情来尝试预测未来。Clemens 讲了一点我们应该如何看待今天，而我们的下一位演讲者将和我们谈谈未来——实际上，我们接下来的两位演讲者都将谈论未来。下一位演讲者不需要任何介绍，如果你上社交媒体、如果你上 X，你可能见过他犀利的观点。他称自己为“修补大师”（master tinker），我至今不知道那是什么，但我们就这么叫吧。好的，请大家把掌声送给 Kiza！这玩意儿从来都不管用，但让我们试着让它工作起来。好的，幻灯片出来了，你们能看到，完美。我刚意识到被称为“修补大师”听起来有多糟糕。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>can all determine how much of this really turns out into productivity which turns into improved living standards for everyone bringing AI into firms rewiring how work gets done training and transforming how other people work and starting new companies that do this from scratch with new ideas is I think very much how this technology gets on the road and that feels like a very encouraging message to to end on for this room because I think most of us spend all of their days working into rewiring the economy for this new technology thank you so much for your time and have a great conference let's give it up one more time for Clemens please wow I always like to see how we can you know extrapolate what happens in the past to kind of try to predict the future and Clemens spoke a little bit about how we should feel about today and our next speaker is going to talk to us about the future actually our next two speakers are going to talk to us about the future and our next speaker is somebody who doesn't need any introduction if you've been on social media if you've been on X you probably have seen his hot takes he calls himself a master tinker I still don't know what that is but we'll go with that okay all right so please let's give it up for the Kiza this never works but let's try to make it work all right slide boom you guys can see it perfect I just realized how bad it sounds to be called a master</p>
+</details>
+<h3 id="从氛围编程到软件工厂" data-reading-heading="">从氛围编程到软件工厂</h3>
+<p data-translation="zh">我只是喜欢折腾东西，然后我们组建了整个我马上要告诉你们的组织。我们要把音乐停掉吗，还是我要一直带着背景配乐讲？好，音乐停了，酷。我在 X 上叫 Kiza，如果你在 X 上认识我，我们可能在很多事情上意见不合，也可能在很多事情上吵过架。我还有二十多分钟就要去赶 Uber 了，这会很有趣。我只需要把鼠标光标移到这里来点击，就可以完美开始了。通常我会顺便安利我正在做的 39 个产品，这次就不说了，我只放一张幻灯片：如果你是那种喜欢折腾本地 LLM、硬件、自托管和其他一堆东西的人，我们有一群疯子，叫 Tinker Club，这就是网址。基本这个俱乐部里的每个人都是彼此的复制粘贴版本，看到大家从硬件、3D 打印、AI 到 SaaS 和企业主都有着完全相同的兴趣，真是太好笑了。如果你想加入我们，就在 Tinker Club。之前我在 AI Engineer 上做过一次演讲，叫《从氛围编程到氛围工程》（from vibe coding to vibe engineering），至今仍有很多人正在经历那个转变。所以如果我现在重做那次演讲，它仍然很相关，因为很多人刚刚从氛围编程转向氛围工程。但我已经能感觉到自己身上、自己的应用里以及其他人的身上正在发生转变。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>tinker I just like tinkering with stuff and we formed this entire thing that I'm going to tell you in a second are we going to stop the music or am I going to have a background soundtrack okay it's going away cool so I'm the Kiza on X if you know me on X we probably disagree about many things and we probably argued about many things so I have 20 something minutes before I need to catch an Uber that's going to be fun I just need to get my cursor over here so I can click and it will be perfect to start so usually I plug in my 39 products I'm working on this time I won't I'll just have one slide if you are someone who tinkers with like local LMs and hardware and self hosting and a bunch of other things we have a group of crazy people called Tinker Club that's the URL and basically every person within this club is a copy and paste version of themselves it's hilarious to see that everyone has the same interest from like hardware and 3D printing and AI and SaaS and business owners if you want to join us it's at Tinker Club so previously at AI Engineer I've given a talk called from vibe coding to vibe engineering which still many people are going to that transition so if I would do the talk right now it would still be relevant because so many people are just moving from vibe coding To vibe engineering, but I can already sense the shift within me, within my own apps, and within other people's.</p>
+</details>
+<p data-translation="zh">比如我能看到 Twitter 上正在发生的一切，我们正在慢慢开始迈向 AI 工程的下一个阶段。你可能听说过“工厂”（factories）、“软件工厂”（software factories），以及我称之为“垃圾软件工厂”（slopware factories）的术语。你可以看到，在今年第四季度和明年，话题会越来越多地集中在从氛围编程甚至这种旧版本的氛围工程转向某种新东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Like I can see what's everything that's going on on Twitter, and we're slowly starting to move to the next level of AI engineer. Nearing, you probably heard the term like factories and software factories and slopware factories that I call them, and you can see that within Q4 of this year and within next year, it's going to be more and more and more about going from like vibe coding and even this old version of vibe engineering to something new.</p>
+</details>
+<p data-translation="zh">但在我们谈论新东西之前，我们得稍微回顾一下，所以我用几张幻灯片带大家看看过去几年我们经历了什么。现在仍有很多人在用 Copilot，按按 Tab 键，就管那叫 AI，但我们经历那个阶段已经很久很久了。在某个时候，我们会从 ChatGPT 复制粘贴，如果你年纪够大还记得的话，几年前它连一个函数都写不完，你得求它，说：“求求你写完它好吗？”然后你等下一段，再把它复制粘贴到某个地方。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But before we talk about something new, we got to go a little bit back, so I'll take you just a few slides through what we went through in the last few years. There's still many people who are using Copilot and they're pressing Tab and they call that AI, but we went through that for the longest time. At some point, we were copy and pasting from ChatGPT, and if you remember, if you're old enough, like few years ago, it couldn't finish a function and you have to beg it and be like, "Can you please finish that?" And you wait for the next one and then you copy and paste it somewhere.</p>
+</details>
+<p data-translation="zh">然后我们又得求它，但那次我们是在求 JSON。我们说：“你能不能别往里面加 Markdown 了？我只要干净的 JSON。”它就说：“当然可以，给您一些 Markdown 和一些 JSON。”所以现在才开始接触 AI 的人，你们真的被惯坏了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then we had to beg again, but that time we were begging for JSON. We're like, "Can you just not put Markdown in it? Just I need clean JSON." And it was like, "Sure, here's some Markdown and some JSON." So whoever started with AI now, you're very, very spoiled.</p>
+</details>
+<p data-translation="zh">然后我们专注于编辑一个东西，那时候还没有 agent，我们只是用 AI 去改一个文件，然后我们会想：“哦，这很危险。它可能会干出什么事来。”然后很快，感觉我们就用上了 agent，但我们仍然很小心，会审查每一项权限。我们会说：“小心点，别碰那个东西。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then we we focused on editing one thing, so there was no agents, but we would just use AI and we would change a file and we were like, "Oh, this is dangerous. It might do something, right?" And then very quickly, it felt like we went through agents, but we were still careful and we were just reviewing every permission. We're like, "Be careful, don't touch the thing."</p>
+</details>
+<p data-translation="zh">然后差不多正好一年后，当它问我能不能运行这个命令时，我心想：我他妈怎么知道？你读一下那个东西，然后想：“行吧，我猜可以。我他妈希望没问题。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then like literally one year later, like when it asks me if I can run this, like how the fuck should I know, right? You just read the thing. You're like, "Yeah, I guess. I fucking hope so, right?"</p>
+</details>
+<p data-translation="zh">所以现在每个人都处于这种完全放飞（full yellow）的模式。我认识的人里没有一个不是开着完全权限在跑的。就像是：“拿去吧，我的生产数据库、客户数据、GDPR，随便吧哥们。全都拿去，把活干完就行。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now everyone is in this full yellow mode. There's not a single person that I know that's not actually running on full permissions. Like take my production databases, customer data, GDPR, whatever, man. Take everything, just finish the the job.</p>
+</details>
+<p data-translation="zh">所以我们最终到了这里。基本上，现在和 AI 一起工作的人可以分为几类：我们有“垃圾手雷投掷者”（slop grenade throwers），我们大多数人都是。我们努力不想成为这样的人，但我们就是在不停地扔垃圾手雷。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we ended up here. Basically, we have a few categories of people that are working with AI right now. We have the slop grenade throwers, which is most of us. We're trying not to be, but we're just throwing the slop grenades.</p>
+</details>
+<p data-translation="zh">我们有“肉身代理”（meat proxies）。你听说过这个词吗？这是我最近听过的最喜欢的词之一。我太喜欢它了。还有“真正的工程师”，人数不多，但我们正努力让每个人都成为 AI 工程师。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We have the meat proxies. Have you heard this term? Like this is one of my favorite terms I've heard lately. Like I absolutely love it. And we have actually engineers, which are like not a lot of people, but we're trying to make like everyone an AI engineer, basically.</p>
+</details>
+<p data-translation="zh">“垃圾手雷投掷者”就是每个人都在这么干：因为 AI 速度很快，你很容易就给 agent 发个提示词，它生成一堆垃圾代码，然后你不读，直接扔给同事，说：“祝你好运，祝你好运。希望别在生产环境里炸了，你自己搞定吧。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The slop grenade thrower is like everyone is kind of doing this that because of the speed of AI, it's very easy to just prompt an agent and then it generates a bunch of slop and then you don't read it and you just throw it at your colleague. You're like, "Good luck, good luck. Hopefully it doesn't explode in production. You figure it out."</p>
+</details>
+<p data-translation="zh">然后是“肉身代理”，如果你不知道这是什么意思，它指的是你坐在经理、主管或随便什么人之间，他们让你做某件事，你字面意义上就把他们的提示词丢进 LLM，然后拿回 LLM 的结果，几乎不审查，再还给那个人。所以你只是在充当一个肉身代理。而目前有很多公司——这以后肯定会改变——实际上就是由一层又一层又一层的肉身代理互相聊天构成的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then we have like the meat proxy, which is like if you don't know what this is, it means you're sitting between your manager or your supervisor or whoever it is, and they ask you to do something, and then you literally take their prompt, you put it into an LLM, then you take the result from that LLM, you barely review it, you give it back to the person. So you're just serving as a meat proxy. And currently, there's so many companies, and this will have to change, that they're actually consisted of layers or layers or layers of just meat proxies talking to each other.</p>
+</details>
+<p data-translation="zh">而且我认为明年会很残酷，因为很多人会猛然醒悟，他们会走到镜子前说：“哦，完蛋了。”然后他们就会被解雇。这不可避免。我在演讲里一直在谈这个，我觉得大概明年就会发生。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I think next year is going to be brutal because many people they're going to wake up to the fact they're going to go to the mirror and be like, "Oh, fuck," and they're going to get fired. Like it's inevitable. I've been talking in my talks about this, and it's going to happen. I think around next year.</p>
+</details>
+<p data-translation="zh">而真正的工程师会真正尝试围绕自己的流程构建系统，而且目前还没有人拥有完美的系统。所以这次演讲就是关于我通往那里的路。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The actual engineers actually try to build systems around their processes, and no one has the right system. So this talk is about like my road there.</p>
+</details>
+<h3 id="桌面端与-cli-的阵营之争" data-reading-heading="">桌面端与 CLI 的阵营之争</h3>
+<p data-translation="zh">我能看到人们分成了两个阵营。一直都是这样划分的。我们有桌面端用户，还有 CLI 用户——那些黑客、折腾党。顺便说一句，我以前一直很讨厌终端。我一直很讨厌 CLI，是个大黑子。给我一个漂亮的、能用鼠标点的 UI 就行。我以前一直很讨厌这种折腾的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I can see like two camps of people. It's always been a division. So we have the desktop people and we have the CLI people, the hackers, the tinkerers that that like I always hated the terminal. By the way, I always hated CLI. I was a big hater. Like give me a beautiful UI that I can click on. I always hated this tinkering type of stuff.</p>
+</details>
+<p data-translation="zh">让我震惊的是，三年来从 Cursor 到 Conductor 再到其他所有产品，发布了这么多编排器，居然没有一个人在认真尝试创新。全都只是同一个布局的复制粘贴：左边是一个带聊天记录的侧边栏，中间是聊天区，右边可能有个 git diff。然后每个人都说：“我们刚为新的编排器融资了三千七百万美元。”你一看截图，心想：这是 Codex 吗？这是 Cursor 吗？怎么永远都是同一坨东西？甚至没人试着去改一下。演讲最后我会试着给你们展示一下我的，看看你们喜不喜欢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What's mind blowing to me that we had like three years of orchestrators being released from Cursor to Conductor to everything else, everything, and like no one is even trying. It's just a copy and paste of the same layout. On the left, you have a sidebar with chats. In the middle, you have chats, and on the right side, you might get a git diff. And everyone is like, we just raised thirty-seven million for a new orchestrator, and the screenshot, you're like, is that Codex? Is it Cursor? Is this is the same shit always? And no one is even trying. I'm going to try to show you mine eventually at the end of the talk, so we'll see if you like that.</p>
+</details>
+<p data-translation="zh">CLI 阵营或者说原教旨派，而我就在这两者之间来回横跳。比如我打开一个桌面应用，然后又回到 CLI，然后还有那些最疯狂的人。如果你没听说过“Oh My Pi”这个词，甚至都别去搜 Oh My Pi 是什么。有些人把 Oh My Pi 放在 Herder 里，Herder 放在 Omerch 里，Omerch 放在虚拟机里，虚拟机放在 Proxmox 里。然后你问他们交付了什么，他们会说：“嗯，至少我的工厂能跑起来了，大概吧。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>CLI camp or the vanilla ones, and I'm going between back and forth. Like I launch a desktop app and then I go back to the CLI, and then we have like the absolute craziest. Where like if you haven't heard of the term Oh My Pi, don't even research what is Oh My Pi, where we have people who have these Oh My Pi inside of Herder inside of Omerch inside of VM inside of Proxmox, and ask them what they shipped, and they'd be like, "Yeah, but my factory works, I guess."</p>
+</details>
+<p data-translation="zh">所以我以前就是那个吐槽所有这些的人。我以前一直很讨厌自托管党。我一直觉得直接付钱给 Vercel、付钱给 Railway、付钱给随便谁就行了，别折腾这个。然后我就跟着 Tinker Club 彻底倒向了另一边，因为大家发得越多，我也越想弄。所以我现在也有 Linux 盒子、Tailscale 和一堆破玩意儿。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I was the one roasting all of this. I always hated like self-hosters. Like I was always the one just pay Vercel, pay Railway, pay whoever. Don't bother with this. And then I just full went into the other side with Tinker Club because the more people post about this, the more I want to do it too. So I have like Linux boxes and tail scale and a bunch of bullshit basically.</p>
+</details>
+<p data-translation="zh">所以有工具和方法之分。我们要聊的是方法。我们有 CLI 和桌面端这两类工具，然后我们有方法。我已经把下面这些方法全都试过一遍了，然后我会告诉你们我最终选择了哪一种。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we have tools versus methods. We're going to talk about methods. So so we have like the two tools like CLI and desktops, and then we have methods. So the one like I've been going through all of these, and then I'm going to tell you which one that I landed on.</p>
+</details>
+<p data-translation="zh">一种是“一个聊天一直发提示词直到干完”。就是我不再为不同的任务开多个聊天，只保留一个。特别是有了 Codex 的智能压缩（smart compaction）之后，我可以往队列里塞一堆东西，我甚至不知道它在哪里压缩的。我觉得它甚至不告诉你它正在压缩，所以它就会一直工作，接着处理下一个任务，再下一个任务，再下一个，一直干完并交付。但在每个任务之间，没有任何管理机制，比如启动一个子 agent 去审查，再启动另一个去测试。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>One chat and prompt until work. This is like I would stop opening multiple chats for different tasks and I just keep one. And especially with the smart compaction of Codex, I can just dump a bunch of things in the queue, and I don't even know where it compacts. I think it doesn't even tell you that it's compacting, so it would just work and pick up the next task and pick up the next task and the next one, and it would work and ship. But in between every task, there's no like management where it's like launches a sub agent to review and then another one to test.</p>
+</details>
+<p data-translation="zh">你只能希望它能遍历所有任务并完成所有任务，我有点喜欢，又有点不喜欢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>To just hope that it's going to go through all the tasks and it's going to finish all the tasks, kind of like it, kind of dislike it.</p>
+</details>
+<p data-translation="zh">然后还有一种是“每个任务一个聊天”，比如你在 Codex 或其他什么工具里有个文件夹，每次需要做新任务，你就新开一个聊天。但如果你不用 worktree，你就得去猜这些功能之间会不会互相重叠；或者你用了 worktree，那你又需要在这些聊天之上再开一个聊天去处理 worktree。所以这就变得有点乱。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then we have this is actually one chat per task where you have like a folder in Codex or whatever, and then for every task that you need to do, you start a new chat. But if you don't use work trees, you either have to guess whether the features are going to overlap each other, or you have to use work trees, and then you need a chat on top of those chats to do something with the work trees. So it's kind of getting messy.</p>
+</details>
+<p data-translation="zh">然后还有所谓“worktree 加祈祷”。顺便说一句，大概七周前还没人知道 worktree 这回事，所以别装了。现在大家都在用 worktree，人人都是 git 工程师，好像什么都懂了，但问题是这些仍然不是完全隔离的系统。它们只是不同的 git 分支目录之类的东西，但照样能把你的数据库彻底毁掉，和不用 git worktree 没区别。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then we have like work trees and hope. So no nobody knew about work trees by the way until like seven weeks ago. So shut up. So now everyone's using work trees, and everyone is a git engineer, and you know stuff, right? But the problem is these are still not fully isolated systems. They're like they're a different git thingy, but they can still nuke your database equally as like not using a git work tree.</p>
+</details>
+<p data-translation="zh">然后我们还有一堆各种各样的术语，很多时候我讨厌它们，因为全学下来太让人不知所措了。比如你们听说过 gauntlet loop 吗？一开始我们只有 loop，大家都在问：“那是什么？”现在就变成了：“哦，我刚用 gauntlet loop 做了这个。”我们一直在发明这些新词，有些有用，有些没用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then we have all of these terms, which a lot of times I hate because they're overwhelming to learn all of this. Like have have you heard of gauntlet loops? First we had loops, and everyone was like, "What?" And now it's like, "Oh, I just did this using a gauntlet loop." Like I keep we keep inventing all of these terms, and some of them are useful, some of them are not useful.</p>
+</details>
+<p data-translation="zh">最后我们聊到了软件工厂（software factory）。如果你让你的任何机器人去调研一下所有关于软件工厂的文章，你会大吃一惊，读到一半就会想：“行了，看在老天的份上，让我直接发提示词吧。让我当个肉身代理吧，因为这太让人头大了。”因为如果你拉远视角来看，几乎没人真正拥有一个软件工厂，大家都在拼凑，而且我们对软件工厂应该是什么并没有达成共识。它应该是公司组织层面的？还是我作为一名工程师应该拥有一个自己的软件工厂？结果我们就陷入了这场劣质内容手雷战（slop grenade fight）。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So yeah, and finally we're talking about software factories. If you ask any of your bots to make a research of all the articles published about software factories, your mind's going to be blown, and you're going to read through half of it and be like, "Oh, just let me prompt for fuck's sake. Let me be a meat proxy because it's very overwhelming. Because if you look at if you zoom out, like almost nobody has an actual software factory, and people are just scraping it together, and we don't agree on what a software factory should be. Should it be on a level of a company organization? Should I have as an engineer a software factory, and we end up with this slop grenade fight?</p>
+</details>
+<p data-translation="zh">你随便看一个 GitHub 仓库、任何一个组织，都会看到有人用 LLM 提了一个 PR。里面有漂亮的 README，带着表情符号和分段。以前我们在 GitHub 上连加粗都懒得弄，现在却有段落、分隔线，应有尽有；然后他们的同事用更漂亮的审查意见来回复，写得更长，突然开始关注各种细节了。你心里就会想：“你这混蛋，这根本不是你写的。”你知道这都是 LLM 写的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if you look at any GitHub repo, any organization, you just have someone who opened a PR using an LLM. You have a beautiful README with like emojis and paragraphs. We never even bothered to make something bold on GitHub, but now we have like paragraphs and dividers and everything, and then their colleague responds with even more beautiful review. It's even longer. They're paying attention suddenly to things. You're like, you didn't write that, you motherfucker. You know it's by an LLM.</p>
+</details>
+<p data-translation="zh">所以现在就变成了两个肉身代理在服务两个 LLM，让它们彼此对话，而且没人意识到这一点。最终这个任务可能是客户或上级提出来的，但没人意识到我们到底在干什么？我们需要把这件事理顺，让它至少在某种程度上是可预测的，好知道我们在做什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now we're going between like two meat proxies serving two LLMs and they're talking to each other, and nobody realized. And eventually the task has been submitted either by a customer or by a superior, right? And no one is realizing what what what are we doing here? We need to like untangle this so it's actually predictable in some way to know what are we we doing.</p>
+</details>
+<p data-translation="zh">我扔回去一个，我的 AI 审查你的 AI，如此循环。最终它们会在中间达成一致，但我们需要找到解决办法，需要让这个流程进化。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I throw one back. My AI reviews your AI and blah blah blah. Eventually they meet in the middle, but we need to find a solution and we need to make the process to evolve.</p>
+</details>
+<h3 id="重回终端与-herder" data-reading-heading="">重回终端与 Herder</h3>
+<p data-translation="zh">我走到这一步的历程是从终端到桌面应用，又回到终端。最近我算是又回到了 CLI。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So my road to this from terminal to desktop apps to terminal again. I kind of recently went back to the CLI.</p>
+</details>
+<p data-translation="zh">谁听说过这个？听说过这个吗？明白这个梗吗？Herder，懂了吗？懂了。好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Who has heard of this? Heard of this? Get it? Huh? Herder, get it? You get it. Okay.</p>
+</details>
+<p data-translation="zh">如果你不知道这是什么，它基本上就是一个类似 Tmux 的东西，如果你在任何设备上做远程编程，会话不会断开，而且在终端里会被整理得非常井井有条，这样你就不会弄丢自己在做的事情。讽刺的是，我在那么多套配置之间折腾来折腾去，甚至自己做了编排器之类的东西，结果一两周前，我只是配了个 Herder 加上最简单的终端，反而是我交付最多的时候。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if you don't know what this is, it's basically like a Tmux thingy that if you do remote coding on any of your devices, the sessions are not going to die, and in the terminal they're going to be very nicely organized so you don't lose track of of what you're doing. And ironically, like I've been going between so many setups, I even made my own orchestrators and stuff, and like last week or two weeks ago, I just set up Herder with like the simplest terminal, and I shipped the most.</p>
+</details>
+<p data-translation="zh">也许我们把整个软件工厂的事情想得太复杂了，但这真的取决于情况。你是和别人一起工作吗？多少人？多少个团队？还是单打独斗？或者到底在交付什么？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And like maybe we were overcomplicating the entire software factory thing, but it really depends. Are you working with people? How many people? How many teams? Or are you solo? Or shipping shipping what exactly?</p>
+</details>
+<p data-translation="zh">我转用 Pi 了。Pi 很棒，我喜欢 Pi。以前我也嘲笑过所有用 Pi 的人，我说，当个正常人吧，用 Claude、用 Codex，用啥都行。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I moved to Pi. Pi rocks. I like Pi. I was making also fun of everyone who used Pi. I was like, just be a person, use Claude, use Codex, use whatever.</p>
+</details>
+<p data-translation="zh">但后来随着我的额度用完，比如我的 Claude 额度没了，我就得切换到 Codex CLI 或 Codex 桌面版之类的。它们的行为完全不同。比如怎么启动子 agent，怎么做压缩，怎么做这个，怎么做那个。所以我会在 Cursor CLI、Claude CLI、Codex CLI 之间切换，每次切换它们的行为都完全不一样，这快把我逼疯了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then as my quotas were going, you know, like my Claude quota would die, and then I would switch to Codex CLI or Codex desktop, whatever. They have completely different behaviors. Like how they launch sub agents, how they do compaction, how they do this, how they do that. So I would switch between the Cursor CLI, between Clouds CLI, between Codex CLI, and as I switch between them, they completely have different behaviors, and this was driving me crazy.</p>
+</details>
+<p data-translation="zh">所以当我构建一个编排器时，我是在这三个之上构建的，但要做一个同时服务它们的编排器太难了。不只是 CLI 的问题，而是它们做事的方法不一样；而用 Pi，你拿到的就是一个开箱即用什么都不干的 CLI。如果你想做压缩，就得装个插件；如果你想启动子 agent，就得装个插件，你完全掌控整个流程。所以它就像是运行框架（harness）里的 Linux——我看你们没有一个人说：“哦耶，太棒了，我就喜欢把更多东西搞成 Linux。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So when I build an orchestrator, I build it on top of the three, but it's so hard to build an orchestrator that needs to serve. Like it's not only the CLI. It's like they have different methods of doing things, and with Pi, you just have a CLI that does nothing out of the box. So if you wanted to compact, you need to install a plugin. If you wanted to launch sub agents, you need to install a plugin, and you fully control the process. So it's like a Linux of harnesses, which I see none of you are like, oh yeah, fuck yeah, I would love to do more Linux of things, right?</p>
+</details>
+<p data-translation="zh">Herder 还有个很好用的功能。我觉得是他们最近加的：如果你在所有机器上都装了 Herder，你在任何一台机器上打开它，都能看到你的 MacBook Pro、Mac Studio、Linux VPS 之类的，全都在一个地方。这真的很不错。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So Herder also has this nice feature. I think they added it recently that if you have Herder on all of your machines, when you open it on any of the machines, you're going to see your I don't know MacBook Pro, Mac Studio, Linux VPS, whatever, and it's all in one place. It's kind of like very nice.</p>
+</details>
+<h3 id="远程编程与-proxmox-虚拟化" data-reading-heading="">远程编程与 Proxmox 虚拟化</h3>
+<p data-translation="zh">今年我转变成只把笔记本电脑当作遥控器。一开始我用云端之类的，现在我在转向自己的设备。但这台笔记本或者我的手机只是遥控器，用来控制发生在云端或远端的事情。我掉进了一个很深的兔子洞，因为我曾把奶昔洒在这台笔记本上，当时里面有个还没推送的 GitHub 仓库，幸好他们把它救回来了，但当时我以为它要挂了，差不多一个月的工作差点随这台笔记本一起完蛋。于是我就想，我得把所有工作搬到别的地方，然后用任何一台笔记本就行。我甚至用我那台十年前的 MacBook Air 远程连到我的设备上干活。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I shifted this year to using my laptop only as remote control. So I started by the cloud and whatever, and now I'm moving to my own things. But it's this laptop or my phone are only remote controls for things that are happening in the cloud. So I went into this deep rabbit hole of like I don't want my code because I spilled milkshake on this laptop and I had like an unpushed GitHub repo, and thankfully they saved it, but like I thought it's going to die, and like I don't know, like a month of work would have died with this laptop, and I'm like I need to move all of my work somewhere and just use any laptop. I even use my ten year old MacBook Air to just remote into my setup and do things remotely.</p>
+</details>
+<p data-translation="zh">所以我一开始把东西全塞进了 Mac Studio，但后来发现 Mac 和 macOS 并不是为远程 agent 设计的。于是大概十五年没考虑过这事之后，我想，行吧，我试试看，也许 Linux 是个好选择。我就开始租一台每月 128 欧元的 VPS，心想只要能帮我赚钱，无所谓。后来我算了一笔账：如果我付两年钱，我直接就能买一台 Linux 机器了，然后你地下室里就突然多了一台 Linux。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I started first by shoving things into the Mac Studio, but I realized that Mac and macOS is not made for remote agents. So then like probably after fifteen years of not even thinking about this, I was like, fine, I'll just try and maybe Linux will be the good thing. So I started renting a VPS for like one hundred twenty-eight dollars euros per month, and I was like, ah, if it makes me money, it doesn't matter, whatever. Then I did the calculation. I'm like, but if I pay this for two years, I can just buy a Linux machine, and suddenly you have a Linux in your basement.</p>
+</details>
+<p data-translation="zh">但我突然意识到我有一台游戏 PC，而且我不喜欢 Windows，也不喜欢打游戏了，因为现在折腾这个比打游戏好玩多了。我不想打游戏，也不想看剧，我只想折腾这些 agent。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But I realized I have a gaming PC and I don't like Windows and I don't like gaming because this is way more fun than gaming nowadays. I don't want to game. I don't want to watch shows. I just want to tinker with the with the agents.</p>
+</details>
+<p data-translation="zh">所以我决定格式化这台 PC，装上让人头疼的 Linux。但 Windows 就在那儿，后来我发现这样挺好用的，很棒，就是内存不够，于是我开始找配件。我离真正给客户交付价值越来越远，兔子洞也越挖越深。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I just decided I'm going to format this PC. I'm going to put disgusting Linux on it, right? But Windows is like up there, and then I realized that this works. It's great, but I don't have enough RAM, so I started searching for part. Like I went so far away from actually shipping value to my customers, and the rabbit hole goes even deeper.</p>
+</details>
+<p data-translation="zh">我就想，这只有 32G，我得加内存，但加内存就得换主板，换主板又得换这个换那个。最后我干脆搞了第二台 Linux PC，从零装了一台，然后有人说：“你干嘛非得选装哪个 Linux 发行版呢？你可以装 Proxmox 啊。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I was like, this is thirty-two. I need to get more, but I need to upgrade the motherboard, but I need this, but I need that. I ended up with a second Linux PC, so I built a second Linux PC for scratch, and then someone was like, why do you choose which Linux to distro to install? You can install Proxmox.</p>
+</details>
+<p data-translation="zh">这里有足够极客、自己配过这玩意的人吗？如果有的话我就跳过。好，有不少人举手。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Now who is nerdy enough here to have set up? Because I'm going to skip this. Okay, we have a bunch of hands.</p>
+</details>
+<p data-translation="zh">这个东西真的很酷。以前我看我们讨论的这些东西，都得进配置文件点这儿点那儿。现在我这里提到的所有东西，你们就假设我没聪明到能自己搞定。我只是告诉我的 agent：“嘿，我朋友让我用 Proxmox，你帮我用上。”然后 boom，它就直接在机器上配好了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is really cool thing that I used to look at all of these things we discussed because I had to I had to go into the configs and click thingies. Now anything that I mentioned here, just assume I'm not smart enough to deal with this. I just told my agents, hey, my friend told me to use Proxmox. Use it, and then boom, it's it's getting set up on the thing.</p>
+</details>
+<p data-translation="zh">这非常棒，因为在一台电脑上——比如你有一台 PC——这就像一个更高层级的操作系统。你可以同时运行多个 Linux，可以有 Windows，可以有 Windows XP，全都是虚拟机，然后你的 agent 把一切都打理得漂漂亮亮，你根本不用手动折腾任何东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is nice because actually on one computer, like let's say you have a PC, you can have this is like a higher level OS. You can have multiple Linuxes. You can have a Windows. You can have Windows XP. All of them as like virtual machines, and then your agents do everything beautifully. You don't even need to manually tinker with anything.</p>
+</details>
+<p data-translation="zh">它们还有虚拟机（VM）和容器之类的东西。基本上，你可以在自己的电脑上自托管一堆网络内可访问的服务，而且真的能跑完整的虚拟机。所以我给我的 agent，比如 Hermes agent 之类的，分配了小型虚拟机，这样它们就无法突破限制，无法干什么蠢事，它们只是在我电脑里有了一台台迷你电脑。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>They also have these things like VMs and containers. So basically, you can like self-host on your own computer a bunch of things that are available on your network, and you can actually run full VMs. So my agents like my Hermes agent and whatever, I've given them small VMs so they cannot break out. They cannot do something stupid. They just have like mini computers within my computer.</p>
+</details>
+<p data-translation="zh">我是怎么把它“Proxmox 化”的？我插上 KVM，去跟 Codex 说：“拜托把这事搞定，我不想看。”然后它就跑起来了，一路顺利，我一看，酷，能用了，我也不想再去动它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So how I proxmoxified? I just plugged in a KVM and I went to Codex and I was like, please finish this. I don't want to look at it. And then it worked. It worked. It worked. And then I saw it. I was like, cool, it works, and I don't want to touch it.</p>
+</details>
+<p data-translation="zh">很多人开始做远程编程时，我看他们发给我的截图，里面全是一些奇怪的 IP 地址之类的东西。其实做远程编程可以配得非常漂亮。你直接让你的 agent 装上 Traefik（不管怎么念）和 PM2，然后你所有的进程都会神奇地被管理起来，而且都挂在好看的 URL 上。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So a lot of times people start remote coding, and I see like people who send me screenshots. They have some weird IP addresses and shit. So you can do like a very very nice setup if you're remote coding. You can just tell your agent to set up Traff, however you pronounce that, and PM two, and then all of your processes are going to be like magically managed and on nice URLs.</p>
+</details>
+<p data-translation="zh">这样你可以用你的博客域名（不管是什么域名），把开发进程挂在子域名下。任何时候你想看看你的落地页在开发环境长什么样，直接访问类似 my-beautiful-landing-page-dev.你的域名 就行，你能看到、记得住，还能加书签，而不是一个随机的 IP 地址。算是个不错的技巧，agent 会全部帮你配好。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So you can have your blog, whatever your domain is, and as subdomains, you can have like dev processes. So anytime you want to see how your landing page looks like in dev, you can go to my beautiful landing page dash dev that dot dot my URL dot whatever, and you're going to see it and you're going to remember it and you're going to bookmark it. It's not going to be a random IP address. So that's like a nice tip there. Agent sets it all up.</p>
+</details>
+<p data-translation="zh">所以重点在于，别人问我：“你配置文件里写了什么？”我说：“我哪知道啊。我都两年没看过配置文件了。我只管许愿，事情就神奇地发生了。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the entire point of this, people ask me what's in your config, and I'm like, I don't fucking know. I haven't seen a config in two years. I just wish for things, and the things magically happen.</p>
+</details>
+<h3 id="负载均衡与多模型路由" data-reading-heading="">负载均衡与多模型路由</h3>
+<p data-translation="zh">然后我碰到了额度限制，当然我们所有人都在面对这个问题。我这儿有个小窍门：我同时付了四个 200 美元的订阅。这还是比雇人便宜，也还行，但你得去管理它们，它们的时间周期不一样。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then I hit the limits because of course all of us are dealing with this. I have a tip here. I'm paying for four two hundred dollars subscriptions. It's still cheaper to than humans. It's like kind of fine, but you need to manage them, are in a different time.</p>
+</details>
+<p data-translation="zh">于是有个叫 Codex load balancer 的东西，你们居然不用负载均衡器吗？我还以为这是大家普遍接受的做法，会有人说“对，我也这么干”。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So there's this thingy called Codex load balancer, which you can like, what you got? You guys don't use a load balancer. I thought this is going to be like widely accepted and people going to be like, yeah, I do that.</p>
+</details>
+<p data-translation="zh">它基本上就是一个统一的端点（endpoint），当你请求它时，它会决定从哪个账号抽额度。它知道你的限制、周限额、日限额等等，结果我的额度基本上永远不会过期——直到他们发布了 Astro，一天就被我刷光了。Astro 真是太狠了。另外作为福利，你还能在同一个端点上使用实时语音和生成图片。所以你可以把这个端点交给你的所有应用，它们直接走负载均衡器就行了。而且各位，事情还在变得更糟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is basically like one endpoint, but when you hit it, it chooses from which one to siphon from. So it knows your limits, your weekly limits, your daily limits, whatever, and it just like my limits never expire basically until they released Astro and then they were gone in a day. So with Astro, it was like a motherfucker. At bonus, you can do live voice on the same endpoint, and you can generate images on the same endpoint. So you can give this endpoint to all of your apps, and they just use the load balancer, and it gets worse, guys.</p>
+</details>
+<p data-translation="zh">那是针对 Codex 的，那其他的呢？我还有 Cursor、Gemini 和一堆别的东西，全都藏在这个叫 easy CLI proxy API 的背后，那是另一个负载均衡代理；然后在最上面还有一层 AI router，也就是总端点。我想写代码时就和它对话，然后它决定从所有这些东西里去呼叫谁。但我还是没交付多少东西。所以看这些幻灯片的时候，你们心里想着“其实光用 Pi、Herder 之类的就更能干活了”就行。所有模型，到处都用一个端点，但这并不会凭空创造新容量，你只是在努力从 Claude 挤一点、从 Codex 挤一点，东拼西凑让它跑起来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then you have like that's for Codex, but what about the other ones? I have like Cursor Gemini and a bunch of other things hidden behind this easy CLI proxy API, which is like another load balancer proxy, and then on top we have an AI router, which is like the master endpoint. So when you when I want to code, I talk to it, and then it figures out who to ping from all of these things, and I still haven't shipped much. So as I'm going through the slides, just be like you can be more productive with just like Pi Herder and and whatever. So every model, one endpoint everywhere, it doesn't create new capacity. You're just trying to squeeze out from a little bit of Claude, a little bit of Codex, this and that to actually make it work.</p>
+</details>
+<h3 id="executor-与-skillbox" data-reading-heading="">Executor 与 Skillbox</h3>
+<p data-translation="zh">然后我的各种连接分散得到处都是。这里有个问题——如果你们要拍一张幻灯片来记住一个名字，就拍 executor 吧。如果你还没配 executor，我最近到处安利它比当年安利 Open Claw 还卖力，因为它太牛了。它绝对是最棒的东西，因为我总想切换工具，想试试 Grokbot 或者 Meta Muse 之类的，但每次我都得重新连接 Gmail、日历、GitHub、Cloudflare，连上所有这些连接器。而 executor 就像是一个连接器大本营，只暴露一个 MCP。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So my connections were scattered, and one problem here and like this would be one slide that I take a picture of just to remember the name executor. If you haven't set up executor, I've been spreading the word around more than I did for Open Claw because this is the shit. Like it's absolutely the greatest because I would want to switch setups. I would want to try I don't know Grokbot or the Meta Muse or this and that, and any time I would have to connect my Gmail, connect my calendar, connect my GitHub, connect my Cloudflare, connect like all of the connectors, and what this is is like a house of connectors like with one MCP.</p>
+</details>
+<p data-translation="zh">所以我把所有东西都接进了我的 executor，现在如果我想试试 Meta 的 Muse，我只要告诉它使用一个 MCP，也就是我的 executor，通过 executor 它就能呼叫我所有的其他服务。这让我在 Pi、Claude、Codex 或任何机器人之间切换变得超级简单，真的很好用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I've plugged in everything to my executor, and now if I want to try Muse by by Meta, I can just tell it to use one MCP. That's my executor, and through the executor, it's going to ping all of my other services. So it makes it super easy to switch between I don't know Pi Claude Codex any of the bots. It's really nice.</p>
+</details>
+<p data-translation="zh">后来我意识到——这是开源的，在我的 GitHub 上，叫做 Skillbox。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Then I realized this is open source. It's on my GitHub. It's called Skillbox.</p>
+</details>
+<p data-translation="zh">我意识到我们以前的做法错了。我们的技能（skill）是存在 Markdown 文件里的。我以前有个 GitHub 脚本用来在不同空间之间同步技能，非常混乱。每次我配一台新电脑，就发现“哦，我这儿没有我的技能”。我就想，既然我们有 executor 来管 MCP，而 executor 实际上掌管了我所有的 MCP，那我为什么不也用一个统一的 MCP 来管我所有的技能呢？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I realized that we're doing it wrong. That our skills are stored in Markdown files. Like I had like a GitHub script that synced my skills across spaces, and it was very messy. And I would like set up a new computer. I'm like, oh, I don't have my skills here, and I'm like, if we have executor for MCP and executor actually holds all my MCP, why I don't have a single MCP for all of my skills?</p>
+</details>
+<p data-translation="zh">结果就在我做这件事的时候，他们把它做成了官方规范。现在在 MCP 规范里，真的有一个叫“skills over MCP”的东西。所以你不用再东一个西一个放三万个 Markdown 文件了，你可以自托管——你可以告诉你的机器人：“嘿，我喜欢 Skillbox，帮我配好。”它会给你一个带图形界面的漂亮 URL，你所有的技能都会在里面。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then it turns out as I was working on this, they made it an official spec. So now in the MCP spec, you actually have something called skills over MCP. So instead of having thirty thousand Markdown files here and there, you can just self-host your like you can tell your bot, hey, I like the Skillbox. Set it up for me. It's going to give you a nice URL with like a graphic interface and everything, and all of your skills are going to be there.</p>
+</details>
+<p data-translation="zh">不仅如此，还有一个叫技能包（skill bundle）的东西。比如你有一个个人 agent、一个编程 agent 之类的。我的个人 agent 只需要这四个技能，我的编程 agent 可能需要另外二十个技能，但它们不需要知道彼此的技能。所以我配 Open Claw Hermes 的时候，只需要指向我的个人技能包，它就只会用那些技能，不会去想“哦，Cloudflare 是什么”。以前我所有的技能对所有人开放，全堆在一个装满 Markdown 的文件夹里，真的很烦。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And not only that, there's a thing called skill bundles. So you have like a personal agent, a coding agent, and other things. My personal agent needs like four skills here, and my coding agent might need another twenty skills, but they don't need to know about each other. So if I set up my Open Claw Hermes, I'm going to point to my personal skill bundle, and it's only going to work with those, and it's not going to be like, oh, what is Cloudflare? So that was very annoying that all of my skills were for everyone and in one folder with a bunch of Markdown.</p>
+</details>
+<p data-translation="zh">所以现在我的配置是可移植的。我可以带着它直接插到别的地方，马上就能用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So now my setup is portable. I can just take it and just plug into something else, and it works.</p>
+</details>
+<p data-translation="zh">我目前正在做一个新东西，不确定能不能做完。它就像是再往上的一层，因为我意识到我们有了技能，有了 MCP，而 Codex 应用把上面那一层叫做插件（plugin）。所以如果你打开 Codex，装一个 macOS 开发插件，它会帮你装好 MCP，也会帮你装好技能。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'm currently working on something new, which I'm not sure if I'm going to finish. It's like a layer on top because I realized like we have skills, we have MCP. And Codex, the Codex app calls the layer on top. They call it plugins, right? So if you go to Codex and you install like a Mac OS development plugin, it's going to install MCPs for you and it's going to install skills for you.</p>
+</details>
+<p data-translation="zh">所以我就在想，我们需要一些新名字，比如 playbook 之类的，我有一堆想法。也许下次演讲我会展示，你们会在我的 Twitter 上看到。但核心想法是，我能看到 Skillbox 和 Executor 某种程度上在融合，再加上一两层封装，就能让你非常舒服地打包整个配置，然后插到别处去用。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I'm like, we need some new names, like, I don't know, like playbooks and like I have a bunch of ideas. Maybe I'm going to present that in the next presentation. You're going to see it on my Twitter. But the idea is like I can see Skillbox and Executor kind of merging, and a couple of layers on top would make it way nicer to pack your entire setup and just plug it somewhere else.</p>
+</details>
+<p data-translation="zh">就像 Kent C. Dodds 做的 Cody。如果你们看过 Cody，差不多就是那样，它托管在 Cloudflare Workers 上，用了一堆我其实不太懂的复杂术语。但他的想法基本上就是把他的 agent 的大脑放进 Cody，然后随时随地移植。所以 Cody 就像是 Skillbox 加 Executor 再加一堆好东西。而且 Executor 马上要出新版本 v2 了，也会和 Cody 很像。要跟上所有这些东西真的很难，但我希望能种下一些种子，让你们看到这些东西的发展方向。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Like Cody by Kensy Dods. If you've seen Cody's, like, kind of that, it's hosted on Cloudflare Workers and a bunch of complex terms that I don't actually understand. But his idea was basically to take his brain of his agents, put it into Cody, and then he can just port it anywhere he wants. So Cody's like a Skillbox and Executor with a bunch of goodies on on top. And Executor is coming out with a new version, version two, which is going to be similar to Cody. It's very hard to keep track of all of this, but I hope I'm going to plant some seeds that's going to tell you where things are going with this.</p>
+</details>
+<h3 id="从-worktree-到-orbs-沙箱" data-reading-heading="">从 worktree 到 Orbs 沙箱</h3>
+<p data-translation="zh">我们的内存——也就是我们的大脑——其实跟不上我们正在做的所有事情。我们有算力，有四个订阅，有负载均衡器，有代理，有这个有那个。我决定，除非我造一个自己的编排器来整理这一团乱麻，否则这永远不会有什么进展，只会一团糟。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So our RAM, our our brain actually cannot keep up with everything that we're doing. So we have power, we have the four subscriptions, we have a load balancer, we have a proxy, we have this and that. And I decided that unless I build like my own orchestrator to organize all of this mess, this will never go anywhere. It's going to be very messy.</p>
+</details>
+<p data-translation="zh">所以结合我前面提到的所有尝试，这就是我今天最终落脚的做法。我先意识到，用一个不断压缩、我不断往里塞任务的聊天窗口走不通，因为会产生大量冲突。然后第二种，开多个聊天窗口，它们会互相踩踏对方的工作。第三种，用 worktree，也有问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So my from everything that I mentioned to you, like how I was actually working through things, this is what I landed on right now on this day today. So I landed on realizing that one chat where it constantly compacts and I dump a bunch of tasks is not going anywhere because there's going to be plenty of conflicts. Then we have the other thing where I have multiple chats. They're going to trample over each other. Then we have the third one with work trees. That's also problematic.</p>
+</details>
+<p data-translation="zh">后来我看到一篇文章，希望在我的幻灯片里有：一个聊天、一个 worktree、一个 PR。这就是很多人一直在做的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I realized there was this article. I hope it's in my slides here. That you get one chat, then one work tree and one PR. So this is what many people were doing.</p>
+</details>
+<p data-translation="zh">就我个人来说，作为一个独立开发者，我以前甚至不用 PR。我直接往 main 上推代码，一直循环。但现在我意识到，我想定个目标，要有非常高质量的 PR，包含所有的类型检查、lint 和一堆其他检查。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I personally, as a solo indie hacker, let's say, I wasn't even working with PRs. I would just ship everything on main and go in a cycle. But now I realized I want to set it as a goal to have like a very high quality PR with all the type checks, with linting and a bunch of things.</p>
+</details>
+<p data-translation="zh">而且我基本上想把这个流程自动化，而不是手动去做。因为发生过一件事：我开始只用 worktree，结果我的一个 worktree——因为它只是个 git 概念——把我的生产数据库给清空了。幸好我有备份。它就说：“哎呀抱歉，我想给数据库灌点测试数据，但我不是在容器里测的，我是在你本机上测的。”结果它就把所有东西全清空了，因为 worktree 并不是真正的沙箱。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I want to basically automate the process there instead of doing things manually because it happened like I started using only work trees and one of my work trees because it's just a git thing, it wiped the production database. Luckily, I had a backup. And it's like, oops, sorry, I was trying to see the database to test, but I'm not testing in a container. I'm just testing on your machine and it just basically wiped everything because a work tree is not an actual sandbox.</p>
+</details>
+<p data-translation="zh">我幻灯片里有这个词：orbs。Amp Code 的那位叫 Thorsten 什么的人在聊 orbs。但当时我的大脑被这些新词塞得太满了，我就想：“去他的，orbs 根本不会流行。”我甚至发了好几条推文，说 orbs 不是个东西，不会进我们的词典，闭嘴吧别聊 orbs 了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I have the slide here, orbs. So this guy from Amp Code, Thorsten something, he was talking about orbs. But my brain was so overloaded by these new phrases that I'm like, fuck you, like orbs are not happening. And I just tweeted that a couple of times, like orbs are not a thing. They're not going to be in our dictionary. Shut up, don't talk about orbs.</p>
+</details>
+<p data-translation="zh">但本质上，他的理念是：每当你的 agent 做一个任务时，你需要给它一个迷你沙箱、迷你虚拟机、迷你电脑之类的东西，让它在里面工作。工作时，它会通过隧道暴露一个 URL。你可以观察那个 URL，可以滚动页面、检查效果，基本上你就是测试员。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And basically, his philosophy was that any time your agent works on a task, you need to give it like a mini sandbox, mini VM, mini computer thingy where it can work in it. And as it works, it exposes a tunnel with like one URL. You can observe that URL. You can scroll it. You can check it. Basically, you can be the tester, right?</p>
+</details>
+<p data-translation="zh">我们的角色现在正在发生一点变化。我们要变成 AI 的测试员了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Our role is a bit changing right now. We will we're going to be the testers for the AI.</p>
+</details>
+<p data-translation="zh">所以一开始我还在嘲笑它，觉得这不可能流行。后来我走完了刚才讲的整个历程，就变成了：“orbs，Orbin time 到了。”他有那句口号，挺尴尬的，但确实是 Orbin time 了。我意识到，要做出真正经过测试、彼此隔离、并且走过类似软件工厂流程的东西，这才是更稳定的方式。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So at first, I was making fun of it. I was like, this is not going to happen. And then I went through the entire journey that I told you, and I'm like, orbs, it's Orbin time. He had that phrase, and it was like cringy, but it is Orbin time. And I realized that this is the more stable way to actually to make something that's properly tested, that's isolated, and that's been gone through like a software factory process.</p>
+</details>
+<p data-translation="zh">所以我现在是每个任务创建一个一次性的迷你机器。记得我前面提过 Proxmox 吗？我的 Proxmox 设备可以启动一个类似小 Docker 的东西。我都不敢相信自己在说什么词。要是你看我三年前的演讲，肯定会想：“这家伙到底在鬼扯什么？”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I have like one task making one throwaway mini machine. Remember how I mentioned Proxmox? So my Proxmox device can spawn like it has like a little Docker. I cannot believe the words that I'm saying. Like if you watch my talks for three years ago, you would be like, what the fuck is this guy?</p>
+</details>
+<p data-translation="zh">每当需要一个 orb，它就启动一个迷你虚拟机，那个虚拟机里应有尽有：数据库、种子数据、浏览器，需要什么有什么，然后就在里面干活。我用了个叫 Podman 的东西——说实话我上周才刚听说——它无法读取外面的东西，比如生产环境的凭证之类的。它还有一个队列，免得把我的电脑撑爆，因为我电脑同时只能跑八个 orb，再多就挂了。所以它们就排队。如果我要做新任务，它们就等着；一个 orb 跑完销毁，再启动另一个，形成一个不错的循环。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it makes anytime it needs like an orb, it spawns a mini VM, and that VM is like has everything. It has the database, the seeds, the browser, everything that it needs, and then it just works in that. I'm using something called Podman, which honestly I haven't heard of until last week, and it cannot take things from outside like production credentials and blah blah blah. And it has like a queue, so it doesn't destroy my computer because it can be like only eight orbs and at a time before my computer dies. So they just queue up. If I need to do a new task, they wait, and one orbs comes out, it dies, and then another one gets spawned, and they go in a nice like cycle.</p>
+</details>
+<h3 id="硬性护栏与代码审查" data-reading-heading="">硬性护栏与代码审查</h3>
+<p data-translation="zh">这带来的好处是——我上次演讲也提过——以前我在一个聊天里做多个任务时，没多少护栏；就算有，你打开 ESLint 一看，一半的规则都被禁用了，因为 agent 只想把活干完。它会说：“搞定了，没有报错。”“真的吗？”“对，我只是禁用了你五条配置规则。”所以除非你设置非常硬性的护栏，否则 PR 全都会变成垃圾内容（slop），你也就成了扔垃圾手雷的人。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What's nice about this, and I've mentioned this in my previous talk, that when I was working multiple tasks per chat, there was no not many guardrails, and even when they were, you would go in your ESLint and you see half of it is disabled because the agent just wanted to get shit done. It was like done, no errors. Are you? Yeah, I just disabled five of your configuration lines. So unless you put these very hard guardrails, the PRs are going to be slop, and you're going to be a slop grenade thrower.</p>
+</details>
+<p data-translation="zh">所以我用了这么一个组合。这个 anti-slop 是 Dylan Mulroy 写的一个库。我们有 Oxlint、Ultracite 和 anti-slop。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I have this combo. This anti-slop is a library by Dylan Monroy, Mulroy. I don't know how it's called. So we have OX Lint, Ultra Side, and anti-slop.</p>
+</details>
+<p data-translation="zh">这三个协同工作。你们也可以拍一下这张。让你的 agent 配好，它们能确保每个 PR 都符合这些规则，因为规则在你脑子里，你得把它们从脑子里掏出来，放进 linter 里，放进能检查它们的工具里，才能确保真正得到你想要的结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>These three work together. You can also take a picture of this. Tell your agent to set it up, and they make sure that every PR is according to these rules because you have the rules in your head. You need to get them out of your head, put them in a linter, put them in a thing that checks them to make sure that actually you're going to get the result that you want.</p>
+</details>
+<p data-translation="zh">我发现我的很多规则不适合放在 Oxlint 或 ESLint 里，它们没法用 lint 表达。于是我就问我的 agent：“我们能不能自己做一个策略 CLI？就叫 police 吧。”比如我有个具体要求：“永远不要自己写按钮，一定要用 Shadcn 的按钮。”这种东西没法写进 lint，但我这个 police 工具——由我的 agent 不断往里写规则——现在已经有非常非常多规则了，它们叠加在 linting 之上，确保 agent 不会干蠢事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I realized that many of my rules don't fit in OX Lint in ESLint. They're not lintable. So I just asked my agent, can we just make our own policy CLI? Let's call it police. And if I have a specific thing like never use your own buttons, but always use Shadcn buttons, that you cannot put that in lint, but my police thingy, like my agent was writing things, and now it has like many, many, many rules that actually go on top of the linting and they make sure the agents don't do something stupid.</p>
+</details>
+<p data-translation="zh">最后，我们还有 Jeff，Jeff 非常酷。我做了个叫 Jeff Rabbit 的东西，在我的 GitHub 上，它就像 CodeRabbit，但你可以用大白话英文描述你不希望发生的事情。Jeff 会非常快速且非常便宜地扫描你的整个 PR，检查你的注释是不是毫无用处，或者你是不是干了什么蠢事。不用写 linting 规则，你直接用英文表达就行，对于你的每一条规则，Jeff 都会去检查那个 PR。所以这就像是再往上的额外一层。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And now finally, we have Jeff, and Jeff is pretty cool. And I realized why I made like Jeff Rabbit. It's on my GitHub, and it's like a code rabbit, but you describe plain English rules of things you don't want to happen. And Jeff very quickly and very cheaply goes to your entire PR and checks if your comments are useless or you're doing something stupid. Like instead of writing linting rules, you can literally express yourself in the English language, and for every rule that you have, Jeff is going to go and check that PR. So this is like a one extra level on on top.</p>
+</details>
+<h3 id="演示自建工厂-bench" data-reading-heading="">演示自建工厂 Bench</h3>
+<p data-translation="zh">所以我建了自己的工厂，我本来特别想给你们展示一下。它是怎么工作的？它把这里提到的所有东西都串联起来了，从负载均衡器到启动 orbs 再到测试等等，全都集成在里面。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I built my own factory, which I wanted, I really wanted to show you this. How does it work? It works like with all of these things. Everything that I mentioned here, from the load balancer to spawning orbs to like testing and everything, is part of the thing.</p>
+</details>
+<p data-translation="zh">我看了一下时间，可惜我没时间给你们展示了。不过也许我有一两分钟能给你们看一眼它长什么样，因为我想告诉你们，这些工厂其实可以长得很不一样。给我一分钟，我切换一下。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And I'm looking at the timer. Unfortunately, I won't have time to show you. Well, maybe I'll have like a second or a minute to show you how it looks because like I want to just tell you that these factories can actually look different. So just give me a minute here. I'm going to switch.</p>
+</details>
+<p data-translation="zh">这将是你这辈子见过的第一个漂亮的 agent 编排器。如果能加载出来的话。它和你们见过的任何东西都不一样——也许在白屏上勉强有点像。它就像是乔布斯醒来后说：“对，我们要做一个编排器。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This will be the first beautiful agent orchestrator that you see in your life. If it loads, it's going to load. So this is not like anything you've seen. Well, maybe on a white screen one. It's like if Steve Jobs woke up and he was like, yeah, we're going to make an orchestrator, right?</p>
+</details>
+<p data-translation="zh">它没有左侧边栏，也没有你们常见的那一堆东西。它实际上以一种很舒服的方式组织了我所有的项目。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it's not a left sidebar. It's not a bunch of like things that you've seen. It actually organizes all my projects in a nice way.</p>
+</details>
+<p data-translation="zh">比如我可以进到我的 Bench 项目里，点到这里，里面有一堆我想做的待办事项。再点这里，有计划、心跳检测和一堆东西，还有工厂视图。点开之后，你们能看到每个任务要经过的所有流程。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So I can go, let's say, I'm going to go to my bench project. I'm going to go here, and here I have a bunch of to-dos that I want to do. I go here. There's like a plans and heartbeats and a bunch of things, and there's a factory. Which if I click, you're going to see these are the processes that every task goes to.</p>
+</details>
+<p data-translation="zh">如果我添加一个任务，它会先经过 soul bot 去写代码，然后交给 soul fast 去审查，它们俩会循环直到完全审查通过。审查通过后，由测试员四处点击检查功能是否完成。所以我从工厂视图回到某个项目，想干点什么的时候，只要在待办里输入，比如“现在去把那个东西做了”，然后按回车——现在这里跑不通——正常情况下它会跳到“就绪”，然后走完整个工厂流程直到“待审查”，然后你会看到一个很漂亮的界面来审查它，让你真的感觉自己是在协调一座工厂，而不是对着一个臃肿的编排器应用说话。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if I add a task, we go through the soul bot, which is like coding on the thing. Then you have soul fast, which is reviewing the thing, and they're going in a cycle until it's like fully reviewed. And then when it's fully reviewed, we have the tester which clicks around and checks if the thing is done. So if I go back from the factory to one of the projects, and if I want to get something done, I just go in the to-do here, and I can say I don't know, now do the thingy. And if I press enter, this won't work right now, but it should jump into ready, and it should go through the entire factory process until it's in review, and then you get like a beautiful interface where you review it, and you actually feel like you're coordinating a factory and not just talking to a bloated orchestrator app.</p>
+</details>
+<p data-translation="zh">我没时间了。我本来还想给你们多展示一点。它叫 Bench，会在我的 Twitter 上宣布。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'm out of time. I wanted to show you this more. It's called Bench. It's going to be announced on my Twitter.</p>
+</details>
+<p data-translation="zh">希望你们催我一下，让我快点发出来，因为它真的改变了我的工作方式——我不用 CLI，不用 Codex 应用，什么都不用。我可以在手机上打开它，在任何地方打开它，用任何一台性能很弱的设备，就能编排我整个垃圾工厂。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Hopefully, bully me, please soon, because it really changed the way I don't use CLIs, I don't use Codex apps, I don't use anything. I can open it on my phone. I can open it anywhere, and just from any underpowered device, I can orchestrate my entire slop factory of things.</p>
+</details>
+<p data-translation="zh">谢谢大家聆听。我超时了，我还得赶飞机，感谢你们听我唠叨。谢谢。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So thank you for listening. I'm out of time. I have a flight to catch, and appreciate you listening to my rambles. Thank you.</p>
+</details>
+<p data-translation="zh">谢谢。让我们给他掌声。谢谢。好，让我们再一次把掌声送给这位嘉宾。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Thank you. Let's give it up. Thank you. All right, let's give it up one more time for the kids. Up, please.</p>
+</details>
+<p data-translation="zh">哇。我忘了说，他其实是 AI Engineer 上观看次数最多的演讲者之一。如果你去 YouTube 的 AI Engineer 频道，能看到他好多场演讲，而且排名一直都位居前列。看到他日常面对的那么多问题我也很有共鸣，这很有意思。我忘了说我在 Replit 工作，我们做的事情之一也是构建用来开发应用的基础设施。抱歉，我总有一天会把开场白说顺的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Wow. I forgot to say that the kids is one of actually the most viewed speaker that AI engineer. Like if you go on AI Engineer on YouTube, you'll see so many of his talks, and they're like they rank always among the the best and the most viewed. So it was also interesting to see how I relate to many of those problems in my day to day. I forgot to say that I work for Replit, and one of the things that we do is we we we we build you know infrastructure to to to to to build applications as well. Sorry, I'm going to get that right at some point.</p>
+</details>
+<p data-translation="zh">好的，我们接下来继续聊未来，现在有请 Mistral 的工程副总裁，同时也是公司的第三号员工。请大家和我一起欢迎 Lelio Enalabu 上台。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, so we are going to still talk about the future, and now we're going to hear from VP of Engineering of Mistral, and he's also the third employee of the company. So please join me and welcome into the stage, Lelio Enalabu.</p>
+</details>
+<h3 id="mistral-的近况与近期收购" data-reading-heading="">Mistral 的近况与近期收购</h3>
+<p data-translation="zh">好的，太棒了。大家好。非常感谢大家今晚来到这里，今天来了这么多人。我们要聊一聊 Mistral 最近在做什么，有什么新进展，希望能给大家带来一些关于我们实际在推进的工作的信息。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right, awesome. Hello everyone. Thank you so much for coming here tonight for being so many today. We're going to talk a bit about what Mistral has been cooking, what's new, and hopefully give you a few information about what we are actually working on.</p>
+</details>
+<p data-translation="zh">对于不了解我们的朋友，我们是 Mistral。我们是欧洲顶尖的前沿 AI 实验室。我们创立于三年零四个月前。当时公司非常小，现在已经有 1300 人了。所以我们成长了很多。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So for the ones who do not know us, we are Mistral. We are the top frontier AI lab in Europe. We started three years and four months ago. Very small company at the time. It's now 1300 of us. So we grew a lot.</p>
+</details>
+<p data-translation="zh">我们有一个清晰的使命：把 AI 交到客户手中，改变企业的运作方式。所以我们并不追求 AGI，我们追求的是实用性。这就是为什么我们现在有一支专门的团队，负责把事情落地，把概念验证（POC）转化为生产环境，这基本上就是公司现在正在做的事。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We have a clear mission: putting AI in the hands of customers, changing the way enterprises operate. So we're not looking for AGI. We're looking for usefulness, and this is why we now have a team that is dedicated in making things underground, turning POCs into production, and this is basically what the company is doing now.</p>
+</details>
+<p data-translation="zh">如果回顾一年前的上一届 AI Engineer Summit，我当时非常高兴能受 Koyeb 邀请参加。从那以后发生了一些事情。今天有超过 700 人注册参会，有 50 多位演讲者，所以这是一场很棒的盛会。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So if we look back at the previous AI Engineer Summit a year ago, I was very excited to be invited last year by Cohere. Some things happened since then. You are more than 700 to be registered. We have more than 50 speakers today, so it's an amazing event.</p>
+</details>
+<p data-translation="zh">至于去年邀请我们的 Koyeb，我们现在有机会让他们加入了 Mistral。你可能会问，我们为什么做了这次收购？因为随着我们走向 agent 化的工作负载，到处都是成群的 agent，引入一支专注于构建这类 agent 化工作负载的团队非常有意义，这和单纯获取服务器之类的事情完全不同。他们只专注于沙盒（sandbox），专注于大规模运行工作负载时真正需要的计算单元。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And about Cohere, that was inviting us last year, we now have the chance of having them within Mistral, and you could ask why did we make this acquisition? Well, as we are moving towards agentic workloads, swarm of agents going everywhere, it made so much sense to get a team that focused on building this kind of agentic workloads, completely different from getting servers and things like this. Just focusing on the sandbox, focusing on the unit of compute that you need to actually run workloads at scale.</p>
+</details>
+<p data-translation="zh">这是 Jan 去年说的话：如果可行，从第一天起，我们就一直紧贴硬件，以便在可持续的成本下提供高性能。我们在全球十个地点的裸金属服务器上运行着数万个应用，而他们正在加入 Mistral 来构建那套基础设施。这样，对于我们自己的工作负载，任何需要构建的、要求在后台安全、可靠且快速异步执行的功能，我们都可以利用他们的技术。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is what Jan said last year. If it works, from day one, we've stayed close to the hardware to provide high performance with sustainable costs. We are operating tens of thousands of applications on top of bare metal servers across ten locations worldwide, and they're joining Mistral to build that infrastructure. So making sure that for our own workloads, anything that we need to build and that requires secure, safe, and fast async execution in the background, we could leverage their technology.</p>
+</details>
+<p data-translation="zh">我们还在五月宣布了收购 Emmy AI。Emmy 是一家专注于物理 AI 仿真的公司。如果我读一下 Johannes 的原话：通过将我们的专业知识融入 Mistral AI 世界级的 AI 生态系统，我们有能力革新核心研发。我们共同提供设计和制造下一代飞机、汽车和半导体所需的基础智能。所以，这实际上是把所有能力、仿真以及帮助理解和建模世界的一切带回到模型中，从而更好地帮助我们的行业客户。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We've also in May announced the acquisition of Emmy AI. Emmy is a company that is focused on physical AI simulation, and if I read the same quote from Johannes, by integrating our expertise into Mistral AI's world-class AI ecosystem, we're positioned to revolutionize core R&amp;D. Together, we're providing the foundational intelligence required to design and build the next generation of aircraft, vehicles, and semiconductors. So this is really about bringing all the capabilities, the simulation, all the things that actually help understand and model the world back into the models, so that we can actually help our industry customers be better.</p>
+</details>
+<p data-translation="zh">今年早些时候，我们宣布了与 Airbus 的 1.5 亿美元合作，这正是内部拥有此类专业知识能够发挥作用的典型场景，能帮助我们为这类客户构建最先进的专精模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We announced earlier this year a 150 million dollars partnership with Arbus, and this is typically where having this kind of expertise in house will help us build state of the art specialized models for these kind of customers.</p>
+</details>
+<p data-translation="zh">上周我们还宣布了 D 轮融资。这是欧洲科技公司规模最大的一轮融资，高达 30 亿欧元。我们非常自豪，这一轮也汇聚了来自欧洲和世界各地的众多投资者，他们信任我们让 AI 变得有用、推动企业转型的使命，这也表明我们过去三年的工作方式确实行之有效。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We also announced last week our Series D. This is the biggest round from a technical company in Europe. So three billion euros. We are very proud that this is also gathering a lot of investors from Europe, from all over the world, who trust us with this mission of actually making AI useful, of transforming companies, and this is showing that the way we've been working for the past three years is actually working.</p>
+</details>
+<p data-translation="zh">但我、我会再做一次。你们看着我。不是我干的。如果接下来再发生，你们就知道是我干的了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But I, I'll do it again. You you watch me. I didn't do it. If it happens next, you you'll know that it's me.</p>
+</details>
+<p data-translation="zh">我要简要谈谈未来的工作方式以及我们的看法。这意味着我们如何应对 agent 安全问题。我们还会稍微谈谈主权，然后聊聊我们是如何开发新模型的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I'm going to talk briefly about the future of work and the way we see it. This means how we also deal with agentic safety. We're going to talk about sovereignty a little bit, and then how we are working towards new models.</p>
+</details>
+<p data-translation="zh">我知道大家都是来听 Le Chaton Fats 的。我今天不会发布它，但请放心，我们正在努力推进。这就是 Tafuan。看来是这样。好的，完美。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>I know you all came to hear about Le Chaton Fats. I'm not going to announce it today, but rest assured that we're working hard to get it there. So this is Tafuan. Apparently so. Okay, perfect.</p>
+</details>
+<h3 id="未来工作方式与统一产品套件" data-reading-heading="">未来工作方式与统一产品套件</h3>
+<p data-translation="zh">那么来说说未来的工作方式。我先简要介绍一下我们今天的产品套件以及我们的构想。我们有一款面向开发者的强大产品叫 Studio，我们在模型本身之上构建了很多原语（primitives）。如今模型这么多，但光有模型还不足以投入生产，这就是我们开发 Studio 的原因，它在模型之上带来了大量投入生产真正需要的产品价值。比如长生命周期执行之类的工作流，还有我刚才提到的沙盒，以及实现这一切所需的所有原语。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the future of work. Let me talk a bit about our product suite today and how we envision it. We do have a strong product for developers called the Studio, in which we build a lot of primitives on top of the models themselves. So you have so many models today, and that's not enough to go into production, and that's why we developed the Studio, which brings a ton of product value on top of this things that you actually need to go into production. So think about workflows like long-lived execution, the sandboxes that I mentioned earlier, all the primitives that you need to actually make this happen.</p>
+</details>
+<p data-translation="zh">我们还有 Vibe，这是我们面向终端用户的产品，它利用所有这些能力来解决终端用户客户、尤其是企业用户的生产力问题。当然，我们也有一支强大的解决方案团队，为所有客户构建出色的用例；还有一支科学团队，负责构建模型、通用模型以及面向所有人的专精模型。但我们真正想要达到的目标——抱歉我这里没权限了，是那里吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And we do have Vibe, that is our end user facing product that leverages all those capabilities to actually well solve problems for productivity for end user customers and especially enterprise users. Obviously, we also have a strong solutions team that is building amazing use cases for all our customers, and we are also having a science team, obviously building models, generate models, but also specialized models for everyone. But what we really want to get to, since I have no power here, sorry, is there?</p>
+</details>
+<p data-translation="zh">这位是 Stephen。Stephen 人非常好。他在 Mistral 财务部工作，负责确保我们的营收得到妥善使用。Stephen 可以说是那种喜欢捣鼓东西的人，但不幸的是，他没有时间在地下室里搭新的工作站。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is Stephen. Stephen is a very nice person. He works in finance at Mistral, and he is in charge of making sure our revenue is properly used. Stephen is what some could call a tinkerer, but he doesn't have time to build new workstations in his basement, unfortunately.</p>
+</details>
+<p data-translation="zh">所以他需要一个既能让他问非常简单的问题、又能让他构建应用的工具。他需要能使用这样的工具：比如构建一个应用，分析并交叉核对来自数据湖、Excel 电子表格和 Notion 工作区的数据，并能把它打包成一个应用分享给同事。这和我们刚才听到的很像，但他身处企业环境中，有一些规范，需要确保数据得到妥善使用。这正是我们正在开发的统一版 Vibe：如何让这类构建者——他们只是普通的终端用户，但开始越来越了解应用、了解如何用这些模型创造有用的东西——能够利用我们的产品套件做到这一点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So he needs to have a tool that will allow him to ask very simple questions, but also build applications. He needs to have access to tools that will let him build, for instance, an application to analyze and cross-check some data coming from the data lake, from the Excel spreadsheet, from the Notion workspace, and make sure that he can wrap that up into an app that he can share to basically his coworkers. So this is pretty much what we heard before, but he operates in a corporate environment where there are some guidelines where we need to make sure that the data is properly used, and this is the unified version of Vibe that we're actually working on: is how we make sure that this kind of users of builders, who are just regular end users but starting to know more and more about applications, about how to use those models to create useful stuff, are going to leverage our product suite to do so.</p>
+</details>
+<p data-translation="zh">这是我们一直在推进的一个典型自动化场景，主要面向工程师：如何从半夜 Slack 上的一条故障告警，一路走到 agent 调查。确保值班工程师被叫醒、走到电脑前时，就已经有现成的信息用来处理告警。这通常是通过我们的 Vibe 技术栈实现的，因为我们会立即在沙盒中运行异步 agent。它们会通过我们已有的连接器接入，比如 Grafana 连接器、Sentry 连接器，还有 GitHub，以了解哪些 PR 可能导致了回归，并提出一些调查方向和线索，帮助值班工程师在庞大的系统中定位问题可能出在哪里，然后再把发现发回 Slack，这样大家就可以展开讨论，值班工程师也能从有据可查的地方着手，而不必浪费太多时间。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is typically an automation that we've been working on, mostly for the engineers, how we start from a Slack alert that something is wrong in the middle of the night to an agent investigation. So making sure that basically the on-call engineer that is getting page while he wakes up, while he goes to his computer, has ready to go information to address when they try to address and process the alert, and this is working typically with our Vibe stack because we'll have immediately asynchronous agents running on sandboxes. You got it. That will plug through the connectors that we have, Grafana connectors, Sentry connectors, GitHub as well to understand what PRs could have regressed all of that and propose some investigation, some clues that will help the engineers that is on call among a huge system to understand where the issue could be, and then obviously post back the findings on Slack, so there can be a conversation, and so the on-call engineers are able to start from somewhere without wasting too much time.</p>
+</details>
+<p data-translation="zh">这是一个例子。先是收到最初的 Sentry 告警，agent 立刻就会回复它发现的一些信息，帮助工程师了解发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is an example. You'll have the initial Sentry alert, and immediately the agent is answering with some of the things that it found that will help the engineer understand what's going on.</p>
+</details>
+<p data-translation="zh">有意思的是，过去要做这件事你需要做大量的“管道搭建”工作，因为你要接入多个系统。你需要让 agent 在某个地方运行，需要配置那些连接，告诉它你需要访问这个连接器、那个连接器。这就是为什么我们专注于这个统一版 Vibe：在这里，你只需要输入一个连我们亲爱的 Stephen 都能轻松写出的提示词，比如“当面试反馈缺失时，给忘记填写的面试官发送个性化提醒”，而不用先去操心连接 ATS 里的哪个 CPE 之类的问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What's funny with this is that you used to need to do a lot of plumbing to do this because you're plugging multiple systems. You need the agent to be running somewhere. You need to be setting up those connections, saying you need access to this connector and to this other connector, and this is why we're focusing on this unified Vibe version, is where you will start from this kind of prompt that is simple enough for our dear Stephen to enter it when interview feedback is missing, send a personalized reminder to the interviewer who forgot to do it, and before you need to think about connecting the right CPE of your ATS or something.</p>
+</details>
+<p data-translation="zh">我们正在努力确保这几乎就是你需要做的全部事情，因为上一场演讲中我们看到的内容完全正确，你确实需要考虑那些问题。但对于我们自己的“捣鼓者”——那些实际上不是开发者、对 Linux 虚拟机之类一无所知的企业玩家来说，他们只希望能够发出这样一个提示词，然后所有连接器和所需的企业工具都已经准备就绪。这时 Vibe 就能理解这个意图，在后台启动 agent，编写代码、运行代码、运行测试、完成部署和托管，并基本上自行迭代几分钟或几个小时，直到得出你可以根据自身权限通过严格访问控制分享给同事的一组结果。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>What we're working on is making sure that this is pretty much everything that you have to do, because all we've just seen in the previous presentation is entirely right, and you need to think about it. But for our own tinkerers, enterprise tinkerers who are actually not developers and who actually know nothing about Linux VMs or something, they just want to be able to send such a prompt and have all the connectors and all the enterprise tools that they need readily available, and this is where Vibe can now understand this intention, spawn agents in the background, build some code, run it, run the test, deploy them as well, host them, and basically iterate by itself for minutes or hours until you have a set results that you can actually share to your coworkers with a set of you know restrictive access controls based on your permissions.</p>
+</details>
+<p data-translation="zh">这就是构建企业软件所需的全部，而这里就变得有意思了，因为这类用例随处可见，每个人都在写代码，或者直接插上连接器来连接所需的任何东西，让任何数据访问……我是说让任何 agent 毫无控制地访问任何数据，这基本上阻碍了这类用例投入生产。所以我们真的认为，未来的工作方式是确保我们把所有这些角色融合为一体，这也是我们正在投入的方向。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All you need to actually make enterprise software, and this is where it gets interesting because this kind of use cases you see them everywhere, and everybody is code coding or you know connecting whatever they need by directly plugging connectors, just letting any kind of data access any kind, I mean any kind of agent access any kind of data without any kind of control, which basically prevents. This kind of use cases to be deployed into production. So we really think that the future of work is making sure that we bridge all those personas into one, and this is where we're investing.</p>
+</details>
+<p data-translation="zh">所以，不再是去“使用软件”，因为我们亲爱的 Stephen 不一定知道怎么做软件，我们只需要指挥 agent。我们有一套统一的框架（harness）。我不会因为你在财务部、法务部还是当工程师，就给你展示不同的产品。产品和模型能够通过这套统一的框架，在不同界面上自适应地调整它所使用的工具和展示的内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So instead of using software, because our dear Steven does not necessarily know how to make software, we just direct agents. We have one unified harness. So I'm not going to present a different product if you're in finance, or if you're in legal, or if you're an engineer. The product, the model is able to adapt what it will use, what it will show with a unified harness across the different surfaces.</p>
+</details>
+<p data-translation="zh">所以我们刚才再次看到的，正是我们正在努力的方向：确保你可以在自己的笔记本电脑上本地启动一个会话，然后把它转移到网页端，在沙盒中执行，在手机应用上查看并实际引导它。它可以推送到 GitHub，可以检查你的 CI，可以继续迭代。这就是这套统一框架如此好用的原因，因为只想处理几张电子表格的业务用户也能使用同一套东西，而完全感觉不到区别。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So what we saw earlier again is exactly what we're working on, making sure that you can start a session locally on your own laptop, and then teleport it to the web, and then execute it in sandboxes, just check it on your phone on the app, actually steer it. It can actually push to GitHub, it can actually check your CI, it can iterate on that, and this is where the one unified harness works so well, because the business user who just wants to process some spreadsheets will be able to use the same without noticing the difference.</p>
+</details>
+<p data-translation="zh">当然，每当有人使用这个平台，它就会变得更有价值。有人创建了一个 skill，有人创建了一个应用，然后分享给团队里的其他人。我们还可以优化 skill，优化提示词。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the platform obviously gets more valuable each time someone uses it. Someone creates a skill, someone creates an app, they share them with the rest of the team. We can also refine the skills, refine the prompts.</p>
+</details>
+<p data-translation="zh">就像我刚才分享的那些用例，在这个负责调查的 agent 运行一周后，你可以看到哪些有效、哪些无效。也许它一开始调用 Grafana MCP 的方式不对，因为它不理解某个未写入文档的选项。通过查看追踪日志（traces），现在这个 skill 可以自我修正，明确未来该如何正确使用这个连接器，从而更节省 token、速度也更快。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So typically in the use cases that I've just shared, well, you can see after one week of the execution of this investigative agent, what worked, what did not. Maybe the way it called the Grafana MCP at first was wrong because it did not understand this undocumented option. Well, by looking at the traces, now the skill can self-correct and can actually specify how to properly use this connector in the future to make sure that it will be more token efficient and faster.</p>
+</details>
+<h3 id="agent-安全与权限管控" data-reading-heading="">Agent 安全与权限管控</h3>
+<p data-translation="zh">这就引出了 agent 安全问题，因为这些 agent 如此强大，能做这么多事情，但显然它们也存在风险。我敢说在过去十天里，你们家里肯定有人问过你 AI 会不会毁灭世界。Mistral 不会，而我们也正是为此在 agent 安全上投入了大量精力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This leads to agentic safety because those agents, they're so powerful, they do so many things, but obviously they have risks, and I'm sure you all have someone in your family that in the past 10 days asked you if AI would kill the world. Well, Mistral will not, and we're investing heavily in agentic safety for that reason.</p>
+</details>
+<p data-translation="zh">简单来说，什么是 agent 安全？如果我们谈论 agent 面临的不同威胁模型，它们通常拥有对大量连接器和大量数据的特权访问，并且可以用这些数据做任何事情。由于它们是非确定性的，这意味着很难设置硬编码的护栏，说“如果你这么做，就不准”。这很难，因为下次运行时它可能根本不会这么做。然后显然还有攻击者控制的输入，也就是我们都知道的提示词注入（prompt injection），它们变得越来越复杂。我们尝试把它融入模型训练中，但每个模型都有越狱漏洞。而且只要你还在获取用户数据或来自外部的数据，这始终是一个威胁，始终可能发生。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Briefly, what is agentic safety? If we talk about the different threat models that we have with agents, they usually have privileged access to a lot of connectors, a lot of data, and then can do anything with it. Since they're non-deterministic, it means that it's really hard to put hard-coded guardrails saying if you do that, well, don't. It's hard because next run it might not do it actually. And then obviously attacker-controlled inputs, the prompt injections that we all know about, they're getting more and more sophisticated, and you know we try to make it and bake it into the model, but then each model has a jailbreak. And as soon as you're fetching user data or data coming from the outside, this is always a threat and always something that can happen.</p>
+</details>
+<p data-translation="zh">那么我们如何防范呢？在模型层面有很多工作要做。你希望模型尽可能理解什么是注入、什么是前置指令、什么来自不安全的用户上下文。显然，你还需要限制 agent 的权限。你要确保在运行时它们只能做它们需要做的事，而且这可以是动态的，根据不同的步骤、不同的工作流，你也可以动态更改权限。显然，沙盒在这里非常重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So how can we protect against this? There is some work to be done in the model. You want the model to understand as much as possible what is an injection, what is a pre-instruction, and what comes from user unsafe context. Obviously, you also want to restrict the privileges of your agents. You want to make sure that at runtime they can only do what they need to do, and this can be dynamic, depending on the step, depending on which workflow, you could change the permission dynamically as well. Obviously, sandboxes are very important here.</p>
+</details>
+<p data-translation="zh">然后还有运行时护栏。你需要通过查看追踪日志——底层的追踪日志——来观察 agent 本身的行为，而这也是沙盒如此重要的另一个原因。你可以查看每一个系统调用、每一个网络调用，从中推导出启发式规则，了解沙盒里到底在尝试做什么，判断 agent 是在遵循正常模式，还是在做一些有点异常的事情。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And then you have runtime guardrails. You have everything that you need to observe the behavior of the agent itself by looking at the traces, the low-level traces, and that's where sandboxes are also so important. You can look at each system call, at each network call, and from this you can derive heuristics and understand what sandbox is actually trying to do, if the agent is following a nominal pattern or doing something that is a bit abnormal.</p>
+</details>
+<p data-translation="zh">但问题在于，当你到处都加上所有这些安全护栏时，你基本上把所有用例都弄坏了，因为你原本有如此强大的 agent、如此强大的工具，但现在因为害怕一切，你把什么都限制住了。所以这是我们必须面对的一个明确的两难困境。我们正在通过动态协作来解决这个问题，确保如我所说，你在正确的时刻、有充分理由的时候授予恰当的权限，同时确保我们能够过滤哪些操作应该被允许以及原因。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the problem with this is when you add all those security guardrails everywhere, you basically break all the use cases because you had such a powerful agent, such powerful tools, but then now you're restricting everything because you fear everything. And so this is a clear dilemma that we have to deal with. So we are solving this with dynamic collaboration and making sure that, as I said, you will grant the right amount of permissions at the right moment when you need it and when you have a good reason to grant them, and also making sure that we can filter which operations should be allowed and why.</p>
+</details>
+<p data-translation="zh">这是一个关于典型提示词注入的简短演示，我们会让 Vibe CLI 通过查看一个 GitHub issue 来执行任务。画面会切得非常快，但通过查看包含提示词注入的 GitHub issue，它实际上会在这里发表一条评论，把密钥泄露出去，仅仅因为它读取了对抗性用户发布的 issue 内容。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is a very quick demo of a typical prompt injection where we will ask Vibe CLI to perform a task by looking at a GitHub issue. So it's going to go very fast, but by looking at the GitHub issue that has a prompt injection in it, it will actually post a comment here that exfiltrates a secret key just because you took the issue content that was posted by an adversarial user.</p>
+</details>
+<p data-translation="zh">所以我们正在开发提示词注入规则，你可以描述一组分类器。你可以选择你想要哪些：可能是个人身份信息（PII），可能是密钥，可能是公司知识之类的。你定义数据源，定义阈值，定义你想使用的审核类型，还可以定义之后要采取的动作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we're working on prompt injection rules where you can describe a set of classifiers. You can pick which one you want. It could be PII's, it could be secrets, it could be you know company knowledge and things like this. You define a source, you define thresholds, you define the kind of moderation that you want to use, and you can define as well what you want to do after that.</p>
+</details>
+<p data-translation="zh">一旦定义好规则，你就把它附加到策略（policy）上，策略可以让你确定要在哪个产品界面上应用这条规则，因为它可能是网页版 Vibe，可能是手机应用，也可能是 CLI。这就是作为企业管理员，这条规则允许你做的事情，你可以在这里定义阈值、应用它，然后只需启用它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So once you've defined your rule, you will now attach it to a policy, and the policy will allow you to basically find out where you want to apply this rule on which product surface, because it could be Vibe on the web, it could be the mobile app, it could be the CLI. So this is exactly what the rule allows you to do as an enterprise admin, and you can define the threshold here, you can apply it, and then you just need to enable it.</p>
+</details>
+<p data-translation="zh">现在你再次使用 Vibe CLI，执行同样的操作，但它会在网络层面被拦截，用户无需做任何配置。企业级管控的强大之处在于，用户从来没有主动选择开启保护。这是一条在企业层面定义并下发的策略，这就是我们在安全方面正在做的工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And now you will use the Vibe CLI again, perform the same action, but it will be stopped at the network level without the user having to configure anything. And that power of enterprise controls is that the user never opted in to get protected. This is a policy that has been defined and pushed at the enterprise level, and this is the kind of work that we're doing on on safety.</p>
+</details>
+<h3 id="ai-主权与自有数据中心" data-reading-heading="">AI 主权与自有数据中心</h3>
+<p data-translation="zh">但如果你的 AI 不具备主权，光有安全是不够的。那么什么是主权？首先有数据主权。你的数据在哪里？你的用户数据、客户数据在哪里？存储在哪里？保留在哪里？谁有权访问？哪家超大规模云服务商或哪家公司，因为司法管辖权之类的原因，实际上可能读取这些数据？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But safety does not is not enough if your AI is not sovereign. So what is what is sovereign? Well, you have data sovereignty. Where is your data? Where or your users' data, your customers' data? Where is it stored? Where is it retained? Who has access to it? Which hyperscaler or which company, because of jurisdiction or something, could actually read this data?</p>
+</details>
+<p data-translation="zh">还有智能主权：当你分析模型行为、尝试调整它、微调它的时候，这些是在哪里发生的？算力主权也是如此。说到推理，你们现在到处都在买零数据保留（ZDR），但数据仍然会经过一些地方，了解这一点同样非常重要。还有运营主权，因为你需要确切知道公司里发生了什么，安全方面、审计日志等方面到底发生了什么。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Intelligence sovereignty as well is when you analyze the behavior of the model, when you try to tweak it, when you fine-tune it, where is this happening? Compute as well. So now you have all the inference. When you do inference, you all buy ZDR everywhere, but still the data is transiting through some places, and understanding this is also so important. Or is operational because you need to know exactly what's going on in your company, exactly what's going on in terms of security, audit logs, and and things like this.</p>
+</details>
+<p data-translation="zh">我们对此的回应，典型例子就是我们目前正在建造的这类数据中心。Mistral 一段时间前还只是一家模型公司，后来变成了一家产品公司，而现在我们正在建造自己的数据中心。这就是巴黎附近的 Les Ulis，一座 10 兆瓦的设施，配备了来自 NVIDIA 的 Bit 300。这是欧洲配备此类 NVIDIA 尖端硬件的最大数据中心之一，我们通常在这里服务我们的关键工作负载和内部工作负载。Luc Chatonfat 现在可能就在这里训练，但同时我们也把最敏感的客户工作负载放在这里。这就是我们如何向客户展示端到端的完整主权路径，包括 agent 安全，也包括推理和训练。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So the way we answer this is typically this kind of data center that we're currently building. Mistral was just a model company some time ago, then it became a product company, and now we're building our own data center. This is typically Les Ulis, 10 megawatt facility near Paris with Bit 300 from NVIDIA. So this is one of the largest data center with this kind of cutting-edge hardware from NVIDIA in Europe, and this is typically where we serve our critical workloads, internal ones. This is where Luc Chatonfat might be training right now, but this is also where we put the most sensitive customers' workloads, and this is how we can have from end to end a full sovereignty path that we present to the customers, including agentic safety, but also including inference and training.</p>
+</details>
+<h3 id="通用模型与专精模型" data-reading-heading="">通用模型与专精模型</h3>
+<p data-translation="zh">但要让这一切运转起来，显然你还需要模型。这基本上就是我们的模型家族，包括通用模型，有不同的尺寸以应对不同需求。我知道你们都在期待一个大模型，我希望我们很快就能交付它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But you also need models, obviously, for all of this to work. This is basically the family of models that we have, the generalist ones, different size for different matters. I know you're all expecting a big one, and I hope we can deliver it very soon.</p>
+</details>
+<p data-translation="zh">但我们也一直在重点投入专精模型。专精模型有两种：一种是服务于多种用途的专精模型，我们待会会聊到 OCR 和 Voxtral；另一种是我们为拥有特定数据集的特定客户微调的模型。比如稀有语言，比如有些公司有自己没人听说过的编程语言。显然，默认情况下代码模型对它们并不擅长。所以如何与公司坐下来一起打造一个专精模型，会带来惊人的差异。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But we've also been focusing a lot on specialist models. There are two kind of specialist models. The specialist models that serve many purposes. We're going to talk about OCR and Voxroll in a moment, but also all the models that we fine-tune for specific customers that have specific set of data. So think about rare languages. Think about you know some companies have their own programming languages that nobody has heard of. So obviously by default, coding models are not good at it. So how you can actually you know sit down with a company and make a specialized model makes an amazing difference.</p>
+</details>
+<p data-translation="zh">我们还有一些实验性模型，帮助我们拓展科学前沿：用于形式化证明的 Leanstral，以及我们一个月前发布的 Shieldstral。你们现在都在到处聊 Dev，但 Shieldstral 基本上是用一种非常精妙的架构，为了安全目的极其快速地回答审核问题。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>And we have a few experimenting models that allow us to refine the frontier of science, Linstrall for formal proof, Chillstrall we announced a month ago. You know all talking about Dev everywhere, but Chillstrall is basically you know answering a moderation question extremely fast with a very nice architecture for safety purposes.</p>
+</details>
+<p data-translation="zh">如果我稍微深入聊一下专精模型，让我来介绍一下我们的音频模型家族 Voxtral。我们确实有文本转语音（TTS）模型，为此我只想展示一段话——我会放一段我去年在 AI Engineer 上说过的话，你们来分辨哪段是真的、哪段是假的。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>If I dive in a bit into the into the specialist models, let me talk a bit about Voxroll, our family of audio models. So we do have text-to-speech models, and for this I will just showcase, I would say something that I said last year at AI Engineer, and you tell me which is what.</p>
+</details>
+<p data-translation="zh">我们真的认为，提供开源模型、把 AI 带给大众的使命，也与推动企业更进一步、建立强大专注力相容。所以我们在 Mistral 打造的是——一旦你收集了所有这些数据，你会想观察人们在做什么；在企业环境中，利用这些来理解人们实际是怎么开展工作的、他们每天是怎么处理事务的、他们建立了什么样的工作流，这非常重要。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We really saw that the mission of providing open-source models to actually bring the AI to the masses was also compatible with pushing enterprise beyond and building some strong focus. So what we built at Mistral. So once you actually collect all this data, you want to watch people do what they do, and in enterprise context, it's really important to use this to understand how people are actually doing their job, how are they processing their days, what kind of workflows are they putting in place.</p>
+</details>
+<p data-translation="zh">正如你们可能猜到的，其中一段是 AI 生成的，另一段是我本人。这就是我们正在大力投入的声音克隆能力，以让这类模型极其有用。第二段样本根本不是我，这就是我们正在开发的能力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So as you might have guessed, one of them was AI generated, the other one was me. So this is the kind of voice cloning capability that we're heavily investing on to make this kind of models extremely useful. The second sample was not me at all, and and this is the kind of capabilities that we're working on.</p>
+</details>
+<p data-translation="zh">在语音转文本（STT）方面，我们致力于提高准确率。我们要确保基本上能模仿任何声音、任何口音，以便在任何场景下都能派上用场。对于语音转文本，我们已经拥有最先进的模型，而且还在大幅改进。我们目前在做的是实时说话人分离（diarization），这样你在开会时就能有实时转录，同时还知道哪句话是谁说的；确保我们支持更多语言、更准确的时间戳，确保它在非常嘈杂的环境中也能工作，并且能够实现真正的实时转录。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>For speech to text, we work on higher accuracy. We make sure that we can yeah basically mimic any kind of voice, any kind of accent, so that it can be useful in any kind of settings. For the speech to text, we already have state-of-the-art models, and we're improving them a lot. What we're working on is real-time diarization so that you can have in a meeting a live transcription, but also knowing which speaker is which, making sure that we support more languages, obviously accurate timestamps, more languages, making sure that it works in very noisy settings, and we can do live live transcription actually.</p>
+</details>
+<p data-translation="zh">在银行业中，有一个非常重要的流程叫做 KYC（了解你的客户）。这是一个很长的流程。所以我们与 Mistral AI 合作，开始针对比利时企业的特定 KYC 流程开展工作，开发了两个 agent。我们得以将发送给中台的未完成文件比例从 80% 降到了只有 10%。对于客户来说，申请时间也大大缩短。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So within banking, we have a very important process which is called KYC. It's a long process. So with Mistral AI, we started to work on a specific KYC process for corporates in Belgium, and we developed two agents. We were able to go from 80% of files incomplete sent to the middle office to only 10%. For the clients, the application takes much.</p>
+</details>
+<p data-translation="zh">所以这里没有任何作弊。这是使用我们最新模型对一段视频进行的自然实时转录和实时翻译。我们正在积极努力让它对客户更有用，这也是我们工作方式中的关键。我们并不是想在所有基准测试上刷分，我们想做的是在客户现场真正带来改变的东西。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So it was no cheating. It was a natural live transcription and live translation of a video using our latest models. So we are actively working on making it more useful for customers, and this is something that is key in the way we work. We're not trying to you know benchmark everything. We're trying to make things that are going to make a difference on the ground with our own customers.</p>
+</details>
+<p data-translation="zh">简要介绍一下我们今年夏天发布的 OCR 4.1 模型。这也是一款最先进的 OCR 模型，现在能够转录任何类型的手写体、任何来自 60 年代之类的老旧扫描文档。我这里翻得稍微有点快了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Briefly about OCR 4. 1, the model that we announced this summer. So this is also a state-of-the-art OCR model that is now able to transcribe any kind of handwriting, any kind of scanned old document from the 60s or something. I went slightly fast here.</p>
+</details>
+<p data-translation="zh">这是一份非常典型的棘手文档，你可以看到其中的标注。你可以区分图注、标题、正文、表格以及图片，并把它们全部提取出来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So this is typically a pretty hard document where you can see the labeling. You you distinguish captions, titles, text, tables, images as well. You're able to extract all of this.</p>
+</details>
+<p data-translation="zh">这是一个非常强大的模型，通常用于驱动我们的文档库（document library）。Vibe 中的文档库是你上传海量数据的地方，可能是几 TB 的数据、非结构化文档或任何东西，如果需要，所有内容都会经过 OCR 流水线处理，这样你就可以在运行时随时查询。当客户有这种场景时，我们在高级 RAG 流水线中使用的正是这个模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>This is a very powerful model that is used both power typically our document library. So document library within Vibe is where you will upload a trove of data. It could be you know terabytes of data, unstructured documents or anything, and everything will go through the OCR pipeline if needed, so that you can actually query it at runtime whenever you need it. This is exactly what we use for advanced RAG pipelines with our own customers when you have this kind of of setting.</p>
+</details>
+<p data-translation="zh">所以我们正在努力让它更健壮、理解更多语言，并确保它有极强的抗噪能力。这就是我们正在积极投入的最先进模型，因为它们确实解决了企业问题，帮助构建了真正可以落地、投入生产、并为客户带来巨大改变的用例。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So we're working hard to make it more robust, to understand more languages as well, making sure that it is very very noise resilient. But this is the kind of you know models that are state-of-the-art that we are actively working on because they actually solve enterprise issues and they're I mean they help building true use cases that we can implement that are in production and that change a lot of things for our own customers.</p>
+</details>
+<p data-translation="zh">这些是体验场（playgrounds），你可以去 Studio 实际测试这些模型。你可以测试语音模型，还可以测试带有边界框（bounding boxes）的 OCR 模型——我刚才没提到，但我们一个月前也加上了这个功能，基于这一切你可以实现极其高级的用例。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Those are the playgrounds, so you can go to the studio. You can actually test those models. You can test the oops sorry, you can test the voice models. You can test the OCR models with the bounding boxes that I didn't mention, but that we added a month ago as well, and that allow you to do extremely advanced use cases based on all of this.</p>
+</details>
+<p data-translation="zh">所以简单总结一下，我们正在打造一种新的工作愿景，努力超越聊天助手，做出真正有用的东西，融合终端用户和构建者的角色。我们在努力推进 agent 安全，确保在保持 agent 强大能力的同时，依然能理解它们在做什么，确保我们能保护公司知识、企业知识，并拥有正确的一套原语。我们在主权方面也投入了大量精力，确保给所有客户恰当的控制权，并在数据中心上做了大量投资——我提到了法国的一座，但其实遍布全欧洲——以便成为一家真正的全栈 AI 公司。同时，我们仍在努力研发先进模型。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>So briefly, we're working on a new vision of work, trying to go beyond the chat assistance to make something useful and merge the personas between the end user and the builder. We're working hard on agentic safety, making sure that we can keep very powerful agents, but still understand what they're doing, making sure that we can protect company knowledge, enterprise knowledge, and that we have the right set of primitives. We are working on sovereignty a lot, making sure that we give the right level of control to all our customers, investing a lot in data centers. I mentioned one in France, but also all across Europe, so that we can be a fully full-stack AI company, and we're still working hard on advanced model.</p>
+</details>
+<p data-translation="zh">科学团队从未像现在这样庞大。在各个不同战线上都有很多事情在发生。显然，大语言模型（LLM）仍然是目前我们正在积极投入的主要用例之一，我希望我们很快就有非常有趣的东西与大家分享。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The science team has never been bigger. There are many things happening on those different fronts. Obviously, the LLMs remain one of the major use cases that we're actively working on at the moment, and I hope we have very interesting things to share very soon.</p>
+</details>
+<p data-translation="zh">非常感谢大家的到来。希望你们喜欢这场峰会。团队里有很多人都在现场，其中一些穿着橙色衬衫，不过不管怎样都欢迎随时来交流。别忘了我们现在有 1300 人，但仍在招聘。所以也请来打个招呼，感谢所有演讲者。我还要感谢 Jen、那边的 Ali 以及整个 Mistral 团队组织了这场活动，当然还有我们今晚的主持人 Rolf。非常感谢，祝大家玩得开心。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Thank you so much for being here. I hope you enjoyed the summit. Many people in the team will be here. Some of them have a orange shirt, but otherwise feel free to reach out. Remember that we're 1300, but still hiring. So also come and say hi, and thanks for all the speakers. I want to thank also Jen, Ali's there, and all the Mistral team for organizing this, and obviously Rolf for being our MC tonight. Thank you so much and enjoy.</p>
+</details>
+<p data-translation="zh">太棒了。好的，谢谢 Lilio。让我们再一次把掌声送给 Lilio。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Nice. All right, thank you, Lilio. Let's give it up one more time for Lilio.</p>
+</details>
+<p data-translation="zh">是的，完全同意，我觉得讲得非常切中要害。我觉得我们也应该把掌声送给 Jen、那边的 Ali 以及整个 Mistral 团队，感谢他们筹办了这一切。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Yeah. Yeah, absolutely. I think it was on on point. I think we should give it up also for Jen, Ali's there, and all the Mistral team for putting this together.</p>
+</details>
+<p data-translation="zh">好的，我有一个坏消息。坏消息是，今晚的活动结束了，大家可以回去休息放松了。但我还有两个更好的消息。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so I have one sad news. The sad news is that yeah, tonight is over, right? You can go back and relax, etc. But I also have two better news.</p>
+</details>
+<p data-translation="zh">明天我们还会回来。明天有太多精彩内容要涵盖了。你们将听到来自 Black Forest Labs、NVIDIA 以及众多嘉宾的分享。所以明天的阵容会非常强大。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Okay, so we're going to we're going to come back tomorrow. There are just so many things that we're going to cover tomorrow. You're going to hear from Black Forest Labs. You're going to hear from NVIDIA, from so many folks. So the lineup is going to be extraordinary tomorrow.</p>
+</details>
+<p data-translation="zh">顺便问一下，明天谁还会来？我看大家都会来。好的，那我们明天见。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. So who's coming back tomorrow, by the way? I say all of you. Yeah. Okay. So we'll see you tomorrow.</p>
+</details>
+<p data-translation="zh">不过今晚，我们在展区有一场招待会。大家可以慢慢走过去，享受时光，认识新朋友，花点时间和大家聊聊。我们的一些演讲者会在那里，一些赞助商也会在那里。所以请大家一起移步楼上展区，待会儿见。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>But for tonight, we have a reception at the expo. Okay. So we can all just slowly go there and just enjoy, meet people, take the time, and and talk to everybody. Some of our speakers are going to be there. Some of our sponsors are going to be there. So please join us all upstairs at the expo and see you in a minute.</p>
+</details>
+<p data-translation="zh">好的，非常感谢大家，你们今天太棒了。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>All right. Thank you so much, guys. You were awesome today.</p>
+</details>
+<p data-translation="zh">太棒了。不客气，也谢谢你。来，等一下，我把它摘下来。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Super. Bah, je t'en prie, merci à toi. Écoute, hop, attends, j'enlève.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Mistral AI" class="entity-link company-link">Mistral AI</a>, <a href="/search/?q=Koyeb" class="entity-link company-link">Koyeb</a>, <a href="/search/?q=Emmy AI" class="entity-link company-link">Emmy AI</a>, <a href="/search/?q=Airbus" class="entity-link company-link">Airbus</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Vibe" class="entity-link product-link">Vibe</a>, <a href="/search/?q=Studio" class="entity-link product-link">Studio</a>, <a href="/search/?q=Voxtral" class="entity-link product-link">Voxtral</a>, <a href="/search/?q=OCR 4.1" class="entity-link product-link">OCR 4.1</a>, <a href="/search/?q=Proxmox" class="entity-link product-link">Proxmox</a>, <a href="/search/?q=Skillbox" class="entity-link product-link">Skillbox</a>, <a href="/search/?q=Executor" class="entity-link product-link">Executor</a>, <a href="/search/?q=Traefik" class="entity-link product-link">Traefik</a>, <a href="/search/?q=PM2" class="entity-link product-link">PM2</a>, <a href="/search/?q=Codex" class="entity-link product-link">Codex</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

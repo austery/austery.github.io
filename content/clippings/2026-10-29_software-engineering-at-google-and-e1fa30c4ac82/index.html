@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>与 Titus Winters 聊 Google 的软件工程与计算机科学教育</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">与 Titus Winters 聊 Google 的软件工程与计算机科学教育</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-10-29</span>
+    
+
+    <header class="article-header">
+      
+      <h1>与 Titus Winters 聊 Google 的软件工程与计算机科学教育</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/software-engineering/">software-engineering</a>
+      
+        <span class="tag-pill tag-pill--no-page">google</span>
+      
+        <a class="tag-link" href="/tags/ai-impact/">ai-impact</a>
+      
+        <span class="tag-pill tag-pill--no-page">cs-education</span>
+      
+        <a class="tag-link" href="/tags/career-advice/">career-advice</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文记录了《The Pragmatic Engineer》播客对Titus Winters的访谈，探讨了Google的大规模软件工程实践与计算机科学教育。Titus分享了Google在2.5亿行C&#43;&#43;代码库中进行重构、强制自动化测试以及建立“可读性”代码审查程序的经验，强调心理安全和代码质量。针对AI时代，他指出虽然代码产出增加但故障率上升，AI的真正价值在于实现以前不可行的雄心勃勃的项目。此外，他批评美国本科CS课程过时，建议改革教育以重视测试与验证，并建议初级工程师通过独特的热情项目而非追逐热点来脱颖而出。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/software-engineering-at-google-and" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-10-29T00:00:00.000Z">2026-10-29</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>6 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E8%B5%9E%E5%8A%A9%E5%95%86brought-to-you-by">本期赞助商（Brought to You by）</a></li><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E5%86%85%E5%AE%B9in-this-episode">本期内容（In this episode）</a></li><li class="outline-h3"><a href="#%E4%B8%8E-titus-%E5%AF%B9%E8%AF%9D%E7%9A%84%E8%A6%81%E7%82%B9takeaways-from-the-conversation-with-titus">与 Titus 对话的要点（Takeaways from the conversation with Titus）</a></li><li class="outline-h3"><a href="#%E4%B8%8E%E6%9C%AC%E6%9C%9F%E8%8A%82%E7%9B%AE%E7%9B%B8%E5%85%B3%E7%9A%84-the-pragmatic-engineer-%E6%B7%B1%E5%BA%A6%E6%96%87%E7%AB%A0the-pragmatic-engineer-deepdives-relevant-for-this-episode">与本期节目相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</a></li><li class="outline-h3"><a href="#%E6%97%B6%E9%97%B4%E6%88%B3timestamps">时间戳（Timestamps）</a></li><li class="outline-h3"><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99references">参考资料（References）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">Titus Winters 分享了在 Google 这种规模下进行工程实践的经验，并探讨了 AI 如何重塑开发者生产力和计算机科学教育。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Titus Winters shares lessons from engineering at Google’s scale and explores how AI is reshaping developer productivity and computer science education.</p>
+</details>
+<p data-translation="zh">在开始之前：我本周和下周在旧金山，将举办以下免费活动（需要注册）。如果你在附近，希望能在一场活动中见到你：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Before we start: I’m in SF this week and next, hosting these free-to-attend events (registration required). If you’re in the area, hopefully I'll see you at one of them:</p>
+</details>
+<p data-translation="zh"><a href="https://luma.com/pragmatic-engineer-unplugged">The Pragmatic Engineer Unplugged</a>：周三（11 月 4 日），下午 5:00 至 7:30。嘉宾包括 Diogo Almeida（Jev 的创始人、ChatGPT 的共同发明人）和 Bryan Cantrill（Oxide 联合创始人兼 CTO）。我们还有剩余名额，<a href="https://luma.com/pragmatic-engineer-unplugged">在此报名</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://luma.com/pragmatic-engineer-unplugged">The Pragmatic Engineer Unplugged</a>: Wednesday (4 Nov), 5pm-7:30pm. With Diogo Almeida (creator of Jev &amp; co-inventor of ChatGPT), and Bryan Cantrill (cofounder and CTO of Oxide). We still have space left, <a href="https://luma.com/pragmatic-engineer-unplugged">RSVP here</a>.</p>
+</details>
+<p data-translation="zh"><a href="https://luma.com/systemupdate">System Update</a>：周四（11 月 5 日），下午 5:00 至 8:00。我们还剩最后几个名额，<a href="https://luma.com/systemupdate">在此报名</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://luma.com/systemupdate">System Update</a>: Thursday (5 Nov) 5pm-8pm. We have some last spots left, <a href="https://luma.com/systemupdate">RSVP here</a>.</p>
+</details>
+<p data-translation="zh">现在即可在 <a href="https://youtu.be/mQu0zN4IvSI">YouTube</a>、<a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a> 和 <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a> 上收听和观看。本期节目的文字稿在页面顶部，时间戳在页面底部。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Listen and watch now on <a href="https://youtu.be/mQu0zN4IvSI">YouTube</a>, <a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a>, and <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a>. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+</details>
+<h3 id="本期赞助商brought-to-you-by" data-reading-heading="">本期赞助商（Brought to You by）</h3>
+<p><img src="https://substackcdn.com/image/fetch/$s_!Qhi0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1228ff6a-514b-4643-9360-02cda14dc5ac_800x70.png" alt=""></p>
+<p data-translation="zh">• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – tpuf 工程团队正从第一性原理出发，彻底重新设计他们的存储架构，而且他们把整个过程都记录了下来！他们取得了惊人的进展，来看看：<a href="http://turbopuffer.com/v3">turbopuffer.com/v3</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – The tpuf eng team is completely redesigning their storage architecture from first principles. And they’re documenting all of it! They made epic progress, take a look: <a href="http://turbopuffer.com/v3">turbopuffer.com/v3</a></p>
+</details>
+<p data-translation="zh">• <a href="https://linear.app/pragmatic">Linear</a> – 对我们开发者来说，最大的挑战之一就是要审查的代码量实在太大。Linear Diffs 是一项新功能，让你在 Linear 内部审查 PR，所有上下文都集中在一处。它还支持 stacked PR。<a href="https://linear.app/pragmatic">了解详情</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://linear.app/pragmatic">Linear</a> – one of the big challenges for us devs is the sheer amount of code to review. Linear Diffs is a new feature to review PRs inside of Linear, with all the context in one place. It also supports stacked PRs. <a href="https://linear.app/pragmatic">Check it out</a></p>
+</details>
+<p data-translation="zh">• <a href="https://workos.com/">WorkOS</a> – WorkOS 打造了 Airlock，这是面向 AI agent 的授权层。它会根据 agent 的意图和你的规则评估每个请求，然后选择放行、拒绝，或者转交人工处理。支持 Claude Code、Codex 和 MCP 网关。<a href="http://workos.com/airlock">体验一下</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://workos.com/">WorkOS</a> – WorkOS built Airlock, the authorization layer for AI agents. It evaluates every request against the agent’s intent + your rules and either allows it, denies it, or routes it to a human. Works with Claude Code, Codex &amp; MCP gateways. <a href="http://workos.com/airlock">Give it a spin</a></p>
+</details>
+<h3 id="本期内容in-this-episode" data-reading-heading="">本期内容（In this episode）</h3>
+<p data-translation="zh">一位曾参与制定当今软件工程课程的工程师，如今却说要把其中几乎所有内容都推倒重来。这种矛盾的根源是什么？我们从《<a href="https://www.oreilly.com/library/view/software-engineering-at/9781492082781">Google 软件工程</a>》第一作者那里寻找答案。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An engineer who helped create today’s software engineering curriculum now says to burn down almost all of it. What’s the cause of this contradiction? We find out from the lead author of <a href="https://www.oreilly.com/library/view/software-engineering-at/9781492082781">Software Engineering at Google</a>.</p>
+</details>
+<p data-translation="zh"><a href="https://www.linkedin.com/in/tituswinters/">Titus Winters</a> 在 Google 工作了十多年，曾领导该公司的可读性（readability）项目，并构建了 Google 开源的基础 C++ 库 <a href="https://abseil.io/">Abseil</a>。他目前是 Adobe 的高级首席科学家，专注于开发者体验和生产力。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.linkedin.com/in/tituswinters/">Titus Winters</a> spent more than a decade at Google, where he led its readability program and built <a href="https://abseil.io/">Abseil</a>, Google’s open-sourced foundational C++ libraries. He is currently a Senior Principal Scientist at Adobe, where he focuses on developer experience and productivity.</p>
+</details>
+<p data-translation="zh">在本期 The Pragmatic Engineer 播客中，我和 Titus 讨论了他的团队如何在 Google 2.5 亿行 C++ 代码库中完成大规模重构项目，为什么 Google 将测试设为强制要求，以及他在更新 ACM/IEEE 本科计算机科学课程指南方面的工作。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>In this episode of The Pragmatic Engineer podcast, Titus and I discuss how his team tackled a massive refactoring project across Google’s 250-million-line C++ codebase, why Google made testing mandatory, and his work on updating the ACM/IEEE undergraduate computer science curriculum guidelines.</p>
+</details>
+<p data-translation="zh">我们还探讨了为什么传统生产力指标会漏掉 AI 带来的一些最大收益，计算机科学教育需要做出哪些改变，以及新工程师如何才能脱颖而出。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We also explore why traditional productivity metrics miss some of AI’s biggest benefits, what needs to change in CS education, and how new engineers can stand out.</p>
+</details>
+<h3 id="与-titus-对话的要点takeaways-from-the-conversation-with-titus" data-reading-heading="">与 Titus 对话的要点（Takeaways from the conversation with Titus）</h3>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI">https://www.youtube.com/watch?v=mQu0zN4IvSI</a></p>
+<p data-translation="zh">Titus 是一位思想深邃的人，也参与过一些非常有趣的项目。以下是我从我们的聊天中总结出的 12 个突出要点。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Titus is a deep thinker and has worked on some very interesting projects. Here are 12 things that stick out to me from our chat.</p>
+</details>
+<ol data-translation="zh">
+<li>重构超过 2.5 亿行 C++ 代码，是史上规模最大的重构任务吗？这件事发生在 2010 年的 Google，当时 Titus 加入这家搜索巨头才几个月。一封内部邮件征集志愿者，帮忙清理旧的 C++ 代码，其中一部分还是最早的一批 Google 员工写的。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol>
+<li>Was refactoring 250M+ lines of C++ code the largest refactoring task of all time? This happened at Google in 2010, a few months after Titus joined the search giant. An internal email asked for volunteers to help clean up old C++ code, some of it written by the very first Googlers.</li>
+</ol>
+</details>
+<p data-translation="zh">一个十几人的团队就这样组建起来了。当时 Google 有接近 2.5 亿行代码，由 10,000 名工程师共同编辑。Titus 回忆那次清理时说：“我们就像在更换帝国大厦的地基。我们既不能关闭大楼，也不能封锁交通。哦，对了，我们还在地下室发现了核废料。”</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A team of a dozen people was assembled. Google had close to 250M lines of code at the time, edited by 10,000 engineers. Titus recalled the cleanup: “We were replacing the foundation of the Empire State Building. We were not allowed to close the building or block traffic. Oh, and we discovered nuclear waste in the basement.”</p>
+</details>
+<ol start="2" data-translation="zh">
+<li>这次重构是用先进的语言解析技术完成的，当时距离 LLM 的出现还很遥远。早在 2010 年，还没有 LLM 可以用来做这种巨型重构。团队是这样做的：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="2">
+<li>The refactoring was done with advanced language parsing techniques, long before LLMs existed. Back in 2010, there were no LLMs for this giant refactor. Here’s what the team did:</li>
+</ol>
+</details>
+<p data-translation="zh">解析：在整个代码库上运行 MapReduce。mapper 将每个构建目标解析为抽象语法树</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Parse: ran a MapReduce over the whole codebase. The mapper parsed every build target into an abstract syntax tree</p>
+</details>
+<p data-translation="zh">匹配：在树中匹配精确的调用模式</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Match: match exact call patterns in the tree</p>
+</details>
+<p data-translation="zh">代码生成：生成要由机器执行的修改</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Code generation: generated edits to be made by the machine</p>
+</details>
+<p data-translation="zh">共存：让旧 API 和新 API 并行工作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Coexist: make the old API and new API work side-by-side</p>
+</details>
+<p data-translation="zh">分片：一旦新 API 准备就绪，就按目录拆分修改，分批发送出去</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Shard: once the new API is ready to go, split the edits by directory, and send them out in batches</p>
+</details>
+<p data-translation="zh">拦截旧代码：确保没有人把旧模式复制回代码里</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Block the old: make sure nobody copied the old pattern back into the code</p>
+</details>
+<p data-translation="zh">删除：移除旧 API</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Delete: remove the old API</p>
+</details>
+<p data-translation="zh"><a href="https://clang.llvm.org/docs/ClangFormat.html">clang-format 工具包</a>之所以存在，正是因为 Titus 和他的团队在这次重构中需要它。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The <a href="https://clang.llvm.org/docs/ClangFormat.html">clang-format toolkit</a> exists because Titus and his team needed it for this refactor.</p>
+</details>
+<ol start="3" data-translation="zh">
+<li>在 Search 无法再定期发布后，Google 将自动化测试设为了强制要求。大约在 2007 年，Google 的旗舰产品 Search 已经无法保持每月一次的发布节奏，最多只能按季度发布到生产环境。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="3">
+<li>Google made automated tests mandatory after Search could no longer ship regularly. Around 2007, Search, the flagship product, was unable to ship at a monthly cadence any more, and the best they could ship to production was quarterly.</li>
+</ol>
+</details>
+<p data-translation="zh">Google 里几乎每一项改动都会触及 Search 的代码，哪怕是 Gmail 的改动也不例外。为了收紧控制，Google 作为一个组织强制要求：每一次改动都必须附带测试。随着时间推移，Search 恢复了以往更快的发布节奏。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Almost every change at Google touched Search’s code, even things like a change to Gmail. To clamp down, Google, as an org, mandated that every change was to be accompanied by a test. Over time, Search returned to its former higher cadence.</p>
+</details>
+<ol start="4" data-translation="zh">
+<li>Google 的可读性项目可能是科技界有史以来规模最大的教育项目。在 Google 提交一次代码改动，需要两个人通过代码审查（code review）来批准：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="4">
+<li>Google’s readability program might have been the largest educational program ever in tech. To make a code change at Google, two people need to sign off that change through a code review:</li>
+</ol>
+</details>
+<p data-translation="zh">文件/项目的“owner”：团队中具备领域知识的人</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>An “owner” of the file/project: someone on the team with domain knowledge</p>
+</details>
+<p data-translation="zh">“可读性”审查者：经过认证的工程师，在改动所使用的特定语言方面是“可读性”专家</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>A “readability” reviewer: an engineer certified to be a “readability” expert in the given language that the change was made in</p>
+</details>
+<p data-translation="zh">Google 的第一位工程师 Craig Silverstein 曾经手把手带每位新入职的开发者完成他们的第一次改动。Java 团队把这种做法发展成了导师制，安排经验丰富的审查者以轮询的方式审查所有改动。很快，一套覆盖所有语言的正式可读性项目就建立起来了。三个月前 Titus 离开 Google 时，任何时候都有超过 10,000 名工程师正在参加可读性培训。别处还有比这更大的工程“课堂”吗？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Google’s first engineer, Craig Silverstein, walked each new dev hire through their first change. Java teams turned this approach into mentoring, where experienced reviewers were assigned to review all changes in a round-robin fashion. And soon enough, a formalized readability program was built for all languages. When Titus left Google three months ago, 10,000+ engineers were enrolled in readability at any given time. Has there ever been a bigger engineering “classroom” anywhere else?</p>
+</details>
+<ol start="5" data-translation="zh">
+<li>恐惧不能成为工程的基础。Titus 认为，如果一个代码库无法安全地做出有价值的改动，那它就是不可持续的。对代码库做改动时不应该心怀恐惧。拥有能捕获错误的合适“安全网”具有极高的战略价值，因为它能让团队无所畏惧地进行改动。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="5">
+<li>Fear is not an acceptable basis for engineering. Titus believes your codebase is unsustainable if it’s not possible to make a valuable change safely. There shouldn’t be fear about making a change to a codebase. Having the right “security nets” that catch errors is strategically very valuable because it enables teams to make changes without fear.</li>
+</ol>
+</details>
+<ol start="6" data-translation="zh">
+<li>有了 AI 之后，故障似乎在增加。Titus 和其他公司的工程师交流，大家看到的情况都一样：和一年前相比，代码产出大幅上升，故障也增加了大约 30%，而发布的功能数量却停滞不前。这看起来像是在原地踏步。从这个角度看，AI 并不是正面的；单看故障率，这项技术甚至可能是负面的。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="6">
+<li>With AI, outages seem to be going up. Titus talks to engineers at other companies and it’s the same picture: code output is up hugely versus a year ago, and outages are also up about 30%, while the number of features shipped is static. It seems like treading water. From that angle, it’s not positive for AI; based on outages alone, the technology could be a negative.</li>
+</ol>
+</details>
+<ol start="7" data-translation="zh">
+<li>另一方面，AI 让那些以前不切实际的雄心勃勃的项目成为可能。Titus 对 AI 作为净生产力提升工具持乐观态度，并认为人们关注的重点错了。在他看来，AI 的真正价值不在于用更快的速度重复以前做过的事，而在于去做你以前从未想过的事：那些雄心勃勃到过去根本不合算的项目！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="7">
+<li>On the other hand, AI makes ambitious projects possible that weren’t realistic without it. Titus is optimistic about AI as a net productivity boost, and reckons people are caring about the wrong things. He sees the real value of AI as not in repeating the same things as before at higher speed. Instead, it’s about doing things you never thought of before: projects so ambitious that they didn’t used to make sense!</li>
+</ol>
+</details>
+<ol start="8" data-translation="zh">
+<li>把美国本科计算机科学课程（大部分）推倒重来。Titus 是 2023 年 ACM/IEEE/AAAI 计算机科学课程指南指导委员会中唯一的一线工程师，他认为这份课程体系已经严重过时。他指责自 2000 年左右以来，课程内容基本没有实质性变化，而行业却变了很多。测试和验证被认为对新人重要得多，但它们在课程中却完全缺席。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="8">
+<li>Burn down the US undergrad CS curriculum (most of it). Titus was the only working engineer on the steering committee for the ACM/IEEE/AAAI CS curriculum guidelines in 2023, and believes the curriculum is hopelessly out of date. He accuses it of not having altered substantially since around 2000, while the industry has. Testing and verification are cited as mattering a lot more for new joiners, but they are absent from the curriculum.</li>
+</ol>
+</details>
+<p data-translation="zh">Titus 预测，除非做出重大改革以使其紧跟现实，否则计算机科学专业的招生人数可能会下降，而专注于实用开发技能的软件工程项目将会吸引学生。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Unless major changes are made to make it relevant, computer science enrollment could fall and software engineering programs that focus on practical dev skills will be attractive to students – this is Titus’s forecast.</p>
+</details>
+<ol start="9" data-translation="zh">
+<li>在 AI 时代，“中间层”学生受冲击最大。计算机科学专业的教授告诉 Titus，学生分成了三类：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="9">
+<li>“Middle group” of students struggle most with AI. Professors in CS programs tell Titus that students divide into three groups:</li>
+</ol>
+</details>
+<p data-translation="zh">最优秀的学生：比以往任何时候都更强，能够充分利用这位耐心且博学的导师，也就是 AI</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The best are better than ever and take full advantage of a patient, knowledgeable tutor, aka the AI</p>
+</details>
+<p data-translation="zh">中间层：教授们说，“最优秀”以下的学生几乎整体塌陷了，成绩低于 B 的学生往往根本不理解代码</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The middle: professors say that everyone below the “best” have collapsed: students below a B grade tend to not understand code at all</p>
+</details>
+<p data-translation="zh">最弱的学生：他们更容易追上中等水平——不过主要是靠用 AI 制造垃圾代码（slop）</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The weakest: they can catch up to the middle of the pack easier – mostly by producing slop with AI, though.</p>
+</details>
+<p data-translation="zh">我回母校做客座讲座时，教授们也告诉我类似的观察——按成绩算，“中等水平的学生”对课程的理解程度与往年相比低得令人失望。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>When I did a guest lecture at my alma mater, professors told me similar observations – how the “middle of the pack students,” by grades, have disappointingly low understanding of the subject, compared to former years.</p>
+</details>
+<ol start="10" data-translation="zh">
+<li>给学生的 prompt 和测试打分，比盯着他们的代码更好。Titus 会关注学生在构建和验证软件时投入的思考过程，而不只是输出结果。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="10">
+<li>Grading students’ prompts and tests is better than focusing on their code. Titus would focus on the thinking processes students put into building and validating software, not just the output.</li>
+</ol>
+</details>
+<ol start="11" data-translation="zh">
+<li>“记住安德鲁的斧头”——给初级工程师的建议。安德鲁用斧头砍倒了一棵树。还是说，是安德鲁的斧头砍倒了那棵树？Titus 说，砍树的是安德鲁，斧头只是实现他意志的工具。AI 也是如此：它是供你使用的工具，将这个工具拟人化会让我们脱离这种心态。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="11">
+<li>“Remember Andrew’s axe” – advice for junior engineers. Andrew chops down a tree with an axe. Or did Andrew’s axe chop down the tree? Titus says Andrew is the one who did it, and the axe is only a tool for his will. Similarly with AI: it’s a tool for you to use, and anthropomorphizing this tool takes us out of that mindset.</li>
+</ol>
+</details>
+<ol start="12" data-translation="zh">
+<li>想要成功，就不要照搬别人都在做的事！在我们对话快结束时，我问 Titus 会对大二学生说什么。这一段没有放进播客里，但我把它加在了这里！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="12">
+<li>To succeed, don’t copy what everyone else is doing! As our time came to an end, I asked Titus what he’d say to sophomore students. It’s a segment that did not make it into the podcast, but I’m adding it here!</li>
+</ol>
+</details>
+<blockquote data-translation="zh">
+<p>“我人生中的大部分成功，都来自于没有去做别人都在做的事情。如果你只是听什么热门、追逐几乎所有人都盯着的新鲜玩意，真的很难脱颖而出。
+我最主要的建议是：找到一件你热爱的事，而且它不只是你以为大家简历上都会写的那种事，然后投入大量时间去做。找一个自己充满热情的项目，真正钻研进去。
+比如，‘我该如何利用计算和 AI vibe coding 的新一代技术？’‘我该如何解决这个对我非常重要的问题？’‘或者我该如何通过游戏或艺术来表达自己？’你做的事情越具有你的独特性，你就越能脱颖而出；你做得越多，学到的也越多。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“Most of my success in life has come from not doing the thing that everyone else is doing. It is really incredibly hard to stand out if you are just listening to what is a hot topic and chasing the same shiny thing that literally everyone else is doing.
+My primary advice [is to] find something that you love that is not just the same thing that you assume is on everybody’s resume, and do a lot of that. Find a passion project, go really deep on it.
+Like, ‘how do I use computing and AI vibe coded new generation techniques?’ ‘How do I solve this problem that matters a lot to me?’ ‘Or how do I express myself through a game or art?’ The more that you do [something] that’s uniquely you, the more that you stand out, and the more that you do, the more that you learn.”</p>
+</blockquote>
+</details>
+<h3 id="与本期节目相关的-the-pragmatic-engineer-深度文章the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">与本期节目相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</h3>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/the-state-of-the-tech-industry-in">2026 年科技行业现状</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/the-state-of-the-tech-industry-in">The state of the tech industry in 2026</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/google">Google 工程文化内幕</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/google">Inside Google’s Engineering Culture</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/ideas-slow-down-to-speed-up-when">使用 AI agent 时，慢下来才能更快</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/ideas-slow-down-to-speed-up-when">Slow down to speed up when working with AI agents</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity">衡量开发者生产力？对麦肯锡的回应</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity">Measuring developer productivity? A response to McKinsey</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/how-tech-companies-measure-the-impact-of-ai">科技公司如何衡量 AI 对软件开发的影响</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/how-tech-companies-measure-the-impact-of-ai">How tech companies measure the impact of AI on software development</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">代码审查正在发生什么变化？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">What is happening with code reviews?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">当 AI 写了几乎所有代码，软件工程会怎样？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">When AI writes almost all code, what happens to software engineering?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/developer-productivity-with-dr-nicole">与 Nicole Forsgren 博士（DORA 创建者、SPACE 共同创建者）聊开发者生产力</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/developer-productivity-with-dr-nicole">Developer productivity with Dr. Nicole Forsgren (creator of DORA, co-creator of SPACE)</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/measuring-the-impact-of-ai-on-software">衡量 AI 对软件工程的影响——对话 Laura Tacho</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/measuring-the-impact-of-ai-on-software">Measuring the impact of AI on software engineering – with Laura Tacho</a></p>
+</details>
+<h3 id="时间戳timestamps" data-reading-heading="">时间戳（Timestamps）</h3>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI">00:00</a> 开场</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI">00:00</a> Intro</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=421s">07:01</a> 入职 Google</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=421s">07:01</a> Getting hired by Google</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=588s">09:48</a> 在 Google 找到自己的定位</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=588s">09:48</a> Finding his niche at Google</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=872s">14:32</a> 为什么 Google 将测试设为强制要求</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=872s">14:32</a> Why Google made testing mandatory</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1065s">17:45</a> 为什么新工程师害怕犯错</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1065s">17:45</a> Why new engineers fear making mistakes</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1240s">20:40</a> Abseil：Google 的 C++ 基础设施</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1240s">20:40</a> Abseil: C++ foundations at Google</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1389s">23:09</a> Google 的大规模 C++ 重构</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1389s">23:09</a> Google’s massive C++ refactoring</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1848s">30:48</a> 用 AI 进行重写</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=1848s">30:48</a> AI for rewrites</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2347s&amp;pp=0gcJCWMAwfN6Pr3D">39:07</a> 《Google 软件工程》这本书</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2347s&amp;pp=0gcJCWMAwfN6Pr3D">39:07</a> Software Engineering at Google: the book</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2590s">43:10</a> Google 的可读性审查</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2590s">43:10</a> Google’s readability reviews</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2838s">47:18</a> 为什么团队依然重要</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=2838s">47:18</a> Why teams still matter</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3161s">52:41</a> 心理安全感</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3161s">52:41</a> Psychological safety</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3497s">58:17</a> 裁员与文化</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3497s">58:17</a> Layoffs and culture</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3731s">1:02:11</a> 衡量开发者生产力</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=3731s">1:02:11</a> Measuring developer productivity</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=4277s">1:11:17</a> 重新思考计算机科学教育</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=4277s">1:11:17</a> Rethinking CS education</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=4976s">1:22:56</a> 应届毕业生应该学什么</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=4976s">1:22:56</a> What new grads should learn</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5528s">1:32:08</a> Titus 心目中理想的软件工程课程</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5528s">1:32:08</a> Titus’s ideal software engineering curriculum</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5787s&amp;pp=0gcJCWMAwfN6Pr3D">1:36:27</a> 进入科技行业的建议</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5787s&amp;pp=0gcJCWMAwfN6Pr3D">1:36:27</a> Advice for breaking into tech</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5915s">1:38:35</a> 书籍推荐</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=mQu0zN4IvSI&amp;t=5915s">1:38:35</a> Book recommendation</p>
+</details>
+<h3 id="参考资料references" data-reading-heading="">参考资料（References）</h3>
+<p data-translation="zh">在哪里可以找到 Titus Winters：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Where to find Titus Winters:</p>
+</details>
+<p>• X: <a href="https://x.com/TitusWinters">https://x.com/TitusWinters</a></p>
+<p>• LinkedIn: <a href="https://www.linkedin.com/in/tituswinters">https://www.linkedin.com/in/tituswinters</a></p>
+<p>• GitHub: <a href="https://github.com/tituswinters">https://github.com/tituswinters</a></p>
+<p>本期节目中提到的内容：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Mentions during the episode:</p>
+</details>
+<p>• QBasic: <a href="https://en.wikipedia.org/wiki/QBasic">https://en.wikipedia.org/wiki/QBasic</a></p>
+<p>• Harvey Mudd College: <a href="https://www.hmc.edu/">https://www.hmc.edu</a></p>
+<p>• UC Riverside: <a href="https://ucr.edu/">https://ucr.edu</a></p>
+<p>• Universal Plug and Play (UPnP): <a href="https://en.wikipedia.org/wiki/Universal_Plug_and_Play">https://en.wikipedia.org/wiki/Universal_Plug_and_Play</a></p>
+<p data-translation="zh">• 远程过程调用（RPC）：<a href="https://en.wikipedia.org/wiki/Remote_procedure_call">https://en.wikipedia.org/wiki/Remote_procedure_call</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Remote procedure call (RPC): <a href="https://en.wikipedia.org/wiki/Remote_procedure_call">https://en.wikipedia.org/wiki/Remote_procedure_call</a></p>
+</details>
+<p data-translation="zh">• 《Google 软件工程》（Titus Winters、Tom Manshreck、Hyrum Wright 著）：<a href="https://www.oreilly.com/library/view/software-engineering-at/9781492082781/">O’Reilly</a> · <a href="https://abseil.io/resources/swe-book">免费在线版</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Software Engineering at Google by Titus Winters, Tom Manshreck, and Hyrum Wright: <a href="https://www.oreilly.com/library/view/software-engineering-at/9781492082781/">O’Reilly</a> · <a href="https://abseil.io/resources/swe-book">Free online edition</a></p>
+</details>
+<p data-translation="zh">• Abseil：<a href="https://abseil.io/">官网</a> · <a href="https://github.com/abseil/abseil-cpp">GitHub</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Abseil: <a href="https://abseil.io/">Website</a> · <a href="https://github.com/abseil/abseil-cpp">GitHub</a></p>
+</details>
+<p data-translation="zh">• The Pulse：我们能从 Bun 借助 AI 快速重写为 Rust 中学到什么？：<a href="https://newsletter.pragmaticengineer.com/p/the-pulse-what-can-we-learn-from">https://newsletter.pragmaticengineer.com/p/the-pulse-what-can-we-learn-from</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The Pulse: What can we learn from Bun’s rapid Rust rewrite with AI?: <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-what-can-we-learn-from">https://newsletter.pragmaticengineer.com/p/the-pulse-what-can-we-learn-from</a></p>
+</details>
+<p data-translation="zh">• Bun：颠覆技术生态系统的经验教训：<a href="https://blog.pragmaticengineer.com/bun-lessons-from-disrupting">https://blog.pragmaticengineer.com/bun-lessons-from-disrupting</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Bun: lessons from disrupting a tech ecosystem: <a href="https://blog.pragmaticengineer.com/bun-lessons-from-disrupting">https://blog.pragmaticengineer.com/bun-lessons-from-disrupting</a></p>
+</details>
+<p>• Clang: <a href="https://clang.llvm.org/">https://clang.llvm.org</a></p>
+<p data-translation="zh">• 抽象语法树（AST）：<a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree">https://en.wikipedia.org/wiki/Abstract_syntax_tree</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Abstract syntax tree (AST): <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree">https://en.wikipedia.org/wiki/Abstract_syntax_tree</a></p>
+</details>
+<p>• MapReduce: <a href="https://en.wikipedia.org/wiki/MapReduce">https://en.wikipedia.org/wiki/MapReduce</a></p>
+<p>• ClangFormat: <a href="https://clang.llvm.org/docs/ClangFormat.html">https://clang.llvm.org/docs/ClangFormat.html</a></p>
+<p data-translation="zh">• OpenRewrite：<a href="https://docs.openrewrite.org/">文档</a> · <a href="https://github.com/openrewrite/rewrite">GitHub</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• OpenRewrite: <a href="https://docs.openrewrite.org/">Documentation</a> · <a href="https://github.com/openrewrite/rewrite">GitHub</a></p>
+</details>
+<p>• BrontoSource: <a href="https://www.brontosource.dev/">https://www.brontosource.dev/</a></p>
+<p data-translation="zh">• ZTA：零 Token 架构 – Kelsey Hightower | PlatformCon 2026：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• ZTA: Zero Token Architecture – Kelsey Hightower | PlatformCon 2026:</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=A7WFt2JQ5sg">https://www.youtube.com/watch?v=A7WFt2JQ5sg</a></p>
+<p data-translation="zh">• 与 Kelsey Hightower 聊 Kubernetes 以及功成身退：<a href="https://newsletter.pragmaticengineer.com/p/kubernetes-and-retiring-at-the-top">https://newsletter.pragmaticengineer.com/p/kubernetes-and-retiring-at-the-top</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Kubernetes and retiring at the top with Kelsey Hightower: <a href="https://newsletter.pragmaticengineer.com/p/kubernetes-and-retiring-at-the-top">https://newsletter.pragmaticengineer.com/p/kubernetes-and-retiring-at-the-top</a></p>
+</details>
+<p data-translation="zh">• Google SRE 系列书籍：<a href="https://sre.google/books/">https://sre.google/books/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Google SRE books: <a href="https://sre.google/books/">https://sre.google/books/</a></p>
+</details>
+<p data-translation="zh">• Hyrum Wright 的网站：<a href="https://www.hyrumwright.org/">https://www.hyrumwright.org</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Hyrum Wright’s website: <a href="https://www.hyrumwright.org/">https://www.hyrumwright.org</a></p>
+</details>
+<p data-translation="zh">• O’Reilly 上的 Tom Manshreck：<a href="https://oreilly.com/pub/au/7955">https://oreilly.com/pub/au/7955</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Tom Manshreck on O’Reilly: <a href="https://oreilly.com/pub/au/7955">https://oreilly.com/pub/au/7955</a></p>
+</details>
+<p>• Craig Silverstein: <a href="https://en.wikipedia.org/wiki/Craig_Silverstein">https://en.wikipedia.org/wiki/Craig_Silverstein</a></p>
+<p>• 与 Boris Cherny 聊构建 Claude Code：<a href="https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny">https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Building Claude Code with Boris Cherny: <a href="https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny">https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny</a></p>
+</details>
+<p>• DORA: <a href="https://dora.dev/">https://dora.dev</a></p>
+<p data-translation="zh">• 无指责复盘文化（Google SRE 书）：<a href="https://sre.google/sre-book/postmortem-culture/">https://sre.google/sre-book/postmortem-culture/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Blameless postmortem culture (Google SRE book): <a href="https://sre.google/sre-book/postmortem-culture/">https://sre.google/sre-book/postmortem-culture/</a></p>
+</details>
+<p data-translation="zh">• Cat Hicks 博士的网站：<a href="https://www.drcathicks.com/">https://www.drcathicks.com</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Dr. Cat Hicks’ website: <a href="https://www.drcathicks.com/">https://www.drcathicks.com</a></p>
+</details>
+<p data-translation="zh">• 《软件团队心理学》（Cat Hicks 著）：<a href="https://www.amazon.com/dp/B0GQTCL1J4">https://www.amazon.com/dp/B0GQTCL1J4</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The Psychology of Software Teams by Cat Hicks: <a href="https://www.amazon.com/dp/B0GQTCL1J4">https://www.amazon.com/dp/B0GQTCL1J4</a></p>
+</details>
+<p data-translation="zh">• Google 的平台工程：<a href="https://www.oreilly.com/library/view/platform-engineering-at/9781098169428/">https://www.oreilly.com/library/view/platform-engineering-at/9781098169428/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Platform Engineering at Google: <a href="https://www.oreilly.com/library/view/platform-engineering-at/9781098169428/">https://www.oreilly.com/library/view/platform-engineering-at/9781098169428/</a></p>
+</details>
+<p data-translation="zh">• 《人月神话》：<a href="https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/">https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The Mythical Man-Month: <a href="https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/">https://www.oreilly.com/library/view/mythical-man-month-the/0201835959/</a></p>
+</details>
+<p data-translation="zh">• 囚徒困境（重复博弈）：<a href="https://en.wikipedia.org/wiki/Prisoner%27s_dilemma">https://en.wikipedia.org/wiki/Prisoner%27s_dilemma</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Prisoner’s dilemma (iterated): <a href="https://en.wikipedia.org/wiki/Prisoner%27s_dilemma">https://en.wikipedia.org/wiki/Prisoner%27s_dilemma</a></p>
+</details>
+<p>• Adobe 任命 Anil Chakravarthy 为 CEO，接替 Shantanu Narayen：<a href="https://daringfireball.net/linked/2026/09/04/adobe-new-ceo">https://daringfireball.net/linked/2026/09/04/adobe-new-ceo</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Adobe Names Anil Chakravarthy as CEO, Replacing Shantanu Narayen: <a href="https://daringfireball.net/linked/2026/09/04/adobe-new-ceo">https://daringfireball.net/linked/2026/09/04/adobe-new-ceo</a></p>
+</details>
+<p data-translation="zh">• 是的，你可以衡量软件开发者生产力（麦肯锡）：<a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/yes-you-can-measure-software-developer-productivity">https://www.mckinsey.com/capabilities/people-and-organization/our-insights/yes-you-can-measure-software-developer-productivity</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Yes, you can measure software developer productivity (McKinsey): <a href="https://www.mckinsey.com/capabilities/people-and-organization/our-insights/yes-you-can-measure-software-developer-productivity">https://www.mckinsey.com/capabilities/people-and-organization/our-insights/yes-you-can-measure-software-developer-productivity</a></p>
+</details>
+<p data-translation="zh">• 衡量开发者生产力？对麦肯锡的回应：• <a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity">https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Measuring developer productivity? A response to McKinsey: • <a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity">https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity</a></p>
+</details>
+<p data-translation="zh">• 衡量开发者生产力？对麦肯锡的回应（第二部分）：<a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity-part-2">https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity-part-2</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Measuring developer productivity? A response to McKinsey, Part 2: <a href="https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity-part-2">https://newsletter.pragmaticengineer.com/p/measuring-developer-productivity-part-2</a></p>
+</details>
+<p data-translation="zh">• Kent Beck 如何塑造软件工程行业：<a href="https://www.youtube.com/watch?v=ddHQQtjIOpw">YouTube</a> · <a href="https://newsletter.pragmaticengineer.com/p/how-kent-beck-shapes-the-software">通讯</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• How Kent Beck shapes the software engineering industry: <a href="https://www.youtube.com/watch?v=ddHQQtjIOpw">YouTube</a> · <a href="https://newsletter.pragmaticengineer.com/p/how-kent-beck-shapes-the-software">Newsletter</a></p>
+</details>
+<p>与 Kent Beck 聊 TDD、AI agent 与编程：<a href="https://newsletter.pragmaticengineer.com/p/tdd-ai-agents-and-coding-with-kent">https://newsletter.pragmaticengineer.com/p/tdd-ai-agents-and-coding-with-kent</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>TDD, AI agents and coding with Kent Beck: <a href="https://newsletter.pragmaticengineer.com/p/tdd-ai-agents-and-coding-with-kent">https://newsletter.pragmaticengineer.com/p/tdd-ai-agents-and-coding-with-kent</a></p>
+</details>
+<p data-translation="zh">• 群体智慧：<a href="https://en.wikipedia.org/wiki/Wisdom_of_the_crowd">https://en.wikipedia.org/wiki/Wisdom_of_the_crowd</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Wisdom of the crowd: <a href="https://en.wikipedia.org/wiki/Wisdom_of_the_crowd">https://en.wikipedia.org/wiki/Wisdom_of_the_crowd</a></p>
+</details>
+<p data-translation="zh">• 开发、部署、运维：理解软件开发成本与价值的整体模型：<a href="https://queue.acm.org/doi/full/10.1145/3733703">https://queue.acm.org/doi/full/10.1145/3733703</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Develop, Deploy, Operate: A holistic model for understanding the costs and value of software development: <a href="https://queue.acm.org/doi/full/10.1145/3733703">https://queue.acm.org/doi/full/10.1145/3733703</a></p>
+</details>
+<p data-translation="zh">• CS2023：ACM/IEEE-CS/AAAI 计算机科学课程体系：<a href="https://csed.acm.org/">https://csed.acm.org/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• CS2023: ACM/IEEE-CS/AAAI Computer Science Curricula: <a href="https://csed.acm.org/">https://csed.acm.org/</a></p>
+</details>
+<p data-translation="zh">• 与 Peter Mattis 聊分布式数据库：<a href="https://newsletter.pragmaticengineer.com/p/distributed-databases-with-peter">https://newsletter.pragmaticengineer.com/p/distributed-databases-with-peter</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Distributed databases with Peter Mattis: <a href="https://newsletter.pragmaticengineer.com/p/distributed-databases-with-peter">https://newsletter.pragmaticengineer.com/p/distributed-databases-with-peter</a></p>
+</details>
+<p>• Cockroach Labs: <a href="https://www.cockroachlabs.com/">https://www.cockroachlabs.com</a></p>
+<p>• GIMP: <a href="https://www.gimp.org/">https://www.gimp.org</a></p>
+<p>• GTK: <a href="https://www.gtk.org/">https://www.gtk.org</a></p>
+<p>• LeetCode: <a href="https://leetcode.com/">https://leetcode.com</a></p>
+<p data-translation="zh">• 《异类》（Malcolm Gladwell 著，一万小时定律）：<a href="https://www.amazon.com/dp/0316017930">Amazon</a> · <a href="https://en.wikipedia.org/wiki/Outliers_%28book%29">Wikipedia</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Outliers: The Story of Success by Malcolm Gladwell (the 10,000-hour rule): <a href="https://www.amazon.com/dp/0316017930">Amazon</a> · <a href="https://en.wikipedia.org/wiki/Outliers_%28book%29">Wikipedia</a></p>
+</details>
+<p data-translation="zh">• 滑铁卢大学带薪实习（co-op）项目：<a href="https://uwaterloo.ca/co-operative-education/">https://uwaterloo.ca/co-operative-education/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• University of Waterloo co-operative education: <a href="https://uwaterloo.ca/co-operative-education/">https://uwaterloo.ca/co-operative-education/</a></p>
+</details>
+<p data-translation="zh">• 计算机永远不能被追责（1979 年 IBM 培训幻灯片）：<a href="https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/">https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• A computer can never be held accountable (the 1979 IBM training slide): <a href="https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/">https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/</a></p>
+</details>
+<p data-translation="zh">• 当写代码不再是挑战时的计算教育：<a href="https://cacm.acm.org/opinion/computing-education-when-writing-code-is-no-longer-the-challenge/">Communications of the ACM</a> · <a href="https://dl.acm.org/doi/10.1145/3808702">ACM Digital Library</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Computing Education When Writing Code Is No Longer the Challenge: <a href="https://cacm.acm.org/opinion/computing-education-when-writing-code-is-no-longer-the-challenge/">Communications of the ACM</a> · <a href="https://dl.acm.org/doi/10.1145/3808702">ACM Digital Library</a></p>
+</details>
+<p data-translation="zh">—</p>
+<p data-translation="zh">制作与营销：<a href="https://penname.co/">Pen Name</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Production and marketing by <a href="https://penname.co/">Pen Name</a>.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Titus Winters" class="entity-link person-link">Titus Winters</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Google" class="entity-link company-link">Google</a>, <a href="/search/?q=Adobe" class="entity-link company-link">Adobe</a>, <a href="/search/?q=ACM" class="entity-link company-link">ACM</a>, <a href="/search/?q=IEEE" class="entity-link company-link">IEEE</a>, <a href="/search/?q=The Pragmatic Engineer" class="entity-link company-link">The Pragmatic Engineer</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Abseil" class="entity-link product-link">Abseil</a>, <a href="/search/?q=Clang" class="entity-link product-link">Clang</a>, <a href="/search/?q=MapReduce" class="entity-link product-link">MapReduce</a>, <a href="/search/?q=Clang-format" class="entity-link product-link">Clang-format</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>

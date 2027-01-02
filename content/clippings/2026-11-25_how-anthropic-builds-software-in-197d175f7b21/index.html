@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 年 Anthropic 如何构建软件：对话 Katelyn Lesse</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&family=Noto+Serif+SC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="/js/theme-toggle.js"></script>
+    <script src="/js/reading-anchors.js" defer></script>
+    <link rel="stylesheet" href="/css/main.css" />
+
+  </head>
+  <body>
+    <div class="page-wrapper">
+
+      <header class="site-header">
+        
+        <a class="site-brand" href="/">
+          <span class="site-brand__glyph">◆</span>
+          <strong class="site-brand__en">The Learning Grove</strong>
+          <span class="site-brand__zh">林间拾穗</span>
+        </a>
+
+        
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/all-tags/">标签</a></li>
+            <li><a href="/all-speakers/">来源</a></li>
+            <li><a href="/x/">X 阅读</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </nav>
+
+        
+        <div class="search-container">
+          <form id="search" class="header-search" action="/search/" role="search">
+            <input type="search" name="q" aria-label="搜索文章" placeholder="搜索文章…" required>
+            <button type="submit" aria-label="搜索"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+          </form>
+          <button id="theme-toggle" class="theme-toggle" title="切换主题" aria-label="切换阅读主题">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+
+          </button>
+        </div>
+      </header>
+
+      <main class="site-content">
+        
+  
+  
+
+<div class="report-container">
+  
+  <aside id="toc-container" class="sidebar-toc" hidden data-pagefind-ignore>
+    <div class="toc-heading"><span>章节</span><span class="toc-count"></span></div>
+    <button class="toc-toggle" aria-expanded="false" aria-controls="chapter-panel"><span class="toc-current-number"></span><span class="toc-current-title"></span><span class="toc-count"></span><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+    
+    <div class="toc-mode" hidden><label><span>阅读方式</span>
+      <select><option value="folded">折叠英文</option><option value="zh">只看中文</option><option value="both">中英对照</option><option value="en">只看英文</option></select></label></div>
+    
+    <div class="toc-progress" aria-hidden="true"><span></span></div>
+    <nav id="chapter-panel" class="toc-panel" aria-label="章节"></nav>
+    
+    
+    
+  </aside>
+
+
+  <article id="content-body" class="main-content" lang="zh-CN" data-pagefind-body>
+    <div id="top"></div>
+    
+      <span data-pagefind-meta="title" style="display:none;">2026 年 Anthropic 如何构建软件：对话 Katelyn Lesse</span>
+      <span data-pagefind-meta="speaker" style="display:none;">The Pragmatic Engineer</span>
+      <span hidden data-pagefind-filter="speaker" data-pagefind-ignore>The Pragmatic Engineer</span>
+      
+      <span data-pagefind-meta="date" style="display:none;">2026-11-25</span>
+    
+
+    <header class="article-header">
+      
+      <h1>2026 年 Anthropic 如何构建软件：对话 Katelyn Lesse</h1>
+    
+    <div class="tags-section"><span class="visually-hidden">关键字</span>
+      
+        <a class="tag-link" href="/tags/anthropic/">anthropic</a>
+      
+        <a class="tag-link" href="/tags/rust/">rust</a>
+      
+        <a class="tag-link" href="/tags/ai-agents/">ai-agents</a>
+      
+        <a class="tag-link" href="/tags/software-engineering/">software-engineering</a>
+      
+        <a class="tag-link" href="/tags/claude/">claude</a>
+      
+    </div>
+
+      
+      <div class="metadata-block">
+        <section class="summary-section"><p class="metadata-label">摘要</p><div class="summary-content">本文介绍了Anthropic在2026年的软件工程实践，核心包括将Claude API从Python重写为Rust以提升性能，以及利用AI代理（如Claude）深度融入代码审查、值班响应、新员工入职和招聘流程。文章指出，虽然AI加速了开发并改变了技能需求（如不再依赖传统编码面试），但工程规划、团队协调及解决代理基础设施问题的重要性依然未减。</div></section>
+        
+        
+        <dl class="provenance">
+          <div><dt>来源</dt><dd><a class="speaker-link" href="/speakers/the-pragmatic-engineer/">The Pragmatic Engineer</a></dd></div>
+          
+          
+          <div><dt>原文</dt><dd><a href="https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in" target="_blank" rel="noopener noreferrer">查看 ↗</a></dd></div>
+          <div><dt>发布时间</dt><dd><time datetime="2026-11-25T00:00:00.000Z">2026-11-25</time></dd></div>
+        </dl>
+      </div>
+      <details class="article-outline" data-pagefind-ignore open><summary>6 节</summary><nav aria-label="本文章节"><ol><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E8%B5%9E%E5%8A%A9brought-to-you-by">本期赞助（Brought to You by）</a></li><li class="outline-h3"><a href="#%E6%9C%AC%E6%9C%9F%E5%86%85%E5%AE%B9in-this-episode">本期内容（In this episode）</a></li><li class="outline-h3"><a href="#%E4%B8%8E-katelyn-%E5%AF%B9%E8%AF%9D%E7%9A%84%E8%A6%81%E7%82%B9takeaways-from-the-conversation-with-katelyn">与 Katelyn 对话的要点（Takeaways from the conversation with Katelyn）</a></li><li class="outline-h3"><a href="#%E4%B8%8E%E6%9C%AC%E6%9C%9F%E7%9B%B8%E5%85%B3%E7%9A%84-the-pragmatic-engineer-%E6%B7%B1%E5%BA%A6%E6%96%87%E7%AB%A0the-pragmatic-engineer-deepdives-relevant-for-this-episode">与本期相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</a></li><li class="outline-h3"><a href="#%E6%97%B6%E9%97%B4%E6%88%B3timestamps">时间戳（Timestamps）</a></li><li class="outline-h3"><a href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99references">参考资料（References）</a></li></ol></nav></details>
+
+    </header>
+    
+    <div class="reading-mode" role="group" aria-label="阅读方式" hidden data-pagefind-ignore>
+      <button type="button" value="folded" aria-pressed="false">折叠英文</button><button type="button" value="zh" aria-pressed="false">只看中文</button><button type="button" value="both" aria-pressed="false">中英对照</button><button type="button" value="en" aria-pressed="false">只看英文</button>
+    </div>
+    
+    <div class="article-body"><p data-translation="zh">Katelyn Lesse 解释了 Anthropic 如何用 Rust 重写 Claude 的 API，以及 AI agent 如何改变公司的工程实践。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Katelyn Lesse explains how Anthropic rewrote Claude’s API in Rust and how AI agents are changing engineering at the company.</p>
+</details>
+<p data-translation="zh">节目预告：明天没有 The Pulse。祝过节的朋友们感恩节快乐！下周恢复正常更新。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Programming note: there will be no The Pulse tomorrow. For those of you who celebrate, Happy Thanksgiving! The regular schedule returns next week.</p>
+</details>
+<p data-translation="zh">现在就前往 <a href="https://youtu.be/9oNvKMd7xJo">YouTube</a>、<a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a> 和 <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a> 收听和观看。本期文字实录见本页顶部，时间戳见底部。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Listen and watch now on <a href="https://youtu.be/9oNvKMd7xJo">YouTube</a>, <a href="https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199">Apple</a>, and <a href="https://open.spotify.com/show/2Bho9xCbOQMWMJ7UKmqCzD">Spotify</a>. See the episode transcript at the top of this page, and timestamps for the episode at the bottom.</p>
+</details>
+<h3 id="本期赞助brought-to-you-by" data-reading-heading="">本期赞助（Brought to You by）</h3>
+<p><img src="https://substackcdn.com/image/fetch/$s_!AlJu!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e3d3c6f-6a37-411e-aa1a-dfcefc979af3_1600x140.png" alt=""></p>
+<p data-translation="zh">• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – Anthropic、Cognition 和 Notion 等公司都在 turbopuffer 上构建搜索基础设施，因为它在 AI 规模的前沿极其可靠且高性能。它也驱动着 <a href="http://pragmaticengineer.com/search">The Pragmatic Engineer 搜索</a> 网站。<a href="http://turbopuffer.com/pragmatic">立即注册</a> 并开始构建。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="http://turbopuffer.com/pragmatic">turbopuffer</a> – companies like Anthropic, Cognition, and Notion build their search infrastructure on turbopuffer because it is insanely reliable and performant at the frontier of AI scale. It also powers the <a href="http://pragmaticengineer.com/search">The Pragmatic Engineer search</a> site. <a href="http://turbopuffer.com/pragmatic">Sign up today</a> and start building.</p>
+</details>
+<p data-translation="zh">• <a href="https://antithesis.com/pragmatic">Antithesis</a> – 无需人工审查或传统集成测试即可验证系统的正确性，避免 bug 和宕机。Antithesis <a href="https://antithesis.com/blog/2026/plugin-launch/?utm_medium=podcast&amp;utm_campaign=pragmatic_2026&amp;utm_source=pragmatic&amp;utm_content=pragmatic_20260513&amp;discount=PRAGMATIC">推出了一款插件</a>，能让你的编程 agent 在发现和修复 bug 方面极其高效，而且设置非常简单。此外还推出了全新的自助式 Team 套餐，每月 2,999 美元。使用优惠码 PRAGMATIC50 首月可打五折。<a href="https://antithesis.com/pragmatic">了解更多</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://antithesis.com/pragmatic">Antithesis</a> – Verify your system’s correctness without human review or traditional integration tests, and avoid bugs and outages. Antithesis <a href="https://antithesis.com/blog/2026/plugin-launch/?utm_medium=podcast&amp;utm_campaign=pragmatic_2026&amp;utm_source=pragmatic&amp;utm_content=pragmatic_20260513&amp;discount=PRAGMATIC">launched a plugin</a> that makes your coding agent incredibly effective at finding and fixing bugs, and is dead simple to set up. There’s also a new, self-service Team plan for $2,999/month. Use the code PRAGMATIC50 for 50% off your first month. <a href="https://antithesis.com/pragmatic">Learn more</a></p>
+</details>
+<p data-translation="zh">• <a href="https://entire.io/pragmatic">Entire</a> – Entire 推出了自己的 Git 托管平台，你现在可以直接在美国、欧洲、印度、澳大利亚、巴西和新加坡托管私有仓库。他们还用 <a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a> 重塑了 pull request，当 agent 根据反馈迭代并推送新更改时，这是一种自然得多的工作流。你可以获得更多上下文，并更好地掌控更改何时可以合并。<a href="https://entire.com/pragmatic">去看看</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://entire.io/pragmatic">Entire</a> – Entire has launched its own Git forge, and you can now host private repos directly in the US, Europe, India, Australia, Brazil, and Singapore. They’ve also reinvented the pull request with <a href="https://entire.com/about?utm_source=pragmatic#trails">Trails</a>, which is a much more natural workflow when agents are pushing new changes after iterating on feedback. You get more context and control on when a change is ready to merge. <a href="https://entire.com/pragmatic">Check it out</a></p>
+</details>
+<h3 id="本期内容in-this-episode" data-reading-heading="">本期内容（In this episode）</h3>
+<p data-translation="zh">Anthropic 是如何把服务于每一个 Claude token 的 API 从 Python 重写成 Rust 的？</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>How did Anthropic rewrite the API serving every Claude token from Python to Rust?</p>
+</details>
+<p data-translation="zh">今天的嘉宾是 Katelyn Lesse，她负责 Anthropic 的平台工程，此前曾在 Stripe 带领工程团队。她的团队负责 Claude API，以及 Claude Code 和 Claude Desktop 等产品背后的基础设施。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Today’s guest is Katelyn Lesse, who leads platform engineering at Anthropic and previously led engineering teams at Stripe. Her team owns the Claude API and the infrastructure behind products like Claude Code and Claude Desktop.</p>
+</details>
+<p data-translation="zh">我们从 Anthropic 从 Python 单体应用迁移到 Rust 讲起。Katelyn 解释了为什么由于全球 CPU 短缺导致增加 CPU 容量变得棘手、Claude 如何帮助工程师快速上手 Rust，以及团队如何利用流量镜像（shadowing）针对生产流量验证重写结果。就在今天，Katelyn 和团队发布了 <a href="https://www.anthropic.com/research/migrating-api-to-rust">一篇关于他们从 Python 迁移到 Rust 的深度文章。</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>We start with Anthropic’s move from a Python monolith to Rust. Katelyn explains why adding CPU capacity is tricky due to a global CPU shortage, how Claude helped engineers get up to speed in Rust, and how the team used shadowing to verify the rewrite against production traffic. Just today, Katelyn and the team published <a href="https://www.anthropic.com/research/migrating-api-to-rust">a deepdive on their Python → Rust migration.</a></p>
+</details>
+<p data-translation="zh">Katelyn 带我们了解了如今在 Anthropic 做软件工程师是什么样子，以及代码审查和 oncall 如何与 agent 工作流协作。我们还聊到了这家前沿实验室的“软件工厂”、一名产品经理如何将功能发布到生产环境，以及为什么 Anthropic 正在用基于 agent 的练习取代传统编程面试。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Katelyn walks us through what the software engineering job looks like today at Anthropic, and how code review and oncall interact with agentic workflows. We also get into the frontier lab’s “software factory”, how a product manager shipped a feature to production, and why Anthropic is replacing traditional coding interviews with agent-based exercises.</p>
+</details>
+<p data-translation="zh">截至上周，Anthropic 已成为一家上市公司，市值约 1 万亿美元，而员工人数仅为其他同等市值公司的十分之一。了解 Anthropic 如何做软件工程，或许能给想要建立类似架构的公司带来启发。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>As of last week, Anthropic is a publicly traded company, with a market capitalization of around $1T, all while having a tenth of the headcount of other businesses with similar market capitalizations. Learning how Anthropic does software engineering might be instructive for companies that want a similar structure.</p>
+</details>
+<h3 id="与-katelyn-对话的要点takeaways-from-the-conversation-with-katelyn" data-reading-heading="">与 Katelyn 对话的要点（Takeaways from the conversation with Katelyn）</h3>
+<p data-translation="zh">以下是关于 Anthropic 内部软件工程正在发生变化的 12 个有趣发现：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Here are 12 interesting learnings on how software engineering is changing inside of Anthropic:</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo">https://www.youtube.com/watch?v=9oNvKMd7xJo</a></p>
+<ol data-translation="zh">
+<li>Anthropic 在大约五个月内将其 API 从 Python 重写为 Rust。这个名为 ‘Messages API’ 的接口对外服务所有 Claude token，同时也服务于 Claude Code 和 Claude Desktop。该服务负责身份验证、分词、计费和安全检查，然后调用 GPU 栈生成 token。它原本是一个 Python 单体应用，团队起初对 Python 进行了优化，但发现性能开销依然很大。最终，他们决定用 Rust 重建它。整个过程只用了几名工程师和几个月时间，而且没有任何人是 Rust 专家！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol>
+<li>Anthropic rewrote its API from Python to Rust in around five months. The API called ‘Messages API’ serves all Claude tokens externally, as well as for Claude Code and Claude Desktop. This service does authentication, tokenization, billing, and safety checks, then calls the GPU stack to generate tokens. The service was a Python monolith and the team initially optimized Python, but found the performance overhead was still large. Eventually, they decided to rebuild it in Rust. It took a few engineers and a few months in total; all without anyone being expert in Rust!</li>
+</ol>
+</details>
+<p><a href="https://substackcdn.com/image/fetch/$s_!c2Iv!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe18955d2-25dd-431b-a5b9-55727dc8789f_1374x860.png"><img src="https://substackcdn.com/image/fetch/$s_!c2Iv!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe18955d2-25dd-431b-a5b9-55727dc8789f_1374x860.png" alt=""></a></p>
+<p data-translation="zh">Claude API 团队如何让 Rust 系统镜像 Python 系统。更多详情请参阅 <a href="https://www.anthropic.com/research/migrating-api-to-rust">关于此次迁移的 Anthropic 工程博客</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>How the Claude API team had the Rust system shadow the Python one. See more details in the <a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic engineering blog about the migration</a></p>
+</details>
+<p data-translation="zh">Anthropic 团队发表了一篇关于此次迁移的更长介绍——<a href="https://www.anthropic.com/research/migrating-api-to-rust">去看看吧。</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>The Anthropic team published a longer walkthrough of the migration – <a href="https://www.anthropic.com/research/migrating-api-to-rust">check it out.</a></p>
+</details>
+<ol start="2" data-translation="zh">
+<li>等等，为什么这个单体应用最初是用 Python 写的？回到 2023 年，Anthropic 决定创建 API 时还是一家研究型公司，构建团队规模很小，而且与研究团队有很大重叠。研究人员主要使用 Python，这使得将 API 与推理及其他基础设施代码集成变得非常容易。同样，OpenAI 的 API <a href="https://newsletter.pragmaticengineer.com/i/215812293/solving-load-challenges">最初也是用 Python 写的</a>——后来重写 <a href="https://newsletter.pragmaticengineer.com/i/215812293/solving-load-challenges">成了 Rust</a>。Anthropic 和 OpenAI 在 Python 单体上面临着同样的挑战：单体应用的 CPU 占用开始成为一个日益严重的问题。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="2">
+<li>Hang on, why was the monolith written in Python in the first place? Back in 2023, Anthropic was still a research company when it decided to create an API, and the team that built it was small, with a large crossover to Research. It was the case that researchers worked mostly with Python, which made it very easy to integrate the API with inference and other infrastructure code. Similarly, OpenAI’s API <a href="https://newsletter.pragmaticengineer.com/i/215812293/solving-load-challenges">was also written in Python</a> – and later rewritten <a href="https://newsletter.pragmaticengineer.com/i/215812293/solving-load-challenges">to Rust</a>. Anthropic and OpenAI faced the same challenge with the Python monolith: the CPU footprint of the monolith started to become a growing problem.</li>
+</ol>
+</details>
+<ol start="3" data-translation="zh">
+<li>这次重写是在团队没有 Rust 专家、也没有严格代码审查的情况下完成的。一年前，同一个团队为新服务选择了 Go，因为那是团队成员会读会写的语言。但到了 2026 年，他们觉得 Claude 的 Rust 能力已经足够强，而且在重写过程中 Claude 帮助工程师学习了更多 Rust 知识。团队没有做严格的代码审查，但拥有一个“不公平”的优势：现有的 Python API 本身就是完美的测试套件。他们设置让新的 Rust API 镜像现有 API，不断迭代直到所有响应完全一致。此外，Katelyn 估计工程师只仔细查看了约 20% 的生成代码：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="3">
+<li>The rewrite was done without Rust experts on the team or strict code reviews. A year earlier, the same team picked Go for their new services because it was a language that team members knew how to read and write. But by 2026, they felt that Claude was good enough at Rust, and Claude helped engineers learn more about Rust during the rewrite. The team did not do strict code reviews, but had the “unfair” advantage of the existing Python API being a perfect test harness. They set up the new Rust API to shadow the current API, and iterated until all responses were identical. Also, Katelyn estimates that engineers looked closely at only ~20% of the code generated:</li>
+</ol>
+</details>
+<blockquote data-translation="zh">
+<p>“只要你真的能把事情精简到某种可验证的程度，那么你就不必去查看每一行被写出来的 Rust 代码。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“As long as you can really boil something down to make it verifiable in some way, then you don’t have to look at every single line of Rust code that’s getting written.”</p>
+</blockquote>
+</details>
+<ol start="4" data-translation="zh">
+<li>Anthropic 有一个全天候运行的代码审查 agent。该公司为所有 pull request 运行一个 Claude 代码审查分类器。它负责决定：</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="4">
+<li>Anthropic has its own code review agent running at all times. The company has a Claude code review classifier running for all pull requests. It decides:</li>
+</ol>
+</details>
+<p data-translation="zh">是否需要人工审查？对于“机械性”且低风险的更改，比如升级 SDK 版本或使用更新的模型，Claude 可以决定不需要人工审查。修复不稳定的测试（flaky tests）也是如此——在这种情况下，另一个 Claude 会进行审查，然后合并并部署。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Does it need a human review? For “mechanical” and low risk changes like an SDK version bump or using a newer model, Claude can decide there’s no human review needed. This is also the case for fixing flaky tests, in which case, another Claude does the review, then merges and deploys it.</p>
+</details>
+<p data-translation="zh">需要多少人审查？对于确实需要人工审查的更改，Claude 会评估风险并结合其他规则来决定需要多少名人类审查者。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>How many human reviews does it need? For changes that do need human reviews, Claude scores the risk and takes into account additional rules to decide how many human reviews are needed.</p>
+</details>
+<p data-translation="zh">需要哪个团队来审查？Claude 会将 PR 路由给合适的团队。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Which team needs to do a review? Claude routes the PR to the right teams.</p>
+</details>
+<ol start="5" data-translation="zh">
+<li>在 API oncall 中，Claude agent 会比人类先收到报警。几个月来，一个 Claude agent 一直在镜像 API 团队的 oncall 轮值以进行训练。随着团队越来越确信 Claude 能够判断报警是“真实问题”还是“噪音”，他们现在会让这个 agent 先对传入的报警进行分类。长期目标是让 Claude 在不叫醒人类的情况下处理实际故障——但他们目前还没到那一步。我们在最近的深度文章 <a href="https://newsletter.pragmaticengineer.com/p/ai-sre">AI SRE：它是什么，它将如何改变 on-call，以及它真的管用吗？</a> 中更详细地探讨了 AI SRE 初创公司是如何应对这一挑战的。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="5">
+<li>A Claude agent is paged before a human for API oncall. For months, a Claude agent has been shadowing the API oncall rotation of the API team for training. As the team have gained confidence that Claude can tell if an alert is “real” or “noise,” they now let this agent categorize an incoming alert first. The long-term goal is for Claude to handle actual incidents without waking up a human – but they’re not there yet. We cover more on how AI SRE startups are tackling the same challenge in our recent deepdive, <a href="https://newsletter.pragmaticengineer.com/p/ai-sre">AI SRE: what is it, how could it change on-call – and does it work?</a></li>
+</ol>
+</details>
+<ol start="6" data-translation="zh">
+<li>新入职 Anthropic 的工程师的上手方式是“和 Claude 聊”。以前科技公司的新员工会有“入职导师”，由工程师通常通过画框和画图来向他们解释系统架构。但在 Anthropic 不是这样，Claude 连接到了代码库和内部系统，工程师只需让它解释东西是如何运作的。Claude 甚至可以创建交互式教程和可视化图表。这和 OpenAI 工程师使用 Codex 进行入职上手非常相似，我们在 <a href="https://newsletter.pragmaticengineer.com/p/building-codex-with-tibo-sottiaux">与 Tibo Sottiaux 的播客节目</a> 中也聊过这一点。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="6">
+<li>Onboarding for new Anthropic engineers is “talk to Claude.” New joiners at tech companies used to have “onboarding buddies” and engineers who explained the architecture of systems to them, often by drawing boxes and diagrams. Not so at Anthropic, where Claude is connected to the codebase and internal systems, and engineers just ask it to explain how things work. Claude can even create interactive tutorials and visualizations. It’s pretty similar to how OpenAI engineers use Codex for onboarding, as covered in our <a href="https://newsletter.pragmaticengineer.com/p/building-codex-with-tibo-sottiaux">podcast episode with Tibo Sottiaux</a>.</li>
+</ol>
+</details>
+<ol start="7" data-translation="zh">
+<li>有一件事没有改变，那就是对规划和对齐的需求。Katelyn 的团队与推理（Inference）、研究（Research）、安全（Safety）和应用（App）团队打交道。启动一个项目时，会花大量时间和精力让所有人达成共识。Katelyn 说，规划时间与“AI 之前”相比没有太大变化。普通工程师实际上花在协调上的时间比花在实现上的时间还要多！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="7">
+<li>One thing that hasn’t changed is the need for planning and alignment. Katelyn’s team interacts with Inference, Research, Safety, and App teams. When kicking off a project, a lot of time and effort is spent on getting everyone on the same page. Katelyn says that planning time has not changed much from “pre-AI”. The average engineer actually spends more time coordinating than on implementation!</li>
+</ol>
+</details>
+<ol start="8" data-translation="zh">
+<li>另一件没有改变的事是“两张披萨团队”（two-pizza teams）。Anthropic 的团队仍然是约 5-8 人的两张披萨团队。Katelyn 说，这是因为这是理解复杂系统和安排 oncall 轮值的合适规模。团队仍然拥有系统并负责响应报警。而且对每个系统负责的是一个团队，而不是某个个人！</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="8">
+<li>Another thing that has not changed is two-pizza teams. Teams at Anthropic are still two-pizza teams of around 5-8 people. Katelyn says it’s because this is the right size for understanding a complex system and staffing an oncall rotation. Teams still own systems, and get paged. And it is a team – not an individual – that’s responsible for each system!</li>
+</ol>
+</details>
+<ol start="9" data-translation="zh">
+<li>Anthropic 的工程师花在构建工具上的时间比以前多得多。即使在产品团队中，工程师也在花更多时间构建能加速自己工作的工具。例如，Katelyn 团队的一名工程师搭建了一个 Slack 频道，运行一个多 agent 团队来朝着同一个目标推进，尽管这并不是分配给该工程师的任务。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="9">
+<li>Engineers at Anthropic spend a lot more time building tooling than before. Even on product teams, engineers are spending a lot more time building tools that help them to accelerate their own work. For example, an engineer on Katelyn’s team set up a Slack channel that runs a multi-agent team towards a single goal, even though it was not a task assigned to the engineer.</li>
+</ol>
+</details>
+<ol start="10" data-translation="zh">
+<li>精通某门编程语言开始变得不再重要。在 AI 时代之前，Katelyn 花了大量时间学习编程语言。我问她，如今有了 AI，想到编程语言变得不那么重要，作为工程师会不会觉得难受。Katelyn 指出，有些工程师一直就不太在意语言本身；而对于热爱语言的工程师，她说在语言和框架本身上仍然有很多工作可做。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="10">
+<li>Knowing a programming language well is starting to not matter. Katelyn invested a lot of time, pre-AI, into learning languages. I asked if it hurts as an engineer to consider that programming languages matter less these days, with AI. Katelyn pointed out that some engineers always cared little about languages, and for engineers who love languages, she says there’s still work to be done on languages and frameworks themselves.</li>
+</ol>
+</details>
+<ol start="11" data-translation="zh">
+<li>在优秀候选人接连挂掉编程面试后，Katelyn 的团队淘汰了传统编程面试。那些在其他面试中表现极其出色的候选人开始挂在编程面试上，因为他们不再手写代码了。在还没有固定替代方案的情况下，团队正在积极尝试与编程 agent 一起进行的面试。设计（架构）面试和项目深挖面试则保持不变。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="11">
+<li>Katelyn’s team phased out the coding interview after strong candidates kept failing it. Candidates who crushed other interviews were starting to fail the coding one because they no longer write code by hand. In the absence of a set replacement, the team is actively experimenting with interviews conducted together with coding agents. The design (architecture) and project deepdive interviews remain unchanged.</li>
+</ol>
+</details>
+<ol start="12" data-translation="zh">
+<li>对于晋升来说，“完成一个项目所花的时间”现在已经毫无意义。Anthropic 仍然有职级和晋升流程。但当一个原本需要一年的项目现在借助 AI 几天或几周就能完成时，完成所花的时间就没什么意义了！Katelyn 说，他们转而回归到评估项目的影响力；例如，节省了多少 CPU 使用量、降低了多少延迟，或者避免了多少次故障。</li>
+</ol>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<ol start="12">
+<li>For promotions, the “time to complete a project” is now meaningless. Anthropic still has levels and a promotion process. But the time taken to completion is pretty meaningless when a year-long project can now be done in days or weeks with AI! Katelyn says that they fall back on evaluating the impact of projects; for example, how much CPU usage was saved, how much was latency reduced by, or how many incidents were avoided.</li>
+</ol>
+</details>
+<p data-translation="zh">Katelyn 写给陷入身份危机的工程师的话：人类还有大量与 agent 相关的工程问题要解决。她曾对此写过一篇 <a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve">详细的文章</a>。核心观点如下：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Katelyn’s message to engineers with an identity crisis: humans have plenty of engineering to solve, related to agents. She has written about this <a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve">in detail</a>. The takeaway:</p>
+</details>
+<blockquote data-translation="zh">
+<p>“这是写给那些因为觉得自己的知识和技能将不再重要而陷入身份危机的工程师的：你和你的技能可能决定着与 agent 相关的基础设施问题能否得到解决，以及多 agent 系统能否解决世界上最困难的问题。你们可以而且应该深入这些领域，学习新东西，形成自己的观点。这个领域还有如此广阔的空间等待新的解决方案。这是一个让你的技能大展身手的极其令人兴奋的时代。”</p>
+</blockquote>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<blockquote>
+<p>“This is for the engineers feeling an identity crisis because they think their knowledge and skills won’t be important: you and your skills can be the difference in whether or not agentic infrastructure-related problems get tackled, and whether multiagent systems can solve the world’s hardest problems. You can and should go deep in these domains, learn new things, and form opinions. So much of this problem space is wide open for new solutions. It’s an incredibly exciting time to put your skills to work.”</p>
+</blockquote>
+</details>
+<h3 id="与本期相关的-the-pragmatic-engineer-深度文章the-pragmatic-engineer-deepdives-relevant-for-this-episode" data-reading-heading="">与本期相关的 The Pragmatic Engineer 深度文章（The Pragmatic Engineer deepdives relevant for this episode）</h3>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/inside-anthropic">Anthropic 的软件构建方式正在如何变化</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/inside-anthropic">How building software is changing at Anthropic</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built">Claude Code 是如何构建的</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built">How Claude Code is built</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/openai-software-factory">走进 OpenAI 的 agent 软件工厂</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/openai-software-factory">Inside OpenAI’s agentic software factory</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">代码审查正在发生什么？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">What is happening with code reviews?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">当 AI 写了几乎所有代码，软件工程会怎样？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what">When AI writes almost all code, what happens to software engineering?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/ai-sre">AI SRE：它是什么，它将如何改变 on-call，以及它真的管用吗？</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/ai-sre">AI SRE: what is it, how could it change on-call – and does it work?</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/migrations">把迁移做好</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/migrations">Migrations Done Well</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/stripe">走进 Stripe 的工程文化</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/stripe">Inside Stripe’s Engineering Culture</a></p>
+</details>
+<p data-translation="zh">• <a href="https://newsletter.pragmaticengineer.com/p/how-anthropic-built-artifacts">Anthropic 是如何构建 Artifacts 的</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• <a href="https://newsletter.pragmaticengineer.com/p/how-anthropic-built-artifacts">How Anthropic built Artifacts</a></p>
+</details>
+<h3 id="时间戳timestamps" data-reading-heading="">时间戳（Timestamps）</h3>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo">00:00</a> 开场</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo">00:00</a> Intro</p>
+</details>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=189s">03:09</a> Stripe</p>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=424s">07:04</a> Claude API 的工作原理</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=424s">07:04</a> How the Claude API works</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=621s">10:21</a> 用 Rust 重写 Claude API</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=621s">10:21</a> The Rust rewrite of the Claude API</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=1420s">23:40</a> 用镜像流量验证重写结果</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=1420s">23:40</a> Verifying the rewrite with shadow traffic</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=1871s">31:11</a> 用 Claude 让新员工入职上手</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=1871s">31:11</a> Onboarding new hires with Claude</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=2675s&amp;pp=0gcJCWMAwfN6Pr3D">44:35</a> 构建 Claude Managed Agents</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=2675s&amp;pp=0gcJCWMAwfN6Pr3D">44:35</a> Building Claude Managed Agents</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3239s">53:59</a> Anthropic 的工程团队如何运作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3239s">53:59</a> How engineering teams work at Anthropic</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3523s">58:43</a> agent 独立处理的工作</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3523s">58:43</a> What agents handle on their own</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3887s">1:04:47</a> 人工代码审查</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=3887s">1:04:47</a> Human code review</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4001s">1:06:41</a> 与 Claude 一起 oncall</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4001s">1:06:41</a> Oncall with Claude</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4171s">1:09:31</a> 产品经理向生产环境发布功能</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4171s">1:09:31</a> Product managers shipping to production</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4585s">1:16:25</a> Anthropic 的软件工厂</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=4585s">1:16:25</a> Anthropic’s software factory</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5053s">1:24:13</a> 淘汰传统编程面试</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5053s">1:24:13</a> Phasing out traditional coding interviews</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5304s">1:28:24</a> 职级、晋升和绩效评估</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5304s">1:28:24</a> Levels, promotions, and performance reviews</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5601s">1:33:21</a> 软件工程师的身份危机</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=5601s">1:33:21</a> The software engineer identity crisis</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=6443s&amp;pp=0gcJCWMAwfN6Pr3D">1:47:23</a> 书籍推荐</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=6443s&amp;pp=0gcJCWMAwfN6Pr3D">1:47:23</a> Book recommendation</p>
+</details>
+<p data-translation="zh"><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=6492s">1:48:12</a> 结语与要点</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p><a href="https://www.youtube.com/watch?v=9oNvKMd7xJo&amp;t=6492s">1:48:12</a> Closing takeaways</p>
+</details>
+<h3 id="参考资料references" data-reading-heading="">参考资料（References）</h3>
+<p data-translation="zh">在哪里找到 Katelyn Lesse：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Where to find Katelyn Lesse:</p>
+</details>
+<p data-translation="zh">• 网站：<a href="https://www.katelynlesse.com/">https://www.katelynlesse.com/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Website: <a href="https://www.katelynlesse.com/">https://www.katelynlesse.com/</a></p>
+</details>
+<p>• X: <a href="https://x.com/katelyn_lesse">https://x.com/katelyn_lesse</a></p>
+<p>• LinkedIn: <a href="https://www.linkedin.com/in/katelynlesse/">https://www.linkedin.com/in/katelynlesse/</a></p>
+<p>书籍推荐：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Book recommendation:</p>
+</details>
+<p>• Andy Weir 著《挽救计划》（Project Hail Mary）：<a href="https://www.penguinrandomhouse.com/books/611060/project-hail-mary-by-andy-weir/">https://www.penguinrandomhouse.com/books/611060/project-hail-mary-by-andy-weir/</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Project Hail Mary by Andy Weir: <a href="https://www.penguinrandomhouse.com/books/611060/project-hail-mary-by-andy-weir/">https://www.penguinrandomhouse.com/books/611060/project-hail-mary-by-andy-weir/</a></p>
+</details>
+<p>节目中提到的内容：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Mentions during the episode:</p>
+</details>
+<p>• Michael Hartl 著《Ruby on Rails 教程》：<a href="https://www.railstutorial.org/">https://www.railstutorial.org/</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Ruby on Rails Tutorial by Michael Hartl: <a href="https://www.railstutorial.org/">https://www.railstutorial.org/</a></p>
+</details>
+<p data-translation="zh">• 通过稳定接口扩展 Managed Agents：<a href="https://www.anthropic.com/research/managed-agents">https://www.anthropic.com/research/managed-agents</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Scaling Managed Agents with stable interfaces: <a href="https://www.anthropic.com/research/managed-agents">https://www.anthropic.com/research/managed-agents</a></p>
+</details>
+<p>• Anthropic 的超级碗广告“Claude is a space to think”：<a href="https://www.anthropic.com/news/claude-is-a-space-to-think">https://www.anthropic.com/news/claude-is-a-space-to-think</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Anthropic’s Super Bowl campaign, Claude is a space to think: <a href="https://www.anthropic.com/news/claude-is-a-space-to-think">https://www.anthropic.com/news/claude-is-a-space-to-think</a></p>
+</details>
+<p data-translation="zh">• Katelyn Lesse 著《CPU 短缺对软件团队意味着什么》：<a href="https://www.katelynlesse.com/blog/cpu-shortage-software-teams">https://www.katelynlesse.com/blog/cpu-shortage-software-teams</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• What the CPU shortage means for software teams by Katelyn Lesse: <a href="https://www.katelynlesse.com/blog/cpu-shortage-software-teams">https://www.katelynlesse.com/blog/cpu-shortage-software-teams</a></p>
+</details>
+<p data-translation="zh">• 与 Alice Ryhl 探讨为什么 Rust 与众不同：<a href="https://newsletter.pragmaticengineer.com/p/why-rust-is-different-with-alice">https://newsletter.pragmaticengineer.com/p/why-rust-is-different-with-alice</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Why Rust is different, with Alice Ryhl: <a href="https://newsletter.pragmaticengineer.com/p/why-rust-is-different-with-alice">https://newsletter.pragmaticengineer.com/p/why-rust-is-different-with-alice</a></p>
+</details>
+<p data-translation="zh">• Felix Rieseberg 著《渴望胜过资历：给初级工程师的建议》：<a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Hunger beats tenure: Advice for junior engineers by Felix Rieseberg: <a href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/</a></p>
+</details>
+<p data-translation="zh">• Katelyn Lesse 著《留给工程师解决的新问题》：<a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve">https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• The new set of problems for engineers to solve by Katelyn Lesse: <a href="https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve">https://www.katelynlesse.com/blog/new-problems-for-engineers-to-solve</a></p>
+</details>
+<p data-translation="zh">• Thariq 关于工程师和非工程师如何看待自己技能的帖子：</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Thariq’s post on how engineers and non-engineers feel about their skills:</p>
+</details>
+<p><a href="https://x.com/trq212/status/2115544056038350960"><img src="https://substackcdn.com/image/fetch/$s_!dAX_!,w_40,h_40,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F1976939058741039104%2Fr3GgzqRh.jpg" alt="X avatar for @trq212">  Thariq@trq212       现在正发生一件很奇怪的事：技术人很伤心，他们觉得自己的技能现在没用了；非技术人却拼命希望自己更懂技术，这样就能更好地使用 agent  2026年10月28日 晚上8:39 · 198万次浏览    1,550条回复 · 2,410次转帖 · 3.69万个赞</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p><a href="https://x.com/trq212/status/2115544056038350960"><img src="https://substackcdn.com/image/fetch/$s_!dAX_!,w_40,h_40,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fpbs.substack.com%2Fprofile_images%2F1976939058741039104%2Fr3GgzqRh.jpg" alt="X avatar for @trq212">  Thariq@trq212       very weird thing happening rn technical people are sad, they think their skills are now useless non-technical people are desperately wishing they were more technical so they could use agents better  8:39 PM · Oct 28, 2026 · 1.98M Views    1.55K Replies · 2.41K Reposts · 36.9K Likes</a></p>
+</details>
+<p>技术、工具和供应商：</p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>Technologies, tools, and vendors:</p>
+</details>
+<p>• Claude Messages API: <a href="https://platform.claude.com/docs/en/api/http/messages">https://platform.claude.com/docs/en/api/http/messages</a></p>
+<p>• Model Context Protocol (MCP): <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></p>
+<p>• Stripe Accounts v2: <a href="https://docs.stripe.com/connect/accounts-v2">https://docs.stripe.com/connect/accounts-v2</a></p>
+<p>• Claude Managed Agents: <a href="https://platform.claude.com/docs/en/managed-agents/overview">https://platform.claude.com/docs/en/managed-agents/overview</a></p>
+<p>• Claude Tag: <a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">https://support.claude.com/en/articles/15594475-what-is-claude-tag</a></p>
+<p>• Claude prompt-cache 诊断：<a href="https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics">https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics</a></p>
+<details data-original="en" lang="en" data-reading="unpaired"><summary>英文原文</summary>
+<p>• Claude prompt-cache diagnostics: <a href="https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics">https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics</a></p>
+</details>
+<p data-translation="zh">• 重新设计 Anthropic 的源代码管理（Scion）：<a href="https://www.anthropic.com/research/redesigning-source-control">https://www.anthropic.com/research/redesigning-source-control</a></p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>• Redesigning source control at Anthropic (Scion): <a href="https://www.anthropic.com/research/redesigning-source-control">https://www.anthropic.com/research/redesigning-source-control</a></p>
+</details>
+<p>• Betterment: <a href="https://www.betterment.com/">https://www.betterment.com/</a></p>
+<p>• Stripe Capital: <a href="https://stripe.com/capital">https://stripe.com/capital</a></p>
+<p data-translation="zh">—</p>
+<p data-translation="zh">制作与营销：<a href="https://penname.co/">Pen Name</a>。</p>
+<details data-original="en" lang="en" data-reading="paired"><summary>英文原文</summary>
+<p>Production and marketing by <a href="https://penname.co/">Pen Name</a>.</p>
+</details></div>
+    
+    
+    <div class="entity-section">
+      <details class="entity-details">
+        <summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6M8 13h8M8 17h6"/></svg>
+ 文中提及的人物和组织</summary>
+        <div class="entity-content">
+      
+        <p><strong>人物:</strong> <a href="/search/?q=Katelyn Lesse" class="entity-link person-link">Katelyn Lesse</a>, <a href="/search/?q=Gergely Orosz" class="entity-link person-link">Gergely Orosz</a>
+</p>
+      
+        <p><strong>公司/组织:</strong> <a href="/search/?q=Anthropic" class="entity-link company-link">Anthropic</a>, <a href="/search/?q=Stripe" class="entity-link company-link">Stripe</a>
+</p>
+      
+        <p><strong>产品/模型:</strong> <a href="/search/?q=Claude" class="entity-link product-link">Claude</a>, <a href="/search/?q=Claude API" class="entity-link product-link">Claude API</a>, <a href="/search/?q=Claude Code" class="entity-link product-link">Claude Code</a>
+</p>
+      
+        
+      
+    </div></details></div>
+    
+    
+
+  </article>
+</div>
+<script src="/js/post.js"></script>
+<script src="/js/toggle-details.js"></script>
+<script src="/js/reading-mode.js"></script>
+
+  
+
+
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2027 Austery &nbsp;·&nbsp; All rights reserved.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      const site_url = "/";
+    </script>
+  </body>
+</html>
